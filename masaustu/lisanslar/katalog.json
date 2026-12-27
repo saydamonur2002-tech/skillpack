@@ -1,0 +1,4070 @@
+{
+ "bicim": "skillpack-lisans-katalogu/0.1",
+ "izinli": [
+  "0BSD",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "BSL-1.0",
+  "CC-BY-4.0",
+  "CC0-1.0",
+  "CDLA-Permissive-2.0",
+  "ISC",
+  "MIT",
+  "MIT-0",
+  "MPL-2.0",
+  "OFL-1.1",
+  "Unicode-3.0",
+  "Unlicense",
+  "Zlib"
+ ],
+ "npm": [
+  {
+   "ad": "@ant-design/colors",
+   "surum": "8.0.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-foPVl0+SWIslGUtD/xBr1p9U4AKzPhNYEseXYRRo5QSzGACYZrQbe11AYJbYfAWnWSpGBx6JjBmSeugUsD9vqQ=="
+  },
+  {
+   "ad": "@ant-design/cssinjs",
+   "surum": "2.1.2",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-2Hy8BnCEH31xPeSLbhhB2ctCPXE2ZnASdi+KbSeS79BNbUhL9hAEe20SkUk+BR8aKTmqb6+FKFruk7w8z0VoRQ=="
+  },
+  {
+   "ad": "@ant-design/cssinjs-utils",
+   "surum": "2.1.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-WD/40OgZ+r4GdOwk9G3jZMfZwZFvYLA1JaWCfZ+u7EjprK8Qih5r/SxCI4hCDwx+wOulsc8JyptuNYNYx1EajA=="
+  },
+  {
+   "ad": "@ant-design/fast-color",
+   "surum": "3.0.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-esKJegpW4nckh0o6kV3Tkb7NPIZYbPnnFxmQDUmL08ukXZAvV85TZBr70eGuke/CIArLaP6aw8lt9KILjnWuOw=="
+  },
+  {
+   "ad": "@ant-design/icons",
+   "surum": "6.3.4",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-kDoUlppczVyCUTFthF6cHmPzMBYqNZQhu9j6EyIX/YIdM9j9CZNZoJUjzVw7/1v1VO8WwVMmPp15r/uwIAS0AQ=="
+  },
+  {
+   "ad": "@ant-design/icons-svg",
+   "surum": "4.6.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-PRomU725ABMf/lnQp5HiB7my1kjEbFY0D10N4lXYxK6TIB1gKjIVD5MRThpDaezLgw1D774J8eOeeDB0M6wHrQ=="
+  },
+  {
+   "ad": "@ant-design/react-slick",
+   "surum": "2.0.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-HMS9sRoEmZey8LsE/Yo6+klhlzU12PisjrVcydW3So7RdklyEd2qehyU6a7Yp+OYN72mgsYs3NFCyP2lCPFVqg=="
+  },
+  {
+   "ad": "@babel/runtime",
+   "surum": "7.29.20",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Q7uQeXR2XfuvErVZpkPQR71QDIuQ7jNCDgERD8JWLWyREcNj3MGHnt8DMstJPlCnwx5SwNcDsg7ZB/5GqcW+LQ=="
+  },
+  {
+   "ad": "@babel/runtime",
+   "surum": "8.1.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Ic76uDp4SBqEaSlti7RZxkC7ncrBzYlSVU3ZuSvvDqk2VKMjYBvFPuAYVLC8gXcky9Y4EBK6bLye4chPwLIyWQ=="
+  },
+  {
+   "ad": "@babel/runtime",
+   "surum": "8.1.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Ic76uDp4SBqEaSlti7RZxkC7ncrBzYlSVU3ZuSvvDqk2VKMjYBvFPuAYVLC8gXcky9Y4EBK6bLye4chPwLIyWQ=="
+  },
+  {
+   "ad": "@babel/runtime",
+   "surum": "8.1.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Ic76uDp4SBqEaSlti7RZxkC7ncrBzYlSVU3ZuSvvDqk2VKMjYBvFPuAYVLC8gXcky9Y4EBK6bLye4chPwLIyWQ=="
+  },
+  {
+   "ad": "@babel/runtime",
+   "surum": "8.1.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Ic76uDp4SBqEaSlti7RZxkC7ncrBzYlSVU3ZuSvvDqk2VKMjYBvFPuAYVLC8gXcky9Y4EBK6bLye4chPwLIyWQ=="
+  },
+  {
+   "ad": "@babel/runtime",
+   "surum": "8.1.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Ic76uDp4SBqEaSlti7RZxkC7ncrBzYlSVU3ZuSvvDqk2VKMjYBvFPuAYVLC8gXcky9Y4EBK6bLye4chPwLIyWQ=="
+  },
+  {
+   "ad": "@cfworker/json-schema",
+   "surum": "4.2.0",
+   "lisans": "MIT",
+   "dogrudan": true,
+   "butunluk": "sha512-k6JlpjyFdPKZt9C1FjL2DXIh8ntcPIaPOjlhjv/XvqF5usnJAFaHw3yXB8WOTO9OIjaw40S6Uzfhx7E0ILHzsw=="
+  },
+  {
+   "ad": "@emotion/hash",
+   "surum": "0.8.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-kBJtf7PH6aWwZ6fka3zQ0p6SBYzx4fl1LoZXE2RrnYST9Xljm7WfKJrU4g/Xr3Beg72MLrp1AWNUmuYJTL7Cow=="
+  },
+  {
+   "ad": "@emotion/unitless",
+   "surum": "0.7.5",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-OWORNpfjMsSSUBVrRBVGECkhWcULOAJz9ZW8uK9qgxD+87M7jHRcvh/A96XXNhXTLmKcoYSQtBEX7lHMO7YRwg=="
+  },
+  {
+   "ad": "@floating-ui/core",
+   "surum": "1.8.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-ICELHXRERaMRzWhB8/3NbOyS+2C/bCmb1xblaZnXoI8Uv5L1vRLtw7ZHKKWC3OXstsWfBxQQRYFWnJbE4pR1lA=="
+  },
+  {
+   "ad": "@floating-ui/dom",
+   "surum": "1.8.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-KNnegGZCJPfvsRRI8EdkX2iV2VLeUgpRg2H7kN4a7YlYLHP1bT3KtN9PDMVdHRbKVSNiZTtyo+fLuVWFJ+RvxQ=="
+  },
+  {
+   "ad": "@floating-ui/react-dom",
+   "surum": "2.1.10",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-rbjyfi7cBNlrZQ1lV1v1WDz3U8C9licdR8uN0f2c3k3Oe7ows+ZEX8wXeMAeJDPaum007laTEP2P3KesMNOd3Q=="
+  },
+  {
+   "ad": "@floating-ui/utils",
+   "surum": "0.2.13",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg=="
+  },
+  {
+   "ad": "@fontsource-variable/inter",
+   "surum": "6.0.1",
+   "lisans": "OFL-1.1",
+   "dogrudan": true,
+   "butunluk": "sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw=="
+  },
+  {
+   "ad": "@fontsource-variable/jetbrains-mono",
+   "surum": "6.0.1",
+   "lisans": "OFL-1.1",
+   "dogrudan": true,
+   "butunluk": "sha512-pEUszzkFWBr/FrxImOcZTdfCiTFD1iZZzgQUfz78UpTJdCBpvJvixxseHjzBzlwPRW31JtKlJ8xT7jCurnUqOg=="
+  },
+  {
+   "ad": "@jsonforms/core",
+   "surum": "3.9.0",
+   "lisans": "MIT",
+   "dogrudan": true,
+   "butunluk": "sha512-zjarLpv85WiBVBowEFcNNxFFMsOGWDbn2d/WIxFGDIhmDCZoizyZqHbNkMrpYv5pQCzCeJd3xgRgWeMw4XMKfQ=="
+  },
+  {
+   "ad": "@jsonforms/react",
+   "surum": "3.9.0",
+   "lisans": "MIT",
+   "dogrudan": true,
+   "butunluk": "sha512-erClhIwGguLvgAWuh1rGE3T1SoIa0Dg22fxIQfqn2VTedWAkb3hWxl3vPBtqAGJULDN7sOzWDPX8KXyoHtQTWA=="
+  },
+  {
+   "ad": "@mapbox/jsonlint-lines-primitives",
+   "surum": "2.0.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-0SElaV0uMxEnxzBhhX9WTuPyUeMsAN/SS0i16tjuba4/mio63MG9khjC1a0JAiPGXAwvwm4UfHJURCN7nyudQg=="
+  },
+  {
+   "ad": "@mapbox/point-geometry",
+   "surum": "1.1.0",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-YGcBz1cg4ATXDCM/71L9xveh4dynfGmcLDqufR+nQQy3fKwsAZsWd/x4621/6uJaeB9mwOHE6hPeDgXz9uViUQ=="
+  },
+  {
+   "ad": "@mapbox/tiny-sdf",
+   "surum": "2.3.0",
+   "lisans": "BSD-2-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-gBvcNDBBB66bgQYvnaJ6Jk+VCaMmVq5+IZR2kWPisT88Z8s0kBQt6hfVi8QgRW8Vpg0UWZzBA4ZSyzHHC+VeRA=="
+  },
+  {
+   "ad": "@mapbox/unitbezier",
+   "surum": "1.0.0",
+   "lisans": "BSD-2-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-fqd515fjBmANKGGsQ286E2Wvj/XvDFpGzwJxq4CI6jMQue6Oy04uCKp+JWKF00xRTmk6cEu1jPJ9p3xqH8YWqQ=="
+  },
+  {
+   "ad": "@mapbox/vector-tile",
+   "surum": "3.0.0",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-Qf10S1uIHMk20ri/IVBnpS+esUEkVaR5Hftmz88jTInrpmWgPGJfPe3LVjjlE77trLx8tH6qjTG7uWH9hIq/0Q=="
+  },
+  {
+   "ad": "@maplibre/geojson-vt",
+   "surum": "7.1.1",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-o6uB4Sa/6FcY6xH07Y5zY7mHfDlnR+EDxB1jtAoyu+M/pPhdxTfBG87TsMakF+yO99cOy7SZJcSKqk/K+Qhr4g=="
+  },
+  {
+   "ad": "@maplibre/maplibre-gl-style-spec",
+   "surum": "27.7.0",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-RzPpbOPGxU1pycKYMDxnw+zY1SwqMi7Se2eJ07zxjE/xBg4xPktxdva3NdFBBqQVWE/RiMq2e2R/Avi8MbpDWg=="
+  },
+  {
+   "ad": "@maplibre/mlt",
+   "surum": "1.6.1",
+   "lisans": "(MIT OR Apache-2.0)",
+   "dogrudan": false,
+   "butunluk": "sha512-694WeDCy2pqlrbgY6wjNLz+IUzkgOUi/2xfDhoXWXTMciiSPBS+Q7g/KNZpNwg1pJlJe12dMQ9IWMHiPugRb8g=="
+  },
+  {
+   "ad": "@maplibre/vt-pbf",
+   "surum": "4.3.5",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-2loiHy9DHRxNihvx59J1S8xl2xf75DztBQjkrWeBiO7sv7yP0i8CrPH9zN/x594APWnQMxWe7dnmJaG8MeeXvA=="
+  },
+  {
+   "ad": "@radix-ui/react-accessible-icon",
+   "surum": "1.2.7",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-/g8VRzw9kE7NP3uYus2K4PVVBDH+2n+6kD0Gh/Lm9MZZ5yq/YpQefypwaz0sf0PryrmVvlKj1JIB1JcMc4KKZg=="
+  },
+  {
+   "ad": "@radix-ui/react-accordion",
+   "surum": "1.3.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-mRSPHPS7fTLA+6CaYbyObFZXBIYPjH8RTh6Mtt1tLYKcrzNNpsYMJW9pvfEU0Jfk39wKJw27yoOo0FcuDWXu8g=="
+  },
+  {
+   "ad": "@radix-ui/react-alert-dialog",
+   "surum": "1.2.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-1Mf31rPfnk/taibl541fAlFiLB1D9t+6JhiIZcR8t6o55QmL4W9I2L9/KKoLZfEf+q1ZUMMcKaKV/5NBov2Kqw=="
+  },
+  {
+   "ad": "@radix-ui/react-arrow",
+   "surum": "1.1.23",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-R7ghLPLJBKhZoc37Jsf2ZBSk409NsJwena7aMsVwXga84NJtT5sVlxRqWquJmGdEO/C7gmMNvf7Z226yhJaVeA=="
+  },
+  {
+   "ad": "@radix-ui/react-aspect-ratio",
+   "surum": "1.2.6",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-QdwUh6YZFzbssJ3qoTiXXrQJFvtHdb4q2UGhZmF1qMvzqk9KOU3bUmavxR+jvQ9U4fI05COmHDghjsiCX+nQMA=="
+  },
+  {
+   "ad": "@radix-ui/react-avatar",
+   "surum": "1.3.7",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-lWt3sPVpo7XwbVdshUdrZPMJmD7QQ5b0qxZm22otMsuUbKKUzjZ0TMBXOTB+a6TZ+B5+3UXAV1FxhsrrpQpNAg=="
+  },
+  {
+   "ad": "@radix-ui/react-checkbox",
+   "surum": "1.4.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-OHvUqqaX3FLB4menm7OZYp0gyit5e4x3cK5/eyFJVGhS9PxkUoHUmU+fa93ZXy1TE4nFYmEMsO4VA/tdqIhPkA=="
+  },
+  {
+   "ad": "@radix-ui/react-collapsible",
+   "surum": "1.2.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Rhd3NpQpPTFRf1rIw3YLbPDXEB28NVKIEssdsO2/qb2ZPfC6okFQGUMY89Fzus8ju5TTjunfaTPSryfegonTuA=="
+  },
+  {
+   "ad": "@radix-ui/react-collection",
+   "surum": "1.2.6",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-dLBW8liPYI06wS3BIoqftlS9HUpmYneWZS1/UoNnGicTh3md6EW+Df73xsEyRKwJsY586ot5UjGJXKFXhpV0Pg=="
+  },
+  {
+   "ad": "@radix-ui/react-compose-refs",
+   "surum": "1.1.7",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-e6g9aoeXgkZmhXjQAgEYEfZp9Pn7xu/RquJI2SkR+QvAZy6rMP2zUcZJOXcmzAL2/arwQrx69L+3KfkJsqNG7Q=="
+  },
+  {
+   "ad": "@radix-ui/react-context",
+   "surum": "1.3.2",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-phE60tbercHmwN6uy8iREpTCVcIRJc3eihj3NlwbVPOL4cdO0zWlgAu5Cl9trFz2lmRhXGW2ar1IPyvkNc832w=="
+  },
+  {
+   "ad": "@radix-ui/react-context-menu",
+   "surum": "2.5.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-fYBZx4sSpTD4dBdb1pl6jZGiQyeddFk+iIudFNZtroe8kLjQNrC5QTvKYUjCbaHfDBC/1q9lCHnxpGsqHHju7A=="
+  },
+  {
+   "ad": "@radix-ui/react-dialog",
+   "surum": "1.3.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Ilsb4j6n+BEIhP3qzPM6RA1tWlCM9Dxfjgw+/mttdC532A0eFoMbMoJeQZAtVnpyaypUJeJ0DaT/ozXZM/WZDA=="
+  },
+  {
+   "ad": "@radix-ui/react-direction",
+   "surum": "1.2.2",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-dNiNHNfvt2T3yr5qONBNi2a9KBuYohbW3ReM8F10VnOYhl4mDFa2qWuUUWI70ebr4yevCTaB+787GCxd+Sb0WA=="
+  },
+  {
+   "ad": "@radix-ui/react-dismissable-layer",
+   "surum": "1.3.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-wzQTq5d/V5sg5lghlJraO+O5PGbFFxwnh6//NpnNxkaTe1DY1vn2diJEMPzQWeW2Qu8s926WJ8ct4SrqfS0lvg=="
+  },
+  {
+   "ad": "@radix-ui/react-dropdown-menu",
+   "surum": "2.3.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-DGW48+27LGRJS6IrwZQaHbAQW7rdlCmS4YdWaGAr4XPEcpgDj0QOiu/0i49LaqOzd4h+uqJ28thhaxbcbeZWhQ=="
+  },
+  {
+   "ad": "@radix-ui/react-focus-guards",
+   "surum": "1.2.4",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-ClAnWcoe1eu1/xrcvl1JftDlMusS8PhRYOyUuC57H8exg6XlZVRm8euk84OPEtkpwnUmopdAXriVKCr+0jsqAQ=="
+  },
+  {
+   "ad": "@radix-ui/react-focus-scope",
+   "surum": "1.4.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-ZyT95W2STuKbJvtmnijZWII5dC5OGVc0vwB5OGwXNHUDnjppS4LnjvA30j6oQrUuS4BJ3iVadcBKW5lTcXF/Tg=="
+  },
+  {
+   "ad": "@radix-ui/react-form",
+   "surum": "0.3.7",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-EFwE5YKGi4z2qLjYyMFhPI+FEMxXHM/EXBJJ9pCm3Bc1wUtSLeBr0pS32ZS4I4Aumedw4A3eR2Olx+CIDJghJw=="
+  },
+  {
+   "ad": "@radix-ui/react-hover-card",
+   "surum": "1.3.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-nQhg0JXGqSOlampypvvTZcnZWU+3ywtABmaWzdirCWzjDvXK0074klfvTRAptYg+gOZDVsokRBYviaA10Md4zg=="
+  },
+  {
+   "ad": "@radix-ui/react-id",
+   "surum": "1.1.9",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-7XZ8T9cOpTjQjlzVVPrDQ54k87m+uAMdcgtGO+0BXN8WPGkI3/snTMNCSQUXhn0cUZBz1sSwzK2mFOxH+5XcJg=="
+  },
+  {
+   "ad": "@radix-ui/react-label",
+   "surum": "2.1.23",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-+aJbNAcF4osW8o8HF8BtwNMIBetwO5VL9GnXLYQVG0fnTEACcihFsAdj+DvtQq4787B4TFU3EIOvfLHjQm/Bkw=="
+  },
+  {
+   "ad": "@radix-ui/react-menu",
+   "surum": "2.3.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-/SMNs0oAPGsb20DG3WTDw4EfO7wy8KHv+QLLFHJwRgmpQCIBrseYLoUcuzNpNMGeW28D21YTpLV3SjYbSvRS1A=="
+  },
+  {
+   "ad": "@radix-ui/react-menubar",
+   "surum": "1.3.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-1F4bCouGHKLi+ymEFYPPh9MNwSRcft5yxcO7bOU7NPomsufoK+PL0g8cPkY5z46Ww2Mwc2eWjQEP1z5M7Ydnew=="
+  },
+  {
+   "ad": "@radix-ui/react-navigation-menu",
+   "surum": "1.4.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-KN8BudqVUHX0+NMwFuRfEycC5gUBbUecZB/CgJkXDJ3rSE1U+SnswC4kPc/jdu8qqieQogd+VcCoTTkfrLf7Jg=="
+  },
+  {
+   "ad": "@radix-ui/react-one-time-password-field",
+   "surum": "0.3.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-b2JxE/Dr2jQVIz8phXBP3u+tF2xK+HH0OI9ajy9yth4fKCVXv8TTn4IbNu+FJX0ikp3viO/qXSB5n068IA4ngA=="
+  },
+  {
+   "ad": "@radix-ui/react-password-toggle-field",
+   "surum": "0.2.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-EuYjz+4dGaolPGk7o1N2zzXeMf3y5P7gPw6s/YYU+YyDm1ORAbbNe4cCdBJu3bLGNuKaxrmbk1rt0+7KZLtPow=="
+  },
+  {
+   "ad": "@radix-ui/react-popover",
+   "surum": "1.5.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-y6h7nCx9o5l+MTfSFmxyrMw9k9Y1TtAljQJY6cNSuvP4hr667g99gKSC7HlJWKBQBODFhoQnLPzwgSdoQJES7w=="
+  },
+  {
+   "ad": "@radix-ui/react-popper",
+   "surum": "1.5.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-aFc+djsZv7941pKXDQBhMSmYnt130RYLOIS2t4kncSu8/yuSU+Xm33oCxBFEEZ48r3bHzTKYaC85SihMIjpVgA=="
+  },
+  {
+   "ad": "@radix-ui/react-portal",
+   "surum": "1.3.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-+829dMF/K80dfy1/E/va5ggT2vXDAyvHUj7E1AUTVGXX2Ry8oF6iKHHLWZs3Hic92M0obc9EfkYUUrwsLRMSdQ=="
+  },
+  {
+   "ad": "@radix-ui/react-presence",
+   "surum": "1.1.17",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-MdbH916KOV1rafJKTM9v862Bcv1almCAqrZYoIGRula2nLo5r9fKSEi4RRam/lShhIM3MJ0Qh1fuPtUvtubm+Q=="
+  },
+  {
+   "ad": "@radix-ui/react-primitive",
+   "surum": "2.2.6",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-gpyDXMXYnkTv3rS8lC66Kxg0Aeusw6NV6fXCG7TGycT2fM8QvIY5dzvK3cNeThge+Z86J0IAe/9kTjwX6DYFzA=="
+  },
+  {
+   "ad": "@radix-ui/react-progress",
+   "surum": "1.2.7",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-GIZKX4VvjLEhVbX6DwsVIcZ7zfOEkZcU1b8IbnqM+1UuWtRlp8E0V3nJ2p+6mtyN/whwKIFUHBFXu2MGe3GSZA=="
+  },
+  {
+   "ad": "@radix-ui/react-radio-group",
+   "surum": "1.5.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-lieDV4Lwk7pvaMlFWgvoEMxJGqoQUUdFlqsEdi2WcipD0xbrrUNiYE+OZLXp/d14svvgc6xpBq2wE0gtAahShw=="
+  },
+  {
+   "ad": "@radix-ui/react-roving-focus",
+   "surum": "1.3.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-FTnb4y8Dq8/23vJCbQM5KWP9Sfzm+hGJRVJ83zpdlRSVRjsO4IAMqQu3QPFg1lbi3ovZziYYqdHfIrJlGjqqnQ=="
+  },
+  {
+   "ad": "@radix-ui/react-scroll-area",
+   "surum": "1.4.7",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-PTZhn2HOCq7D6mpQCsxVPYdLnsFh9O/Jv/uqwK41e306bTUgyXz6/lnj36l7DK7Kx2D7IrcXEMjeg+Ld7GvKIw=="
+  },
+  {
+   "ad": "@radix-ui/react-select",
+   "surum": "2.5.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-IIBp0TDiGGWGcA53I21+KvWcGBs4W/yfX5eM8ocn4I8v/ADWSYuwpJAJTZ6GJfKRH//o/w/DKsshb1LgEH8UYQ=="
+  },
+  {
+   "ad": "@radix-ui/react-separator",
+   "surum": "1.2.6",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-q4x7xL3ARf8eX36jlF0FfX7GRjwdAUtJiGGkY3pGFSSBsHNYEn3SKz3HLyANAo/r6Ql00TIqyHwNAa6lxQMEgg=="
+  },
+  {
+   "ad": "@radix-ui/react-slider",
+   "surum": "1.7.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-NPOY3XqFTb8wkAMPRrKx0XuNroUG/Ppj9M2rWm+Hr6dCrCZI7ZW6AZiAEB02APS3KdO/aVQYpgKcPFTstBRNfw=="
+  },
+  {
+   "ad": "@radix-ui/react-slot",
+   "surum": "1.5.6",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-+5t2MtYBO7toEjd5qM+VbYdRJj7q1pBZm0QuPweGew8zuGNHG8Vkjx6HIjUESQY2IwD87MFqt45iPJDYTRvVig=="
+  },
+  {
+   "ad": "@radix-ui/react-switch",
+   "surum": "1.4.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-7mo2NWcJ5FJVcrCuFlTtLqgTMmIbCf3zNvCXy0oLaIZUHJEh+EgHknijwfT3QpXS1Po1iFXHGpb4XKYj4dgwTw=="
+  },
+  {
+   "ad": "@radix-ui/react-tabs",
+   "surum": "1.2.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-6iOJ+b606FFMEEwwpXktdn8i3pZmqYMlhTEo9okcb37ZRNUaXCNuhNu9vGyOHEBsQukGjo8ZkESaglOmtGUXAg=="
+  },
+  {
+   "ad": "@radix-ui/react-toast",
+   "surum": "1.3.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-xYGV2U8mHNvTPCwgAQwfu9Ito7icNJu3awywiRh5pf0F35TkiXpFbt9RygUUYJRsUXe/xinaR0l6lqLyXnoqfQ=="
+  },
+  {
+   "ad": "@radix-ui/react-toggle",
+   "surum": "1.2.7",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Qh6zL+99Mrx5wCKME4bdHlOJoB5w5H1Yr4/Ow17ZiWCwqWG39NLZq2h8uBzkWrC2KwAJnu3NbhUeLjguhM61oA=="
+  },
+  {
+   "ad": "@radix-ui/react-toggle-group",
+   "surum": "1.2.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-A5IAsumzs6n4eW4u5DTLm3+zKKyTjrjliumcxoO5TKHbQdKNkkMubiSfZRuDSjNUMXnePNO+R2lbXebAS7NHLQ=="
+  },
+  {
+   "ad": "@radix-ui/react-toolbar",
+   "surum": "1.2.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-09YKpAtrDmppxSolX0xAkqHZLRpc+qR+YsR84xHoHZuPg8mmOqGGUMrkG9PxBqjX1UBy/yoX3C5qQXz2Q2ALoQ=="
+  },
+  {
+   "ad": "@radix-ui/react-tooltip",
+   "surum": "1.5.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-F/pvi2NfICMtEygjIRb0bRWMXdJCGhbSNUI+it1iZTMfNRwLodxyONxCYl5uM1riek+6zNAcJVPp5NPc0Y4dBg=="
+  },
+  {
+   "ad": "@radix-ui/react-use-callback-ref",
+   "surum": "1.1.9",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-+n3+DvTDDjeF2eijuluhN2doHIBs5hWN8hkRc5FfttdLVzUMwJjKDz4zGrbAhERHBEk2QwIKRksXFWWLlmj1Fg=="
+  },
+  {
+   "ad": "@radix-ui/react-use-controllable-state",
+   "surum": "1.3.6",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-2F9dKu0/QUvqb8SNpbxUcxGsfsQgZj4i98H0/zwDmdb2EBVYbwueY4ZB7SnJjencTRTQdzT8yp09nF3r9Ia6ew=="
+  },
+  {
+   "ad": "@radix-ui/react-use-effect-event",
+   "surum": "0.0.9",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-5+oeATFVF0qDqnHYLMNHWUlaHBcknykAyigv4++23PpJ9e5j1WGFpzeYhoRtJFMXokNfTObeg5Ulq2o7y+/HPw=="
+  },
+  {
+   "ad": "@radix-ui/react-use-escape-keydown",
+   "surum": "1.1.10",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-XSdwKeOjULaUoyDeeEmlQKCoFbYQVZOoQMMCG5KvRzdkc+VtUfH7pf7OV67iHVIIx4W/KH0C9ZQCH/9jATJbaA=="
+  },
+  {
+   "ad": "@radix-ui/react-use-is-hydrated",
+   "surum": "0.1.5",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-SWifunAVx+RtHiFet4LMu37B6JTH4nAFxOLsw0P7ne/o/O0Xm17jFxjnnjjKxt8Fw9K2Sc55jSyxux/aVzRPXQ=="
+  },
+  {
+   "ad": "@radix-ui/react-use-layout-effect",
+   "surum": "1.1.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-NnWrbnOig1IwmhVYGcsEuQtaMt3c4ujD0Lf8LO/PXo6MQo8mWvPoCJ9dFKrP+Cd9wcUF+7v77fG4rfkwy0NWfw=="
+  },
+  {
+   "ad": "@radix-ui/react-use-previous",
+   "surum": "1.1.6",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-LoLPzrWMPvXVyQdWDmpNjUbJvmf80dh+rZJD8xL1rUXIojq3e6QfHfZIjEZwJJr1hPBmaTjpLvizhsOxhv2acA=="
+  },
+  {
+   "ad": "@radix-ui/react-use-size",
+   "surum": "1.1.10",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-2tCWhQDsyLKvrskd6spsJr+V42Pg5n6z7MXhS37pT8bjW4UVe9Gzhb2mEK/mWVAVcFPo/t+948XxtYdRRQ9vXw=="
+  },
+  {
+   "ad": "@radix-ui/react-visually-hidden",
+   "surum": "1.2.19",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-ckUB5D/dK4DvxiLlcIkj7drehavSAwTdVGr8RYN+EJq1Twp7SUMsgJh6f7PAkIpe+oY0kOQX4ZsBGGthqgQ/Rw=="
+  },
+  {
+   "ad": "@radix-ui/utils",
+   "surum": "0.0.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-gPR3zp3NHMuo43ZrcBil2u5m6VaA3FwA7adu+sX18ZWAiP0DXKq0ImYbgpkP8gD6483kWXXqRpr+ogMxLWjntA=="
+  },
+  {
+   "ad": "@rc-component/async-validator",
+   "surum": "6.0.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-iBVPvOXQl/8HVJ5wkHMxiza/fjMyXLsV6VQlYDJUz+Oz+vmd/O5eQl8vD+pdmeHvv1d2vK8wUrwt8pIOr5L7ow=="
+  },
+  {
+   "ad": "@rc-component/cascader",
+   "surum": "1.26.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-x8n7/LKzdOcuo0+rzmLlMI7mwo2bkOzXS0BST8/X0XyD7NVBdC3xbXvL3/ZH6wsLAWBQAmkmJVrK3DKeDgqDMQ=="
+  },
+  {
+   "ad": "@rc-component/checkbox",
+   "surum": "2.0.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-3CXGPpAR9gsPKeO2N78HAPOzU30UdemD6HGJoWVJOpa6WleaGB5kzZj3v6bdTZab31YuWgY/RxV3VKPctn0DwQ=="
+  },
+  {
+   "ad": "@rc-component/collapse",
+   "surum": "1.3.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-1pFv7V080Y2ba+MlW6R5arBbxz4EipC7YZmbyHT9ecfWtb1FPCBz9aOKKuX5cBBqdpM+jGDSNORuW4OM/QWIcg=="
+  },
+  {
+   "ad": "@rc-component/color-picker",
+   "surum": "3.1.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-OHaCHLHszCegdXmIq2ZRIZBN/EtpT6Wm8SG/gpzLATHbVKc/avvuKi+zlOuk05FTWvgaMmpxAko44uRJ3M+2pg=="
+  },
+  {
+   "ad": "@rc-component/context",
+   "surum": "2.0.2",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-uiGpAlblCNlziHPwj4S4Iy/oemeuz/hR03mbiEjTCXwsqOIN3BOzsRMyDwpyO5Fm0vIEEJRUf9ZtbRLbhksuTA=="
+  },
+  {
+   "ad": "@rc-component/dialog",
+   "surum": "1.10.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-eDukNlz9vNszAGv7i3zKXdxEd3wgVmNxuJijYt8zvTh17QwTu8KK/bdURRd/lU4qaMzhO1HKKmMrwOnkaw0BvQ=="
+  },
+  {
+   "ad": "@rc-component/drawer",
+   "surum": "1.4.4",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-UbFpM1rZu8a6dEFoCJrNg4gF+9QBTErie0Uggm/CEK6EfsCfFFvgKK/6VEE8b0jF+3iGKG9TqC8pXBfAYFmmgQ=="
+  },
+  {
+   "ad": "@rc-component/dropdown",
+   "surum": "2.0.2",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-4qdxObernGD8+TVA87f3N0TrsQJXvogzCBlqVxKwnO6YBcavx10V4AOBe6EDyI/X+cTfLnSuDzLQOKoxgIepmQ=="
+  },
+  {
+   "ad": "@rc-component/form",
+   "surum": "1.8.6",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-1EXVsSKPZC6kGrIqxVck7kAWM6T65b6et/n5wIcyiaIa41VrDshD0nVLHoBDEIZr2ATQsOP6icb4XQkNFMLBAw=="
+  },
+  {
+   "ad": "@rc-component/image",
+   "surum": "1.10.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-7sTn7OPKersX02jCp+iLyE4rjz1A6OS2UJKBJLAL+bdFPSC3wP9DC546ZMVroCeG8n2p2dq8/Jt4latiA1xF9g=="
+  },
+  {
+   "ad": "@rc-component/input",
+   "surum": "1.4.2",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-aB6sGF9uWqSi+C9us/Fk5KG5dOiQbA+5xqGHIO7bDF/FuwZjOa3/P1Xyk255dRnzEJS3qYXa/LJV8ARvgJmNHw=="
+  },
+  {
+   "ad": "@rc-component/input-number",
+   "surum": "1.8.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Tol6NOgw3gdMaquUv1KHid3SQl9SXpZLMsTl6ZoP1ZlftOxhC9Tv6wnd+oqOIfWGYNtRRfbzYwQDDfbjAwBHCw=="
+  },
+  {
+   "ad": "@rc-component/listy",
+   "surum": "1.5.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-CaasGzuolTQ7GtE8iA8vDXh5DESb3AsA+3SsxOj1P24q4vRwl83r5aNfa8gEduwfmLnxsOm74MxGhC15Bk1MkA=="
+  },
+  {
+   "ad": "@rc-component/mentions",
+   "surum": "1.14.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Ra4462KKaiAkwRklJpYZPznWssCf0LjFKIhHaxuha1rwdrTY1UBeYSzfqj7ux7S2/AqjR9k60U5PijFToNma/Q=="
+  },
+  {
+   "ad": "@rc-component/menu",
+   "surum": "1.6.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-EIwGzPgJqIPx4J5FQLGVgP0iKDzatddIb8gOxvUmGzGptB0XPEQ3svGGTLUv107nhBbaHxxhhASWlt2IVXCi7w=="
+  },
+  {
+   "ad": "@rc-component/mini-decimal",
+   "surum": "1.1.4",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-xiuXcaCwyOWpD8a8scdExFl+bntNphAW8XeenL1ig2en0AAZY0Pcp4pC0dI22qJ+NvxKn9RoNIoRdqYU3BLH4w=="
+  },
+  {
+   "ad": "@rc-component/motion",
+   "surum": "1.4.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Eg2Wop56M8ZS1KrNhBHZD29gFg+WOT3W+ckncJuuLSGV95EabAyewJH6p28BFJryCSqRsuXRH3/iMiAIY7dtnw=="
+  },
+  {
+   "ad": "@rc-component/mutate-observer",
+   "surum": "2.0.2",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-j1pZl4KViPS7pRbCj7fKf65H+SyiaE+5i1V7H+YwrF4wK3uTaxo/6PwOoOq1Qgcr0gyyyIR43f2SVyNw3eDHZQ=="
+  },
+  {
+   "ad": "@rc-component/notification",
+   "surum": "2.1.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-HD+Gx/HUjivBI6GZtfPVLjvOJZybSEIoE2upnmoVg4w9vZQHMaIPWP6B52cHWOGg+u48HBbO+HnyVNN8AKQxgQ=="
+  },
+  {
+   "ad": "@rc-component/overflow",
+   "surum": "1.0.2",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-aYcp/AQvvsOuxZ7fAdt7cn7g6vMRMadqQBlJmQICwH/PeJ4LLlHSUcxZOsGPevDe5i4jIfVBuab+Odg0qwBmcg=="
+  },
+  {
+   "ad": "@rc-component/pagination",
+   "surum": "1.7.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-bG3H6gNTABAX9wIRjonxld2SU8C4wvpq/8Xgg30oQWsunRTtUeIlM7J+9UvJAC0CXgG9ZFpoiQ+vbyOuXCcveA=="
+  },
+  {
+   "ad": "@rc-component/picker",
+   "surum": "1.17.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-r+fJajCeT2gIVzuOSX+M2jjMglCYLa2b7ESZbD1IYrhOBhnHN3H0rSrbcThi/XRumlz1qWMncnC1WHQTzPolSg=="
+  },
+  {
+   "ad": "@rc-component/portal",
+   "surum": "2.2.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-ck+r1kW/JSv0wxPji3KN2ss9K6Z0qqwusw/mf/0JobXhZ8hC2ejZwCJObW/SvDi0uhA0VzmCnx0CaCci95tcmA=="
+  },
+  {
+   "ad": "@rc-component/progress",
+   "surum": "1.1.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-4IjvlwckYBxp6kauIkjSGNNXKIpuU5PoBnAIME4fYoQABBt0HAzyM0Sz0EEnaJiifRu3wTOwE5GFy4hzJthBxA=="
+  },
+  {
+   "ad": "@rc-component/qrcode",
+   "surum": "2.0.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-aAv3QhPP1xyafuTZOxub6a54pCeBnN3IwQkpETrBtthq4BL5IgxnCbuoBWPDpdLw1y1j6BgBUCAKV92+yX06Dw=="
+  },
+  {
+   "ad": "@rc-component/rate",
+   "surum": "1.0.2",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-teUQ02Irg6Ho20JdnN7vstX+bPHwSBdVP/63lpGVJVuJPEfbK5sEjJ/rz8Rgfa7FYO2fRPKMUcKMrPcdQakzeQ=="
+  },
+  {
+   "ad": "@rc-component/resize-observer",
+   "surum": "1.1.2",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-t/Bb0W8uvL4PYKAB3YcChC+DlHh0Wt5kM7q/J+0qpVEUMLe7Hk5zuvc9km0hMnTFPSx5Z7Wu/fzCLN6erVLE8Q=="
+  },
+  {
+   "ad": "@rc-component/segmented",
+   "surum": "1.4.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-NZlpKGSplOYlmF5ukUF1fCLr0ns5WfjNoqMlMkf4AHP0iu90wyiP7hn2qZKRHEuRlG4CvEEz/lF9qRiYnLTofQ=="
+  },
+  {
+   "ad": "@rc-component/select",
+   "surum": "1.12.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-zI4wio/kg2PKonD2LZXlKX5grdAjU3ThpReuq3bseMUsEo2XXAAurGUNaXh5GYpoquGf8fJbQlNeB/ewXyQStQ=="
+  },
+  {
+   "ad": "@rc-component/slider",
+   "surum": "1.2.2",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-DrzJRjZVGK6N/zYKAsi6k1g1IwTxVSDUA7SzgzQ5IOJz1nY3kLtq70t0T0Pw5yOYi1LNlt0rzCWaFvZmYsX6Gw=="
+  },
+  {
+   "ad": "@rc-component/steps",
+   "surum": "1.2.5",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-f0K114h0K2V7WaETEAPjwyo+ycL4+8OIz1x8WgqJCymeUJti4yT9eoFU8HMB0VVcvyoJ/iAHyYc9jMs/HtJeaw=="
+  },
+  {
+   "ad": "@rc-component/switch",
+   "surum": "1.0.4",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-tjs5udQJ9VIS379J0SETrZWCfQd+Y0jPVu04Th5x70iQj0xo1VlqM8+fXGV3Ska/0odK172fOhj4OhtF3ho3hg=="
+  },
+  {
+   "ad": "@rc-component/table",
+   "surum": "1.12.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-+Y81jY5LJ0y1YJuyWoEVl7OrvllDyZlJVTU13eDefXeVWf4XHo9ZlLCNYlu2Lj5CWr3Xh5Dw2MA+tBT+chNahQ=="
+  },
+  {
+   "ad": "@rc-component/tabs",
+   "surum": "2.0.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-gpknpprmgyPXdDJ4TJ2NIVNbHc+S43bb4G1iAESq5DYCQwT6zGURWE/1uGtCoyQBZ+ySk2Tx+fekpbw9GafvoQ=="
+  },
+  {
+   "ad": "@rc-component/tooltip",
+   "surum": "1.5.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-d9vatWsuB5QVLKIZ63xKXRJJluaqSyJF/Ui752k1XEalXExKDCJvKOyoetg7dRssAmiSNoo9DeNjyaz/WlYAtA=="
+  },
+  {
+   "ad": "@rc-component/tour",
+   "surum": "2.4.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-E+4eLtT48an4wZaBHftLx277z4GHAyKn+XsfkEmSD2nFKk4lJdQBayYlsxwCpj4RAIbOx9BBikEI5Bf+K4LlCw=="
+  },
+  {
+   "ad": "@rc-component/tree",
+   "surum": "1.5.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Uk4AFu3FQg+WfeFa+KtfQtuQmgV6Wc+ZQdeJeOpsJyu65bcGAp43PiHlx9xhW06BS+OUyzUc0pvwM9PqFZvB+Q=="
+  },
+  {
+   "ad": "@rc-component/tree-select",
+   "surum": "1.19.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-LlZTsnShZkSJpOJ7XuLmhSNUqyaYl1OUbdRzdgaqcyZyYydOyWb8GC0wxHMeyL3qau3kNg/r3fo6gqASHQ2uog=="
+  },
+  {
+   "ad": "@rc-component/trigger",
+   "surum": "3.10.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-mXlDN0IXdtV8Yqqm8195ECCyrbmfvvfKvwVvSlH0+qvKD6BUF8gRhEjSy0FOcD1+CcDRHgTiX99LoxfQrmh3Cw=="
+  },
+  {
+   "ad": "@rc-component/upload",
+   "surum": "1.1.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-GvYWSKeaJTOxxC5p6+nOSadzfvXA1h8C/iHFPFZX+szH3JUXrvs+DLiW8YUTBgvMh8m63mJeHrlYlJzAlg+pDA=="
+  },
+  {
+   "ad": "@rc-component/util",
+   "surum": "1.14.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-pyCKpJ+L2EcNspFpKBG10C1dyMv0w9FzcM+gM3FK4h6/NtMZzdimr5iYDR8ptfp4wJj9lnYHg3OTvLVE1EuTbQ=="
+  },
+  {
+   "ad": "@rc-component/virtual-list",
+   "surum": "1.6.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-ji+J6vTZcYLe7v36KtxDpSOMLK3vCeP6EN1CCqbRvnOrYJvFfyw1WBrSS/+Fem1B+7XX0HBdnd+AEyPMtR5FcA=="
+  },
+  {
+   "ad": "@tanstack/react-store",
+   "surum": "0.11.4",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-JAQz7LcABVRbxZ6qCd4u/KqDaqBc1qmcOWz7XBTdav1Ib363HQdihCQF1A755nDhoi9VEd6UqZ5thWVKTwIIXw=="
+  },
+  {
+   "ad": "@tanstack/react-table",
+   "surum": "9.3.8",
+   "lisans": "MIT",
+   "dogrudan": true,
+   "butunluk": "sha512-dlxThf2gP41ZHmmxSSB3xK42mSgWC5B0GHZz7onaEP5R0ELinUxfgrVAFyE1MsBwx0W/PcKqLYBDAc71NynqVw=="
+  },
+  {
+   "ad": "@tanstack/store",
+   "surum": "0.11.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w=="
+  },
+  {
+   "ad": "@tanstack/table-core",
+   "surum": "9.3.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-+6gvQJKRrKdoxXqwCxM1SLsLtH+BnwhcyqrPWlsIxnoqufhPPTgN2TwDm3acYBhZbSNv6zs8eM+5PfAXNVMplA=="
+  },
+  {
+   "ad": "@tauri-apps/api",
+   "surum": "2.13.0",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": true,
+   "butunluk": "sha512-O0uLpOZcFxbHMtkSv8sE6WNTuoUu4pOHtKQn0R6GPAFNJaOgaFa+LrR3emw1jRWA9ebVC8PZUS3Q2p881yFNrA=="
+  },
+  {
+   "ad": "@tiptap/core",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": true,
+   "butunluk": "sha512-19yPUOZOP9lw3Jyok97qTHFM4mFgan7RoNmT8HXo4aPiH66opOzTSPDMwKhCkUBnDuS5/GEH9kjD8E8AFThXRQ=="
+  },
+  {
+   "ad": "@tiptap/extension-blockquote",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-qkdphFSgYENgiBF1o8YQ514b70v7Dj5DC7eZXInnkxORl76iKBc0Oz2/Hqj3JfLsAJR1dqwVRAwo/s5j6P26LA=="
+  },
+  {
+   "ad": "@tiptap/extension-bold",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-462Ltz2x7UarED5Zr+mKc4oa4Jk6UrPsPdjvv0RrnhGwvIc76cLULMojZFfuagPXeIGjAGV5boRWmeSVNr1ggA=="
+  },
+  {
+   "ad": "@tiptap/extension-bubble-menu",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-U7PSIwF7g/S/IjaxffPixFXch5amy0vrusM8E8Mb4hjJeLbT/ONv0R3Q+rj+3Woql7wcD6DE3kAAM/gY1jwM3A=="
+  },
+  {
+   "ad": "@tiptap/extension-bullet-list",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-BAFJVagHT/SOLi/7qWQCpS6urOD3+ZvccKVOZ7YEBD9bmYE8MqtRDCu274J/WefTxHtiM1NzmHICnA/OFyFevg=="
+  },
+  {
+   "ad": "@tiptap/extension-code",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-EHo7wJ0Jlzf/4pmBRtzB22F2cPshuzinZdIwPaezUq+em7JWLDjHewYH2tKg+nyph5QvrBLBrz1OjYt4SVMVjQ=="
+  },
+  {
+   "ad": "@tiptap/extension-code-block",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-jRv53z5KjR9OvQSLMhBWGmYcSasAU2DIGCH3B0mAl/YR7dfvooo2djrbbsaV5w2X2uQGge61sXMYsVgseBgP8w=="
+  },
+  {
+   "ad": "@tiptap/extension-document",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-vfWnaRDLfMWyc4L4FeqN9zsbXIXkUVnlpMzJ4bWuwS/awYveYIO1XIMxwpcRNHSdCyfc5DxNcIN1lS5Cny+Vhw=="
+  },
+  {
+   "ad": "@tiptap/extension-dropcursor",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-H8LJSLc/ytGH50Dv09hYILe6Dbjkw2lqtgA89SPodS8MFcZhfESWF7vS/ymxYU8bYl53o3/jrCLaO+hC9hz+fQ=="
+  },
+  {
+   "ad": "@tiptap/extension-floating-menu",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Lu8Y91DPQ8VwuoGmyB3eNOFRQVKEBNoIN+oEjLtCgp/FwYbredTpWxYRFUYTpWP5gdyd2dSPBO9v5slE25Ly0w=="
+  },
+  {
+   "ad": "@tiptap/extension-gapcursor",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-IJFgGC8P+VYa9e2gawTJmoK477GGQPkCeSQg7LGiamK4NHsmRlu/T6qKeeFxpm6r3wmReZGAb19mDhn0t58h6Q=="
+  },
+  {
+   "ad": "@tiptap/extension-hard-break",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-P/v1e305qLrpDjMlT+p3SiapSfC4Kf9cdvytga+du5IE6QNNu1BvpYCjoPzn2+a/nbOIsGMGWLRA9ccTw1FKLQ=="
+  },
+  {
+   "ad": "@tiptap/extension-heading",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Uxnnt2k0yDU+n7t7Ir9ph3qqFmEIAskJTwNc4e4iB3RjxRMuv+Jcc304YIZW8LXXT68v78VA9uq94qKK1QpEAw=="
+  },
+  {
+   "ad": "@tiptap/extension-horizontal-rule",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-UVbduWvA3tqhu/fQqHrfEG8VrC9YxhKXj5tZjHM/hxhL2kCNEajP3l25KW5BL80Tb3JK5wf+83Jtv9zWGo2BjA=="
+  },
+  {
+   "ad": "@tiptap/extension-italic",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-22dQ/mK6wa81lICPfJnd8XRXjZUix+uZDrOo7B6eg3G9enuPbwEhXVvKr97vcN25Fqa1XitV6L4KgpMnEsKkXQ=="
+  },
+  {
+   "ad": "@tiptap/extension-link",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Yb9l2EqH0Mu475m/bvnUVBWXo/ZQrmi3ZAco0jAOlVflwZ03/XHIQs3i5n43UUufuYSAyiiKdYDYy02tiQ0JoQ=="
+  },
+  {
+   "ad": "@tiptap/extension-list",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-+RbNb7rUN6lPBQSudFlTlCjr+uY0aWF37mnCRBQ6hKmHW/k5zUZzXmOBOu/nPnSUSpJyMVR6aHBkBC0tU6E6PA=="
+  },
+  {
+   "ad": "@tiptap/extension-list-item",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-2oPpCjmjjEwZBP6TQCQkws7BIEFILoH16E1c8q9ngTTAq34Vo5p1USi/MMM4Kp4tI6K+97GDXgQOEb89x7YO9A=="
+  },
+  {
+   "ad": "@tiptap/extension-list-keymap",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-9woalZJOHSyD+Zpe9UD7VjxTgmFdyMhsC6TnaHLkNqJnL/Mmp7wt1WkjJE82HXQzElBSQKuzcp3wtVXMUC/9JQ=="
+  },
+  {
+   "ad": "@tiptap/extension-ordered-list",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-GPU2HCYJgH+HwcMwX2AVMlKwZQi9tmT8HGI0kohAcF3rEDX0mKOSQX0MWGljJDyYV9YFpw/hYD77Zjof62DqDg=="
+  },
+  {
+   "ad": "@tiptap/extension-paragraph",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-k1WtcSDCNqnSI2ceuIaXdnQqirQ/My4bajCfynVKL1Jpjr4Tm0Wk/C9+ul7yQeolcr1nYJRAXp3Dyh9q3HX8Ew=="
+  },
+  {
+   "ad": "@tiptap/extension-strike",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-w+sAF+0DKTTYpigcSysjCeZ6/aw6RLexIybp9NUJg/hKugOU5Xb05ZpeUyFCWl1OkZICsqkTPPnL/kTmNtKhnA=="
+  },
+  {
+   "ad": "@tiptap/extension-text",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-WpF8yYta1vI1S7EooFEbfh1A+OMmxfnLBogVOg0oMpvdF7joxikUb0RdMQ7A20tiFTERvzdhPx9irPXMSFvr6g=="
+  },
+  {
+   "ad": "@tiptap/extension-underline",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-1lP5TZil1Kbf4PmHYFKgKdCt0HguHUxaDtOot7IFJp5SY1iuyVowuamvx2EwAdSU+QYt3AzW6xK8JmaDFYPCMg=="
+  },
+  {
+   "ad": "@tiptap/extensions",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-BE1WnssGBAmpRmJjsigauAImV29TQu8Fm9ovZrQv9MFLCg894Tefc7kPanhCvHfKm/gAP1ulHh7erynynCYgsw=="
+  },
+  {
+   "ad": "@tiptap/pm",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": true,
+   "butunluk": "sha512-4zKEl6cjLywBCx0cgoEIswka2DzSFJLdYITWdcuGFJGo+kgIt+FqVaNgN/IUesW9Qbfl669JNEdELKsbzFwaHg=="
+  },
+  {
+   "ad": "@tiptap/react",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": true,
+   "butunluk": "sha512-PQ8bCpfEddvU9rbJG24N9Pr0ijOV8vsh2Qm2qvOSO9Ppn8DxWrmLzCNI5HqYVv/anjPrOQZ5cCbnwHs7XTsbdA=="
+  },
+  {
+   "ad": "@tiptap/starter-kit",
+   "surum": "3.35.3",
+   "lisans": "MIT",
+   "dogrudan": true,
+   "butunluk": "sha512-0cd72+ObEXmJHpnbuEuS76YGz208gIjT95jL/LjlkhV/YH4snWYBIbaM1RVCNjOz7oHGnQ+T4vYnt5iZE3XlWA=="
+  },
+  {
+   "ad": "@types/estree",
+   "surum": "1.0.11",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg=="
+  },
+  {
+   "ad": "@types/geojson",
+   "surum": "7946.0.16",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg=="
+  },
+  {
+   "ad": "@types/json-schema",
+   "surum": "7.0.15",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA=="
+  },
+  {
+   "ad": "@types/react",
+   "surum": "19.3.4",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA=="
+  },
+  {
+   "ad": "@types/react-dom",
+   "surum": "19.3.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q=="
+  },
+  {
+   "ad": "@types/trusted-types",
+   "surum": "2.0.7",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw=="
+  },
+  {
+   "ad": "@types/use-sync-external-store",
+   "surum": "0.0.6",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-zFDAD+tlpf2r4asuHEj0XH6pY6i0g5NeAHPn+15wk3BV6JA69eERFXC1gyGThDkVa1zCyKr5jox1+2LbV/AMLg=="
+  },
+  {
+   "ad": "@vscode/diff",
+   "surum": "0.0.2-145",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-atPcmNrAU4B8OsbrmqYlHbZREt//m8z52o400YA8uuvq3Be5wnmIhLoLqhMum7Jv7kRC0FE+m3WAUbaZF681wg=="
+  },
+  {
+   "ad": "ajv",
+   "surum": "8.21.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Eyl0v5TPG03C86vR1zCZ0FWzVkgnLBKhjRcw9UgatB4nKgQtjdyJkfz2ZZtELcr8Mi/8hYgaHs8dDN5vRkwgTA=="
+  },
+  {
+   "ad": "ajv-formats",
+   "surum": "2.1.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Wx0Kx52hxE7C18hkMEggYlEifqWZtYaRgouJor+WMdPnQyEK13vgEWyVNup7SoeeoLMsr4kf5h6dOW11I15MUA=="
+  },
+  {
+   "ad": "ansi-regex",
+   "surum": "6.6.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-XZ5apbzreCbXSKwPjJstu8R0zOi247w3XYwWxtwBXgpZrCyc1Ka7p9/xY0A9/diMewmHbEKz+FIraWaEWjlN5g=="
+  },
+  {
+   "ad": "ansi-styles",
+   "surum": "6.2.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg=="
+  },
+  {
+   "ad": "antd",
+   "surum": "6.7.5",
+   "lisans": "MIT",
+   "dogrudan": true,
+   "butunluk": "sha512-UFsxUWkFANbD6dQfk5ym4DQqR7v87i0MqhwVhnu/fX8n+6r0vCYYP33tzyuRf8/pxlBdZ00YzzmNr0Q8KWglwg=="
+  },
+  {
+   "ad": "bidi-js",
+   "surum": "1.1.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-fX1Onk0tdVPC7obPWB5EbJ1z7NVhLq4m2xZLq2YXBkxzMXIGRpNMU88n0EPgWseKl12J7zXs7qrDxPK4sRs2fg=="
+  },
+  {
+   "ad": "cliui",
+   "surum": "9.0.1",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w=="
+  },
+  {
+   "ad": "clsx",
+   "surum": "2.1.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA=="
+  },
+  {
+   "ad": "commander",
+   "surum": "2.20.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-GpVkmM8vF2vQUkj2LvZmD35JxeJOLCwJ9cUkugyk2nuhbv3+mJvpLYYt+0+USMxE+oj+ey/lJEnhZw75x/OMcQ=="
+  },
+  {
+   "ad": "commander",
+   "surum": "7.2.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-QrWXB+ZQSVPmIWIhtEO9H+gwHaMGYiF5ChvoJ+K9ZGHG/sVsa6yiesAD1GC/x46sET00Xlwo1u49RVVVzvcSkw=="
+  },
+  {
+   "ad": "compute-scroll-into-view",
+   "surum": "3.2.2",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-X+jf3y2j3TbtxA3fq3/kBNiSnD1QlIChiIQdAc2Yo1LtOc0yjO1TzgxWJf8PwtKPGgSvSfWUlVvrb7vGx1eYWA=="
+  },
+  {
+   "ad": "csstype",
+   "surum": "3.2.4",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ=="
+  },
+  {
+   "ad": "d3-array",
+   "surum": "3.2.4",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-tdQAmyA18i4J7wprpYq8ClcxZy3SC31QMeByyCFyRt7BVHdREQZ5lpzoe5mFEYZUWe+oq8HBvk9JjpibyEV4Jg=="
+  },
+  {
+   "ad": "d3-array",
+   "surum": "3.2.5",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-Th8qGXoBalmWsstpkuhmBuTsBQIFqYOJtjlBvNVvBfJ8E3uYusBUwUR8HU20U0qKKQkgCvKyR1YjiozWadk5QA=="
+  },
+  {
+   "ad": "d3-color",
+   "surum": "3.1.1",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-lfab8x0Bj0UO7SNsY8dZSbNIA6ipbkE3X0NG9nqjCu6CfCHZseuDnOSJY7hidKrjpP++i1M2qT+FlAdPKYRilA=="
+  },
+  {
+   "ad": "d3-delaunay",
+   "surum": "6.0.6",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-DMQIEvSJhZCB6pwedcXaAlQ+MeKU5LlM2XakKtc73b/VM+RBiI1SRXycOEOKg2jsKj4zZ9F0KGYG6nCGwwWu/g=="
+  },
+  {
+   "ad": "d3-dispatch",
+   "surum": "3.0.2",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-sAzH4Y4nsLo8eSqw5jKiZt+LU2wZmL/qS+OkxQGjhwazB/D7TY34R/QK1eshfGr7cZEKymKZ/Haem7m+lu98Sg=="
+  },
+  {
+   "ad": "d3-dsv",
+   "surum": "3.0.2",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-FUnXhX7I4/AXyRCZzwfZTDGSq8PGZ4oR0tiCBqNGOZMsDrQ+6sIWNQnBzcCGhzJKZ6uCvCezTwflUqI209RRiQ=="
+  },
+  {
+   "ad": "d3-ease",
+   "surum": "3.0.2",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-B5znKqRmKROAN4oHWQ50W/qisVjA9GXh2WMsVKdFVp4DxWmcrOsweqgUOUVsv5th96kwaZlokU6SlV4J3gak1w=="
+  },
+  {
+   "ad": "d3-force",
+   "surum": "3.0.1",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-kAaaHLFebBYwgi5cYBXAI8vKrQFMCD2MEswj2QuPKKbdU1wYLc8WXtS7O8F/b6POCIe3gJjY6hkDstHi1yMETQ=="
+  },
+  {
+   "ad": "d3-format",
+   "surum": "3.1.3",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-+F+/49swqmGuQJmSKnVMIDH/QkEFV5li9QRj0xm/KhyAUBv099O5PrvpQFxBp24PYph17Mnvt9mjKQV0ii0nMA=="
+  },
+  {
+   "ad": "d3-geo",
+   "surum": "3.1.2",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-5R8ZgDQorIxmauv7R6gpE/ndz+Z0qAZssigq0aXFdvPHdY41RqtW02jrRUQAL724NdPABYXo1+gQEGBBr7uKNg=="
+  },
+  {
+   "ad": "d3-geo-projection",
+   "surum": "4.0.1",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-lGRKTs7gUHBzCjGusXUUKvMQddXiFVpVO1Et8n71E3fPNb8SU7c+1vGhtuiL/cqZhcOzmqMk126fKpE8V0pC4w=="
+  },
+  {
+   "ad": "d3-hierarchy",
+   "surum": "3.1.3",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-GRajN5ZcnEwYFWqqdzhG1qJ3+fDg6WWzk47TJg7ePY7yvYAgRfD2r1mUx+wviBOWuCwamCUzjwMSdato43jbGA=="
+  },
+  {
+   "ad": "d3-interpolate",
+   "surum": "3.0.2",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-IRzGU62DtxhvsnSTWMQIdnoZ6gA+BCWwBon1EJI6SjoN595799b6z/QRBzXfFhE8iupUPp3042yBNo0STPqnzQ=="
+  },
+  {
+   "ad": "d3-path",
+   "surum": "3.1.1",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-jsbgV8zIT38ReB9O7X7gcLndTQRONSqNNd+oGIaTBdUug4r5jFmp0N6RY9R5GWbdUDucn0qoTGyfjapT4tDhcg=="
+  },
+  {
+   "ad": "d3-quadtree",
+   "surum": "3.0.2",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-9Lu9mqJKRbIk0d6mKDjpvPURaPdwHVK5CYbcdd0/4vBgz4ldz/7TIOse3kNERsByGNfld58KEco507AztJWyTQ=="
+  },
+  {
+   "ad": "d3-scale",
+   "surum": "4.0.3",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-66cWobCNzcMvlfoaDHCxuIv9TBUWG1BLOWdv9kHHFuCr1JdqAWPvTmsaEYDD5NRMyWZ5+7u0GqiCDfMXMqh3hg=="
+  },
+  {
+   "ad": "d3-scale-chromatic",
+   "surum": "3.1.1",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-lA5gfN2yMvmChubmptnDiBfeGpHD7Yb1EbvCz0TZE0WHXhyR6W2allPuhKtzV5ILQRqeOdefF0qYtERReLUBDg=="
+  },
+  {
+   "ad": "d3-shape",
+   "surum": "3.2.1",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-dm2o+lbKdzg9tY7GEag/dB9hcbodLfwkE/DkvqbELJXaMz0yKzWWhZqhbI7CKubukA7HnRyz0avdtvi7EPxPvw=="
+  },
+  {
+   "ad": "d3-time",
+   "surum": "3.1.1",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-Ze7rjrhMzdeulh0/hjcfFj7XLAHOfowtEMfsoG6DU866HPynQNW7Wfen6hzXcqKTv8XzxvF6Hzr5XD6bMHr2ug=="
+  },
+  {
+   "ad": "d3-time-format",
+   "surum": "4.1.1",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-22XaqjyCjpqgda20erhsOjGmC3vvYwTNYniKAd45W5UWLDF43moeOuV9qYpRqobIlsnK0UhnKZjUUJm3VgORUA=="
+  },
+  {
+   "ad": "d3-timer",
+   "surum": "3.0.2",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-1Il1aliroVSErrv5aulRBxAY+7+DnaoLIWGd1C6SsBTWDeobWiP/V69vwb8vT6abR1kKwaNe1196pmaQ1fK90A=="
+  },
+  {
+   "ad": "dayjs",
+   "surum": "1.11.23",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ=="
+  },
+  {
+   "ad": "delaunator",
+   "surum": "5.1.0",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-AGrQ4QSgssa1NGmWmLPqN5NY2KajF5MqxetNEO+o0n3ZwZZeTmt7bBnvzHWrmkZFxGgr4HdyFgelzgi06otLuQ=="
+  },
+  {
+   "ad": "detect-node-es",
+   "surum": "1.1.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-ypdmJU/TbBby2Dxibuv7ZLW3Bs1QEmM7nHjEANfohJLvE0XVujisn1qPJcZxg+qDucsr+bP6fLD1rPS3AhJ7EQ=="
+  },
+  {
+   "ad": "dompurify",
+   "surum": "3.5.2",
+   "lisans": "(MPL-2.0 OR Apache-2.0)",
+   "dogrudan": false,
+   "butunluk": "sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg=="
+  },
+  {
+   "ad": "earcut",
+   "surum": "3.3.0",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-hgZvDTH+v/vKMPC83r0x7UiIl/FJeX0+OG16INfInE9Ch7oytO5wrYq3oVwPLZ2+4Cwnjo3DbAdFVYWW3VKBaQ=="
+  },
+  {
+   "ad": "emoji-regex",
+   "surum": "10.6.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A=="
+  },
+  {
+   "ad": "escalade",
+   "surum": "3.2.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-WUj2qlxaQtO4g6Pq5c29GTcWGDyd8itL8zTlipgECz3JesAiiOKotd8JU6otB3PACgG6xkJUyVhboMS+bje/jA=="
+  },
+  {
+   "ad": "fast-deep-equal",
+   "surum": "3.1.5",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-FtbypQDYF6ec2oKHa0VSv9i/6OLyorn5YhL0q72e4VVu8Inec6UaCbRBhvEVluXXr6JO3Y/612ajh9VnS1N2wQ=="
+  },
+  {
+   "ad": "fast-equals",
+   "surum": "5.4.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-aQ2OHUgvlAydFy2mKLcUMWZNcFo4zUTBv2s+76hzCGfcYH0s+ZKEDUWTe21eEYBLlxbJBm8QOP77LV0YqZdNsg=="
+  },
+  {
+   "ad": "fast-uri",
+   "surum": "3.1.9",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ=="
+  },
+  {
+   "ad": "flexlayout-react",
+   "surum": "0.11.2",
+   "lisans": "MIT",
+   "dogrudan": true,
+   "butunluk": "sha512-cInJOtoOaBrg1siFGGcEB41W1RIrO41oYL26l2mMmacpMzEz6elysRzljql819BAlb7oEjk/AxuUvoJUo5+U1Q=="
+  },
+  {
+   "ad": "get-caller-file",
+   "surum": "2.0.5",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-DyFP3BM/3YHTQOCUL/w0OZHR0lpKeGrxotcHWcqNEdnltqFwXVfhEBQ94eIo34AfQpo0rGki4cyIiftY06h2Fg=="
+  },
+  {
+   "ad": "get-east-asian-width",
+   "surum": "1.7.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-XjH1AECxf0giL2V1aU8vKyRR2ppRUb5c0EvT7zuJTokQ74bNo52zOtghqdWIqrhUD79fo3x0WfKZdOqxF6LG1Q=="
+  },
+  {
+   "ad": "get-nonce",
+   "surum": "1.0.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-FJhYRoDaiatfEkUK8HKlicmu/3SGFD51q3itKDGoSTysQJBnfOcxU5GxnhE1E6soB76MbT0MBtnKJuXyAx+96Q=="
+  },
+  {
+   "ad": "gl-matrix",
+   "surum": "3.4.4",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-latSnyDNt/8zYUB6VIJ6PCh2jBjJX6gnDsoCZ7LyW7GkqrD51EWwa9qCoGixj8YqBtETQK/xY7OmpTF8xz1DdQ=="
+  },
+  {
+   "ad": "iconv-lite",
+   "surum": "0.6.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw=="
+  },
+  {
+   "ad": "internmap",
+   "surum": "2.0.3",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-5Hh7Y1wQbvY5ooGgPbDaL5iYLAPzMTUrjMulskHLH6wnv/A+1q5rgEaiuqEjB+oxGXIVZs1FF+R/KPN3ZSQYYg=="
+  },
+  {
+   "ad": "is-mobile",
+   "surum": "5.0.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Tz/yndySvLAEXh+Uk8liFCxOwVH6YutuR74utvOcu7I9Di+DwM0mtdPVZNaVvvBUM2OXxne/NhOs1zAO7riusQ=="
+  },
+  {
+   "ad": "json-schema-traverse",
+   "surum": "1.0.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug=="
+  },
+  {
+   "ad": "json-stringify-pretty-compact",
+   "surum": "4.0.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-3CNZ2DnrpByG9Nqj6Xo8vqbjT4F6N+tb4Gb28ESAZjYZ5yqvmc56J+/kuIwkaAMOyblTQhUW7PxMkUb8Q36N3Q=="
+  },
+  {
+   "ad": "json2mq",
+   "surum": "0.2.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-SzoRg7ux5DWTII9J2qkrZrqV1gt+rTaoufMxEzXbS26Uid0NwaJd123HcoB80TgubEppxxIGdNxCx50fEoEWQA=="
+  },
+  {
+   "ad": "kdbush",
+   "surum": "4.1.0",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-e9vurzrXJQrFX6ckpHP3bvj5l+9CnYzkxDNnNQ1h2QTqdWsUAJgXiKdGNcOa1EY85dU8KbQ+z/FdQdB7P+9yfQ=="
+  },
+  {
+   "ad": "linkifyjs",
+   "surum": "4.4.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-InTexvtbai+2c+dEVGcc6O6P2DMVIiwD9a/i4zFroazOIYLOS6FSVmAJ7kFeumnCMx6/gQqNAkbUvgMubV4+MA=="
+  },
+  {
+   "ad": "lodash",
+   "surum": "4.18.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q=="
+  },
+  {
+   "ad": "lucide-react",
+   "surum": "1.96.0",
+   "lisans": "ISC",
+   "dogrudan": true,
+   "butunluk": "sha512-ctA7nWIg+xWPGZZDZbvoQuwelmaE0jFLu4NDujKRCLvIH49gV7K/IC0ed+B45YeKo3Gxkd7cEnbups/9k07hhw=="
+  },
+  {
+   "ad": "maplibre-gl",
+   "surum": "6.23.1",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": true,
+   "butunluk": "sha512-9vAWeyIugeEHxp64//YDmnQmM7jEBzpxrw6iZVqwYrDo8BSz1/9H5Dy3OzlaizwDVaZEXP5pf3BvNHZOlkMm9Q=="
+  },
+  {
+   "ad": "marked",
+   "surum": "14.0.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-uIj4+faQ+MgHgwUW1l2PsPglZLOLOT1uErt06dAPtx2kjteLAkbsd/0FiYg/MGS+i7ZKLb7w2WClxHkzOOuryQ=="
+  },
+  {
+   "ad": "minimist",
+   "surum": "1.2.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA=="
+  },
+  {
+   "ad": "monaco-editor",
+   "surum": "0.58.0",
+   "lisans": "MIT",
+   "dogrudan": true,
+   "butunluk": "sha512-Lj5hlfT4zdM5GSG9VxTHslWnwibGBvO6d9Mq/+9zmb1CkTZnib4+uAZUKl1zg+tMHRgY2OGax6hHKZNBtldR1g=="
+  },
+  {
+   "ad": "murmurhash-js",
+   "surum": "1.0.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-TvmkNhkv8yct0SVBSy+o8wYzXjE4Zz3PCesbfs8HiCXXdcTuocApFv11UWlNFWKYsP2okqrhb7JNlSm9InBhIw=="
+  },
+  {
+   "ad": "orderedmap",
+   "surum": "2.1.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-TvAWxi0nDe1j/rtMcWcIj94+Ffe6n7zhow33h40SKxmsmozs6dz/e+EajymfoFcHd7sxNn8yHM8839uixMOV6g=="
+  },
+  {
+   "ad": "pbf",
+   "surum": "5.2.1",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-5s6y6g3akGMF98eemb+3QZAWTCUHyox40TJOwcY4M1w40RvoXrfbRUVmY02RlRiEPyE6KVaM0xxfF4+4vjSJTQ=="
+  },
+  {
+   "ad": "potpack",
+   "surum": "2.1.0",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-pcaShQc1Shq0y+E7GqJqvZj8DTthWV1KeHGdi0Z6IAin2Oi3JnLCOfwnCo84qc+HAp52wT9nK9H7FAJp5a44GQ=="
+  },
+  {
+   "ad": "prosemirror-changeset",
+   "surum": "2.5.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-CdYVroZq6MKkq7levKkGFIfOkU8ZnpOXyX1oUjkTJhbmWM11ikkhFqdKlwZ1rJa8e3FSTHrP9wFUGLTeCdjMew=="
+  },
+  {
+   "ad": "prosemirror-commands",
+   "surum": "1.7.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-0qasJJL5b8qa12ofih8FNsEHHGND83CxKHTYqnkyBB0jZXyeoZCnknJW/TjSs9Tv3l5aHWTnCaPeYI8BdpCIJQ=="
+  },
+  {
+   "ad": "prosemirror-dropcursor",
+   "surum": "1.8.4",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-VmKxhcA6a+h5oPSYmfF1ZNeQqPbyYaIxqZsKqeYCyTlPtrjUgNaHL3P8vVaO19oqAV0zuaM/axkowZHrB1P3Tg=="
+  },
+  {
+   "ad": "prosemirror-gapcursor",
+   "surum": "1.4.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-pMdYaEnjNMSwl11yjEGtgTmLkR08m/Vl+Jj443167p9eB3HVQKhYCc4gmHVDsLPODfZfjr/MmirsdyZziXbQKw=="
+  },
+  {
+   "ad": "prosemirror-history",
+   "surum": "1.5.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-eVxyydMxDLDud1kfuLjv6TgNeu0gsjoSSZC88gRlZezUblmfhOjPPBI2Xe26619EwlO/0vdeeyio7DQTXj8GrA=="
+  },
+  {
+   "ad": "prosemirror-inputrules",
+   "surum": "1.7.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-8osbijqTD9BtFWbtWbrJ47zvwwiC4/+Y993VzCKRYjPw3jK+CixvRlFu7UgT6mExqPnu12WOh+IF9l6921vqhA=="
+  },
+  {
+   "ad": "prosemirror-keymap",
+   "surum": "1.2.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-4HucRlpiLd1IPQQXNqeo81BGtkY8Ai5smHhKW9jjPKRc2wQIxksg7Hl1tTI2IfT2B/LgX6bfYvXxEpJl7aKYKw=="
+  },
+  {
+   "ad": "prosemirror-model",
+   "surum": "1.26.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-nCbqZZj862Szny6XpxDHRObBxENtGAX598t0bOecSJA0HznoeQ3fDRJAWZ2HYzdydexnnYgJBVBk9h9qLPCz1Q=="
+  },
+  {
+   "ad": "prosemirror-schema-list",
+   "surum": "1.6.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-QiL/QjgCWr+3Mhukm48E5d3XCC8lVEIanixGkXbWKUyxCUGy4ntVffFapmMwQ4vxhZw+8i7117W2N6FSyqyWfA=="
+  },
+  {
+   "ad": "prosemirror-state",
+   "surum": "1.4.4",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-6jiYHH2CIGbCfnxdHbXZ12gySFY/fz/ulZE333G6bPqIZ4F+TXo9ifiR86nAHpWnfoNjOb3o5ESi7J8Uz1jXHw=="
+  },
+  {
+   "ad": "prosemirror-tables",
+   "surum": "1.8.5",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-V/0cDCsHKHe/tfWkeCmthNUcEp1IVO3p6vwN8XtwE9PZQLAZJigbw3QoraAdfJPir4NKJtNvOB8oYGKRl+t0Dw=="
+  },
+  {
+   "ad": "prosemirror-transform",
+   "surum": "1.13.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-51Zo6e7ZdZw6VQh1TS3HMHgEbUWmEDm8bXsytl8ZEIGy2yffhHHd6ztB6RP43KXMC+jWCXuZFqOJurty2A8eFw=="
+  },
+  {
+   "ad": "prosemirror-view",
+   "surum": "1.45.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-QjM9xIIls7k/76hKTsXowdUw+YiJLWhSkcjrDIJw6EQre/8zpF1Ni3iRBRqP56nI0QemZNlAECucdqtmeglQ1A=="
+  },
+  {
+   "ad": "protocol-buffers-schema",
+   "surum": "3.6.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-VG2K63Igkiv9p76tk1lilczEK1cT+kCjKtkdhw1dQZV3k3IXJbd3o6Ho8b9zJZaHSnT2hKe4I+ObmX9w6m5SmQ=="
+  },
+  {
+   "ad": "quickselect",
+   "surum": "3.0.0",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-XdjUArbK4Bm5fLLvlm5KpTFOiOThgfWWI4axAZDWg4E/0mKdZyI9tNEfds27qCi1ze/vwTR16kvmmGhRra3c2g=="
+  },
+  {
+   "ad": "radix-ui",
+   "surum": "1.10.1",
+   "lisans": "MIT",
+   "dogrudan": true,
+   "butunluk": "sha512-gZ+Ao2H53Cpi6IuMYflEsReDzAIDcSDtCZ0k4m24uM86e+V+Z2bQGW1Z72VZRxfokNZG5jVz73zXbUdwW5a8Dg=="
+  },
+  {
+   "ad": "react",
+   "surum": "19.3.1",
+   "lisans": "MIT",
+   "dogrudan": true,
+   "butunluk": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw=="
+  },
+  {
+   "ad": "react-dom",
+   "surum": "19.3.1",
+   "lisans": "MIT",
+   "dogrudan": true,
+   "butunluk": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ=="
+  },
+  {
+   "ad": "react-draggable",
+   "surum": "5.0.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-lP1enxAHwAPZZw7Lu/WhuPJKTbSTZAMW/CsR1o6d1d82OMyHodTTjdQQ8eYZFk5B1a0Gm4BlFXkTc21/gZZuXg=="
+  },
+  {
+   "ad": "react-grid-layout",
+   "surum": "3.1.0",
+   "lisans": "MIT",
+   "dogrudan": true,
+   "butunluk": "sha512-J7qsuKAMguQbn/L/tTVnyxcaNm4SW7FNS6npYMi0nvf62K+OqXXKkLIFmjvqzpKkU6mzynuCloXRt1YB1Qknug=="
+  },
+  {
+   "ad": "react-is",
+   "surum": "19.3.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q=="
+  },
+  {
+   "ad": "react-remove-scroll",
+   "surum": "2.7.2",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Iqb9NjCCTt6Hf+vOdNIZGdTiH1QSqr27H/Ek9sv/a97gfueI/5h1s3yRi1nngzMUaOOToin5dI1dXKdXiF+u0Q=="
+  },
+  {
+   "ad": "react-remove-scroll-bar",
+   "surum": "2.3.9",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-U6bw41y+wEfQ0cIkoAsQOjJh1X73O4QA9HukDUY3wFeFyFWfKMHt4P7l44hfM6WesWeOH3gR3zHyInHNvKKcXg=="
+  },
+  {
+   "ad": "react-resizable",
+   "surum": "5.0.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-+QOIQX4p9ieQN4RrulwIjaCx3ApE5eWjsrxcbZwL1788tyom4cQUhEkcnVG7Lkd7cYU2A1TIO8SFseasL/BTcQ=="
+  },
+  {
+   "ad": "react-style-singleton",
+   "surum": "2.2.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-b6jSvxvVnyptAiLjbkWLE/lOnR4lfTtDAl+eUC7RZy+QQWc6wRzIV2CE6xBuMmDxc2qIihtDCZD5NPOFl7fRBQ=="
+  },
+  {
+   "ad": "require-from-string",
+   "surum": "2.0.2",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw=="
+  },
+  {
+   "ad": "robust-predicates",
+   "surum": "3.0.3",
+   "lisans": "Unlicense",
+   "dogrudan": false,
+   "butunluk": "sha512-NS3levdsRIUOmiJ8FZWCP7LG3QpJyrs/TE0Zpf1yvZu8cAJJ6QMW92H1c7kWpdIHo8RvmLxN/o2JXTKHp74lUA=="
+  },
+  {
+   "ad": "rope-sequence",
+   "surum": "1.3.4",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-UT5EDe2cu2E/6O4igUr5PSFs23nvvukicWHx6GnOPlHAiiYbzNuCRQCuiUdHJQcqKalLKlrYJnjY0ySGsXNQXQ=="
+  },
+  {
+   "ad": "rw",
+   "surum": "1.3.3",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-PdhdWy89SiZogBLaw42zdeqtRJ//zFd2PgQavcICDUgJT5oW10QCRKbJ6bg4r0/UY2M6BWd5tkxuGFRvCkgfHQ=="
+  },
+  {
+   "ad": "safer-buffer",
+   "surum": "2.1.2",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg=="
+  },
+  {
+   "ad": "scheduler",
+   "surum": "0.28.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw=="
+  },
+  {
+   "ad": "scroll-into-view-if-needed",
+   "surum": "3.2.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-dgeJvJhSV9MY6hyhtsivbSxHoZVm+lumsWTObtUdAchJflwOGmKKHNkEpU8pVYMomZ8h/yrfzVQkcPlObQNDWQ=="
+  },
+  {
+   "ad": "string-convert",
+   "surum": "0.2.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-u/1tdPl4yQnPBjnVrmdLo9gtuLvELKsAoRapekWggdiQNvvvum+jYF329d84NAa660KQw7pB2n36KrIKVoXa3A=="
+  },
+  {
+   "ad": "string-width",
+   "surum": "7.2.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-tsaTIkKW9b4N+AEj+SVA+WhJzV7/zMhcSu78mLKWSk7cXMOSHsBKFWUs0fWwq8QyK3MgJBQRX6Gbi4kYbdvGkQ=="
+  },
+  {
+   "ad": "string-width",
+   "surum": "7.2.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-tsaTIkKW9b4N+AEj+SVA+WhJzV7/zMhcSu78mLKWSk7cXMOSHsBKFWUs0fWwq8QyK3MgJBQRX6Gbi4kYbdvGkQ=="
+  },
+  {
+   "ad": "string-width",
+   "surum": "8.3.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-ZbmZM0JCihQN91dWnxoipT2KOEyHqEyfRXUyjuRhW8b/xnqPDoq4gWEVApTVa9db2wN8mmoikgFBbjh71+cGeQ=="
+  },
+  {
+   "ad": "strip-ansi",
+   "surum": "7.2.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w=="
+  },
+  {
+   "ad": "stylis",
+   "surum": "4.4.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-5Z9ZpRzfuH6l/UAvCPAPUo3665Nk2wLaZU3x+TLHKVzIz33+sbJqbtrYoC3KD4/uVOr2Zp+L0LySezP9OHV9yA=="
+  },
+  {
+   "ad": "throttle-debounce",
+   "surum": "5.0.2",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-B71/4oyj61iNH0KeCamLuE2rmKuTO5byTOSVwECM5FA7TiAiAW+UqTKZ9ERueC4qvgSttUhdmq1mXC3kJqGX7A=="
+  },
+  {
+   "ad": "tinyqueue",
+   "surum": "3.0.0",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-gRa9gwYU3ECmQYv3lslts5hxuIa90veaEcxDYuu3QGOIAEM2mOZkVHp48ANJuu1CURtRdHKUBY5Lm1tHV+sD4g=="
+  },
+  {
+   "ad": "topojson-client",
+   "surum": "3.1.0",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-605uxS6bcYxGXw9qi62XyrV6Q3xwbndjachmNxu8HWTtVPxZfEJN9fd/SZS1Q54Sn2y0TMyMxFj/cJINqGHrKw=="
+  },
+  {
+   "ad": "tslib",
+   "surum": "2.8.1",
+   "lisans": "0BSD",
+   "dogrudan": false,
+   "butunluk": "sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w=="
+  },
+  {
+   "ad": "tslib",
+   "surum": "2.9.1",
+   "lisans": "0BSD",
+   "dogrudan": false,
+   "butunluk": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA=="
+  },
+  {
+   "ad": "use-callback-ref",
+   "surum": "1.3.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-jQL3lRnocaFtu3V00JToYz/4QkNWswxijDaCVNZRiRTO3HQDLsdu1ZtmIUvV4yPp+rvWm5j0y0TG/S61cuijTg=="
+  },
+  {
+   "ad": "use-sidecar",
+   "surum": "1.1.3",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-Fedw0aZvkhynoPYlA5WXrMCAMm+nSWdZt6lzJQ7Ok8S6Q+VsHmHpRWndVRJ8Be0ZbkfPc5LRYH+5XrzXcEeLRQ=="
+  },
+  {
+   "ad": "use-sync-external-store",
+   "surum": "1.7.0",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-6L+EeigHMQhdaIPNIFUKwfWJSwWFQ8gJbJ2DLOs5sDIegTwR9fRxvnM3uciHKjIZhFz+KAv2emhWMRvDmMcY8A=="
+  },
+  {
+   "ad": "vega",
+   "surum": "6.4.5",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": true,
+   "butunluk": "sha512-9PI9uKAZTvbLhY+SLcEv4jRaMtca5TNmfZi+YfOhtDASHtuV7IKV/+m7tH+0b5Fm4SwaqC56CS64fsfcco8gZA=="
+  },
+  {
+   "ad": "vega-canvas",
+   "surum": "2.0.1",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-1ilwofTEvWgWNu8skeC9JRmFY5yJ+jJIRB1KjpZ+B9KRI4C8T+aB7BJGAgHhUwRj8oULDKN8nsH8FLYt1dzTmg=="
+  },
+  {
+   "ad": "vega-crossfilter",
+   "surum": "5.1.7",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-MzpK3OlVeqY5DOYmVt2nxQRhjQgxXC0PO4Cfy6TtQPhrdPEZeGNhcIF6jEVy2CsqhDA0yYi1RHnDV4Myr8iMsw=="
+  },
+  {
+   "ad": "vega-dataflow",
+   "surum": "6.1.7",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-RYASnhXF692b1Wc0Px/kuFmpBLEVFmBcxf4RxMdj2PB0z8+0Y6HuC8lt6CDXqNGA4xMsVDqRStYam1ksgo1oPQ=="
+  },
+  {
+   "ad": "vega-encode",
+   "surum": "5.2.5",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-PnaZL3vfDET85GFAC/ENU4xx/07cBuerT1S10dCcKgRh8AI5mpVWKs6NtXmW/TeOUL8LUX7Hf3R/QWmdaySMrg=="
+  },
+  {
+   "ad": "vega-event-selector",
+   "surum": "4.0.0",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-CcWF4m4KL/al1Oa5qSzZ5R776q8lRxCj3IafCHs5xipoEHrkgu1BWa7F/IH5HrDNXeIDnqOpSV1pFsAWRak4gQ=="
+  },
+  {
+   "ad": "vega-expression",
+   "surum": "6.2.5",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-HBF27K1iKOA1yI8MyolqlndLV+vkBo69ZRDPiMdWwLzPbvYdNC8CK6Vkg1NfQrF0LH0qUinDrnJa/f/zuduFhA=="
+  },
+  {
+   "ad": "vega-force",
+   "surum": "5.1.6",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-6AwgZUZCmontLJ0aBKu4brfTSh3gSWXWbPf6Me71XHu9jtdD8bI4K9l3rI3BkfebTEtOSSkKHmsiSwAJSh0y3w=="
+  },
+  {
+   "ad": "vega-format",
+   "surum": "2.1.6",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-OqImICKbOXI7ke0UdkLkyrqXq0VrSgFD1GgzO+PqhMbIZlsTdTfl5M1RqaiFNLAaSmmciGRHXFDtzrW2boi6oA=="
+  },
+  {
+   "ad": "vega-functions",
+   "surum": "6.2.5",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-t8FDCw+5rNK0BpeHv3uReR9NfPApLGrk6izVjBTprFqgEKIsEORNIpsycDgK5sArZdFVyB+8iCUR6pGEe8PBpg=="
+  },
+  {
+   "ad": "vega-geo",
+   "surum": "5.1.6",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-WhH9ozbx6nQ0945mZFIvXN5DmkdcJ913UTP1qiKm2F2czWI3SVZpgxME74B8viaHhoVksibPapGFIpLN82A99A=="
+  },
+  {
+   "ad": "vega-hierarchy",
+   "surum": "5.1.6",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-7l2Tz3Hxhhx1fIxQ6JjqZw9KJfkbEOWj6k1tHK1zQ3ozOk7XS897a20057am3d39FNn87yQnfFnj2XAO4fQlvA=="
+  },
+  {
+   "ad": "vega-interpreter",
+   "surum": "2.3.5",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": true,
+   "butunluk": "sha512-gAahXEDfmCeqLgzQbTgZvYj4cb6whyflxxrR0kZKkGqK+hIukRbCnKl2cls2osISZsHhz8Q8DygeXaW5bgfnxw=="
+  },
+  {
+   "ad": "vega-label",
+   "surum": "2.1.7",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-Gji0DVuG29aYlfpoDh08aVhd5jAeMDIO7/sXgck4mTPejJ6is7BkdLs2ihHLTx/jXsjydeLdzQMfv1fSD24WVA=="
+  },
+  {
+   "ad": "vega-lite",
+   "surum": "6.5.0",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": true,
+   "butunluk": "sha512-fMXF6s0MrIg0UTWnLIfeFtgSLzVhyzSKobzGrh5rhS+mL6FOYFG3m7ouJ4U23gj65EK+gl9FIIT5w7wLNaAzkA=="
+  },
+  {
+   "ad": "vega-loader",
+   "surum": "5.1.6",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-O6xltRMxZKVCqkpRlC6pZ4yPfDb41/oo9pd1xxNqvKWHzaoIZ8npCZ9YAyDZg1vu9QSuLCtCL+H9G6Q7+NG3Vw=="
+  },
+  {
+   "ad": "vega-parser",
+   "surum": "7.1.6",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-6kfbCtA+U8tqhEUOD8cUMXCs9YqRX7ln7pkt40QgXepHQ3Nc7258/OdXmxT3yNBtSyc1Ud9SgqdvqQS7g3Iijw=="
+  },
+  {
+   "ad": "vega-projection",
+   "surum": "2.1.6",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-7Naesqe7JtH0+YZ1LPnBZ+0FmjaynDi/8PzrXZd+bioSR0tYKqBF6CWfwypc73IcqFQoZqVDJD1Vp9o4xTdmvQ=="
+  },
+  {
+   "ad": "vega-regression",
+   "surum": "2.1.7",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-NnYXMu3Zeu/kF8ZqxYHIxt9EikyrLl9oPtF54s3gCEq1hnRRPkZgq7I0c6MetFidMO3KZ7b3TlE9dJav27fCUQ=="
+  },
+  {
+   "ad": "vega-runtime",
+   "surum": "7.1.6",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-vQeMJenf8Btm6C98Urz2wLRN3u9HQ7nVoSurZKf19LwAjSN8/lM5lm0Mz6bVrsV1Bqkq9ykvOmGfrfLi4zLRqw=="
+  },
+  {
+   "ad": "vega-scale",
+   "surum": "8.1.6",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-FWdPDA1GpmkyrLGQGJW7eJhYUbrdxwVQ2ZssSaw1KqaKTDYR1C9ruZb/bKZvl33LBttfNCjxIGaGR1IWC1EKXA=="
+  },
+  {
+   "ad": "vega-scenegraph",
+   "surum": "5.3.4",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-bn0QFvV9XFxi06thJzMUqbqvbjJ2GWbeqQfn+HQTh0wNwBQRaJwTO+5WYPF2cWhVrEv78hsT7scq/+He2NslPQ=="
+  },
+  {
+   "ad": "vega-selections",
+   "surum": "6.1.8",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-MMy24Ybhz29DDoDOqAkTiVk8bos1Ez62ACc++RNevEztf5nxvS2zXCcDrBZvKeAtQ77x79LjJFU9QSl2ox2k9A=="
+  },
+  {
+   "ad": "vega-statistics",
+   "surum": "2.0.2",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-V21bkPwY/UV8XbTPfGvsPe6zNe6rNu4LlB/YWs5LLNjcnt9TUFASjsLWN9Fbtriqa3B6Ip3Pg3Ht/D6puN86Uw=="
+  },
+  {
+   "ad": "vega-time",
+   "surum": "3.3.4",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-WiDY+eVLIVYC9iXZrQRi5R7kOjklIgN6Zp5kWcM/McvUsUYwiuQuQZTh+cM3GohRYjfeB7/+xJLXBGrqD1YUDQ=="
+  },
+  {
+   "ad": "vega-transforms",
+   "surum": "5.2.6",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-Mq3ehdDx7rdihra5JrlwydYA0Z0cjjyjseiIbcNsoqP5LtZBC+kF4M1/Nx8Dhgjk0XQRYtrfDN4HyusUYcwgQQ=="
+  },
+  {
+   "ad": "vega-typings",
+   "surum": "2.3.4",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-ngME81uEfjh83GxohnqBR3zn2umzDfJ2wQ2ZSfoz3GHlGoQZqPTHv4BnFSUWQqyCLnNP8aAJI0nxSxtYpzaPVg=="
+  },
+  {
+   "ad": "vega-util",
+   "surum": "2.1.6",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-HO5M18pM+uf+07aJ89lPjvpAkIRXGPXeSzDA3YRS22lvre1+DmpLrZg98xNw6eSGtv1DFsA86bF4xpMLXBjjdw=="
+  },
+  {
+   "ad": "vega-view",
+   "surum": "6.2.4",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-QcY9i2ndT1ShYZKY1GHVe+xV7/L6g6P+DGw/S/bq9eGxCJ2NWSKy/LnrldEiakkQHdigfELH7q1GiK2uUPV++Q=="
+  },
+  {
+   "ad": "vega-view-transforms",
+   "surum": "5.2.5",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-V/OeKa8k47Tp7baGyFJuO7CrWlRW4Sfpk9+mIr9hBOZT77JSSB5LmTF16DW1Yk+VAn4F5pOCaLsGg675dQiMBA=="
+  },
+  {
+   "ad": "vega-voronoi",
+   "surum": "5.1.6",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-4Kffk+K6Y5CSYgqn3d+XD4G48QXciktxpu7BAvoz3IHsDO8puF7D85pVrcwwjG+BnTc20xahagnqunwtv81+4w=="
+  },
+  {
+   "ad": "vega-wordcloud",
+   "surum": "5.1.6",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false,
+   "butunluk": "sha512-fnFFVf/qcqFeLNRfobo6iJulxc8QR6GY2XXsuz7053bIcmPAeFwL6ENKnlRxHGveMNAQKuak6+OIOF7ij3OB9Q=="
+  },
+  {
+   "ad": "w3c-keyname",
+   "surum": "2.2.8",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-dpojBhNsCNN7T82Tm7k26A6G9ML3NkhDsnw9n/eoxSRlVBB4CEtIQ/KTCLI2Fwf3ataSXRhYFkQi3SlnFwPvPQ=="
+  },
+  {
+   "ad": "wrap-ansi",
+   "surum": "9.0.2",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-42AtmgqjV+X1VpdOfyTGOYRi0/zsoLqtXQckTmqTeybT+BDIbM/Guxo7x3pE2vtpr1ok6xRqM9OpBe+Jyoqyww=="
+  },
+  {
+   "ad": "y18n",
+   "surum": "5.0.8",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA=="
+  },
+  {
+   "ad": "yargs",
+   "surum": "18.2.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-0jkW1G4tKoGBS83KX29iv8yjnnfWi2mpl/llURSvX+ldzzowcb7yfhGNWtoInymcYjRSqh1n/ZfcuJZoc/fZfQ=="
+  },
+  {
+   "ad": "yargs-parser",
+   "surum": "22.0.1",
+   "lisans": "ISC",
+   "dogrudan": false,
+   "butunluk": "sha512-gkUDz4TQOR0uDZku22nSnyeaCEpfoKlTKLGH1T5dpNU25rDX185GjC0y2xupfLAX0V+cxwjAoqREmh9XWqv5vQ=="
+  },
+  {
+   "ad": "zustand",
+   "surum": "5.1.1",
+   "lisans": "MIT",
+   "dogrudan": false,
+   "butunluk": "sha512-gFaQOZA92bF7cdh3zdiL66Xu3tXPqiSTzCmQBUYqGwwOaEUX+khKyJfY4mSauIOuZ2fJ7f02roWTGBFwa5a0cg=="
+  }
+ ],
+ "cargo": [
+  {
+   "ad": "adler2",
+   "surum": "2.0.1",
+   "lisans": "0BSD OR MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "aho-corasick",
+   "surum": "1.1.5",
+   "lisans": "Unlicense OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "alloc-no-stdlib",
+   "surum": "3.0.0",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false
+  },
+  {
+   "ad": "alloc-stdlib",
+   "surum": "0.3.0",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false
+  },
+  {
+   "ad": "anyhow",
+   "surum": "1.0.105",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "async-channel",
+   "surum": "2.5.0",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "atk",
+   "surum": "0.19.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "atk-sys",
+   "surum": "0.19.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "autocfg",
+   "surum": "1.5.2",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "aws-lc-rs",
+   "surum": "1.20.0",
+   "lisans": "ISC AND (Apache-2.0 OR ISC)",
+   "dogrudan": false
+  },
+  {
+   "ad": "aws-lc-sys",
+   "surum": "0.48.0",
+   "lisans": "ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)",
+   "dogrudan": false
+  },
+  {
+   "ad": "base64",
+   "surum": "0.22.1",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": true
+  },
+  {
+   "ad": "base64",
+   "surum": "0.23.1",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "bit-set",
+   "surum": "0.11.1",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "bit-vec",
+   "surum": "0.10.2",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "bitflags",
+   "surum": "2.13.2",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "block-buffer",
+   "surum": "0.10.4",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "block-buffer",
+   "surum": "0.12.3",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "brotli",
+   "surum": "9.1.6",
+   "lisans": "BSD-3-Clause AND MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "brotli-decompressor",
+   "surum": "6.4.2",
+   "lisans": "BSD-3-Clause/MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "byteorder",
+   "surum": "1.5.1",
+   "lisans": "Unlicense OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "bytes",
+   "surum": "1.12.2",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "cairo-rs",
+   "surum": "0.22.11",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "cairo-sys-rs",
+   "surum": "0.22.9",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "camino",
+   "surum": "1.2.6",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "cargo-platform",
+   "surum": "0.3.5",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "cargo_metadata",
+   "surum": "0.23.1",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "cargo_toml",
+   "surum": "1.0.1",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "cc",
+   "surum": "1.16.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "cfb",
+   "surum": "0.14.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "cfg-expr",
+   "surum": "0.20.11",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "cfg-if",
+   "surum": "1.0.5",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "cmake",
+   "surum": "0.1.58",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "concurrent-queue",
+   "surum": "2.5.0",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "const-oid",
+   "surum": "0.10.3",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "cookie",
+   "surum": "0.18.4",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "cookie_store",
+   "surum": "0.22.1",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "cpufeatures",
+   "surum": "0.2.17",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "cpufeatures",
+   "surum": "0.3.2",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "crc32fast",
+   "surum": "1.5.6",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "crossbeam-channel",
+   "surum": "0.5.17",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "crossbeam-utils",
+   "surum": "0.8.23",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "crypto-common",
+   "surum": "0.1.7",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "crypto-common",
+   "surum": "0.2.2",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "cssparser",
+   "surum": "0.38.0",
+   "lisans": "MPL-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "cssparser-macros",
+   "surum": "0.7.1",
+   "lisans": "MPL-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "ctor",
+   "surum": "1.0.15",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "darling",
+   "surum": "0.24.1",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "darling_core",
+   "surum": "0.24.1",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "darling_macro",
+   "surum": "0.24.1",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "dbus",
+   "surum": "0.9.12",
+   "lisans": "Apache-2.0/MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "deranged",
+   "surum": "0.5.9",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "derive_more",
+   "surum": "2.1.1",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "derive_more-impl",
+   "surum": "2.1.1",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "digest",
+   "surum": "0.10.7",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "digest",
+   "surum": "0.11.3",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "dirs",
+   "surum": "7.0.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "dirs-sys",
+   "surum": "0.5.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "displaydoc",
+   "surum": "0.2.7",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "dlopen2",
+   "surum": "0.8.2",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "dlopen2_derive",
+   "surum": "0.4.3",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "document-features",
+   "surum": "0.2.12",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "dom_query",
+   "surum": "0.30.1",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "dpi",
+   "surum": "0.1.2",
+   "lisans": "Apache-2.0 AND MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "dtoa",
+   "surum": "1.0.11",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "dtoa-short",
+   "surum": "0.3.5",
+   "lisans": "MPL-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "dunce",
+   "surum": "1.0.5",
+   "lisans": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "dyn-clone",
+   "surum": "1.0.20",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "embed-resource",
+   "surum": "3.0.12",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "equivalent",
+   "surum": "1.0.3",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "erased-serde",
+   "surum": "0.4.12",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "event-listener",
+   "surum": "5.4.2",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "event-listener-strategy",
+   "surum": "0.5.4",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "fastrand",
+   "surum": "2.5.0",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "fdeflate",
+   "surum": "0.3.7",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "field-offset",
+   "surum": "0.3.7",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "find-msvc-tools",
+   "surum": "0.1.18",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "flate2",
+   "surum": "1.1.11",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "fnv",
+   "surum": "1.0.7",
+   "lisans": "Apache-2.0 / MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "foldhash",
+   "surum": "0.2.0",
+   "lisans": "Zlib",
+   "dogrudan": false
+  },
+  {
+   "ad": "form_urlencoded",
+   "surum": "1.2.3",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "futures-channel",
+   "surum": "0.3.34",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "futures-core",
+   "surum": "0.3.34",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "futures-executor",
+   "surum": "0.3.34",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "futures-io",
+   "surum": "0.3.34",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "futures-macro",
+   "surum": "0.3.34",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "futures-sink",
+   "surum": "0.3.34",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "futures-task",
+   "surum": "0.3.34",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "futures-util",
+   "surum": "0.3.34",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "gdk",
+   "surum": "0.19.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "gdk-pixbuf",
+   "surum": "0.22.11",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "gdk-pixbuf-sys",
+   "surum": "0.22.9",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "gdk-sys",
+   "surum": "0.19.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "gdkwayland-sys",
+   "surum": "0.19.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "gdkx11",
+   "surum": "0.19.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "gdkx11-sys",
+   "surum": "0.19.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "generic-array",
+   "surum": "0.14.7",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "getrandom",
+   "surum": "0.2.17",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "getrandom",
+   "surum": "0.3.4",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "getrandom",
+   "surum": "0.4.4",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "gio",
+   "surum": "0.22.11",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "gio-sys",
+   "surum": "0.22.11",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "glib",
+   "surum": "0.22.11",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "glib-macros",
+   "surum": "0.22.11",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "glib-sys",
+   "surum": "0.22.11",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "glob",
+   "surum": "0.3.4",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "gobject-sys",
+   "surum": "0.22.9",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "gtk",
+   "surum": "0.19.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "gtk-sys",
+   "surum": "0.19.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "gtk3-macros",
+   "surum": "0.19.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "hashbrown",
+   "surum": "0.12.3",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "hashbrown",
+   "surum": "0.17.2",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "heck",
+   "surum": "0.5.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "html5ever",
+   "surum": "0.40.1",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "http",
+   "surum": "1.6.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "httparse",
+   "surum": "1.10.1",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "hybrid-array",
+   "surum": "0.4.16",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "ico",
+   "surum": "0.6.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "icu_collections",
+   "surum": "2.4.0",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "icu_locale_core",
+   "surum": "2.4.0",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "icu_normalizer",
+   "surum": "2.4.0",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "icu_normalizer_data",
+   "surum": "2.4.0",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "icu_properties",
+   "surum": "2.4.0",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "icu_properties_data",
+   "surum": "2.4.0",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "icu_provider",
+   "surum": "2.4.0",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "ident_case",
+   "surum": "1.0.1",
+   "lisans": "MIT/Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "idna",
+   "surum": "1.1.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "idna_adapter",
+   "surum": "1.2.2",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "indexmap",
+   "surum": "1.9.3",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "indexmap",
+   "surum": "2.15.0",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "infer",
+   "surum": "0.22.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "itoa",
+   "surum": "1.0.19",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "javascriptcore-rs",
+   "surum": "2.1.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "javascriptcore-rs-sys",
+   "surum": "2.1.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "jobserver",
+   "surum": "0.1.36",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "json-patch",
+   "surum": "5.0.0",
+   "lisans": "MIT/Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "jsonptr",
+   "surum": "0.8.2",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "keyboard-types",
+   "surum": "0.8.3",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "libappindicator",
+   "surum": "0.10.0",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "libappindicator-sys",
+   "surum": "0.10.0",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "libc",
+   "surum": "0.2.192",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "libdbus-sys",
+   "surum": "0.2.7",
+   "lisans": "Apache-2.0/MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "libloading",
+   "surum": "0.9.1",
+   "lisans": "ISC",
+   "dogrudan": false
+  },
+  {
+   "ad": "litemap",
+   "surum": "0.8.3",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "litrs",
+   "surum": "1.1.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "lock_api",
+   "surum": "0.4.14",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "log",
+   "surum": "0.4.35",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "markup5ever",
+   "surum": "0.40.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "memchr",
+   "surum": "2.8.4",
+   "lisans": "Unlicense OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "memoffset",
+   "surum": "0.9.1",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "mime",
+   "surum": "0.3.18",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "miniz_oxide",
+   "surum": "0.8.9",
+   "lisans": "MIT OR Zlib OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "miniz_oxide",
+   "surum": "0.9.1",
+   "lisans": "MIT OR Zlib OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "mio",
+   "surum": "1.2.6",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "muda",
+   "surum": "0.22.3",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "new_debug_unreachable",
+   "surum": "1.0.6",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "num-conv",
+   "surum": "0.2.2",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "once_cell",
+   "surum": "1.21.4",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "option-ext",
+   "surum": "0.2.0",
+   "lisans": "MPL-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "pango",
+   "surum": "0.22.9",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "pango-sys",
+   "surum": "0.22.11",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "parking",
+   "surum": "2.2.1",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "parking_lot",
+   "surum": "0.12.5",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "parking_lot_core",
+   "surum": "0.9.12",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "percent-encoding",
+   "surum": "2.3.2",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "phf",
+   "surum": "0.14.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "phf_codegen",
+   "surum": "0.14.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "phf_generator",
+   "surum": "0.14.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "phf_macros",
+   "surum": "0.14.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "phf_shared",
+   "surum": "0.14.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "pin-project-lite",
+   "surum": "0.2.19",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "pkg-config",
+   "surum": "0.3.34",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "plist",
+   "surum": "1.11.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "png",
+   "surum": "0.18.1",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "potential_utf",
+   "surum": "0.1.6",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "powerfmt",
+   "surum": "0.2.1",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "precomputed-hash",
+   "surum": "0.1.1",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "proc-macro-crate",
+   "surum": "3.5.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "proc-macro2",
+   "surum": "1.0.112",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "quick-xml",
+   "surum": "0.42.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "quote",
+   "surum": "1.0.47",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "raw-window-handle",
+   "surum": "0.6.2",
+   "lisans": "MIT OR Apache-2.0 OR Zlib",
+   "dogrudan": false
+  },
+  {
+   "ad": "regex",
+   "surum": "1.13.2",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "regex-automata",
+   "surum": "0.4.19",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "regex-syntax",
+   "surum": "0.8.12",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "rfd",
+   "surum": "0.18.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "ring",
+   "surum": "0.17.14",
+   "lisans": "Apache-2.0 AND ISC",
+   "dogrudan": false
+  },
+  {
+   "ad": "rustc-hash",
+   "surum": "2.1.5",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "rustc_version",
+   "surum": "0.4.1",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "rustls",
+   "surum": "0.23.49",
+   "lisans": "Apache-2.0 OR ISC OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "rustls-pki-types",
+   "surum": "1.16.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "rustls-webpki",
+   "surum": "0.103.17",
+   "lisans": "ISC",
+   "dogrudan": false
+  },
+  {
+   "ad": "same-file",
+   "surum": "1.0.6",
+   "lisans": "Unlicense/MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "schemars",
+   "surum": "0.8.22",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "schemars_derive",
+   "surum": "0.8.22",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "scopeguard",
+   "surum": "1.2.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "selectors",
+   "surum": "0.41.0",
+   "lisans": "MPL-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "semver",
+   "surum": "1.0.28",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "serde",
+   "surum": "1.0.230",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": true
+  },
+  {
+   "ad": "serde-untagged",
+   "surum": "0.1.9",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "serde_core",
+   "surum": "1.0.230",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "serde_derive",
+   "surum": "1.0.230",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "serde_derive_internals",
+   "surum": "0.29.1",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "serde_json",
+   "surum": "1.0.157",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": true
+  },
+  {
+   "ad": "serde_repr",
+   "surum": "0.1.21",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "serde_spanned",
+   "surum": "1.1.3",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "serde_with",
+   "surum": "3.25.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "serde_with_macros",
+   "surum": "3.25.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "serialize-to-javascript",
+   "surum": "0.1.2",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "serialize-to-javascript-impl",
+   "surum": "0.1.2",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "servo_arc",
+   "surum": "0.5.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "sha2",
+   "surum": "0.10.9",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": true
+  },
+  {
+   "ad": "sha2",
+   "surum": "0.11.3",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "shlex",
+   "surum": "2.0.1",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "simd-adler32",
+   "surum": "0.3.10",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "siphasher",
+   "surum": "1.0.6",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "slab",
+   "surum": "0.4.12",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "smallvec",
+   "surum": "1.16.7",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "socket2",
+   "surum": "0.6.7",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "soup3",
+   "surum": "0.9.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "soup3-sys",
+   "surum": "0.9.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "stable_deref_trait",
+   "surum": "1.2.1",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "static_vcruntime",
+   "surum": "3.0.0",
+   "lisans": "MIT OR Apache-2.0 OR Zlib",
+   "dogrudan": false
+  },
+  {
+   "ad": "string_cache",
+   "surum": "0.11.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "string_cache_codegen",
+   "surum": "0.11.2",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "strsim",
+   "surum": "0.11.1",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "subtle",
+   "surum": "2.6.1",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false
+  },
+  {
+   "ad": "syn",
+   "surum": "2.0.119",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "syn",
+   "surum": "3.0.10",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "synstructure",
+   "surum": "0.14.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "system-deps",
+   "surum": "7.0.8",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "system-deps",
+   "surum": "9.0.1",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "tao",
+   "surum": "0.38.0",
+   "lisans": "Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "target-lexicon",
+   "surum": "0.13.5",
+   "lisans": "Apache-2.0 WITH LLVM-exception",
+   "dogrudan": false
+  },
+  {
+   "ad": "tauri",
+   "surum": "2.13.1",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": true
+  },
+  {
+   "ad": "tauri-build",
+   "surum": "2.8.1",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": true
+  },
+  {
+   "ad": "tauri-codegen",
+   "surum": "2.8.1",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "tauri-macros",
+   "surum": "2.8.1",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "tauri-plugin",
+   "surum": "2.8.1",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "tauri-plugin-dialog",
+   "surum": "2.9.0",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": true
+  },
+  {
+   "ad": "tauri-plugin-fs",
+   "surum": "2.8.0",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "tauri-runtime",
+   "surum": "2.13.1",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "tauri-runtime-wry",
+   "surum": "2.14.0",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "tauri-utils",
+   "surum": "2.11.1",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "tauri-winres",
+   "surum": "0.3.7",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "tendril",
+   "surum": "0.5.1",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "thiserror",
+   "surum": "2.0.24",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "thiserror-impl",
+   "surum": "2.0.24",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "time",
+   "surum": "0.3.55",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "time-core",
+   "surum": "0.1.9",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "time-macros",
+   "surum": "0.2.32",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "tinystr",
+   "surum": "0.8.5",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "tokio",
+   "surum": "1.55.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "toml",
+   "surum": "1.2.3+spec-1.1.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "toml_datetime",
+   "surum": "1.1.3+spec-1.1.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "toml_edit",
+   "surum": "0.25.22+spec-1.1.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "toml_parser",
+   "surum": "1.1.7+spec-1.1.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "toml_writer",
+   "surum": "1.2.0+spec-1.1.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "tray-icon",
+   "surum": "0.27.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "typeid",
+   "surum": "1.0.3",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "typenum",
+   "surum": "1.20.1",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "unicode-ident",
+   "surum": "1.0.27",
+   "lisans": "(MIT OR Apache-2.0) AND Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "untrusted",
+   "surum": "0.9.0",
+   "lisans": "ISC",
+   "dogrudan": false
+  },
+  {
+   "ad": "ureq",
+   "surum": "3.6.1",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": true
+  },
+  {
+   "ad": "ureq-proto",
+   "surum": "0.7.3",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "url",
+   "surum": "2.5.9",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "urlpattern",
+   "surum": "0.6.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "utf8-zero",
+   "surum": "0.8.1",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "utf8_iter",
+   "surum": "1.1.0",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "utf_types",
+   "surum": "1.0.0",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "uuid",
+   "surum": "1.30.0",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "version-compare",
+   "surum": "0.2.2",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "version_check",
+   "surum": "0.9.5",
+   "lisans": "MIT/Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "walkdir",
+   "surum": "2.5.1",
+   "lisans": "Unlicense/MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "web-time",
+   "surum": "1.1.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "web_atoms",
+   "surum": "0.3.0",
+   "lisans": "MIT OR Apache-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "webkit2gtk",
+   "surum": "3.1.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "webkit2gtk-sys",
+   "surum": "3.1.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "webpki-roots",
+   "surum": "1.0.12",
+   "lisans": "CDLA-Permissive-2.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "winnow",
+   "surum": "1.0.5",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "writeable",
+   "surum": "0.6.4",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "wry",
+   "surum": "0.58.2",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "x11",
+   "surum": "2.21.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "x11-dl",
+   "surum": "2.21.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "yoke",
+   "surum": "0.8.4",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "yoke-derive",
+   "surum": "0.8.4",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "zerofrom",
+   "surum": "0.1.8",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "zerofrom-derive",
+   "surum": "0.1.8",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "zeroize",
+   "surum": "1.9.2",
+   "lisans": "Apache-2.0 OR MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "zerotrie",
+   "surum": "0.2.5",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "zerovec",
+   "surum": "0.11.9",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "zerovec-derive",
+   "surum": "0.11.7",
+   "lisans": "Unicode-3.0",
+   "dogrudan": false
+  },
+  {
+   "ad": "zlib-rs",
+   "surum": "0.6.10",
+   "lisans": "Zlib",
+   "dogrudan": false
+  },
+  {
+   "ad": "zmij",
+   "surum": "1.0.23",
+   "lisans": "MIT",
+   "dogrudan": false
+  }
+ ],
+ "lisans_metni_pakette_olmayan": [
+  "cargo:alloc-stdlib@0.3.0",
+  "cargo:dlopen2@0.8.2",
+  "cargo:dlopen2_derive@0.4.3",
+  "cargo:libappindicator-sys@0.10.0",
+  "cargo:selectors@0.41.0",
+  "cargo:tauri-plugin@2.8.1",
+  "npm:@ant-design/icons-svg@4.6.0",
+  "npm:@cfworker/json-schema@4.2.0",
+  "npm:is-mobile@5.0.0",
+  "npm:murmurhash-js@1.0.0"
+ ]
+}

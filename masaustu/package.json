@@ -1,0 +1,60 @@
+{
+  "name": "skillpack-masaustu",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "katalog": "node uretim/katalog-paketle.mjs && node uretim/lisans-katalogu.mjs",
+    "dev": "npm run katalog && vite",
+    "build": "npm run katalog && tsc --noEmit && vite build",
+    "test": "npm run katalog && tsc --noEmit && vitest run",
+    "test:yerel": "cargo test --locked --manifest-path src-tauri/Cargo.toml",
+    "test:uctan": "node test/uctan/uctan.mjs",
+    "rapor": "node uretim/esleme-raporu.ts",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@cfworker/json-schema": "4.2.0",
+    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource-variable/jetbrains-mono": "6.0.1",
+    "@jsonforms/core": "3.9.0",
+    "@jsonforms/react": "3.9.0",
+    "@tanstack/react-table": "9.3.8",
+    "@tauri-apps/api": "2.13.0",
+    "@tiptap/core": "3.35.3",
+    "@tiptap/pm": "3.35.3",
+    "@tiptap/react": "3.35.3",
+    "@tiptap/starter-kit": "3.35.3",
+    "antd": "6.7.5",
+    "flexlayout-react": "0.11.2",
+    "lucide-react": "1.96.0",
+    "maplibre-gl": "6.23.1",
+    "monaco-editor": "0.58.0",
+    "radix-ui": "1.10.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-grid-layout": "3.1.0",
+    "vega": "6.4.5",
+    "vega-interpreter": "2.3.5",
+    "vega-lite": "6.5.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1",
+    "@types/geojson": "7946.0.16",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "ajv": "8.21.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "dompurify": "3.5.2"
+  }
+}

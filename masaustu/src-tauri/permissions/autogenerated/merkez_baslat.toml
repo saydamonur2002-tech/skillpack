@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-merkez-baslat"
+description = "Enables the merkez_baslat command without any pre-configured scope."
+commands.allow = ["merkez_baslat"]
+
+[[permission]]
+identifier = "deny-merkez-baslat"
+description = "Denies the merkez_baslat command without any pre-configured scope."
+commands.deny = ["merkez_baslat"]

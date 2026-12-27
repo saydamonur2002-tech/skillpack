@@ -1,0 +1,11 @@
+{
+ "aciklama": "Ses tanıma becerisi (speech-transcribe) yalnız İngilizce modelle gelir; anahtar sözcükler bu yüzden İngilizcedir.",
+ "varsayilan": "eslesme_yok",
+ "yollar": [
+  { "route": "katalog", "ad": "Aplikasyon listesini aç", "keywords": ["open", "applications", "menu"] },
+  { "route": "gorevler", "ad": "Görev yöneticisini aç", "keywords": ["tasks", "jobs", "status"] },
+  { "route": "tarayici", "ad": "Tarayıcı aç", "keywords": ["browser", "internet"] },
+  { "route": "sonraki_ekran", "ad": "Sonraki ekrana geç", "keywords": ["go", "next", "forward"] },
+  { "route": "iptal", "ad": "Süren işleri iptal et", "keywords": ["stop", "cancel"] }
+ ]
+}

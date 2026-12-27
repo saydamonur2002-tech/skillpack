@@ -1,0 +1,32 @@
+{
+ "$schema": "https://schema.tauri.app/config/2",
+ "productName": "Skillpack Masaustu",
+ "mainBinaryName": "skillpack-masaustu",
+ "version": "0.1.0",
+ "identifier": "org.skillpack.masaustu",
+ "build": {
+  "frontendDist": "../dist",
+  "devUrl": "http://localhost:5173",
+  "beforeDevCommand": "npm run dev",
+  "beforeBuildCommand": "npm run build"
+ },
+ "app": {
+  "withGlobalTauri": false,
+  "windows": [],
+  "security": {
+   "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' ipc: http://ipc.localhost data: blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'",
+   "dangerousDisableAssetCspModification": ["style-src"],
+   "capabilities": ["ana"]
+  }
+ },
+ "bundle": {
+  "active": true,
+  "targets": ["deb"],
+  "category": "Productivity",
+  "license": "MIT",
+  "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.png"],
+  "shortDescription": "Skillpack aplikasyonları için dinamik masaüstü arayüzü",
+  "resources": { "../lisanslar/": "lisanslar/" },
+  "linux": { "deb": { "recommends": ["nodejs (>= 22)"], "section": "utils" } }
+ }
+}

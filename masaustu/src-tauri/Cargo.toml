@@ -1,0 +1,26 @@
+[package]
+name = "skillpack-masaustu"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Skillpack aplikasyonları için dinamik masaüstü arayüzü"
+publish = false
+
+[lib]
+name = "skillpack_masaustu"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tauri = { version = "2", features = ["unstable"] }
+tauri-plugin-dialog = "2"
+ureq = { version = "3", default-features = false, features = ["rustls", "json"] }
+
+[profile.release]
+lto = "thin"
+strip = true

@@ -1,0 +1,668 @@
+{
+ "bicim": "skillpack-esleme-raporu/0.1",
+ "kayit_sha256": "e9595947e529f103a8a58262a810af7b233608e9fd1e71e350cff4d77305208d",
+ "aplikasyon": 1347,
+ "tur": {
+  "A": 47,
+  "B": 40,
+  "C": 1134,
+  "D": 126
+ },
+ "yerlesim": {
+  "arka_plan": 13,
+  "calisma_alani": 126,
+  "form": 1116,
+  "konsol": 5,
+  "widget": 87
+ },
+ "girdi_bilesenleri": {
+  "anahtar": 11,
+  "belge": 6,
+  "dosya_base64": 30,
+  "dosya_hex": 15,
+  "dosya_listesi": 6,
+  "dosya_metin": 1132,
+  "grup": 2,
+  "json": 46,
+  "kayit_tablosu": 66,
+  "kod": 25,
+  "liste": 69,
+  "matris": 22,
+  "metin": 121,
+  "metin_alani": 45,
+  "ortak_tablo": 60,
+  "sayi": 278,
+  "secim": 47,
+  "sutun_secici": 140,
+  "sutun_secici_coklu": 9,
+  "tarih": 1
+ },
+ "cikti_gorunumleri": {
+  "ayrinti": 4,
+  "belge": 5,
+  "dalga": 3,
+  "deger": 238,
+  "dosya": 1030,
+  "dosyalar": 6,
+  "goruntu": 8,
+  "grafik": 8,
+  "harita": 2,
+  "json": 15,
+  "kareler": 4,
+  "kayit_tablosu": 48,
+  "kod": 16,
+  "kutular": 2,
+  "liste": 62,
+  "matris": 8,
+  "metin": 29,
+  "ortak_tablo": 1056,
+  "resim": 1,
+  "ses": 4,
+  "svg": 7,
+  "svg_yolu": 2
+ },
+ "ornek_gorunum": {
+  "ayrinti": "gorev-4-12",
+  "belge": "gorev-1-5",
+  "dalga": "gorev-7-2",
+  "deger": "gorev-1-1",
+  "dosya": "gorev-1-4",
+  "dosyalar": "gorev-2-4",
+  "goruntu": "gorev-6-1",
+  "grafik": "gorev-2-10",
+  "harita": "gorev-16-2",
+  "json": "gorev-1-14",
+  "kareler": "gorev-7-9",
+  "kayit_tablosu": "gorev-1-3",
+  "kod": "gorev-1-1",
+  "kutular": "gorev-1-15",
+  "liste": "gorev-1-14",
+  "matris": "gorev-3-5",
+  "metin": "gorev-1-15",
+  "ortak_tablo": "gorev-1-6",
+  "resim": "gorev-6-15",
+  "ses": "gorev-4-8",
+  "svg": "gorev-1-13",
+  "svg_yolu": "gorev-6-6"
+ },
+ "katalog_onerisi_uygulanmayanlar": [
+  {
+   "app_id": "gorev-1-5",
+   "ad": "Belge dönüştürme",
+   "katalog": "harita",
+   "uygulanan": "belge",
+   "neden": "girdi ve çıktıda coğrafi koordinat yok"
+  },
+  {
+   "app_id": "gorev-1-12",
+   "ad": "Sunum hazırlama",
+   "katalog": "tuval",
+   "uygulanan": "belge",
+   "neden": "çizim, görüntü veya şekil alanı yok"
+  },
+  {
+   "app_id": "gorev-2-2",
+   "ad": "Dosya düzenleme",
+   "katalog": "dosya_secici",
+   "uygulanan": "tablo",
+   "neden": "dosya girdisi yok"
+  },
+  {
+   "app_id": "gorev-2-7",
+   "ad": "Dosya eşitleme",
+   "katalog": "zaman_cizgisi",
+   "uygulanan": "tablo",
+   "neden": "başlangıç-bitiş aralığı taşıyan alan yok"
+  },
+  {
+   "app_id": "gorev-2-16",
+   "ad": "Çevre birimlerini yönetme",
+   "katalog": "tablo",
+   "uygulanan": "form",
+   "neden": "tablo biçimli alan yok"
+  },
+  {
+   "app_id": "gorev-3-2",
+   "ad": "Bilgi arama",
+   "katalog": "belge",
+   "uygulanan": "tablo",
+   "neden": "metin veya belge alanı yok"
+  },
+  {
+   "app_id": "gorev-3-4",
+   "ad": "Akademik araştırma",
+   "katalog": "belge",
+   "uygulanan": "form",
+   "neden": "metin veya belge alanı yok"
+  },
+  {
+   "app_id": "gorev-3-10",
+   "ad": "Açık veri kümelerine erişme",
+   "katalog": "belge",
+   "uygulanan": "form",
+   "neden": "metin veya belge alanı yok"
+  },
+  {
+   "app_id": "gorev-4-3",
+   "ad": "Dilbilgisi denetimi",
+   "katalog": "harita",
+   "uygulanan": "tablo",
+   "neden": "girdi ve çıktıda coğrafi koordinat yok"
+  },
+  {
+   "app_id": "gorev-4-10",
+   "ad": "Altyazı oluşturma",
+   "katalog": "harita",
+   "uygulanan": "zaman_cizgisi",
+   "neden": "girdi ve çıktıda coğrafi koordinat yok"
+  },
+  {
+   "app_id": "gorev-4-15",
+   "ad": "Ekran paylaşımı",
+   "katalog": "grafik",
+   "uygulanan": "tuval",
+   "neden": "çizilecek sayısal dizi veya tablo yok"
+  },
+  {
+   "app_id": "gorev-5-7",
+   "ad": "Olasılık hesaplama",
+   "katalog": "grafik",
+   "uygulanan": "form",
+   "neden": "çizilecek sayısal dizi veya tablo yok"
+  },
+  {
+   "app_id": "gorev-5-9",
+   "ad": "Sayısal analiz",
+   "katalog": "tablo",
+   "uygulanan": "form",
+   "neden": "tablo biçimli alan yok"
+  },
+  {
+   "app_id": "gorev-5-10",
+   "ad": "Sembolik matematik",
+   "katalog": "tablo",
+   "uygulanan": "form",
+   "neden": "tablo biçimli alan yok"
+  },
+  {
+   "app_id": "gorev-6-7",
+   "ad": "Teknik çizim",
+   "katalog": "tuval",
+   "uygulanan": "tablo",
+   "neden": "çizim, görüntü veya şekil alanı yok"
+  },
+  {
+   "app_id": "gorev-6-9",
+   "ad": "Tipografi düzenleme",
+   "katalog": "grafik",
+   "uygulanan": "belge",
+   "neden": "çizilecek sayısal dizi veya tablo yok"
+  },
+  {
+   "app_id": "gorev-6-13",
+   "ad": "Arayüz tasarlama",
+   "katalog": "tuval",
+   "uygulanan": "belge",
+   "neden": "çizim, görüntü veya şekil alanı yok"
+  },
+  {
+   "app_id": "gorev-6-14",
+   "ad": "Üç boyutlu modelleme",
+   "katalog": "tuval",
+   "uygulanan": "tablo",
+   "neden": "çizim, görüntü veya şekil alanı yok"
+  },
+  {
+   "app_id": "gorev-6-15",
+   "ad": "Animasyon oluşturma",
+   "katalog": "harita",
+   "uygulanan": "tuval",
+   "neden": "girdi ve çıktıda coğrafi koordinat yok"
+  },
+  {
+   "app_id": "gorev-7-7",
+   "ad": "Nota düzenleme",
+   "katalog": "tuval",
+   "uygulanan": "tablo",
+   "neden": "çizim, görüntü veya şekil alanı yok"
+  },
+  {
+   "app_id": "gorev-7-9",
+   "ad": "Video kesme ve birleştirme",
+   "katalog": "harita",
+   "uygulanan": "tuval",
+   "neden": "girdi ve çıktıda coğrafi koordinat yok"
+  },
+  {
+   "app_id": "gorev-7-12",
+   "ad": "Ekran kaydetme",
+   "katalog": "grafik",
+   "uygulanan": "tuval",
+   "neden": "çizilecek sayısal dizi veya tablo yok"
+  },
+  {
+   "app_id": "gorev-7-14",
+   "ad": "Altyazı eşitleme",
+   "katalog": "harita",
+   "uygulanan": "zaman_cizgisi",
+   "neden": "girdi ve çıktıda coğrafi koordinat yok"
+  },
+  {
+   "app_id": "gorev-8-1",
+   "ad": "Kaynak kod düzenleme",
+   "katalog": "belge",
+   "uygulanan": "kod",
+   "neden": "kaynak kod düzenleme belge değil kod editörü ister"
+  },
+  {
+   "app_id": "gorev-8-6",
+   "ad": "Statik kod analizi",
+   "katalog": "tablo",
+   "uygulanan": "belge",
+   "neden": "tablo biçimli alan yok"
+  },
+  {
+   "app_id": "gorev-8-10",
+   "ad": "API oluşturma",
+   "katalog": "tuval",
+   "uygulanan": "tablo",
+   "neden": "çizim, görüntü veya şekil alanı yok"
+  },
+  {
+   "app_id": "gorev-8-14",
+   "ad": "Konteyner yönetimi",
+   "katalog": "tablo",
+   "uygulanan": "form",
+   "neden": "tablo biçimli alan yok"
+  },
+  {
+   "app_id": "gorev-8-16",
+   "ad": "Otomasyon betiği oluşturma",
+   "katalog": "belge",
+   "uygulanan": "kod",
+   "neden": "otomasyon betiği kod editöründe düzenlenir"
+  },
+  {
+   "app_id": "gorev-8-17",
+   "ad": "İş akışı tasarlama",
+   "katalog": "tuval",
+   "uygulanan": "tablo",
+   "neden": "çizim, görüntü veya şekil alanı yok"
+  },
+  {
+   "app_id": "gorev-9-1",
+   "ad": "Veri toplama",
+   "katalog": "zaman_cizgisi",
+   "uygulanan": "tablo",
+   "neden": "başlangıç-bitiş aralığı taşıyan alan yok"
+  },
+  {
+   "app_id": "gorev-9-2",
+   "ad": "Veri temizleme",
+   "katalog": "tablo",
+   "uygulanan": "belge",
+   "neden": "tablo biçimli alan yok"
+  },
+  {
+   "app_id": "gorev-9-4",
+   "ad": "Veri doğrulama",
+   "katalog": "tuval",
+   "uygulanan": "form",
+   "neden": "çizim, görüntü veya şekil alanı yok"
+  },
+  {
+   "app_id": "gorev-9-5",
+   "ad": "Veri dönüştürme",
+   "katalog": "tuval",
+   "uygulanan": "tablo",
+   "neden": "çizim, görüntü veya şekil alanı yok"
+  },
+  {
+   "app_id": "gorev-9-7",
+   "ad": "Veri tabanı oluşturma",
+   "katalog": "tuval",
+   "uygulanan": "tablo",
+   "neden": "çizim, görüntü veya şekil alanı yok"
+  },
+  {
+   "app_id": "gorev-9-8",
+   "ad": "Veri tabanı sorgulama",
+   "katalog": "tablo",
+   "uygulanan": "belge",
+   "neden": "tablo biçimli alan yok"
+  },
+  {
+   "app_id": "gorev-9-10",
+   "ad": "Veri kümeleme",
+   "katalog": "grafik",
+   "uygulanan": "tablo",
+   "neden": "çizilecek sayısal dizi veya tablo yok"
+  },
+  {
+   "app_id": "gorev-10-5",
+   "ad": "Günlük tutma",
+   "katalog": "tablo",
+   "uygulanan": "belge",
+   "neden": "tablo biçimli alan yok"
+  },
+  {
+   "app_id": "gorev-10-8",
+   "ad": "Kişi rehberi yönetimi",
+   "katalog": "tablo",
+   "uygulanan": "belge",
+   "neden": "tablo biçimli alan yok"
+  },
+  {
+   "app_id": "gorev-10-10",
+   "ad": "Proje yönetimi",
+   "katalog": "zaman_cizgisi",
+   "uygulanan": "tablo",
+   "neden": "başlangıç-bitiş aralığı taşıyan alan yok"
+  },
+  {
+   "app_id": "gorev-11-8",
+   "ad": "Nakit akışı hesaplama",
+   "katalog": "grafik",
+   "uygulanan": "form",
+   "neden": "çizilecek sayısal dizi veya tablo yok"
+  },
+  {
+   "app_id": "gorev-11-14",
+   "ad": "Üretim planlama",
+   "katalog": "zaman_cizgisi",
+   "uygulanan": "tablo",
+   "neden": "başlangıç-bitiş aralığı taşıyan alan yok"
+  },
+  {
+   "app_id": "gorev-11-15",
+   "ad": "Kaynak planlama",
+   "katalog": "harita",
+   "uygulanan": "tablo",
+   "neden": "girdi ve çıktıda coğrafi koordinat yok"
+  },
+  {
+   "app_id": "gorev-13-2",
+   "ad": "Fizik simülasyonu",
+   "katalog": "tuval",
+   "uygulanan": "form",
+   "neden": "çizim, görüntü veya şekil alanı yok"
+  },
+  {
+   "app_id": "gorev-13-3",
+   "ad": "Kimyasal modelleme",
+   "katalog": "belge",
+   "uygulanan": "tablo",
+   "neden": "metin veya belge alanı yok"
+  },
+  {
+   "app_id": "gorev-13-4",
+   "ad": "Moleküler modelleme",
+   "katalog": "tuval",
+   "uygulanan": "tablo",
+   "neden": "çizim, görüntü veya şekil alanı yok"
+  },
+  {
+   "app_id": "gorev-13-5",
+   "ad": "Elektronik devre tasarlama",
+   "katalog": "tuval",
+   "uygulanan": "tablo",
+   "neden": "çizim, görüntü veya şekil alanı yok"
+  },
+  {
+   "app_id": "gorev-13-6",
+   "ad": "Devre simülasyonu",
+   "katalog": "tuval",
+   "uygulanan": "tablo",
+   "neden": "çizim, görüntü veya şekil alanı yok"
+  },
+  {
+   "app_id": "gorev-13-7",
+   "ad": "Mekanik tasarım",
+   "katalog": "tuval",
+   "uygulanan": "tablo",
+   "neden": "çizim, görüntü veya şekil alanı yok"
+  },
+  {
+   "app_id": "gorev-13-11",
+   "ad": "Mimari modelleme",
+   "katalog": "tuval",
+   "uygulanan": "tablo",
+   "neden": "çizim, görüntü veya şekil alanı yok"
+  },
+  {
+   "app_id": "gorev-13-14",
+   "ad": "Laboratuvar verisi yönetimi",
+   "katalog": "tablo",
+   "uygulanan": "form",
+   "neden": "tablo biçimli alan yok"
+  },
+  {
+   "app_id": "gorev-14-4",
+   "ad": "Uyku takibi",
+   "katalog": "harita",
+   "uygulanan": "zaman_cizgisi",
+   "neden": "girdi ve çıktıda coğrafi koordinat yok"
+  },
+  {
+   "app_id": "gorev-15-3",
+   "ad": "Ağ trafiği izleme",
+   "katalog": "grafik",
+   "uygulanan": "belge",
+   "neden": "çizilecek sayısal dizi veya tablo yok"
+  },
+  {
+   "app_id": "gorev-15-6",
+   "ad": "Parola yönetimi",
+   "katalog": "tablo",
+   "uygulanan": "form",
+   "neden": "tablo biçimli alan yok"
+  },
+  {
+   "app_id": "gorev-15-9",
+   "ad": "Güvenlik duvarı yönetimi",
+   "katalog": "tablo",
+   "uygulanan": "form",
+   "neden": "tablo biçimli alan yok"
+  },
+  {
+   "app_id": "gorev-15-11",
+   "ad": "Sistem güvenliği denetimi",
+   "katalog": "belge",
+   "uygulanan": "tablo",
+   "neden": "metin veya belge alanı yok"
+  },
+  {
+   "app_id": "gorev-16-1",
+   "ad": "Harita görüntüleme",
+   "katalog": "harita",
+   "uygulanan": "form",
+   "neden": "girdi ve çıktıda coğrafi koordinat yok"
+  },
+  {
+   "app_id": "gorev-16-4",
+   "ad": "Rota planlama",
+   "katalog": "harita",
+   "uygulanan": "tablo",
+   "neden": "girdi ve çıktıda coğrafi koordinat yok"
+  },
+  {
+   "app_id": "gorev-16-7",
+   "ad": "Uydu görüntüsü işleme",
+   "katalog": "harita",
+   "uygulanan": "form",
+   "neden": "girdi ve çıktıda coğrafi koordinat yok"
+  },
+  {
+   "app_id": "gorev-16-8",
+   "ad": "Arazi analizi",
+   "katalog": "harita",
+   "uygulanan": "form",
+   "neden": "girdi ve çıktıda coğrafi koordinat yok"
+  },
+  {
+   "app_id": "gorev-16-10",
+   "ad": "Hava durumu takibi",
+   "katalog": "harita",
+   "uygulanan": "belge",
+   "neden": "girdi ve çıktıda coğrafi koordinat yok"
+  },
+  {
+   "app_id": "gorev-17-5",
+   "ad": "Zamanlanmış cihaz kontrolü",
+   "katalog": "zaman_cizgisi",
+   "uygulanan": "form",
+   "neden": "başlangıç-bitiş aralığı taşıyan alan yok"
+  },
+  {
+   "app_id": "gorev-17-6",
+   "ad": "Nesnelerin interneti yönetimi",
+   "katalog": "tablo",
+   "uygulanan": "belge",
+   "neden": "tablo biçimli alan yok"
+  },
+  {
+   "app_id": "gorev-17-7",
+   "ad": "Olay tabanlı otomasyon",
+   "katalog": "belge",
+   "uygulanan": "tablo",
+   "neden": "metin veya belge alanı yok"
+  }
+ ],
+ "ortam_islemi_yapmayanlar": [
+  "gorev-2-1",
+  "gorev-2-2",
+  "gorev-2-6",
+  "gorev-2-7",
+  "gorev-2-8",
+  "gorev-2-9",
+  "gorev-2-10",
+  "gorev-2-11",
+  "gorev-2-12",
+  "gorev-2-13",
+  "gorev-2-14",
+  "gorev-2-15",
+  "gorev-2-16",
+  "gorev-3-1",
+  "gorev-3-2",
+  "gorev-3-4",
+  "gorev-3-6",
+  "gorev-3-7",
+  "gorev-3-8",
+  "gorev-3-10",
+  "gorev-3-11",
+  "gorev-3-12",
+  "gorev-4-11",
+  "gorev-4-12",
+  "gorev-4-13",
+  "gorev-4-14",
+  "gorev-4-15",
+  "gorev-7-1",
+  "gorev-7-8",
+  "gorev-7-12",
+  "gorev-7-13",
+  "gorev-8-2",
+  "gorev-8-3",
+  "gorev-8-4",
+  "gorev-8-5",
+  "gorev-8-8",
+  "gorev-8-11",
+  "gorev-8-13",
+  "gorev-8-14",
+  "gorev-8-15",
+  "gorev-9-1",
+  "gorev-9-7",
+  "gorev-9-8",
+  "gorev-9-9",
+  "gorev-9-14",
+  "gorev-10-2",
+  "gorev-10-12",
+  "gorev-13-15",
+  "gorev-14-3",
+  "gorev-14-7",
+  "gorev-14-8",
+  "gorev-14-9",
+  "gorev-14-10",
+  "gorev-15-1",
+  "gorev-15-2",
+  "gorev-15-3",
+  "gorev-15-4",
+  "gorev-15-5",
+  "gorev-15-6",
+  "gorev-15-7",
+  "gorev-15-9",
+  "gorev-15-11",
+  "gorev-15-14",
+  "gorev-16-1",
+  "gorev-16-3",
+  "gorev-16-10",
+  "gorev-17-1",
+  "gorev-17-2",
+  "gorev-17-3",
+  "gorev-17-5",
+  "gorev-17-6",
+  "gorev-17-8"
+ ],
+ "desteklenmeyen_harici_paketler": [
+  "G001",
+  "G002",
+  "G003",
+  "G004",
+  "G005",
+  "G006",
+  "G007",
+  "G008",
+  "G009",
+  "G010",
+  "G011",
+  "G012",
+  "M001",
+  "M002",
+  "M003",
+  "M004",
+  "M005",
+  "M006",
+  "M007",
+  "M008",
+  "M009",
+  "M010",
+  "M011",
+  "M012",
+  "M013",
+  "M014",
+  "M015",
+  "M016",
+  "M017",
+  "M018",
+  "M019",
+  "M020",
+  "M021",
+  "M022",
+  "M023",
+  "M024",
+  "M025",
+  "M026",
+  "M027",
+  "M028",
+  "M029",
+  "M030",
+  "M031",
+  "M032",
+  "M033",
+  "M034",
+  "M035",
+  "M036",
+  "M037",
+  "M038",
+  "M039",
+  "M040",
+  "M041",
+  "M042",
+  "M043",
+  "M044",
+  "M045",
+  "M046",
+  "M047",
+  "M048",
+  "M049"
+ ]
+}

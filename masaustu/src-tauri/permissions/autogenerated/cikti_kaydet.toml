@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-cikti-kaydet"
+description = "Enables the cikti_kaydet command without any pre-configured scope."
+commands.allow = ["cikti_kaydet"]
+
+[[permission]]
+identifier = "deny-cikti-kaydet"
+description = "Denies the cikti_kaydet command without any pre-configured scope."
+commands.deny = ["cikti_kaydet"]

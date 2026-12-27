@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ev-durumlari"
+description = "Enables the ev_durumlari command without any pre-configured scope."
+commands.allow = ["ev_durumlari"]
+
+[[permission]]
+identifier = "deny-ev-durumlari"
+description = "Denies the ev_durumlari command without any pre-configured scope."
+commands.deny = ["ev_durumlari"]

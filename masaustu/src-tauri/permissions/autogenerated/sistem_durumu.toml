@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-sistem-durumu"
+description = "Enables the sistem_durumu command without any pre-configured scope."
+commands.allow = ["sistem_durumu"]
+
+[[permission]]
+identifier = "deny-sistem-durumu"
+description = "Denies the sistem_durumu command without any pre-configured scope."
+commands.deny = ["sistem_durumu"]

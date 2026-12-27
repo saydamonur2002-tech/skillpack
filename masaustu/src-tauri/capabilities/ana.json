@@ -1,0 +1,14 @@
+{
+ "$schema": "../gen/schemas/desktop-schema.json",
+ "identifier": "ana",
+ "description": "Yalnız ana arayüz görünümü yerel komut çağırabilir. Tarayıcı sekmelerinin (tarayici-*) hiçbir yetkisi yoktur.",
+ "webviews": ["ana"],
+ "permissions": [
+  "core:event:default",
+  "core:window:allow-minimize", "core:window:allow-toggle-maximize", "core:window:allow-close",
+  "core:window:allow-start-dragging", "core:window:allow-is-maximized",
+  "allow-baglanti-durumu", "allow-merkez-baslat", "allow-merkez-komut", "allow-merkez-durdur",
+  "allow-harici-listele", "allow-harici-baslat", "allow-cikti-kaydet", "allow-sistem-durumu", "allow-ev-durumlari",
+  "allow-tarayici-ac", "allow-tarayici-yerlestir", "allow-tarayici-islem"
+ ]
+}

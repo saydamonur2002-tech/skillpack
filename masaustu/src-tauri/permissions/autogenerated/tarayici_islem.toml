@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-tarayici-islem"
+description = "Enables the tarayici_islem command without any pre-configured scope."
+commands.allow = ["tarayici_islem"]
+
+[[permission]]
+identifier = "deny-tarayici-islem"
+description = "Denies the tarayici_islem command without any pre-configured scope."
+commands.deny = ["tarayici_islem"]

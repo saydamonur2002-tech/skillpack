@@ -96,6 +96,8 @@ jobs:
           sudo apt-get install -y "$RUNNER_TEMP/skillpack-masaustu_amd64.deb"
           systemctl is-active skillpack-runner.socket
           systemctl is-enabled skillpack-runner.socket
+      - name: Tek beceriyle hızlı deneme
+        run: node masaustu/test/uctan/kurulum.mjs
       - name: Kök olmayan kullanıcıyla uçtan uca
         working-directory: masaustu
         run: |

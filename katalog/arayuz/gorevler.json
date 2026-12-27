@@ -1102,10 +1102,10 @@
     "dosya_sistemi",
     "cihaz"
    ],
-   "approval_policy": "yok",
+   "approval_policy": "acik_onay",
    "timeout_ms": 10000,
    "retry_policy": {
-    "maks_deneme": 3,
+    "maks_deneme": 1,
     "geri_cekilme": "ustel"
    },
    "version": "0.1.0"
@@ -1387,10 +1387,10 @@
     "dosya_sistemi",
     "cihaz"
    ],
-   "approval_policy": "yok",
+   "approval_policy": "acik_onay",
    "timeout_ms": 10000,
    "retry_policy": {
-    "maks_deneme": 3,
+    "maks_deneme": 1,
     "geri_cekilme": "ustel"
    },
    "version": "0.1.0"
@@ -1864,10 +1864,10 @@
     "dosya_sistemi",
     "cihaz"
    ],
-   "approval_policy": "yok",
+   "approval_policy": "acik_onay",
    "timeout_ms": 10000,
    "retry_policy": {
-    "maks_deneme": 3,
+    "maks_deneme": 1,
     "geri_cekilme": "ustel"
    },
    "version": "0.1.0"
@@ -3267,10 +3267,10 @@
    "permission": [
     "iletisim"
    ],
-   "approval_policy": "yok",
+   "approval_policy": "acik_onay",
    "timeout_ms": null,
    "retry_policy": {
-    "maks_deneme": 3,
+    "maks_deneme": 1,
     "geri_cekilme": "ustel"
    },
    "version": "0.1.0"
@@ -3313,10 +3313,10 @@
    "permission": [
     "iletisim"
    ],
-   "approval_policy": "yok",
+   "approval_policy": "acik_onay",
    "timeout_ms": null,
    "retry_policy": {
-    "maks_deneme": 3,
+    "maks_deneme": 1,
     "geri_cekilme": "ustel"
    },
    "version": "0.1.0"
@@ -3365,10 +3365,10 @@
    "permission": [
     "iletisim"
    ],
-   "approval_policy": "yok",
+   "approval_policy": "acik_onay",
    "timeout_ms": 10000,
    "retry_policy": {
-    "maks_deneme": 3,
+    "maks_deneme": 1,
     "geri_cekilme": "ustel"
    },
    "version": "0.1.0"
@@ -6515,10 +6515,10 @@
    "permission": [
     "kod_calistirma"
    ],
-   "approval_policy": "yok",
+   "approval_policy": "acik_onay",
    "timeout_ms": 10000,
    "retry_policy": {
-    "maks_deneme": 3,
+    "maks_deneme": 1,
     "geri_cekilme": "ustel"
    },
    "version": "0.1.0"
@@ -6567,10 +6567,10 @@
    "permission": [
     "kod_calistirma"
    ],
-   "approval_policy": "yok",
+   "approval_policy": "acik_onay",
    "timeout_ms": 10000,
    "retry_policy": {
-    "maks_deneme": 3,
+    "maks_deneme": 1,
     "geri_cekilme": "ustel"
    },
    "version": "0.1.0"
@@ -8356,10 +8356,10 @@
    "permission": [
     "mali_kayit"
    ],
-   "approval_policy": "yok",
+   "approval_policy": "acik_onay",
    "timeout_ms": 10000,
    "retry_policy": {
-    "maks_deneme": 3,
+    "maks_deneme": 1,
     "geri_cekilme": "ustel"
    },
    "version": "0.1.0"
@@ -8412,10 +8412,10 @@
    "permission": [
     "mali_kayit"
    ],
-   "approval_policy": "yok",
+   "approval_policy": "acik_onay",
    "timeout_ms": 10000,
    "retry_policy": {
-    "maks_deneme": 3,
+    "maks_deneme": 1,
     "geri_cekilme": "ustel"
    },
    "version": "0.1.0"
@@ -8529,10 +8529,10 @@
    "permission": [
     "mali_kayit"
    ],
-   "approval_policy": "yok",
+   "approval_policy": "acik_onay",
    "timeout_ms": 10000,
    "retry_policy": {
-    "maks_deneme": 3,
+    "maks_deneme": 1,
     "geri_cekilme": "ustel"
    },
    "version": "0.1.0"
@@ -8921,10 +8921,10 @@
    "permission": [
     "mali_kayit"
    ],
-   "approval_policy": "yok",
+   "approval_policy": "acik_onay",
    "timeout_ms": 10000,
    "retry_policy": {
-    "maks_deneme": 3,
+    "maks_deneme": 1,
     "geri_cekilme": "ustel"
    },
    "version": "0.1.0"
@@ -11945,10 +11945,10 @@
    "permission": [
     "ag_yonetimi"
    ],
-   "approval_policy": "yok",
+   "approval_policy": "acik_onay",
    "timeout_ms": 10000,
    "retry_policy": {
-    "maks_deneme": 3,
+    "maks_deneme": 1,
     "geri_cekilme": "ustel"
    },
    "version": "0.1.0"
@@ -12645,10 +12645,10 @@
    "permission": [
     "cihaz"
    ],
-   "approval_policy": "yok",
+   "approval_policy": "acik_onay",
    "timeout_ms": 10000,
    "retry_policy": {
-    "maks_deneme": 3,
+    "maks_deneme": 1,
     "geri_cekilme": "ustel"
    },
    "version": "0.1.0"
@@ -12853,10 +12853,10 @@
    "permission": [
     "cihaz"
    ],
-   "approval_policy": "yok",
+   "approval_policy": "acik_onay",
    "timeout_ms": 10000,
    "retry_policy": {
-    "maks_deneme": 3,
+    "maks_deneme": 1,
     "geri_cekilme": "ustel"
    },
    "version": "0.1.0"
@@ -12905,10 +12905,10 @@
    "permission": [
     "cihaz"
    ],
-   "approval_policy": "yok",
+   "approval_policy": "acik_onay",
    "timeout_ms": 10000,
    "retry_policy": {
-    "maks_deneme": 3,
+    "maks_deneme": 1,
     "geri_cekilme": "ustel"
    },
    "version": "0.1.0"

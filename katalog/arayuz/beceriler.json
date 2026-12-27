@@ -3458,7 +3458,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "kismi"
+    "truth_level": "kismi",
+    "sozlesme_testi": {
+     "surum": "0.1.2",
+     "sonuc": "gecti",
+     "vektor": 5,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -7864,7 +7874,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 36,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -7961,7 +7981,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 32,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -8337,7 +8367,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 27,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -8433,7 +8473,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 26,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -8972,7 +9022,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 54,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -9458,7 +9518,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 55,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -10159,7 +10229,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 27,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -11074,7 +11154,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 98,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -11178,7 +11268,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -12101,7 +12201,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 32,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -12207,7 +12317,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 85,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -12316,7 +12436,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 31,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -12796,7 +12926,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -12963,7 +13103,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 36,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -13467,7 +13617,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 4
@@ -15594,7 +15754,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 38,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -16081,7 +16251,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 37,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -16434,7 +16614,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -16566,7 +16756,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -23068,7 +23268,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -24260,7 +24470,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -24997,7 +25217,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "kismi"
+    "truth_level": "kismi",
+    "sozlesme_testi": {
+     "surum": "0.1.1",
+     "sonuc": "gecti",
+     "vektor": 16,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -25415,7 +25645,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 81,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -26195,7 +26435,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "kismi"
+    "truth_level": "kismi",
+    "sozlesme_testi": {
+     "surum": "0.1.1",
+     "sonuc": "gecti",
+     "vektor": 6,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -26512,7 +26762,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 33
@@ -26643,7 +26903,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 163
@@ -26774,7 +27044,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 17,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 87
@@ -27000,7 +27280,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 37,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 55
@@ -27528,7 +27818,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 36,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 121
@@ -27727,7 +28027,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 33,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -28516,7 +28826,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 67,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 34
@@ -28624,7 +28944,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 68
@@ -28857,7 +29187,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 40
@@ -28987,7 +29327,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 75,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -29481,7 +29831,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -29630,7 +29990,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -29751,7 +30121,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 4
@@ -30130,7 +30510,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 33,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -30362,7 +30752,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 9
@@ -30522,7 +30922,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -31521,7 +31931,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -31627,7 +32047,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -31803,7 +32233,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -32143,7 +32583,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -32270,7 +32720,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 4
@@ -32461,7 +32921,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -32642,7 +33112,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -32993,7 +33473,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -33125,7 +33615,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -33311,7 +33811,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -33469,7 +33979,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 3
@@ -33931,7 +34451,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 3
@@ -34061,7 +34591,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 38,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -34183,7 +34723,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -34313,7 +34863,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 38,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -34502,7 +35062,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -34690,7 +35260,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -34839,7 +35419,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 5
@@ -34951,7 +35541,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -35035,7 +35635,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -35602,7 +36212,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 30,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -35752,7 +36372,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -35867,7 +36497,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 38,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 5
@@ -36019,7 +36659,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -36150,7 +36800,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -36327,7 +36987,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -36495,7 +37165,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -36635,7 +37315,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 38,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -36815,7 +37505,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -37156,7 +37856,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 6
@@ -37333,7 +38043,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -37587,7 +38307,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 9
@@ -37745,7 +38475,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -37867,7 +38607,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 33,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -38007,7 +38757,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -38295,7 +39055,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -38572,7 +39342,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -39032,7 +39812,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -39163,7 +39953,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -39321,7 +40121,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -39542,7 +40352,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 18,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -39886,7 +40706,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -39989,7 +40819,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 38,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 8
@@ -40155,7 +40995,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -40351,7 +41201,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 6
@@ -40556,7 +41416,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -40841,7 +41711,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -40953,7 +41833,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 31,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 0
@@ -41068,7 +41958,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 37,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -41199,7 +42099,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -41357,7 +42267,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -41479,7 +42399,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -42049,7 +42979,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -42148,7 +43088,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "kismi"
+    "truth_level": "kismi",
+    "sozlesme_testi": {
+     "surum": "0.1.1",
+     "sonuc": "gecti",
+     "vektor": 6,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -42293,7 +43243,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -42503,7 +43463,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 3
@@ -42785,7 +43755,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 33,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -42898,7 +43878,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -43003,7 +43993,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -44011,7 +45011,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -44151,7 +45161,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -44264,7 +45284,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -45374,7 +46404,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -45487,7 +46527,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -45636,7 +46686,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -46016,7 +47076,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -46147,7 +47217,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -46293,7 +47373,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -46433,7 +47523,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -46600,7 +47700,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -46716,7 +47826,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -46847,7 +47967,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -47095,7 +48225,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -47232,7 +48372,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -47550,7 +48700,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -47690,7 +48850,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -47830,7 +49000,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -47970,7 +49150,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -48137,7 +49327,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -48250,7 +49450,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 35,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -48508,7 +49718,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -48627,7 +49847,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -48890,7 +50120,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 37,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -49021,7 +50261,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -49155,7 +50405,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -49301,7 +50561,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -49414,7 +50684,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -49526,7 +50806,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -49684,7 +50974,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -49818,7 +51118,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 6
@@ -49958,7 +51268,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -50113,7 +51433,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -50217,7 +51547,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -50338,7 +51678,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -50450,7 +51800,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -50564,7 +51924,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -50686,7 +52056,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -50862,7 +52242,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -50991,7 +52381,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -51121,7 +52521,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -51381,7 +52791,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -51497,7 +52917,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 37,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -51680,7 +53110,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -51802,7 +53242,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -51976,7 +53426,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -52216,7 +53676,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -52350,7 +53820,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -52650,7 +54130,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -52778,7 +54268,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -52939,7 +54439,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -53216,7 +54726,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -53344,7 +54864,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -53484,7 +55014,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -53615,7 +55155,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -53828,7 +55378,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -53959,7 +55519,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -54371,7 +55941,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -54606,7 +56186,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -54746,7 +56336,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -54874,7 +56474,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -54993,7 +56603,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -55133,7 +56753,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -55282,7 +56912,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -55401,7 +57041,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -55529,7 +57179,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -55669,7 +57329,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -55790,7 +57460,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -56054,7 +57734,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -56221,7 +57911,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -56352,7 +58052,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -56471,7 +58181,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -56593,7 +58313,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 36,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -56972,7 +58702,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -57202,7 +58942,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -57324,7 +59074,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 35,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -57465,7 +59225,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -57586,7 +59356,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 38,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -57689,7 +59469,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -57838,7 +59628,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 3
@@ -57960,7 +59760,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -58100,7 +59910,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -58222,7 +60042,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -58353,7 +60183,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -58483,7 +60323,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -58610,7 +60460,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -58756,7 +60616,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -58868,7 +60738,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 31,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -59116,7 +60996,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -59241,7 +61131,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -59389,7 +61289,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 32,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -59502,7 +61412,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -59615,7 +61535,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 37,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -59752,7 +61682,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -59874,7 +61814,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -59987,7 +61937,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -60127,7 +62087,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -60285,7 +62255,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -60422,7 +62402,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -60991,7 +62981,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -61308,7 +63308,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -61439,7 +63449,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -61558,7 +63578,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -61677,7 +63707,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -61811,7 +63851,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -61942,7 +63992,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -62069,7 +64129,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -62254,7 +64324,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -62447,7 +64527,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 19,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -62556,7 +64646,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -62687,7 +64787,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -62845,7 +64955,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 3
@@ -62954,7 +65074,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -63231,7 +65361,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -63475,7 +65615,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -63606,7 +65756,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -64056,7 +66216,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -64494,7 +66664,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -64606,7 +66786,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 35,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 3
@@ -64737,7 +66927,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -64868,7 +67068,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -65008,7 +67218,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -65232,7 +67452,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -65390,7 +67620,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 3
@@ -65539,7 +67779,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -65925,7 +68175,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -66295,7 +68555,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -66603,7 +68873,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 39,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -67847,7 +70127,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -67959,7 +70249,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 36,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -68154,7 +70454,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -68385,7 +70695,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -68544,7 +70864,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -68755,7 +71085,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -69568,7 +71908,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 2
@@ -69762,7 +72112,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -70438,7 +72798,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -70650,7 +73020,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 36,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -70771,7 +73151,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 34,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
@@ -70914,7 +73304,17 @@
    "kabul": {
     "sp03_runner": false,
     "usta_onayi": "pending",
-    "truth_level": "bagimsiz"
+    "truth_level": "bagimsiz",
+    "sozlesme_testi": {
+     "surum": "0.1.0",
+     "sonuc": "gecti",
+     "vektor": 40,
+     "tarih": "2026-12-27"
+    },
+    "sahip_onayi": {
+     "durum": "onaylandi",
+     "tarih": "2026-12-27"
+    }
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 5

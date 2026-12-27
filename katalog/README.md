@@ -77,4 +77,15 @@ Becerilerin arayüz dağılımı: form 498, widget 88.
 - **Tasarım belgesinden:** 241 görevin adı, `ui_kind` değeri, `ekran` metni, koordinatörü ve kuyruğu *SkillPack Temporal Arayüz Kataloğu v1.0* (P-PAT-6, 27.12.2026) belgesinden alınmıştır.
 - **Öneri:** `ui_template`, `permission`, `approval_policy`, `timeout_ms`, `retry_policy`, becerilerin ve sektör uygulamalarının `ui_kind` değeri, becerilerin ve sektörlerin 17 kategoriye atanması (SP03 dışındakiler ada göre). Bunlar kural tabanlı üretilmiştir ve gözden geçirilmelidir.
 - Hiçbir paket yayın imzası taşımaz; arşivlerdeki `usta_onayi` değeri değiştirilmemiştir.
-- Bu çalışma sırasında hiçbir beceri yeniden test edilmedi.
+- Katalog ilk hazırlanırken hiçbir beceri yeniden test edilmedi. 27.12.2026'da SP03 Runner kabulü olmayan 240 becerinin güncel sürümü kendi sözleşme testleriyle koşturuldu: 9.406 vektörün tamamı geçti (Python 3.13, Linux).
+
+## Kabul alanları (`beceriler.json` → `kabul`)
+
+- `sp03_runner`: yalnız SP03 Runner kabul kaydından gelir; elle `true` yapılmaz.
+- `sozlesme_testi`: paketin kendi `tests/test_contract.py` testinin sonucu, sürümü ve vektör sayısı.
+- `sahip_onayi`: depo sahibinin onayı. Test sonucu veya usta onayı yerine geçmez.
+- `usta_onayi`: işin ustasının onayı; hâlâ `pending`.
+
+## Onay kuralı (`gorevler.json` → `approval_policy`)
+
+Görev dış dünyada bir şeyi değiştiriyorsa (dosya taşıma, gönderim, paylaşım, mali kayıt, cihaz veya sanal ortam kontrolü) `acik_onay` kullanılır ve `maks_deneme` 1'dir. Yalnız okuyan, hesaplayan veya önizleyen görevlerde `yok` kalır.

@@ -84,7 +84,15 @@ Becerilerin arayüz dağılımı: form 498, widget 88.
 - `sp03_runner`: yalnız SP03 Runner kabul kaydından gelir; elle `true` yapılmaz.
 - `sozlesme_testi`: paketin kendi `tests/test_contract.py` testinin sonucu, sürümü ve vektör sayısı.
 - `sahip_onayi`: depo sahibinin onayı. Test sonucu veya usta onayı yerine geçmez.
-- `usta_onayi`: işin ustasının onayı; hâlâ `pending`.
+- `hakem`: fabrika hakeminin kararı (`kayit/<ad>/hukum.json`). 586 becerinin 582'sinde var, hepsi `PASS`. Kaydı olmayan dördü: `sales-xlsx-write`, `csv-select-columns`, `sales-csv-read`, `sales-monthly-total`.
+- `usta_kaydi`: güncel arşivin SHA-256 özetine bağlı dış usta onayı (`chain/onay/usta/`). 218 becerinin güncel sürümünde var; kayıtlar imzasızdır.
+- `usta_onayi`: künyedeki alan. Standart §9.2 gereği her zaman `pending` kalır; gerçek onay `usta_kaydi` alanındadır.
+
+`kayit` yolları `skillpack-factory` deposuna göredir (`main`, 90cf66d).
+
+## Reçetesi olmayan 20 görev (`gorevler.json` → `plan`)
+
+`izinli_islemler` fabrikanın `sp03-katalog.json` dosyasından gelir: görevin kullanabileceği becerilerdir, sıralı bir zincir değildir. `eksik_islemler` henüz paketi olmayan ortam işlemleridir. 1. kategorideki 16 görevin becerileri tamdır, yalnız reçetesi yoktur. 4.13, 4.14, 15.4 ve 16.3 için eksik işlem vardır.
 
 ## Onay kuralı (`gorevler.json` → `approval_policy`)
 

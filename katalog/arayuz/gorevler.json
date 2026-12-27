@@ -190,7 +190,25 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [
+     {
+      "beceri": "docx-text-extract",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-text-extract-0.1.0.zip"
+     },
+     {
+      "beceri": "docx-text-replace",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-text-replace-0.1.0.zip"
+     },
+     {
+      "beceri": "markdown-render",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/markdown-render-0.1.0.zip"
+     }
+    ],
+    "eksik_islemler": []
    },
    "input_schema": null,
    "output_schema": null,
@@ -236,7 +254,25 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [
+     {
+      "beceri": "docx-paragraph-style",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-paragraph-style-0.1.0.zip"
+     },
+     {
+      "beceri": "docx-page-layout",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-page-layout-0.1.0.zip"
+     },
+     {
+      "beceri": "docx-table-format",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-table-format-0.1.0.zip"
+     }
+    ],
+    "eksik_islemler": []
    },
    "input_schema": null,
    "output_schema": null,
@@ -282,7 +318,20 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [
+     {
+      "beceri": "text-diff-lines",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/text-diff-lines-0.1.0.zip"
+     },
+     {
+      "beceri": "docx-structure-diff",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-structure-diff-0.1.0.zip"
+     }
+    ],
+    "eksik_islemler": []
    },
    "input_schema": null,
    "output_schema": null,
@@ -328,7 +377,20 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [
+     {
+      "beceri": "docx-merge",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-merge-0.1.0.zip"
+     },
+     {
+      "beceri": "pdf-birlestir",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-birlestir-0.1.0.zip"
+     }
+    ],
+    "eksik_islemler": []
    },
    "input_schema": null,
    "output_schema": null,
@@ -374,7 +436,25 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [
+     {
+      "beceri": "markdown-render",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/markdown-render-0.1.0.zip"
+     },
+     {
+      "beceri": "docx-to-html",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-to-html-0.1.0.zip"
+     },
+     {
+      "beceri": "jpeg-pdf-donustur",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/jpeg-pdf-donustur-0.1.0.zip"
+     }
+    ],
+    "eksik_islemler": []
    },
    "input_schema": null,
    "output_schema": null,
@@ -420,7 +500,70 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [
+     {
+      "beceri": "pdf-birlestir",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-birlestir-0.1.0.zip"
+     },
+     {
+      "beceri": "pdf-bol",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-bol-0.1.0.zip"
+     },
+     {
+      "beceri": "pdf-dondur",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-dondur-0.1.0.zip"
+     },
+     {
+      "beceri": "pdf-kirp",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-kirp-0.1.0.zip"
+     },
+     {
+      "beceri": "pdf-filigran",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-filigran-0.1.0.zip"
+     },
+     {
+      "beceri": "pdf-sayfa-sec",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-sayfa-sec-0.1.0.zip"
+     },
+     {
+      "beceri": "pdf-metin-cikar",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-metin-cikar-0.1.0.zip"
+     },
+     {
+      "beceri": "pdf-onar",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-onar-0.1.0.zip"
+     },
+     {
+      "beceri": "pdf-sikistir",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-sikistir-0.1.0.zip"
+     },
+     {
+      "beceri": "pdf-sayfa-numarasi",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-sayfa-numarasi-0.1.0.zip"
+     },
+     {
+      "beceri": "pdf-form-doldur",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-form-doldur-0.1.0.zip"
+     },
+     {
+      "beceri": "pdf-create",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-create-0.1.0.zip"
+     }
+    ],
+    "eksik_islemler": []
    },
    "input_schema": null,
    "output_schema": null,
@@ -466,7 +609,25 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [
+     {
+      "beceri": "pdf-signature-prepare",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-signature-prepare-0.1.0.zip"
+     },
+     {
+      "beceri": "pdf-private-key-sign",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-private-key-sign-0.1.0.zip"
+     },
+     {
+      "beceri": "pdf-signature-verify",
+      "surum": "0.1.1",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-signature-verify-0.1.1.zip"
+     }
+    ],
+    "eksik_islemler": []
    },
    "input_schema": null,
    "output_schema": null,
@@ -512,7 +673,20 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [
+     {
+      "beceri": "table-xlsx-write",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+     },
+     {
+      "beceri": "table-csv-write",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/09-veri-yonetimi/table-csv-write-0.1.0.zip"
+     }
+    ],
+    "eksik_islemler": []
    },
    "input_schema": null,
    "output_schema": null,
@@ -558,7 +732,20 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [
+     {
+      "beceri": "expression-evaluate",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/12-egitim/expression-evaluate-0.1.0.zip"
+     },
+     {
+      "beceri": "spreadsheet-formula-evaluate",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/spreadsheet-formula-evaluate-0.1.0.zip"
+     }
+    ],
+    "eksik_islemler": []
    },
    "input_schema": null,
    "output_schema": null,
@@ -713,7 +900,25 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [
+     {
+      "beceri": "slide-create",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/slide-create-0.1.0.zip"
+     },
+     {
+      "beceri": "slide-text-insert",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/slide-text-insert-0.1.0.zip"
+     },
+     {
+      "beceri": "slide-image-insert",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/slide-image-insert-0.1.0.zip"
+     }
+    ],
+    "eksik_islemler": []
    },
    "input_schema": null,
    "output_schema": null,
@@ -759,7 +964,20 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [
+     {
+      "beceri": "table-svg-bar-chart",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-svg-bar-chart-0.1.0.zip"
+     },
+     {
+      "beceri": "table-svg-line-chart",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-svg-line-chart-0.1.0.zip"
+     }
+    ],
+    "eksik_islemler": []
    },
    "input_schema": null,
    "output_schema": null,
@@ -805,7 +1023,25 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [
+     {
+      "beceri": "form-field-schema",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/form-field-schema-0.1.0.zip"
+     },
+     {
+      "beceri": "form-response-validate",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/form-response-validate-0.1.0.zip"
+     },
+     {
+      "beceri": "pdf-form-doldur",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-form-doldur-0.1.0.zip"
+     }
+    ],
+    "eksik_islemler": []
    },
    "input_schema": null,
    "output_schema": null,
@@ -851,7 +1087,15 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [
+     {
+      "beceri": "image-ocr",
+      "surum": "0.2.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/image-ocr-0.2.0.zip"
+     }
+    ],
+    "eksik_islemler": []
    },
    "input_schema": null,
    "output_schema": null,
@@ -897,7 +1141,20 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [
+     {
+      "beceri": "template-fill",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/template-fill-0.1.0.zip"
+     },
+     {
+      "beceri": "docx-template-fill",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-template-fill-0.1.0.zip"
+     }
+    ],
+    "eksik_islemler": []
    },
    "input_schema": null,
    "output_schema": null,
@@ -943,7 +1200,25 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [
+     {
+      "beceri": "table-markdown-write",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-markdown-write-0.1.0.zip"
+     },
+     {
+      "beceri": "data-to-text",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/data-to-text-0.1.0.zip"
+     },
+     {
+      "beceri": "template-fill",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/template-fill-0.1.0.zip"
+     }
+    ],
+    "eksik_islemler": []
    },
    "input_schema": null,
    "output_schema": null,
@@ -989,7 +1264,25 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [
+     {
+      "beceri": "isbn-check",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/isbn-check-0.1.0.zip"
+     },
+     {
+      "beceri": "citation-format",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/03-internet-ve-bilgi/citation-format-0.1.0.zip"
+     },
+     {
+      "beceri": "citation-dedupe",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/citation-dedupe-0.1.0.zip"
+     }
+    ],
+    "eksik_islemler": []
    },
    "input_schema": null,
    "output_schema": null,
@@ -3260,7 +3553,12 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [],
+    "eksik_islemler": [
+     "audio-capture",
+     "audio-call-connect"
+    ]
    },
    "input_schema": null,
    "output_schema": null,
@@ -3306,7 +3604,12 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [],
+    "eksik_islemler": [
+     "video-capture",
+     "video-call-connect"
+    ]
    },
    "input_schema": null,
    "output_schema": null,
@@ -11413,7 +11716,11 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [],
+    "eksik_islemler": [
+     "remote-desktop-connect"
+    ]
    },
    "input_schema": null,
    "output_schema": null,
@@ -12097,7 +12404,17 @@
    },
    "plan": {
     "durum": "recete_yok",
-    "adimlar": []
+    "adimlar": [],
+    "izinli_islemler": [
+     {
+      "beceri": "utm-parse",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/13-muhendislik-ve-bilim/utm-parse-0.1.0.zip"
+     }
+    ],
+    "eksik_islemler": [
+     "location-read"
+    ]
    },
    "input_schema": null,
    "output_schema": null,

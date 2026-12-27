@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-094-06",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "094-06-kidem-tazminati",
+ "aciklama": "Sektör 94, insan kaynakları: çalışanların hizmet gününü ve son aylık brüt ücretini CSV'den okur, severance-pay ile hak, tavanlı esas ücret, brüt tazminat, damga ve net tazminatı hesaplar ve tek sayfalık XLSX'e yazar. Uydurma parametreler: kıdem tavanı 38000 (aylık), asgari hizmet 365 gün, yıl tabanı 365 gün, damga oranı 0.0076 (brüt tazminat üzerinden), 2 kesir basamağı, half_up. Tavan, asgari gün, yıl tabanı ve damga oranı uydurma örnek değerdir; gerçek resmî kıdem tavanı ya da vergi oranı olduğu iddia edilmez. İnsan kaynakları verileri uydurma örnektir: çalışan, aday, departman ve pozisyon kodları, tarihler, ücretler, hizmet günleri ve eğitim saatleri gerçek değildir; gerçek kişi ya da kurum yoktur. Hiçbir çıktı bordro, resmî izin hesabı, kıdem tazminatı hesabı, işe alım kararı ya da hukuki görüş değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-094-06",
+  "alan": "İnsan kaynakları",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "094-06-kidem-tazminati",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/094-06-kidem-tazminati.plan.json",
+  "sha256": "72a497ffa01486a43cdeed9f4b2d04816edd2c4f2a12513112ca32ae6a7cd50f"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "severance-pay",
+   "surum": "0.1.0",
+   "sha256": "e9f62e0481c3b67869863a5668f2136dc9d2e90e457b7e76e93613040b24efe0",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/severance-pay-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisan_csv"
+  ],
+  "properties": {
+   "calisan_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "094-06",
+  "ui_kind": "form"
+ }
+}

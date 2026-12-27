@@ -1,0 +1,128 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-11-5",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Stok yönetimi",
+ "aciklama": "Stok ızgarası, hareketler ve uyarılar",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-11-5",
+  "alan": "Diğer → Veri / Matematik / Ofis",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-11-5",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-11-5.plan.json",
+  "sha256": "10a1e74cfcb5a358397050e31cd1e248cc642be6437cf19d39d6984fd60bf1ac"
+ },
+ "beceriler": [
+  {
+   "ad": "reorder-point",
+   "surum": "0.1.0",
+   "sha256": "3317a34a33e4f9b53803f50b8c51173ccfacc93406179eca1e958c68c85eaaee",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/reorder-point-0.1.0.zip"
+  },
+  {
+   "ad": "safety-stock-service-level",
+   "surum": "0.1.0",
+   "sha256": "20057e511aa00d1570ba36671154afdeae6e4c332c34d3f09a4987d81ba7d33c",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/safety-stock-service-level-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "mali_kayit"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 71000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "11.5",
+  "ui_kind": "uygulama"
+ }
+}

@@ -6,18 +6,20 @@ Bu dizin, fabrika deposundaki (`skillpack-factory`, `export/sp03-drive-categorie
 
 | Yol | Ne var |
 |---|---|
-| `beceriler/<kategori>/` | 593 arşiv, 586 tekil beceri (Skillpack Standardı 3.0.0, `function` profili). Arşivler bayt bayt fabrika deposundakiyle aynıdır. |
+| `beceriler/<kategori>/` | 599 arşiv, 592 tekil beceri (Skillpack Standardı 3.0.0, `function` profili). Arşivler bayt bayt fabrika deposundakiyle aynıdır. |
 | `planlar/100-sektor/` | 100 sektör kataloğunun 997 uygulama planı (`skillchain-plan/0.1`). |
-| `planlar/sp03-otomasyonlar.json` | SP03 kabulünden geçen 237 otomasyonun beceri zinciri. |
+| `planlar/sp03-otomasyonlar.json` | SP03 kabulünden geçen 241 otomasyonun beceri zinciri. |
+| `planlar/gorevler/` | 241 görevin tam planı (`skillchain-plan/0.1`; bağlantılar ve sabit parametreler dahil). |
+| `planlar/beceriler/` | Başka hiçbir planın kullanmadığı 109 beceri için tek adımlı plan. |
 | `arayuz/gorevler.json` | 241 tekil görevin arayüz ve yürütme sözleşmesi. |
-| `arayuz/beceriler.json` | 586 becerinin girdi/çıktı alanlarından türetilmiş arayüz tanımı. |
+| `arayuz/beceriler.json` | 592 becerinin girdi/çıktı alanlarından türetilmiş arayüz tanımı. |
 | `arayuz/uygulamalar-100-sektor.json` | 997 sektör uygulamasının arayüz tanımı. |
 | `arayuz/harici-paketler.json` | M001–M049 ve G001–G012 paketleri için arayüz türü önerisi (61 paket). |
 | `arayuz/arayuz.schema.json` | Yukarıdaki kayıtların JSON Schema tanımı. |
 
 ## Arayüz sözleşmesi
 
-Tek ana uygulama vardır; her görev ortak kabukta altı yüzeyden birini açar. Temporal kullanıcının ekranı değil, işlerin dayanıklı çalıştırma ve takip katmanıdır.
+Tek ana uygulama vardır; her görev ortak kabukta altı yüzeyden birini açar. İşlerin dayanıklı çalıştırma ve takip katmanı Temporal değil, `../aplikasyon/` dizinindeki XState mekanizmasıdır. Kayıtlardaki `workflow_type` ve `activity_type` alanları eski tasarımdan kalmıştır; yürütme katmanı onları okumaz.
 
 | `ui_kind` | Anlamı |
 |---|---|
@@ -37,7 +39,7 @@ Her işin ortak durum kartı: başlat → bekliyor/çalışıyor → onay gereki
 Alanlar: `task_id`, `coordinator`, `queue`, `yonlendirme`, `workflow_type`, `activity_type`, `input_schema`, `output_schema`, `ui_kind`, `ui_template`, `ekran`, `permission`, `approval_policy`, `timeout_ms`, `retry_policy`, `version`, `plan`.
 
 - Dokuz mantıksal kuyruk: `ofis`, `sistem`, `internet`, `iletisim`, `matematik`, `tasarim`, `yazilim`, `veri`, `diger`. `diger` kuyruğu işi `yonlendirme` listesindeki uzman kuyruklara aktarır.
-- `plan.durum` `kabul` ise görev SP03 Runner kabulünden geçmiş bir beceri zincirine bağlıdır; `recete_yok` ise henüz bağlı zincir yoktur.
+- `plan.durum` `kabul` ise görev SP03 Runner kabulünden geçmiş bir beceri zincirine bağlıdır; `recete_yok` ise henüz bağlı zincir yoktur (bugün böyle görev kalmadı).
 - `input_schema` zincirin ilk, `output_schema` son becerisinin arşiv içindeki şemasını gösterir.
 
 ### Beceri kaydı (`beceriler.json`)
@@ -51,7 +53,7 @@ Her becerinin `arayuz.girdi` listesi, arşivdeki `schema/input.schema.json` alan
 | 01 | Ofis ve Belge İşleri | `ofis` | 50 | 18 | 18 | 10 |
 | 02 | Dosya ve Cihaz Yönetimi | `sistem` | 30 | 16 | 16 | 0 |
 | 03 | İnternet ve Bilgi | `internet` | 18 | 14 | 14 | 0 |
-| 04 | Dil ve İletişim | `iletisim` | 23 | 15 | 13 | 10 |
+| 04 | Dil ve İletişim | `iletisim` | 26 | 15 | 15 | 10 |
 | 05 | Matematik ve Hesaplama | `matematik` | 38 | 15 | 15 | 0 |
 | 06 | Görsel Tasarım | `tasarim` | 26 | 16 | 16 | 10 |
 | 07 | Ses ve Video | `tasarim` | 20 | 15 | 15 | 0 |
@@ -62,14 +64,14 @@ Her becerinin `arayuz.girdi` listesi, arşivdeki `schema/input.schema.json` alan
 | 12 | Eğitim | `diger → ofis / matematik` | 9 | 12 | 12 | 40 |
 | 13 | Mühendislik ve Bilim | `diger → matematik / tasarim / veri` | 129 | 16 | 16 | 357 |
 | 14 | Sağlık ve Erişilebilirlik | `diger → veri / sistem` | 28 | 12 | 12 | 70 |
-| 15 | Ağ ve Güvenlik | `sistem` | 18 | 14 | 13 | 20 |
-| 16 | Coğrafya ve Ulaşım | `diger → veri / matematik` | 23 | 10 | 9 | 70 |
+| 15 | Ağ ve Güvenlik | `sistem` | 20 | 14 | 14 | 20 |
+| 16 | Coğrafya ve Ulaşım | `diger → veri / matematik` | 24 | 10 | 10 | 70 |
 | 17 | Akıllı Cihazlar | `sistem` | 6 | 8 | 8 | 0 |
-| | **Toplam** | | **586** | **241** | **237** | **997** |
+| | **Toplam** | | **592** | **241** | **241** | **997** |
 
 Görevlerin birincil arayüz dağılımı: uygulama 120, widget 62, form 35, arka_plan 13, tarayici 6, sohbet 5.
 
-Becerilerin arayüz dağılımı: form 498, widget 88.
+Becerilerin arayüz dağılımı: form 504, widget 88.
 
 ## Neyin kesin, neyin öneri olduğu
 
@@ -84,15 +86,15 @@ Becerilerin arayüz dağılımı: form 498, widget 88.
 - `sp03_runner`: yalnız SP03 Runner kabul kaydından gelir; elle `true` yapılmaz.
 - `sozlesme_testi`: paketin kendi `tests/test_contract.py` testinin sonucu, sürümü ve vektör sayısı.
 - `sahip_onayi`: depo sahibinin onayı. Test sonucu veya usta onayı yerine geçmez.
-- `hakem`: fabrika hakeminin kararı (`kayit/<ad>/hukum.json`). 586 becerinin 582'sinde var, hepsi `PASS`. Kaydı olmayan dördü: `sales-xlsx-write`, `csv-select-columns`, `sales-csv-read`, `sales-monthly-total`.
+- `hakem`: fabrika hakeminin kararı (`kayit/<ad>/hukum.json`). 592 becerinin 588'inde var, hepsi `PASS`. Kaydı olmayan dördü: `sales-xlsx-write`, `csv-select-columns`, `sales-csv-read`, `sales-monthly-total`.
 - `usta_kaydi`: güncel arşivin SHA-256 özetine bağlı dış usta onayı (`chain/onay/usta/`). 218 becerinin güncel sürümünde var; kayıtlar imzasızdır.
 - `usta_onayi`: künyedeki alan. Standart §9.2 gereği her zaman `pending` kalır; gerçek onay `usta_kaydi` alanındadır.
 
-`kayit` yolları `skillpack-factory` deposuna göredir (`main`, 90cf66d). 1. kategorideki 16 yeni reçete henüz `main`'de değil, `claude/otomasyon-kategori-1` dalındadır (95c09845).
+`kayit` yolları `skillpack-factory` deposuna göredir (`main`, 90cf66d). 1. kategorideki 16 yeni reçete henüz `main`'de değil, `claude/otomasyon-kategori-1` dalındadır (95c09845); 4.13, 4.14, 15.4 ve 16.3 ile altı yeni beceri `claude/kalan-dort-gorev` dalındadır.
 
-## Reçetesi olmayan 4 görev (`gorevler.json` → `plan`)
+## Son eklenen dört görev (4.13, 4.14, 15.4, 16.3)
 
-`izinli_islemler` fabrikanın `sp03-katalog.json` dosyasından gelir: görevin kullanabileceği becerilerdir, sıralı bir zincir değildir. `eksik_islemler` henüz paketi olmayan ortam işlemleridir. Kalan dört görevin (4.13, 4.14, 15.4, 16.3) hepsinde eksik işlem vardır.
+Bu görevler Linear'da adı geçen kaynaklardan (baresip/re, aiortc, Apache Guacamole, pynmea2) üretilen altı beceriyle tamamlandı. Planları veriyi hazırlar veya okur; çağrı kurma, uzak oturum açma ve GPS okuma `eksik_islemler` altında yapılmamış olarak durur. Altı becerinin usta ve sahip onayı yoktur.
 
 ## Onay kuralı (`gorevler.json` → `approval_policy`)
 

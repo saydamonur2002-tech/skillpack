@@ -1,0 +1,81 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-watson-tag-summary",
+ "version": "0.1.0",
+ "description": "watson-tag-summary becerisini tek başına çalıştırır.",
+ "inputs": {
+  "frames": {
+   "schema": {
+    "description": "Tüm ID değerleri benzersiz olmalı; her stop >= start.",
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      },
+      "project": {
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      },
+      "start": {
+       "maximum": 4102444800,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "stop": {
+       "maximum": 4102444800,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "tags": {
+       "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 100,
+       "minItems": 0,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "id",
+      "project",
+      "tags",
+      "start",
+      "stop"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "watson-tag-summary",
+    "version": "0.1.0",
+    "archive_sha256": "6d1caa45ce7eaa02a134b24e89a2e565d520edc2ea8ff0a785fb8625e728b266"
+   },
+   "params": {},
+   "bind": {
+    "frames": "inputs.frames"
+   }
+  }
+ ],
+ "outputs": {
+  "tags": {
+   "from": "steps.calistir.result.tags",
+   "encoding": "json"
+  }
+ }
+}

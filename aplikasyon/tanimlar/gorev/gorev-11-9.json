@@ -1,0 +1,143 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-11-9",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Finansal veri analizi",
+ "aciklama": "Finans tablosu, grafik ve filtreler",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-11-9",
+  "alan": "Diğer → Veri / Matematik / Ofis",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-11-9",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-11-9.plan.json",
+  "sha256": "99a8c474ccba67bb67f57500a90ae148f1b2fb957c00c283cfa96a944e412e38"
+ },
+ "beceriler": [
+  {
+   "ad": "npv-irr-calc",
+   "surum": "0.1.0",
+   "sha256": "fed62d3e8e47c1f74b531ee4aaf7849420f23c162dbac10491b9968a19770bbc",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/npv-irr-calc-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "cash_flow_column",
+   "decimals",
+   "period_column",
+   "rate",
+   "table"
+  ],
+  "properties": {
+   "cash_flow_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "decimals": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "period_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "rate": {
+    "pattern": "^-?[0-9]{1,32}(\\.[0-9]{1,8})?$",
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "mali_kayit"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "11.9",
+  "ui_kind": "uygulama"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-json-pretty-format",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "json-pretty-format",
+ "aciklama": "Validate a JSON text strictly per RFC 8259 (no duplicate keys, depth at most 100) and rewrite it with a chosen indent, keeping every number exactly as written, re-encoding strings with JCS escapes and optionally sorting keys in UTF-16 code unit order.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-json-pretty-format",
+  "alan": "Veri Yönetimi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-json-pretty-format",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-json-pretty-format.plan.json",
+  "sha256": "0b12af35c295d4809ba2903a308c399680941d563f6b9e9a45ffbd811855649f"
+ },
+ "beceriler": [
+  {
+   "ad": "json-pretty-format",
+   "surum": "0.1.0",
+   "sha256": "442af088904b1525095446e812338f3223e36a20a695c4c5ccbcac4a0a2dda8d",
+   "arsiv": "beceriler/09-veri-yonetimi/json-pretty-format-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "indent",
+   "json_text",
+   "sort_keys"
+  ],
+  "properties": {
+   "indent": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "json_text": {
+    "type": "string"
+   },
+   "sort_keys": {
+    "type": "boolean"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "json-pretty-format",
+  "ui_kind": "form"
+ }
+}

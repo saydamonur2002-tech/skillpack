@@ -1,0 +1,188 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-1-10",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Veri tablosu düzenleme",
+ "aciklama": "Veri ızgarası, filtre ve sıralama",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-1-10",
+  "alan": "Ofis",
+  "kuyruk": "ofis"
+ },
+ "plan": {
+  "ad": "sp03-1-10",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-1-10.plan.json",
+  "sha256": "9b6c972463b61b1d2e9ba920b0a5b21393f8c01af5039064cc38dd13471b9d1f"
+ },
+ "beceriler": [
+  {
+   "ad": "table-filter-rows",
+   "surum": "0.1.0",
+   "sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-filter-rows-0.1.0.zip"
+  },
+  {
+   "ad": "table-sort-rows",
+   "surum": "0.1.0",
+   "sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-sort-rows-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "column",
+   "operator",
+   "sort_keys",
+   "table",
+   "type",
+   "value"
+  ],
+  "properties": {
+   "column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "operator": {
+    "enum": [
+     "eq",
+     "ne",
+     "lt",
+     "le",
+     "gt",
+     "ge"
+    ]
+   },
+   "sort_keys": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "column": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "order": {
+       "enum": [
+        "asc",
+        "desc"
+       ]
+      },
+      "type": {
+       "enum": [
+        "text",
+        "decimal"
+       ]
+      }
+     },
+     "required": [
+      "column",
+      "order",
+      "type"
+     ],
+     "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "type": {
+    "enum": [
+     "text",
+     "decimal",
+     "date"
+    ]
+   },
+   "value": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 71000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "1.10",
+  "ui_kind": "uygulama"
+ }
+}

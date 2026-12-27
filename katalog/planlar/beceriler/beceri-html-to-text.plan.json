@@ -1,0 +1,35 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-html-to-text",
+ "version": "0.1.0",
+ "description": "html-to-text becerisini tek başına çalıştırır.",
+ "inputs": {
+  "html": {
+   "schema": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "html-to-text",
+    "version": "0.1.0",
+    "archive_sha256": "8579682a473f8e18fb6683a17d8f5b17cef83da6fc8d67ba50da06efc11aa983"
+   },
+   "params": {},
+   "bind": {
+    "html": "inputs.html"
+   }
+  }
+ ],
+ "outputs": {
+  "text": {
+   "from": "steps.calistir.result.text",
+   "encoding": "json"
+  }
+ }
+}

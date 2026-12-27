@@ -1,0 +1,129 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-4-8",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Metni seslendirme (TTS)",
+ "aciklama": "Oynat/durdur, ses ve hız",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-4-8",
+  "alan": "İletişim",
+  "kuyruk": "iletisim"
+ },
+ "plan": {
+  "ad": "sp03-4-8",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-4-8.plan.json",
+  "sha256": "5d1c1974a358ef975d5cd6ff7e369d95fa33f2cecbcdda6f3f66b21ae98af1a2"
+ },
+ "beceriler": [
+  {
+   "ad": "speech-synthesize",
+   "surum": "0.1.0",
+   "sha256": "cf3b35217dd109b40519b062bc8ccabe9aafdd41b5be4d89fba338e5afdfb1ac",
+   "arsiv": "beceriler/04-dil-ve-iletisim/speech-synthesize-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "gap_ms",
+   "sample_rate",
+   "text",
+   "units"
+  ],
+  "properties": {
+   "gap_ms": {
+    "maximum": 250,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "sample_rate": {
+    "enum": [
+     8000,
+     16000
+    ]
+   },
+   "text": {
+    "maxLength": 256,
+    "minLength": 0,
+    "type": "string"
+   },
+   "units": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "pcm_base64": {
+       "maxLength": 42668,
+       "minLength": 4,
+       "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+       "type": "string"
+      },
+      "word": {
+       "maxLength": 32,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "word",
+      "pcm_base64"
+     ],
+     "type": "object"
+    },
+    "maxItems": 32,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "audio",
+   "sample_count",
+   "sample_rate"
+  ],
+  "properties": {
+   "audio": {
+    "maxLength": 256000,
+    "minLength": 0,
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "sample_count": {
+    "maximum": 96000,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "sample_rate": {
+    "enum": [
+     8000,
+     16000
+    ]
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "iletisim"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "4.8",
+  "ui_kind": "widget"
+ }
+}

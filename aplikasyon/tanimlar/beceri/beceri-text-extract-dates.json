@@ -1,0 +1,94 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-text-extract-dates",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "text-extract-dates",
+ "aciklama": "Find dates written as YYYY-MM-DD, D.M.YYYY, D/M/YYYY or D Month YYYY with Turkish month names in a text, keep the valid Gregorian ones and return them as ISO 8601 dates in the shared table with their code point positions.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-text-extract-dates",
+  "alan": "Kişisel Organizasyon",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-text-extract-dates",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-text-extract-dates.plan.json",
+  "sha256": "a93dc0eb49bb7d530a0a09c8bf636b38ee6e51ba18c235da710b61c9d7fabeb6"
+ },
+ "beceriler": [
+  {
+   "ad": "text-extract-dates",
+   "surum": "0.1.0",
+   "sha256": "09725b7ab19bfa196e99b819ff4017b653a8b9df609374f42915d66bcaf78467",
+   "arsiv": "beceriler/10-kisisel-organizasyon/text-extract-dates-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "text-extract-dates",
+  "ui_kind": "form"
+ }
+}

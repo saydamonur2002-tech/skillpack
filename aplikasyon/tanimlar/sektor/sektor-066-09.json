@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-066-09",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "066-09-lab-envanter",
+ "aciklama": "Laboratuvar envanteri: kit ve sarf malzemesi stok hareketlerini (kalem, hareket, miktar; tüketim eksi) CSV'den okur, kalem başına net miktarı kesin toplar (hareket sütunu düşer), toplamı uydurma en az stok eşiği 20 ile karşılaştırıp low/ok işaretler (eşiğe eşit toplam ok) ve XLSX'e yazar. Kritik sınırlar, normal aralıklar, eşikler ve bütün veriler uydurma örnektir; kılavuzdan, kit prospektüsünden ya da mevzuattan alınmamıştır. Çıktı tıbbi tanı, klinik karar, sonuç onayı, akreditasyon denetimi ya da tedavi önerisi değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-066-09",
+  "alan": "Tıbbi laboratuvar",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "066-09-lab-envanter",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/066-09-lab-envanter.plan.json",
+  "sha256": "aa255a7fb6829a635d8e1f9624d85af6b810fd9834daaa0a1bf388f5294fb883"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-sum",
+   "surum": "0.1.0",
+   "sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-sum-0.1.0.zip"
+  },
+  {
+   "ad": "table-threshold-flag",
+   "surum": "0.1.0",
+   "sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04",
+   "arsiv": "beceriler/09-veri-yonetimi/table-threshold-flag-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "066-09",
+  "ui_kind": "form"
+ }
+}

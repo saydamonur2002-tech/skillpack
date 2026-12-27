@@ -1,0 +1,139 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-15-11",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Sistem güvenliği denetimi",
+ "aciklama": "Denetim işi, bulgular ve rapor",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-15-11",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-15-11",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-15-11.plan.json",
+  "sha256": "a3b71338ae4fbc43095390809f92c0c1babc2e7c39f5cf243342e5dbe828fdbd"
+ },
+ "beceriler": [
+  {
+   "ad": "cvss31-base-score",
+   "surum": "0.1.0",
+   "sha256": "d279be46af87d32b7b2a9da069b45471c25995b5d5407b45680b2b3fdf49e2a7",
+   "arsiv": "beceriler/15-ag-ve-guvenlik/cvss31-base-score-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "score_column",
+   "severity_column",
+   "table",
+   "vector_column"
+  ],
+  "properties": {
+   "score_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "severity_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "vector_column": {
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag_yonetimi"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "security-inventory"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "15.11",
+  "ui_kind": "arka_plan"
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-6-13",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Arayüz tasarlama",
+ "aciklama": "Bileşen tuvali, ekran akışı ve önizleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-6-13",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-6-13",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-6-13.plan.json",
+  "sha256": "d0581cee1fd68b2822f2347e2e15507333f78735380da051904aa401ab5ba1af"
+ },
+ "beceriler": [
+  {
+   "ad": "ui-component-render",
+   "surum": "0.1.0",
+   "sha256": "4c052c156d370540d0c1eed4d3efdb5341f48b10d9445be832107f18de4895d0",
+   "arsiv": "beceriler/06-gorsel-tasarim/ui-component-render-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "id",
+   "label",
+   "type"
+  ],
+  "properties": {
+   "id": {
+    "pattern": "^[A-Za-z_][A-Za-z0-9_-]{0,31}$",
+    "type": "string"
+   },
+   "label": {
+    "maxLength": 256,
+    "minLength": 0,
+    "type": "string"
+   },
+   "type": {
+    "enum": [
+     "button",
+     "label",
+     "input"
+    ]
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "html"
+  ],
+  "properties": {
+   "html": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "6.13",
+  "ui_kind": "uygulama"
+ }
+}

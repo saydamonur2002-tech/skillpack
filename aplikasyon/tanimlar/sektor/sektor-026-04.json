@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-026-04",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "026-04-merdiven",
+ "aciklama": "Sektör 26, mimarlık: merdiven kolları CSV'sinden (kat yüksekliği H_cm, rıht sayısı n, basamak genişliği g_cm) rıht yüksekliği r = H/n ve Blondel değeri 2r + g'yi kesin hesaplar, uçlar dahil 59–63 cm aralığına göre denetler ve tek sayfalık XLSX'e yazar. Aralık ve ölçüler uydurma örnektir, imar ya da yangın yönetmeliğinden alınmış değer değildir; yalnız Blondel aralığı denetlenir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-026-04",
+  "alan": "Mimarlık",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "026-04-merdiven",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/026-04-merdiven.plan.json",
+  "sha256": "e9e7905b8cd2a5a277afb6e546b975d73163f03008902874992368c6aefb8775"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "stair-dimension-check",
+   "surum": "0.1.0",
+   "sha256": "26c2ea831fbba234f96837269449012bf209cf91ad936589ece1805f13599eb6",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/stair-dimension-check-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "026-04",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-word-tokenize",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "word-tokenize",
+ "aciklama": "Tokenize consecutive Unicode alphabetic or decimal digit codepoints.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-word-tokenize",
+  "alan": "Dil ve İletişim",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-word-tokenize",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-word-tokenize.plan.json",
+  "sha256": "d74e1e398080c594cfaa41a81b022afa0daaa4072fcfd8994e998eee10def3c7"
+ },
+ "beceriler": [
+  {
+   "ad": "word-tokenize",
+   "surum": "0.1.0",
+   "sha256": "b71b56a0997f6701099bc8cd105e0999fa7b0af888369a5f9f5bb49214e7a0da",
+   "arsiv": "beceriler/04-dil-ve-iletisim/word-tokenize-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "tokens"
+  ],
+  "properties": {
+   "tokens": {
+    "items": {
+     "maxLength": 8192,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 8192,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "word-tokenize",
+  "ui_kind": "form"
+ }
+}

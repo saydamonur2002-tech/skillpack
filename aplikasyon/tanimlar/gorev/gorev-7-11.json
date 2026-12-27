@@ -1,0 +1,97 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-7-11",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Video dönüştürme",
+ "aciklama": "Kaynak, hedef kodek/format, kalite",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-7-11",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-7-11",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-7-11.plan.json",
+  "sha256": "f9d633ddcfb9f3c1368e8f1281199e39140daad9852dd49acab467f46c724ba0"
+ },
+ "beceriler": [
+  {
+   "ad": "video-transcode",
+   "surum": "0.1.0",
+   "sha256": "7b04f5adee70f14d1b060c0d86b0254f7f02634c5c0dbfb04e6e38499b878cb3",
+   "arsiv": "beceriler/07-ses-ve-video/video-transcode-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "y4m_hex"
+  ],
+  "properties": {
+   "y4m_hex": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "fps",
+   "height",
+   "rgb_frames",
+   "width"
+  ],
+  "properties": {
+   "fps": {
+    "maximum": 60,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "height": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "rgb_frames": {
+    "items": {
+     "pattern": "^(?:[0-9a-f]{6}){1,64}$",
+     "type": "string"
+    },
+    "maxItems": 20,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "width": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "medya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "7.11",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-13-12",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Üç boyutlu baskı hazırlama",
+ "aciklama": "Baskı katman önizleme, dilimleme ayarları",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-13-12",
+  "alan": "Diğer → Matematik / Tasarım / Veri",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-13-12",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-13-12.plan.json",
+  "sha256": "55847c76aeb12a0cc2227068ca7ded4662e349247fedae306c4ac48e323be4fd"
+ },
+ "beceriler": [
+  {
+   "ad": "mesh-slice",
+   "surum": "0.1.0",
+   "sha256": "97377b5ad5e0571e3997aa4bcb2a1323e2c2dc1b49d4adc7742555c7ca20ef57",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/mesh-slice-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "triangles",
+   "z"
+  ],
+  "properties": {
+   "triangles": {
+    "items": {
+     "items": {
+      "items": {
+       "maximum": 1000,
+       "minimum": -1000,
+       "type": "integer"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array",
+      "uniqueItems": false
+     },
+     "maxItems": 3,
+     "minItems": 3,
+     "type": "array",
+     "uniqueItems": false
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "z": {
+    "maximum": 1000,
+    "minimum": -1000,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "segments"
+  ],
+  "properties": {
+   "segments": {
+    "items": {
+     "items": {
+      "items": {
+       "pattern": "^-?[0-9]+(?:/[1-9][0-9]*)?$",
+       "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array",
+      "uniqueItems": false
+     },
+     "maxItems": 2,
+     "minItems": 2,
+     "type": "array",
+     "uniqueItems": false
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "13.12",
+  "ui_kind": "uygulama"
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-3-5",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "İnternet sayfasından veri çıkarma",
+ "aciklama": "URL, alan seçimi, örnek çıktı ve kapsam",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-3-5",
+  "alan": "İnternet",
+  "kuyruk": "internet"
+ },
+ "plan": {
+  "ad": "sp03-3-5",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-3-5.plan.json",
+  "sha256": "c7fa9423c4d2113003fcff7985aed8f2a4809bcbfa0c3bc22610cf22a5691793"
+ },
+ "beceriler": [
+  {
+   "ad": "html-table-extract",
+   "surum": "0.1.0",
+   "sha256": "2cac5fc7b8d94a37238f314527eb123e565289e1eb23e571f68d4d9d9191400b",
+   "arsiv": "beceriler/03-internet-ve-bilgi/html-table-extract-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "html"
+  ],
+  "properties": {
+   "html": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "items": {
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 8192,
+     "minItems": 0,
+     "type": "array",
+     "uniqueItems": false
+    },
+    "maxItems": 8192,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "3.5",
+  "ui_kind": "form"
+ }
+}

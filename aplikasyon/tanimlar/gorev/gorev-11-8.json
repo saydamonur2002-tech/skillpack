@@ -1,0 +1,86 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-11-8",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Nakit akışı hesaplama",
+ "aciklama": "Dönemsel nakit akışı grafiği",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-11-8",
+  "alan": "Diğer → Veri / Matematik / Ofis",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-11-8",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-11-8.plan.json",
+  "sha256": "13bf20303963be29463886c54688678d0a99e594cdb7ad0ecfe12d77f2ba5bf7"
+ },
+ "beceriler": [
+  {
+   "ad": "cashflow-balance",
+   "surum": "0.1.0",
+   "sha256": "cc29fc156c2fa20ea8f20bc64e5c8ef6b98176631f1b42a7c2b4946c16d9b5e5",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/cashflow-balance-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "flows",
+   "opening"
+  ],
+  "properties": {
+   "flows": {
+    "items": {
+     "maximum": 1000000000,
+     "minimum": -1000000000,
+     "type": "integer"
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "opening": {
+    "maximum": 1000000000,
+    "minimum": -1000000000,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "closing"
+  ],
+  "properties": {
+   "closing": {
+    "maximum": 1001000000000,
+    "minimum": -1001000000000,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "mali_kayit"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "11.8",
+  "ui_kind": "widget"
+ }
+}

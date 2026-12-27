@@ -1,0 +1,109 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-1-17",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Rapor hazırlama",
+ "aciklama": "Rapor editörü, bölüm ve çıktı önizlemesi",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-1-17",
+  "alan": "Ofis",
+  "kuyruk": "ofis"
+ },
+ "plan": {
+  "ad": "sp03-1-17",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-1-17.plan.json",
+  "sha256": "58403d4dcc0cd0fa9e61620d873b73f878942bd048e1597d6f3e44faead6e74f"
+ },
+ "beceriler": [
+  {
+   "ad": "data-to-text",
+   "surum": "0.1.0",
+   "sha256": "238b8f7008e93b26ca5abc786ff445f933104da1d67eed696e5aeeea938511f2",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/data-to-text-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "separator",
+   "table",
+   "template"
+  ],
+  "properties": {
+   "separator": {
+    "maxLength": 100,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "maxItems": 1000,
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "template": {
+    "maxLength": 5000,
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "description": "Satır metinleri ayırıcıyla birleşik.",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "1.17",
+  "ui_kind": "uygulama"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-pdf-bol",
+ "version": "0.1.0",
+ "description": "pdf-bol becerisini tek başına çalıştırır.",
+ "inputs": {
+  "pdf_base64": {
+   "schema": {
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   }
+  },
+  "ranges": {
+   "schema": {
+    "items": {
+     "items": {
+      "minimum": 1,
+      "type": "integer"
+     },
+     "maxItems": 2,
+     "minItems": 2,
+     "type": "array"
+    },
+    "maxItems": 100,
+    "minItems": 1,
+    "type": "array"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "pdf-bol",
+    "version": "0.1.0",
+    "archive_sha256": "9eb4250780f9ea23357c022c7496a3aaab0c3592a051ea47ba3a8e99a38d07ee"
+   },
+   "params": {},
+   "bind": {
+    "pdf_base64": "inputs.pdf_base64",
+    "ranges": "inputs.ranges"
+   }
+  }
+ ],
+ "outputs": {
+  "pdfs": {
+   "from": "steps.calistir.result.pdfs",
+   "encoding": "json"
+  }
+ }
+}

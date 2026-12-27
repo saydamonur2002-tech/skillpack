@@ -1,0 +1,112 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-7-6",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Müzik besteleme",
+ "aciklama": "Özgün beste için nota/piyano rulosu ve çalma",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-7-6",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-7-6",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-7-6.plan.json",
+  "sha256": "47476e0894b28564643e49825f089d23617b939e6e7c53c7db7058768e0efdee"
+ },
+ "beceriler": [
+  {
+   "ad": "midi-write",
+   "surum": "0.1.0",
+   "sha256": "15b36d0aeba2b2ec0e033df6b4ffa16e280d22bd053d0f0c8ce8497a4f415dd5",
+   "arsiv": "beceriler/07-ses-ve-video/midi-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "notes",
+   "ticks_per_quarter"
+  ],
+  "properties": {
+   "notes": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "duration": {
+       "maximum": 1000000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "pitch": {
+       "maximum": 127,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "start": {
+       "maximum": 1000000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "velocity": {
+       "maximum": 127,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "pitch",
+      "start",
+      "duration",
+      "velocity"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "ticks_per_quarter": {
+    "maximum": 32767,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "midi_hex"
+  ],
+  "properties": {
+   "midi_hex": {
+    "pattern": "^[0-9a-f]+$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "medya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "7.6",
+  "ui_kind": "uygulama"
+ }
+}

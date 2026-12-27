@@ -1,0 +1,35 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-log-line-parse",
+ "version": "0.1.0",
+ "description": "log-line-parse becerisini tek başına çalıştırır.",
+ "inputs": {
+  "text": {
+   "schema": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "log-line-parse",
+    "version": "0.1.0",
+    "archive_sha256": "50a153f17970059f9b61f8626f1fce6ba9e1c6cfec91c70bb6215d5ed80a49a7"
+   },
+   "params": {},
+   "bind": {
+    "text": "inputs.text"
+   }
+  }
+ ],
+ "outputs": {
+  "events": {
+   "from": "steps.calistir.result.events",
+   "encoding": "json"
+  }
+ }
+}

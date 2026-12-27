@@ -1,0 +1,113 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-function-sample",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "function-sample",
+ "aciklama": "Sample integer points of a linear function.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-function-sample",
+  "alan": "Matematik ve Hesaplama",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-function-sample",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-function-sample.plan.json",
+  "sha256": "d1bbba7a6ceda248f5791de0fe473692776d755c556af6427dff8ba5cd190fac"
+ },
+ "beceriler": [
+  {
+   "ad": "function-sample",
+   "surum": "0.1.0",
+   "sha256": "b579639cef68b92058c631787f6a6f4d539c9ced23fa9a1a49302d3561425857",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/function-sample-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "count",
+   "intercept",
+   "slope",
+   "start",
+   "step"
+  ],
+  "properties": {
+   "count": {
+    "maximum": 1000,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "intercept": {
+    "maximum": 1000,
+    "minimum": -1000,
+    "type": "integer"
+   },
+   "slope": {
+    "maximum": 1000,
+    "minimum": -1000,
+    "type": "integer"
+   },
+   "start": {
+    "maximum": 1000,
+    "minimum": -1000,
+    "type": "integer"
+   },
+   "step": {
+    "maximum": 100,
+    "minimum": -100,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "points"
+  ],
+  "properties": {
+   "points": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "x": {
+       "type": "integer"
+      },
+      "y": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "x",
+      "y"
+     ],
+     "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "function-sample",
+  "ui_kind": "form"
+ }
+}

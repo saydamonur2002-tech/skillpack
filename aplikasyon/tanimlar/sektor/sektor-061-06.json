@@ -1,0 +1,123 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-061-06",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "061-06-sektor-yogunlasmasi",
+ "aciklama": "Sektör 61, finansal kiralama: kiracı sözleşmelerinin kalan anaparasını CSV'den okur, table-group-sum ile sektör (ve her satırda aynı yazılan portföy toplamı) bazında toplar, table-column-divide ile pay = kalan_anapara / portfoy_toplam (4 kesir basamağı, half_up) hesaplar, payı table-sort-rows ile azalan sıralar (eşit paylı sektörler ilk görülme sırasını korur) ve tek sayfalık XLSX'e yazar. Portföy toplamı veride hazır sütundur; table-group-sum yalnız anahtar ve toplam sütunlarını taşıdığından portfoy_toplam ikinci gruplama anahtarıdır ve bütün satırlarda birebir aynı metinle yazılmalıdır. Bütün veriler uydurma örnektir: sözleşme, kiracı, ekipman, poliçe kodları, tutarlar, oranlar, tarihler ve vadeler gerçek değildir; oranlar mevzuattan, IFRS 16/TFRS 16 metninden ya da BDDK verilerinden alınmamıştır. Hiçbir çıktı muhasebe, denetim, vergi ya da hukuki görüş değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-061-06",
+  "alan": "Finansal kiralama (leasing)",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "061-06-sektor-yogunlasmasi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/061-06-sektor-yogunlasmasi.plan.json",
+  "sha256": "ddc5979c4938c0231f872b0d61425924fb9dec80c82f42db47b221aed4e5552b"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-divide",
+   "surum": "0.1.0",
+   "sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-divide-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-sum",
+   "surum": "0.1.0",
+   "sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-sum-0.1.0.zip"
+  },
+  {
+   "ad": "table-sort-rows",
+   "surum": "0.1.0",
+   "sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-sort-rows-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "portfoy_csv"
+  ],
+  "properties": {
+   "portfoy_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 170000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "061-06",
+  "ui_kind": "form"
+ }
+}

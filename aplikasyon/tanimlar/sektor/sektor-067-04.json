@@ -1,0 +1,121 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-067-04",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "067-04-menu-besin",
+ "aciklama": "Sektör 67, diyetisyenlik: menü kalemleri CSV'si (menu, besin, gram) ile besinlerin 100 g başına uydurma besin değeri tablosunu besin kodu üzerinden iç birleşimle birleştirir (tabloda eşi olmayan kalem düşer), her menünün toplam gramını ve 100 g menü başına enerji, protein, yağ, karbonhidrat değerlerini gramla ağırlıklı olarak hesaplar (2 kesir, half_up) ve tek sayfalık XLSX'e yazar. Besin değerleri uydurma örnektir; besin bileşim tablosundan alınmamıştır. Kapsam: tıbbi tanı, diyet reçetesi, kilo verme ya da kalori kısıtlama hedefi ya da tedavi önerisi değildir; hedef ya da 'olması gereken' değer üretilmez. Danışan, besin, menü ve öğün kodları ile bütün değerler uydurma örnektir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-067-04",
+  "alan": "Diyetisyenlik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "067-04-menu-besin",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/067-04-menu-besin.plan.json",
+  "sha256": "98294059e9b209f6429d7951160e23f686f4177ca66032e10ccdd63f730ef2b1"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "nutrition-label-calc",
+   "surum": "0.1.0",
+   "sha256": "05e26f252008bc897b403f9c98da32d8b3ffaac970b14e9c2e72fb1b2068c612",
+   "arsiv": "beceriler/14-saglik-ve-erisilebilirlik/nutrition-label-calc-0.1.0.zip"
+  },
+  {
+   "ad": "table-join",
+   "surum": "0.1.0",
+   "sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-join-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "besin_csv",
+   "menu_csv"
+  ],
+  "properties": {
+   "besin_csv": {
+    "type": "string"
+   },
+   "menu_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 170000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "067-04",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-uue-coz",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "uue-coz",
+ "aciklama": "Decode uuencode text between its begin and end lines and return the file name, the three-digit octal mode and the content as Base64.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-uue-coz",
+  "alan": "Dosya ve Cihaz Yönetimi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-uue-coz",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-uue-coz.plan.json",
+  "sha256": "4f254ece9eda6aa8d9fc2bf1adaf6643c8ea454d6e42a8b93b063149674dd3af"
+ },
+ "beceriler": [
+  {
+   "ad": "uue-coz",
+   "surum": "0.1.0",
+   "sha256": "2e65bad01c4748a94dab54d1921ff6c781c47cacdb06190f5ca19d8799001c1a",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/uue-coz-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "uue_text"
+  ],
+  "properties": {
+   "uue_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "content_base64",
+   "mode",
+   "name"
+  ],
+  "properties": {
+   "content_base64": {
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "mode": {
+    "pattern": "^[0-7]{3}$",
+    "type": "string"
+   },
+   "name": {
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "uue-coz",
+  "ui_kind": "form"
+ }
+}

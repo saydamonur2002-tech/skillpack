@@ -1,0 +1,55 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-docx-structure-diff",
+ "version": "0.1.0",
+ "description": "docx-structure-diff becerisini tek başına çalıştırır.",
+ "inputs": {
+  "after": {
+   "schema": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  },
+  "before": {
+   "schema": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "docx-structure-diff",
+    "version": "0.1.0",
+    "archive_sha256": "5501ab0fd876e8e5f32f2db9469f13565967b9ee71f6204155ea8a26615517be"
+   },
+   "params": {},
+   "bind": {
+    "after": "inputs.after",
+    "before": "inputs.before"
+   }
+  }
+ ],
+ "outputs": {
+  "cell_delta": {
+   "from": "steps.calistir.result.cell_delta",
+   "encoding": "json"
+  },
+  "paragraph_delta": {
+   "from": "steps.calistir.result.paragraph_delta",
+   "encoding": "json"
+  },
+  "row_delta": {
+   "from": "steps.calistir.result.row_delta",
+   "encoding": "json"
+  },
+  "table_delta": {
+   "from": "steps.calistir.result.table_delta",
+   "encoding": "json"
+  }
+ }
+}

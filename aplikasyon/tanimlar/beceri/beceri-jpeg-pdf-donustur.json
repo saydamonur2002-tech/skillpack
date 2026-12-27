@@ -1,0 +1,76 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-jpeg-pdf-donustur",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "jpeg-pdf-donustur",
+ "aciklama": "Combine one or more baseline, extended or progressive JPEG images into a single PDF with one page per image, embedding each JPEG unchanged as a DCTDecode image at one point per pixel.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-jpeg-pdf-donustur",
+  "alan": "Ofis ve Belge İşleri",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-jpeg-pdf-donustur",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-jpeg-pdf-donustur.plan.json",
+  "sha256": "d7b3e22a42704592101fde0ed0e4e7175c5c0411a8a9129604a73a3305e05ab5"
+ },
+ "beceriler": [
+  {
+   "ad": "jpeg-pdf-donustur",
+   "surum": "0.1.0",
+   "sha256": "4e16487002a5597c341fd3b6cdcae068ac07a64fc2c876c832387e5d1e5c6e1f",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/jpeg-pdf-donustur-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "images"
+  ],
+  "properties": {
+   "images": {
+    "items": {
+     "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 1,
+    "type": "array"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "pdf_base64"
+  ],
+  "properties": {
+   "pdf_base64": {
+    "minLength": 1,
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "jpeg-pdf-donustur",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-7-15",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Görsel ve ses eşitleme",
+ "aciklama": "Ses/video izleri ve senkron önizleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-7-15",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-7-15",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-7-15.plan.json",
+  "sha256": "f5bd406827bfeb5739727f1a1d36059bc66f0d38f4e37746d0c86e1271a2ad43"
+ },
+ "beceriler": [
+  {
+   "ad": "av-offset-apply",
+   "surum": "0.1.0",
+   "sha256": "e53930ec8ef0417f2761bd59186ec003fd453fcf9c6c6dea84e8639d5a7bdb97",
+   "arsiv": "beceriler/07-ses-ve-video/av-offset-apply-0.1.0.zip"
+  },
+  {
+   "ad": "av-offset-estimate",
+   "surum": "0.1.0",
+   "sha256": "2845b5fed38707a96a4a2a11b3711c35e2a07e21c14e3b266dd9cb49e54a09d7",
+   "arsiv": "beceriler/07-ses-ve-video/av-offset-estimate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "audio_ms",
+   "timestamps_ms",
+   "video_ms"
+  ],
+  "properties": {
+   "audio_ms": {
+    "maximum": 1000000000,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "timestamps_ms": {
+    "items": {
+     "maximum": 1000000000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "video_ms": {
+    "maximum": 1000000000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "offset_ms",
+   "timestamps_ms"
+  ],
+  "properties": {
+   "offset_ms": {
+    "maximum": 1000000000,
+    "minimum": -1000000000,
+    "type": "integer"
+   },
+   "timestamps_ms": {
+    "items": {
+     "maximum": 1000000000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "medya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 71000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "7.15",
+  "ui_kind": "uygulama"
+ }
+}

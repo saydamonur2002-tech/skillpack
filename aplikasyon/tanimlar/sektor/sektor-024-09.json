@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-024-09",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "024-09-kalip-metraj",
+ "aciklama": "Sektör 24, inşaat: kalıp alanı metrajı. Eleman listesini (eleman_kodu, eleman, acinim_m, uzunluk_m) CSV'den okur; acinim_m kalıbın değdiği kesit açınımıdır (kolonda çevre 2(a+b), kirişte b + 2h, perdede iki yüz için 2 × yükseklik, döşemede açıklık), kalip_m2 = acinim_m × uzunluk_m satır başına 2 kesir half_up hesaplanır, eleman türüne göre toplanır ve tek sayfalık XLSX'e yazılır. Veriler uydurma örnektir; ölçüler, oranlar ve tarihler gerçek değer değildir, resmi birim fiyat tablosundan alınmamıştır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-024-09",
+  "alan": "İnşaat taahhüt",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "024-09-kalip-metraj",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/024-09-kalip-metraj.plan.json",
+  "sha256": "2ec2f5143ec41fe1839f6aa7557570b884985c7a592bc619cb378505ac611234"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-multiply",
+   "surum": "0.1.0",
+   "sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-multiply-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-sum",
+   "surum": "0.1.0",
+   "sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-sum-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "kalip_csv"
+  ],
+  "properties": {
+   "kalip_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "024-09",
+  "ui_kind": "form"
+ }
+}

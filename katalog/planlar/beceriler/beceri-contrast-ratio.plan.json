@@ -1,0 +1,45 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-contrast-ratio",
+ "version": "0.1.0",
+ "description": "contrast-ratio becerisini tek başına çalıştırır.",
+ "inputs": {
+  "background": {
+   "schema": {
+    "maxLength": 7,
+    "minLength": 7,
+    "pattern": "^#[0-9a-fA-F]{6}$",
+    "type": "string"
+   }
+  },
+  "foreground": {
+   "schema": {
+    "maxLength": 7,
+    "minLength": 7,
+    "pattern": "^#[0-9a-fA-F]{6}$",
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "contrast-ratio",
+    "version": "0.1.0",
+    "archive_sha256": "1679776efa373402b7c6c1196893b736e8ac57e2c575ca04b898829483bc7919"
+   },
+   "params": {},
+   "bind": {
+    "background": "inputs.background",
+    "foreground": "inputs.foreground"
+   }
+  }
+ ],
+ "outputs": {
+  "ratio": {
+   "from": "steps.calistir.result.ratio",
+   "encoding": "json"
+  }
+ }
+}

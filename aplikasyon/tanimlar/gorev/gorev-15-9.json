@@ -1,0 +1,95 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-15-9",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Güvenlik duvarı yönetimi",
+ "aciklama": "Kural tablosu, önizleme, açık onay",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-15-9",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-15-9",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-15-9.plan.json",
+  "sha256": "fb5c8bb445b96d50309e016b3780d1190fdcc83d83d366ca4ff770bccc28628a"
+ },
+ "beceriler": [
+  {
+   "ad": "firewall-rule-validate",
+   "surum": "0.1.0",
+   "sha256": "ab74853a48b844222daee7af9d51151ae719ae9a08fe003202964197e6dd12a3",
+   "arsiv": "beceriler/15-ag-ve-guvenlik/firewall-rule-validate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "action",
+   "direction",
+   "port",
+   "protocol"
+  ],
+  "properties": {
+   "action": {
+    "enum": [
+     "allow",
+     "deny"
+    ]
+   },
+   "direction": {
+    "enum": [
+     "in",
+     "out"
+    ]
+   },
+   "port": {
+    "maximum": 65535,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "protocol": {
+    "enum": [
+     "tcp",
+     "udp"
+    ]
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rule"
+  ],
+  "properties": {
+   "rule": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag_yonetimi"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 15000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "firewall-apply"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "15.9",
+  "ui_kind": "uygulama"
+ }
+}

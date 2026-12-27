@@ -1,0 +1,81 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-3-1",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "İnternet tarama",
+ "aciklama": "Adres çubuğu, sekmeler, gezinme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-3-1",
+  "alan": "İnternet",
+  "kuyruk": "internet"
+ },
+ "plan": {
+  "ad": "sp03-3-1",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-3-1.plan.json",
+  "sha256": "e77931b5afda7e7da0e1170be4703544a36b114dff01f8ab00e0b2b5951053cc"
+ },
+ "beceriler": [
+  {
+   "ad": "html-links-extract",
+   "surum": "0.1.0",
+   "sha256": "7e595c420b02e4c4d984a1906346a264b376149d321b97f34993a5c0dfe252da",
+   "arsiv": "beceriler/03-internet-ve-bilgi/html-links-extract-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "html"
+  ],
+  "properties": {
+   "html": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "links"
+  ],
+  "properties": {
+   "links": {
+    "items": {
+     "type": "string"
+    },
+    "maxItems": 8192,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "browser-render",
+   "http-fetch"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "3.1",
+  "ui_kind": "tarayici"
+ }
+}

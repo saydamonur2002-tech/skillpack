@@ -1,0 +1,128 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-3-9",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "İnternet sayfası karşılaştırma",
+ "aciklama": "Yan yana web içerik farkı, filtre",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-3-9",
+  "alan": "İnternet",
+  "kuyruk": "internet"
+ },
+ "plan": {
+  "ad": "sp03-3-9",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-3-9.plan.json",
+  "sha256": "f11e85b949ef27ea3bb3e5d500b17447004e85a0a468258729eb7c8c8121ba01"
+ },
+ "beceriler": [
+  {
+   "ad": "html-structure-diff",
+   "surum": "0.1.0",
+   "sha256": "b42bb376a68263cf5066697ec9d926e771a1312671c5070e6181815630105387",
+   "arsiv": "beceriler/03-internet-ve-bilgi/html-structure-diff-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "after",
+   "before"
+  ],
+  "properties": {
+   "after": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   },
+   "before": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "added",
+   "removed"
+  ],
+  "properties": {
+   "added": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "count": {
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "tag": {
+       "maxLength": 8192,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "tag",
+      "count"
+     ],
+     "type": "object"
+    },
+    "maxItems": 8192,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "removed": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "count": {
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "tag": {
+       "maxLength": 8192,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "tag",
+      "count"
+     ],
+     "type": "object"
+    },
+    "maxItems": 8192,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "3.9",
+  "ui_kind": "uygulama"
+ }
+}

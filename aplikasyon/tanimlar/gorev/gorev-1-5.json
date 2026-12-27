@@ -1,0 +1,72 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-1-5",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Belge dönüştürme",
+ "aciklama": "Kaynak ve hedef format, çıktı konumu",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-1-5",
+  "alan": "Ofis",
+  "kuyruk": "ofis"
+ },
+ "plan": {
+  "ad": "sp03-1-5",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-1-5.plan.json",
+  "sha256": "c81796492b667cba0da3bcf6696acba20bf806d00e7ec161073ea111d6d338c8"
+ },
+ "beceriler": [
+  {
+   "ad": "docx-to-html",
+   "surum": "0.1.0",
+   "sha256": "eba275e3997ee69e8946ebd5c9c43a1c189220537cd147f2a4e5e681130186e8",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-to-html-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "document_xml"
+  ],
+  "properties": {
+   "document_xml": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "html"
+  ],
+  "properties": {
+   "html": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "1.5",
+  "ui_kind": "form"
+ }
+}

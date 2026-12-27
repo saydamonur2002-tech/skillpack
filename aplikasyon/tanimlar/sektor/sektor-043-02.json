@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-043-02",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "043-02-hacim-duzeltme",
+ "aciklama": "Sektör 43, akaryakıt: tank ölçümlerini (gözlenen hacim, sıcaklık, satırda verilen ürün katsayısı) CSV'den okur, genel doğrusal ısıl genleşme modeliyle (V15 = V / (1 + α·(T − 15)), 1 kesir basamağı, half_up) 15 °C hacmini bulur ve tek sayfalık XLSX'e yazar. Resmî hacim düzeltme tablosu (ASTM D1250 / API) değildir; sonuç resmî tablodan farklıdır. Bütün veriler uydurma örnektir: tank, pompa, istasyon, ürün ve belge kodları, tarihler, litreler, sıcaklıklar, katsayılar, fiyatlar ve vergi tutarları gerçek değer değildir. Benzin 0.0012 ve motorin 0.0008 katsayıları uydurmadır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-043-02",
+  "alan": "Akaryakıt istasyonu",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "043-02-hacim-duzeltme",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/043-02-hacim-duzeltme.plan.json",
+  "sha256": "3140ab78864d135efc6db39e3edf790f4845c18280a968deaa7b02e406aa873a"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "petroleum-volume-correction",
+   "surum": "0.1.0",
+   "sha256": "25dfc8987017c2c92be9553e547a2e4f61e2909db5a89e57d09ea5ec1b593785",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/petroleum-volume-correction-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "043-02",
+  "ui_kind": "form"
+ }
+}

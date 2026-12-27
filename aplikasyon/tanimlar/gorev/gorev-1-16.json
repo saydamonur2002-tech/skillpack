@@ -1,0 +1,91 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-1-16",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Belge şablonu oluşturma",
+ "aciklama": "Şablon tasarım editörü, değişken alanlar",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-1-16",
+  "alan": "Ofis",
+  "kuyruk": "ofis"
+ },
+ "plan": {
+  "ad": "sp03-1-16",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-1-16.plan.json",
+  "sha256": "982ad834638df8bac2776e009018a8e60e3c2f556dc13489c72c8d96f2c5633d"
+ },
+ "beceriler": [
+  {
+   "ad": "docx-template-fill",
+   "surum": "0.1.0",
+   "sha256": "1446e3594c1d37f110629e3fd465f1d4c03fe3ffd519baae4b8142a9628447c6",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-template-fill-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "document_xml",
+   "values"
+  ],
+  "properties": {
+   "document_xml": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   },
+   "values": {
+    "additionalProperties": false,
+    "maxProperties": 30,
+    "patternProperties": {
+     "^[A-Za-z_][A-Za-z0-9_]{0,31}$": {
+      "maxLength": 256,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "document_xml",
+   "replacements"
+  ],
+  "properties": {
+   "document_xml": {
+    "type": "string"
+   },
+   "replacements": {
+    "maximum": 8192,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "1.16",
+  "ui_kind": "uygulama"
+ }
+}

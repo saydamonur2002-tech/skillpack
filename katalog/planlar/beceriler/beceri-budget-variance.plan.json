@@ -1,0 +1,43 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-budget-variance",
+ "version": "0.1.0",
+ "description": "budget-variance becerisini tek başına çalıştırır.",
+ "inputs": {
+  "actual": {
+   "schema": {
+    "maximum": 1000000000,
+    "minimum": -1000000000,
+    "type": "integer"
+   }
+  },
+  "budget": {
+   "schema": {
+    "maximum": 1000000000,
+    "minimum": -1000000000,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "budget-variance",
+    "version": "0.1.0",
+    "archive_sha256": "aab9ad39de5828afd0a6d82cc8b0aa43feaa0f606fbd074f912b7352aa26a0a0"
+   },
+   "params": {},
+   "bind": {
+    "actual": "inputs.actual",
+    "budget": "inputs.budget"
+   }
+  }
+ ],
+ "outputs": {
+  "variance": {
+   "from": "steps.calistir.result.variance",
+   "encoding": "json"
+  }
+ }
+}

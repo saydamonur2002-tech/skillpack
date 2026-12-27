@@ -1,0 +1,145 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-2-14",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Güncelleme yönetimi",
+ "aciklama": "Güncelleme listesi, kurulum durumu ve onay",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-2-14",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-2-14",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-2-14.plan.json",
+  "sha256": "ecdbe75e18e3e1230e88b89664063abd95bb4aff451e7334033d23fc62e972df"
+ },
+ "beceriler": [
+  {
+   "ad": "package-update-plan",
+   "surum": "0.1.0",
+   "sha256": "699a8361538d7cbbbb1b332106242f4ce7f716be719b7c563069c8008244abcb",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/package-update-plan-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "available",
+   "installed"
+  ],
+  "properties": {
+   "available": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "pattern": "^[a-z0-9-]{1,64}$",
+       "type": "string"
+      },
+      "version": {
+       "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "version"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "installed": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "pattern": "^[a-z0-9-]{1,64}$",
+       "type": "string"
+      },
+      "version": {
+       "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "version"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "updates"
+  ],
+  "properties": {
+   "updates": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "from": {
+       "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$",
+       "type": "string"
+      },
+      "name": {
+       "pattern": "^[a-z0-9-]{1,64}$",
+       "type": "string"
+      },
+      "to": {
+       "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "from",
+      "to"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "cihaz",
+   "dosya_sistemi"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 15000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "package-install"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "2.14",
+  "ui_kind": "widget"
+ }
+}

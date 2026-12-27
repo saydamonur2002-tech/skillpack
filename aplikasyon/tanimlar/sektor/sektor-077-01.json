@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-077-01",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "077-01-asiri-dusuk-sinir-deger",
+ "aciklama": "Sektör 77, kamu ihale: bir yapım işi ihalesinin tekliflerini CSV'den okur, uydurma yaklaşık maliyet (3200000) ve bellekten katsayılarla (a 0.40, b 1.20, N 1.00, K kuralı c1 0.60, c2 1.00, p 3.2, q 0.6, r 1.6) aşırı düşük teklif sınır değerini hesaplar, her teklife sınır değeri ve kesin sınır değerin altında olup olmadığını yazar, tek sayfalık XLSX'e yazar. Bütün idare, istekli, ihale, kalem, teklif, tutar ve tarih değerleri uydurma örnektir; katsayılar, eşikler ve süreler uydurma ya da bellekten alınmıştır, yürürlükteki mevzuatla karşılaştırılmamıştır. Çıktı resmî ihale kararı, hukuki görüş, teklif tavsiyesi ya da usulsüzlük tespiti değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-077-01",
+  "alan": "Kamu ihale",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "077-01-asiri-dusuk-sinir-deger",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/077-01-asiri-dusuk-sinir-deger.plan.json",
+  "sha256": "5ae08a33ba13db72f50f52f0c0fb7da2e4452ab2bad7d6bea413043da053241f"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  },
+  {
+   "ad": "tender-threshold-value",
+   "surum": "0.1.0",
+   "sha256": "f3409346821fa84706606685d2e6542eccf4f834c3a52bf2f615595fa4009e63",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/tender-threshold-value-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "077-01",
+  "ui_kind": "form"
+ }
+}

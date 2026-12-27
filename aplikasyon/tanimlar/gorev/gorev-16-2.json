@@ -1,0 +1,220 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-16-2",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Harita düzenleme",
+ "aciklama": "Harita editörü, geometri, katmanlar",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-16-2",
+  "alan": "Diğer → Veri / Matematik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-16-2",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-16-2.plan.json",
+  "sha256": "6058667084bfd6beedf19e74414c702d0eef4f9dd754f90b2647bd6d61097290"
+ },
+ "beceriler": [
+  {
+   "ad": "geojson-geometry-edit",
+   "surum": "0.1.0",
+   "sha256": "bc6dced673410d59b90e28eebcada4912c57e26c7714f49133e060ee6160a9bc",
+   "arsiv": "beceriler/16-cografya-ve-ulasim/geojson-geometry-edit-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "dx",
+   "dy",
+   "geometry"
+  ],
+  "properties": {
+   "dx": {
+    "maximum": 180,
+    "minimum": -180,
+    "type": "number"
+   },
+   "dy": {
+    "maximum": 90,
+    "minimum": -90,
+    "type": "number"
+   },
+   "geometry": {
+    "oneOf": [
+     {
+      "additionalProperties": false,
+      "properties": {
+       "coordinates": {
+        "items": false,
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+         {
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+         },
+         {
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       "type": {
+        "const": "Point"
+       }
+      },
+      "required": [
+       "type",
+       "coordinates"
+      ],
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "coordinates": {
+        "items": {
+         "items": false,
+         "maxItems": 2,
+         "minItems": 2,
+         "prefixItems": [
+          {
+           "maximum": 180,
+           "minimum": -180,
+           "type": "number"
+          },
+          {
+           "maximum": 90,
+           "minimum": -90,
+           "type": "number"
+          }
+         ],
+         "type": "array"
+        },
+        "maxItems": 100,
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": false
+       },
+       "type": {
+        "const": "LineString"
+       }
+      },
+      "required": [
+       "type",
+       "coordinates"
+      ],
+      "type": "object"
+     }
+    ]
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "geometry"
+  ],
+  "properties": {
+   "geometry": {
+    "oneOf": [
+     {
+      "additionalProperties": false,
+      "properties": {
+       "coordinates": {
+        "items": false,
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+         {
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+         },
+         {
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       "type": {
+        "const": "Point"
+       }
+      },
+      "required": [
+       "type",
+       "coordinates"
+      ],
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "coordinates": {
+        "items": {
+         "items": false,
+         "maxItems": 2,
+         "minItems": 2,
+         "prefixItems": [
+          {
+           "maximum": 180,
+           "minimum": -180,
+           "type": "number"
+          },
+          {
+           "maximum": 90,
+           "minimum": -90,
+           "type": "number"
+          }
+         ],
+         "type": "array"
+        },
+        "maxItems": 100,
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": false
+       },
+       "type": {
+        "const": "LineString"
+       }
+      },
+      "required": [
+       "type",
+       "coordinates"
+      ],
+      "type": "object"
+     }
+    ]
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "konum"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "16.2",
+  "ui_kind": "uygulama"
+ }
+}

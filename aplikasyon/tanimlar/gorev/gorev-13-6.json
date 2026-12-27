@@ -1,0 +1,158 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-13-6",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Devre simülasyonu",
+ "aciklama": "Devre şeması ve dalga grafiği",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-13-6",
+  "alan": "Diğer → Matematik / Tasarım / Veri",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-13-6",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-13-6.plan.json",
+  "sha256": "14ad2e8425e8fe66818d8fb6cf88416da1c7e0b4aff7f59fd05938578082249d"
+ },
+ "beceriler": [
+  {
+   "ad": "circuit-nodal-solve",
+   "surum": "0.1.0",
+   "sha256": "fffa36a1a5e23ee2ca63978cdf3991d6304072296a9562f5b99a78fe4cf5af87",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/circuit-nodal-solve-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "currents",
+   "nodes",
+   "resistors"
+  ],
+  "properties": {
+   "currents": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "amps": {
+       "maximum": 100,
+       "minimum": -100,
+       "type": "integer"
+      },
+      "node": {
+       "maxLength": 16,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "node",
+      "amps"
+     ],
+     "type": "object"
+    },
+    "maxItems": 20,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "nodes": {
+    "items": {
+     "maxLength": 16,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 6,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": true
+   },
+   "resistors": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "from": {
+       "maxLength": 16,
+       "minLength": 1,
+       "type": "string"
+      },
+      "ohms": {
+       "maximum": 1000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "to": {
+       "maxLength": 16,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "from",
+      "to",
+      "ohms"
+     ],
+     "type": "object"
+    },
+    "maxItems": 20,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "voltages"
+  ],
+  "properties": {
+   "voltages": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "node": {
+       "maxLength": 16,
+       "minLength": 1,
+       "type": "string"
+      },
+      "volts": {
+       "pattern": "^-?[0-9]+(?:/[1-9][0-9]*)?$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "node",
+      "volts"
+     ],
+     "type": "object"
+    },
+    "maxItems": 6,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "13.6",
+  "ui_kind": "uygulama"
+ }
+}

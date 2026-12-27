@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-7-14",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Altyazı eşitleme",
+ "aciklama": "Altyazı zaman çizgisi, video önizleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-7-14",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-7-14",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-7-14.plan.json",
+  "sha256": "67f4539d4c121510ef53ec2eb1c2caf8351c59956cf73561fdd64e0989085577"
+ },
+ "beceriler": [
+  {
+   "ad": "srt-time-shift",
+   "surum": "0.1.0",
+   "sha256": "361212d9c7ab4505eb2f17e357b0034b3df721d9a9bff651a0544bc8ac41099e",
+   "arsiv": "beceriler/07-ses-ve-video/srt-time-shift-0.1.0.zip"
+  },
+  {
+   "ad": "srt-write",
+   "surum": "0.1.0",
+   "sha256": "a2ba9d8e88be092fafe7b6ebb6f5bd693f2e607766b76ba6a9834c71dd1d7191",
+   "arsiv": "beceriler/04-dil-ve-iletisim/srt-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "cues",
+   "offset_ms"
+  ],
+  "properties": {
+   "cues": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "end_ms": {
+       "maximum": 359999999,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "index": {
+       "maximum": 1000000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "start_ms": {
+       "maximum": 359999999,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "text": {
+       "maxLength": 2048,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "index",
+      "start_ms",
+      "end_ms",
+      "text"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "offset_ms": {
+    "maximum": 359999999,
+    "minimum": -359999999,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "medya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 71000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "7.14",
+  "ui_kind": "uygulama"
+ }
+}

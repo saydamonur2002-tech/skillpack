@@ -1,0 +1,142 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-number-base-convert",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "number-base-convert",
+ "aciklama": "Convert a non-negative integer in a column of the shared table from one base between 2 and 36 to another and append it, lowercase and without leading zeros, as a new column.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-number-base-convert",
+  "alan": "Matematik ve Hesaplama",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-number-base-convert",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-number-base-convert.plan.json",
+  "sha256": "e19081081bc8cf65d8c2b367ece3f508ca2dd21e2355444dbdea99b0297d0df6"
+ },
+ "beceriler": [
+  {
+   "ad": "number-base-convert",
+   "surum": "0.1.0",
+   "sha256": "73ba912db3eebb913b320d9cdb1d944e4366e1b4d3f8aee40eb96d95e66d1e53",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/number-base-convert-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "from_base",
+   "result_column",
+   "table",
+   "to_base",
+   "value_column"
+  ],
+  "properties": {
+   "from_base": {
+    "maximum": 36,
+    "minimum": 2,
+    "type": "integer"
+   },
+   "result_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "to_base": {
+    "maximum": 36,
+    "minimum": 2,
+    "type": "integer"
+   },
+   "value_column": {
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "number-base-convert",
+  "ui_kind": "form"
+ }
+}

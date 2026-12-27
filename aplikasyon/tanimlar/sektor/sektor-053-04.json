@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-053-04",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "053-04-gecikme-analizi",
+ "aciklama": "Sektör 53, demiryolu: tren seferlerinin varış gecikmesini (sefer, hat, gecikme_dk; dakika, erken varış negatif) CSV'den okur; hat bazında gecikme_dk için sayı, en küçük, en büyük, ortalama ve örneklem standart sapması (n − 1; 2 kesir, half_up) hesaplar (table-column-stats, group_column hat); hatları ortalamaya göre azalan sıralar (eşit ortalamada ilk görülme sırası korunur) ve tek sayfalık XLSX'e yazar. Tek seferli hatta stdev boş kalır; bu yüzden stdev sütunu XLSX'te metin hücresidir. Veriler uydurma örnektir; sefer ve hat kodları, gecikme dakikaları gerçek değer değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-053-04",
+  "alan": "Demiryolu",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "053-04-gecikme-analizi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/053-04-gecikme-analizi.plan.json",
+  "sha256": "e2a7ef7e3a49a5b01b0d98e902d54250e376349cf970b513b98f7388624d12a6"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-stats",
+   "surum": "0.1.0",
+   "sha256": "5c3dbfc7b44ad3a844f637817508520c52af7e6cfe55b92eb2ff1d8d99b783fa",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/table-column-stats-0.1.0.zip"
+  },
+  {
+   "ad": "table-sort-rows",
+   "surum": "0.1.0",
+   "sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-sort-rows-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "gecikme_csv"
+  ],
+  "properties": {
+   "gecikme_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "053-04",
+  "ui_kind": "form"
+ }
+}

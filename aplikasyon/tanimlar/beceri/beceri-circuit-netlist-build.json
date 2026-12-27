@@ -1,0 +1,100 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-circuit-netlist-build",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "circuit-netlist-build",
+ "aciklama": "Format ordered resistor records.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-circuit-netlist-build",
+  "alan": "Mühendislik ve Bilim",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-circuit-netlist-build",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-circuit-netlist-build.plan.json",
+  "sha256": "6088ea29aa8d2cdd0dbd2c4dbe12372b87dbf0b75abe7fb796b18e7cf3204975"
+ },
+ "beceriler": [
+  {
+   "ad": "circuit-netlist-build",
+   "surum": "0.1.0",
+   "sha256": "2c69430b9c49e03652295df6d08791e8559b895bb426f3f6180c80a8c921c7bb",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/circuit-netlist-build-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "resistors"
+  ],
+  "properties": {
+   "resistors": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "from": {
+       "pattern": "^[A-Za-z0-9_]{1,16}$",
+       "type": "string"
+      },
+      "id": {
+       "pattern": "^R[0-9]{1,5}$",
+       "type": "string"
+      },
+      "ohms": {
+       "maximum": 1000000000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "to": {
+       "pattern": "^[A-Za-z0-9_]{1,16}$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "from",
+      "to",
+      "ohms"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "netlist"
+  ],
+  "properties": {
+   "netlist": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "circuit-netlist-build",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-number-to-words",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "number-to-words",
+ "aciklama": "Write an integer of up to 21 digits, given as a decimal string, in Turkish or English words: Turkish per TDK spelling (separate words, plain 'bin' for one thousand), English in short scale with hyphenated tens and no 'and'.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-number-to-words",
+  "alan": "Dil ve İletişim",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-number-to-words",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-number-to-words.plan.json",
+  "sha256": "65b099f51d647801c9257e33f0e637c5b60b147dbbb40a5cf92cb98c4f7e5015"
+ },
+ "beceriler": [
+  {
+   "ad": "number-to-words",
+   "surum": "0.1.0",
+   "sha256": "b45270ec56dedd0c572971bf3eb58719713c8b5ebdd5cc48e912c7833f91dd65",
+   "arsiv": "beceriler/04-dil-ve-iletisim/number-to-words-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "language",
+   "number"
+  ],
+  "properties": {
+   "language": {
+    "enum": [
+     "tr",
+     "en"
+    ]
+   },
+   "number": {
+    "pattern": "^(?:0|-?[1-9][0-9]{0,20})$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "words"
+  ],
+  "properties": {
+   "words": {
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "number-to-words",
+  "ui_kind": "widget"
+ }
+}

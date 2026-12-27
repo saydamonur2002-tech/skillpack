@@ -1,0 +1,80 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-matrix-determinant",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "matrix-determinant",
+ "aciklama": "Compute the exact signed determinant of a square integer matrix.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-matrix-determinant",
+  "alan": "Matematik ve Hesaplama",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-matrix-determinant",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-matrix-determinant.plan.json",
+  "sha256": "0788333a09eabea412d85c7435664ea37ccf93d440cb1d5d9740ea187c5b1a1a"
+ },
+ "beceriler": [
+  {
+   "ad": "matrix-determinant",
+   "surum": "0.1.0",
+   "sha256": "46d130e8a2cb1caf07a06e9c5ae2d378f594bc79a87bc1ac96800cd32a52b0ef",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/matrix-determinant-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "matrix"
+  ],
+  "properties": {
+   "matrix": {
+    "items": {
+     "items": {
+      "maximum": 100,
+      "minimum": -100,
+      "type": "integer"
+     },
+     "maxItems": 6,
+     "minItems": 1,
+     "type": "array"
+    },
+    "maxItems": 6,
+    "minItems": 1,
+    "type": "array"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "determinant"
+  ],
+  "properties": {
+   "determinant": {
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "matrix-determinant",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-order-status-transition",
+ "version": "0.1.0",
+ "description": "order-status-transition becerisini tek başına çalıştırır.",
+ "inputs": {
+  "current": {
+   "schema": {
+    "enum": [
+     "new",
+     "paid",
+     "shipped",
+     "delivered",
+     "cancelled"
+    ]
+   }
+  },
+  "next": {
+   "schema": {
+    "enum": [
+     "new",
+     "paid",
+     "shipped",
+     "delivered",
+     "cancelled"
+    ]
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "order-status-transition",
+    "version": "0.1.0",
+    "archive_sha256": "94e2038044c7d50d5c037b4da44a2632889399d92ceb2a30bda8b0bc297eef20"
+   },
+   "params": {},
+   "bind": {
+    "current": "inputs.current",
+    "next": "inputs.next"
+   }
+  }
+ ],
+ "outputs": {
+  "allowed": {
+   "from": "steps.calistir.result.allowed",
+   "encoding": "json"
+  }
+ }
+}

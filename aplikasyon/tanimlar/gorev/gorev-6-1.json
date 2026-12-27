@@ -1,0 +1,114 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-6-1",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Görüntü oluşturma",
+ "aciklama": "Görsel tuval, boyut ve katmanlar",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-6-1",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-6-1",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-6-1.plan.json",
+  "sha256": "9120fc4e0110249b1b43d84d2f3d75804cf9bcf2da4fad233aff7a4a1b882c69"
+ },
+ "beceriler": [
+  {
+   "ad": "image-create",
+   "surum": "0.1.0",
+   "sha256": "d48fb50cdb7a2f859e5b8360c24696576c8e3c5e9fe02becc51e5c6cb591ab9c",
+   "arsiv": "beceriler/06-gorsel-tasarim/image-create-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "height",
+   "rgb",
+   "width"
+  ],
+  "properties": {
+   "height": {
+    "maximum": 64,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "rgb": {
+    "items": {
+     "maximum": 255,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "maxItems": 3,
+    "minItems": 3,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "width": {
+    "maximum": 64,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "image"
+  ],
+  "properties": {
+   "image": {
+    "additionalProperties": false,
+    "properties": {
+     "height": {
+      "maximum": 64,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "rgb_hex": {
+      "maxLength": 24576,
+      "minLength": 6,
+      "pattern": "^(?:[0-9a-f]{6})+$",
+      "type": "string"
+     },
+     "width": {
+      "maximum": 64,
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "required": [
+     "width",
+     "height",
+     "rgb_hex"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "6.1",
+  "ui_kind": "uygulama"
+ }
+}

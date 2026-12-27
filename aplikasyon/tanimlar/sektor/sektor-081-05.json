@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-081-05",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "081-05-bahsis-dagitimi",
+ "aciklama": "Sektör 81, restoran: garson kodu ve çalışılan saat CSV'sini okur, 1500.00 tutarındaki uydurma toplam bahşişi saat ağırlığına göre en büyük kalan (Hamilton) yöntemiyle kuruş katlarında dağıtır (payların toplamı tam tutar) ve tek sayfalık XLSX'e yazar. Yasal ve bordro sonuçları kapsam dışıdır. Veriler uydurma örnektir; çıktı resmî fatura, bordro, vergi belgesi ya da ticari karar değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-081-05",
+  "alan": "Restoran",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "081-05-bahsis-dagitimi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/081-05-bahsis-dagitimi.plan.json",
+  "sha256": "bb2dc340035dceb0d37ca2ce16d2a89fdf5b5d0360b4db03a61d832d4df011e0"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-allocate-by-weight",
+   "surum": "0.1.0",
+   "sha256": "d32954f316b293a80514de748c8e1de1467f168e7725bd983df8670b4cc6ff1c",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/table-allocate-by-weight-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "081-05",
+  "ui_kind": "form"
+ }
+}

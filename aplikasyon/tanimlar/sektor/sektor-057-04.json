@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-057-04",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "057-04-ekstre-analizi",
+ "aciklama": "Sektör 57, bankacılık: tek hesabın ekstre hareketlerini (hareket, tarih YYYY-MM-DD, aciklama, giris, cikis; giriş ve çıkış ayrı sütunda, eksi işaretsiz, boş taraf 0.00) CSV'den okur, tarihten ay etiketi (YYYY-MM) üretir, ay başına giriş ve çıkış toplamlarını kesin ve yuvarlamasız toplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: hareket kodları, tutarlar, açıklamalar ve tarihler gerçek değer değildir; hiçbir değer BDDK, TCMB, TMSF kararlarından ya da vergi mevzuatından alınmamıştır. Çıktı yatırım, vergi ya da hukuki görüş değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-057-04",
+  "alan": "Mevduat",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "057-04-ekstre-analizi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/057-04-ekstre-analizi.plan.json",
+  "sha256": "aba751916ef55c66c5bfc80e1bb2aeb6f3ef461a9f1425cd35cf22243a27289f"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "date-to-period",
+   "surum": "0.1.0",
+   "sha256": "f90792b2e6ecbc693d73b4f2552d50ff03411e8a998ea640599857ad88a3b869",
+   "arsiv": "beceriler/10-kisisel-organizasyon/date-to-period-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-sum",
+   "surum": "0.1.0",
+   "sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-sum-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "ekstre_csv"
+  ],
+  "properties": {
+   "ekstre_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "057-04",
+  "ui_kind": "form"
+ }
+}

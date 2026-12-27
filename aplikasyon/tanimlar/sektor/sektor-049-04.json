@@ -1,0 +1,121 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-049-04",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "049-04-dalga-toplama",
+ "aciklama": "Sektör 49, depo: sipariş satırlarını (dalga, siparis, sku, adet) ve ürün lokasyon tablosunu (sku, lokasyon) iki CSV'den okur, sku sütununda iç birleşimle birleştirir (lokasyonu olmayan satır düşer), dalga ve lokasyon koduna göre artan metin sıralamasıyla (kod noktası; eşitlerde girdi sırası korunur) toplama listesini dizer ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; ürün (SKU), lokasyon, raf, toplayıcı, sipariş, dalga, palet, irsaliye ve tedarikçi kodları, adetler, hacimler, süreler, saatler ve tarihler gerçek değer değildir; gerçek bir deponun verisi değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-049-04",
+  "alan": "Depo",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "049-04-dalga-toplama",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/049-04-dalga-toplama.plan.json",
+  "sha256": "a33da55ead99f94c4f9d59b5232220f59c6dfb654fbc2836fc806ba05a63dcfa"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-join",
+   "surum": "0.1.0",
+   "sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-join-0.1.0.zip"
+  },
+  {
+   "ad": "table-sort-rows",
+   "surum": "0.1.0",
+   "sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-sort-rows-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "lokasyon_csv",
+   "siparis_csv"
+  ],
+  "properties": {
+   "lokasyon_csv": {
+    "type": "string"
+   },
+   "siparis_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 170000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "049-04",
+  "ui_kind": "form"
+ }
+}

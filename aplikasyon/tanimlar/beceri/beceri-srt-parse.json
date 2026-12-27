@@ -1,0 +1,103 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-srt-parse",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "srt-parse",
+ "aciklama": "Srt parse.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-srt-parse",
+  "alan": "Dil ve İletişim",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-srt-parse",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-srt-parse.plan.json",
+  "sha256": "b2efa8a9979532ed4fbcb2718d95fc58ccd0ecdf6763a7a0cf94b459472d382a"
+ },
+ "beceriler": [
+  {
+   "ad": "srt-parse",
+   "surum": "0.1.0",
+   "sha256": "e526dbe0dac2189da262574cea76e8b52ac64f22ea1425c853acc4e69aff8926",
+   "arsiv": "beceriler/04-dil-ve-iletisim/srt-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "cues"
+  ],
+  "properties": {
+   "cues": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "end_ms": {
+       "maximum": 359999999,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "index": {
+       "maximum": 1000000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "start_ms": {
+       "maximum": 359999999,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "text": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "index",
+      "start_ms",
+      "end_ms",
+      "text"
+     ],
+     "type": "object"
+    },
+    "maxItems": 8192,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "srt-parse",
+  "ui_kind": "form"
+ }
+}

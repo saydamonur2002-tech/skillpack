@@ -1,0 +1,115 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-058-02",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "058-02-banka-mutabakati",
+ "aciklama": "Sektör 58, muhasebe: banka hareketleri CSV'sini (ref, tarih, tutar, aciklama) ve defter nakit kayıtları CSV'sini (fis, tarih, tutar, aciklama) okur, banka hareketlerini defter kayıtlarıyla tutar eşitliği (işaret dahil) ve en çok 3 takvim günü farkıyla birebir, açgözlü eşleştirir; eşleşen çiftleri, bankada açık ve defterde açık kalemleri tek tabloda listeler ve tek sayfalık XLSX'e yazar. Açıklama sütunları kullanılmaz. En çok gün farkı 3 uydurma değerdir, mevzuattan alınmamıştır. Mutabakat tutarı (düzeltilmiş bakiye) hesaplanmaz. Veriler uydurma örnektir; şirket, hesap, fiş, fatura, cari, banka hareketi kodları, tutarlar, kurlar, oranlar ve tarihler gerçek değer değildir. Hiçbir çıktı denetim görüşü, hile tespiti, vergi ya da hukuki görüş değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-058-02",
+  "alan": "Muhasebe",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "058-02-banka-mutabakati",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/058-02-banka-mutabakati.plan.json",
+  "sha256": "8b7111e1e8da974f9948657c1a23fb12b832a2f88497de9f97cde17386e2c7cd"
+ },
+ "beceriler": [
+  {
+   "ad": "bank-reconciliation-match",
+   "surum": "0.1.0",
+   "sha256": "bf35ce7c2440cca758cee2e291c5c4c88c2283bce216fe69dd9a0e78adefcaac",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/bank-reconciliation-match-0.1.0.zip"
+  },
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "banka_csv",
+   "defter_csv"
+  ],
+  "properties": {
+   "banka_csv": {
+    "type": "string"
+   },
+   "defter_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "058-02",
+  "ui_kind": "form"
+ }
+}

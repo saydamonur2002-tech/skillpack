@@ -1,0 +1,80 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-ppm-defect-rate",
+ "version": "0.1.0",
+ "description": "ppm-defect-rate becerisini tek başına çalıştırır.",
+ "inputs": {
+  "defect_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "inspected_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "output_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "table": {
+   "schema": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "ppm-defect-rate",
+    "version": "0.1.0",
+    "archive_sha256": "819d0ee05c3f10cf7af358e66e0f2a4ba49ce0bb4cbf491832e512d0cf529d90"
+   },
+   "params": {},
+   "bind": {
+    "defect_column": "inputs.defect_column",
+    "inspected_column": "inputs.inspected_column",
+    "output_column": "inputs.output_column",
+    "table": "inputs.table"
+   }
+  }
+ ],
+ "outputs": {
+  "table": {
+   "from": "steps.calistir.result.table",
+   "encoding": "json"
+  }
+ }
+}

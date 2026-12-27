@@ -1,0 +1,94 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-text-stats",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "text-stats",
+ "aciklama": "Count the code points, UTF-8 bytes, lines, blank lines, words and the longest line length of a text, splitting lines on LF, CRLF or CR and words on Unicode whitespace.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-text-stats",
+  "alan": "Dil ve İletişim",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-text-stats",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-text-stats.plan.json",
+  "sha256": "546980011c05e83a1c5c5e2df0809bbd82f93136726b0a0ea0fb15e1f7bbcbc2"
+ },
+ "beceriler": [
+  {
+   "ad": "text-stats",
+   "surum": "0.1.0",
+   "sha256": "c3eb091aa1557908a5bd801b6f55c6d56d0fa74b1a5e1112a958a79cd60ce896",
+   "arsiv": "beceriler/04-dil-ve-iletisim/text-stats-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "blank_lines",
+   "bytes_utf8",
+   "characters",
+   "lines",
+   "longest_line",
+   "words"
+  ],
+  "properties": {
+   "blank_lines": {
+    "minimum": 0,
+    "type": "integer"
+   },
+   "bytes_utf8": {
+    "minimum": 0,
+    "type": "integer"
+   },
+   "characters": {
+    "minimum": 0,
+    "type": "integer"
+   },
+   "lines": {
+    "minimum": 0,
+    "type": "integer"
+   },
+   "longest_line": {
+    "minimum": 0,
+    "type": "integer"
+   },
+   "words": {
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "text-stats",
+  "ui_kind": "form"
+ }
+}

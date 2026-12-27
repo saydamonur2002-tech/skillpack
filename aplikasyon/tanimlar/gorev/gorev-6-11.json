@@ -1,0 +1,123 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-6-11",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Diyagram oluşturma",
+ "aciklama": "Düğüm/bağlantı tuvali",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-6-11",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-6-11",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-6-11.plan.json",
+  "sha256": "514787f9e921329374b7e588b183768ee9cd2497e80980c95471e3025831addf"
+ },
+ "beceriler": [
+  {
+   "ad": "svg-diagram-render",
+   "surum": "0.1.0",
+   "sha256": "47439e9d90245806086ec3cc1359ee11ce70fe3c9ecc37d88261c62a107cad93",
+   "arsiv": "beceriler/06-gorsel-tasarim/svg-diagram-render-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "edges",
+   "nodes"
+  ],
+  "properties": {
+   "edges": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "from": {
+       "pattern": "^[A-Za-z0-9_-]{1,32}$",
+       "type": "string"
+      },
+      "to": {
+       "pattern": "^[A-Za-z0-9_-]{1,32}$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "from",
+      "to"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "nodes": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "pattern": "^[A-Za-z0-9_-]{1,32}$",
+       "type": "string"
+      },
+      "x": {
+       "maximum": 10000,
+       "minimum": -10000,
+       "type": "integer"
+      },
+      "y": {
+       "maximum": 10000,
+       "minimum": -10000,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "id",
+      "x",
+      "y"
+     ],
+     "type": "object"
+    },
+    "maxItems": 50,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "svg"
+  ],
+  "properties": {
+   "svg": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "6.11",
+  "ui_kind": "uygulama"
+ }
+}

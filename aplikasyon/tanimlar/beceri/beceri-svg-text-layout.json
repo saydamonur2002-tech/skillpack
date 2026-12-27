@@ -1,0 +1,82 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-svg-text-layout",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "svg-text-layout",
+ "aciklama": "Svg text layout.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-svg-text-layout",
+  "alan": "Görsel Tasarım",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-svg-text-layout",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-svg-text-layout.plan.json",
+  "sha256": "2ce2937eb0134b6b02c686592ae920ea18a1aaf7118b830b7395526a3b3d03a5"
+ },
+ "beceriler": [
+  {
+   "ad": "svg-text-layout",
+   "surum": "0.1.0",
+   "sha256": "ecf58a83afb56f61f8f4731fdb24b3c96148b98fc128052f85d3dfeb1501d70f",
+   "arsiv": "beceriler/06-gorsel-tasarim/svg-text-layout-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text",
+   "x",
+   "y"
+  ],
+  "properties": {
+   "text": {
+    "maxLength": 512,
+    "minLength": 0,
+    "type": "string"
+   },
+   "x": {
+    "maximum": 10000,
+    "minimum": -10000,
+    "type": "integer"
+   },
+   "y": {
+    "maximum": 10000,
+    "minimum": -10000,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "svg"
+  ],
+  "properties": {
+   "svg": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "svg-text-layout",
+  "ui_kind": "form"
+ }
+}

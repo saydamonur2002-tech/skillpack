@@ -1,0 +1,130 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-13-7",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Mekanik tasarım",
+ "aciklama": "CAD görünümü, ölçü ve nesne ağacı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-13-7",
+  "alan": "Diğer → Matematik / Tasarım / Veri",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-13-7",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-13-7.plan.json",
+  "sha256": "f98d1608df34fdca2aa8f4424103681aecbde2c41acc18ccaf7169b3bdd464e2"
+ },
+ "beceriler": [
+  {
+   "ad": "iso286-fit-limits",
+   "surum": "0.1.0",
+   "sha256": "48da0bc377be87e7794081f88e1c33b3c46534029be4508053cc817516abded2",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/iso286-fit-limits-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "class_column",
+   "size_column",
+   "table"
+  ],
+  "properties": {
+   "class_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "size_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "13.7",
+  "ui_kind": "uygulama"
+ }
+}

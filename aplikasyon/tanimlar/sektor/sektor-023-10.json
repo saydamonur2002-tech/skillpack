@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-023-10",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "023-10-havalandirma",
+ "aciklama": "Sektör 23, madencilik: yeraltı çalışma bölgelerinin aynı anda çalışan dizel ekipman gücünü (kW) ve en çok kişi sayısını CSV'den okur, kW başına 0.05 m³/s ve kişi başı 0.125 m³/s sabit oranlarla dizel bileşenini, personel bileşenini ve gereken temiz hava debisini (m³/s, 2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. combine için sum seçildi: dizel egzozunun seyreltilmesi ve personelin solunum ihtiyacı aynı hava akımından ayrı ayrı karşılanması gereken iki ihtiyaçtır; toplam, büyüğü almaktan hiçbir zaman küçük olmadığı için güvenli taraftadır (max yalnız biri baskın olduğunda yeterli olurdu). Veriler uydurma örnektir; gerçek değer değildir. Hava debisi oranları, güçler ve kişi sayıları gerçek mevzuat ya da maden değeri değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-023-10",
+  "alan": "Madencilik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "023-10-havalandirma",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/023-10-havalandirma.plan.json",
+  "sha256": "9428ee57c921fb11a2da66f7a4ba9468b06fdff235ee0f2f4f310a96c2b691c0"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "mine-ventilation-requirement",
+   "surum": "0.1.0",
+   "sha256": "514c28627f6e3878084fbf3554c47b1fa1979325e34ea77524875c08bc97c11d",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/mine-ventilation-requirement-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "bolge_csv"
+  ],
+  "properties": {
+   "bolge_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "023-10",
+  "ui_kind": "form"
+ }
+}

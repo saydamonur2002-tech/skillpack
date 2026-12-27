@@ -1,0 +1,90 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-ui-layout-validate",
+ "version": "0.1.0",
+ "description": "ui-layout-validate becerisini tek başına çalıştırır.",
+ "inputs": {
+  "components": {
+   "schema": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "maximum": 10000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "id": {
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      },
+      "width": {
+       "maximum": 10000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "x": {
+       "maximum": 9999,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "y": {
+       "maximum": 9999,
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "id",
+      "x",
+      "y",
+      "width",
+      "height"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  },
+  "height": {
+   "schema": {
+    "maximum": 10000,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "width": {
+   "schema": {
+    "maximum": 10000,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "ui-layout-validate",
+    "version": "0.1.0",
+    "archive_sha256": "b0303d3518394a6775ee8cae9779cb52ac7d1d9d394fe006584c2667a6af6c2c"
+   },
+   "params": {},
+   "bind": {
+    "components": "inputs.components",
+    "height": "inputs.height",
+    "width": "inputs.width"
+   }
+  }
+ ],
+ "outputs": {
+  "overlaps": {
+   "from": "steps.calistir.result.overlaps",
+   "encoding": "json"
+  }
+ }
+}

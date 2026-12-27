@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-008-03",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "008-03-kenar-bandi",
+ "aciklama": "Sektör 8, mobilya: parça listesini (parca, boy_mm, en_mm, adet, boy_kenar, en_kenar) CSV'den okur, bantlanacak boy ve en kenarı sayıları ve kenar başına 25 mm ek payla her satırın kenar bandı metrajını metre olarak (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-008-03",
+  "alan": "Mobilya",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "008-03-kenar-bandi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/008-03-kenar-bandi.plan.json",
+  "sha256": "2f0fe20c30dea5499bd160b0ed7f2c54f63f6c58690986e3536cb11528303f17"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "edge-banding-length",
+   "surum": "0.1.0",
+   "sha256": "03fc23ee2f05a5b520fe17f199e2f8b0c0368ad747a5f04411061bfe960c988b",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/edge-banding-length-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "parca_csv"
+  ],
+  "properties": {
+   "parca_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "008-03",
+  "ui_kind": "form"
+ }
+}

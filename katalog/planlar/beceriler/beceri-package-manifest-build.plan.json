@@ -1,0 +1,68 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-package-manifest-build",
+ "version": "0.1.0",
+ "description": "package-manifest-build becerisini tek başına çalıştırır.",
+ "inputs": {
+  "dependencies": {
+   "schema": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "pattern": "^[a-z0-9-]{1,64}$",
+       "type": "string"
+      },
+      "version": {
+       "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "version"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  },
+  "name": {
+   "schema": {
+    "pattern": "^[a-z0-9-]{1,64}$",
+    "type": "string"
+   }
+  },
+  "version": {
+   "schema": {
+    "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$",
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "package-manifest-build",
+    "version": "0.1.0",
+    "archive_sha256": "4a7bbcb57b96f1f7c181db5e47ac045a10816e169fc841c5cf4574aa43699025"
+   },
+   "params": {},
+   "bind": {
+    "dependencies": "inputs.dependencies",
+    "name": "inputs.name",
+    "version": "inputs.version"
+   }
+  }
+ ],
+ "outputs": {
+  "manifest": {
+   "from": "steps.calistir.result.manifest",
+   "encoding": "json"
+  }
+ }
+}

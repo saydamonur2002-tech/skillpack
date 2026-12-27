@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-072-08",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "072-08-servis-sozlesmesi-geliri",
+ "aciklama": "Medikal cihaz servisi, servis sözleşmesi geliri: servis sözleşmesi faturalarını CSV'den okur, fatura tarihini ay etiketine (YYYY-MM) çevirir (date-to-period, month), tutarları ay başına kesin toplar (table-group-sum; anahtar ay ve toplam tutar dışındaki sütunlar düşer, aylar ilk görülme sırasıyla) ve tek sayfalık XLSX'e yazar. Sözleşme ücretleri uydurma değerdir; mevzuattan, standarttan ya da üretici belgesinden alınmamıştır; para birimi belirtilmez. Veriler uydurma örnektir: cihaz, model, teknisyen, müşteri, ücret ve tarih değerleri gerçek değildir; gerçek üretici, hastane, kişi ya da marka adı yazılmamış, kısa kod kullanılmıştır. Çıktı cihaz güvenliği, uygunluk, kalibrasyon sertifikası ya da klinik karar değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-072-08",
+  "alan": "Medikal cihaz servisi",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "072-08-servis-sozlesmesi-geliri",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/072-08-servis-sozlesmesi-geliri.plan.json",
+  "sha256": "dc8e282202cd02cdfe9dd0b6b73f14ebb528ac4faec7e2a5645d6a23ecb4d757"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "date-to-period",
+   "surum": "0.1.0",
+   "sha256": "f90792b2e6ecbc693d73b4f2552d50ff03411e8a998ea640599857ad88a3b869",
+   "arsiv": "beceriler/10-kisisel-organizasyon/date-to-period-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-sum",
+   "surum": "0.1.0",
+   "sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-sum-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "072-08",
+  "ui_kind": "form"
+ }
+}

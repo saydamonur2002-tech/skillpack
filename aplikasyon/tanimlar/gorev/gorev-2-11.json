@@ -1,0 +1,110 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-2-11",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Disk yönetimi",
+ "aciklama": "Birim/ bölüm görünümü, işlem planı ve onay",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-2-11",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-2-11",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-2-11.plan.json",
+  "sha256": "96996f04c5b7929e6e75cfae87b56071b4bf65061011ce4c2cd6f9c0ea0dcbeb"
+ },
+ "beceriler": [
+  {
+   "ad": "partition-layout-validate",
+   "surum": "0.1.0",
+   "sha256": "d63718bea17430bff0fea10f16d5d5f17817aca1d566e1a233abe9ab48015156",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/partition-layout-validate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "disk_sectors",
+   "partitions"
+  ],
+  "properties": {
+   "disk_sectors": {
+    "maximum": 1000000000,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "partitions": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "length": {
+       "maximum": 1000000000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "start": {
+       "maximum": 1000000000,
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "start",
+      "length"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "free_sectors",
+   "used_sectors"
+  ],
+  "properties": {
+   "free_sectors": {
+    "maximum": 1000000000,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "used_sectors": {
+    "maximum": 1000000000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "cihaz",
+   "dosya_sistemi"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 15000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "disk-partition"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "2.11",
+  "ui_kind": "uygulama"
+ }
+}

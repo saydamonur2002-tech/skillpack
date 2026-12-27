@@ -1,0 +1,85 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-faq-match",
+ "version": "0.1.0",
+ "description": "faq-match becerisini tek başına çalıştırır.",
+ "inputs": {
+  "faq": {
+   "schema": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "answer": {
+       "maxLength": 5000,
+       "minLength": 1,
+       "type": "string"
+      },
+      "question": {
+       "maxLength": 1000,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "question",
+      "answer"
+     ],
+     "type": "object"
+    },
+    "maxItems": 500,
+    "minItems": 1,
+    "type": "array"
+   }
+  },
+  "min_score": {
+   "schema": {
+    "description": "`0`, `1` ya da `0.` ve 1–6 basamak; kesin ondalık olarak karşılaştırılır.",
+    "pattern": "^(0|1|0\\.[0-9]{1,6})$",
+    "type": "string"
+   }
+  },
+  "question": {
+   "schema": {
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "faq-match",
+    "version": "0.1.0",
+    "archive_sha256": "9d7a85b9c489a7b173e67ae960932d3277a1b08b9075db570b34f6052231f135"
+   },
+   "params": {},
+   "bind": {
+    "faq": "inputs.faq",
+    "min_score": "inputs.min_score",
+    "question": "inputs.question"
+   }
+  }
+ ],
+ "outputs": {
+  "answer": {
+   "from": "steps.calistir.result.answer",
+   "encoding": "json"
+  },
+  "index": {
+   "from": "steps.calistir.result.index",
+   "encoding": "json"
+  },
+  "matched": {
+   "from": "steps.calistir.result.matched",
+   "encoding": "json"
+  },
+  "question": {
+   "from": "steps.calistir.result.question",
+   "encoding": "json"
+  },
+  "score": {
+   "from": "steps.calistir.result.score",
+   "encoding": "json"
+  }
+ }
+}

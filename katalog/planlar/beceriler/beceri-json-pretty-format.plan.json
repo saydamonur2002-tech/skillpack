@@ -1,0 +1,47 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-json-pretty-format",
+ "version": "0.1.0",
+ "description": "json-pretty-format becerisini tek başına çalıştırır.",
+ "inputs": {
+  "indent": {
+   "schema": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   }
+  },
+  "json_text": {
+   "schema": {
+    "type": "string"
+   }
+  },
+  "sort_keys": {
+   "schema": {
+    "type": "boolean"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "json-pretty-format",
+    "version": "0.1.0",
+    "archive_sha256": "442af088904b1525095446e812338f3223e36a20a695c4c5ccbcac4a0a2dda8d"
+   },
+   "params": {},
+   "bind": {
+    "indent": "inputs.indent",
+    "json_text": "inputs.json_text",
+    "sort_keys": "inputs.sort_keys"
+   }
+  }
+ ],
+ "outputs": {
+  "text": {
+   "from": "steps.calistir.result.text",
+   "encoding": "json"
+  }
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-1-18",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Kaynakça düzenleme",
+ "aciklama": "Kaynak alanları, biçem, kaynakça önizleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-1-18",
+  "alan": "Ofis",
+  "kuyruk": "ofis"
+ },
+ "plan": {
+  "ad": "sp03-1-18",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-1-18.plan.json",
+  "sha256": "dcdc2edc5a964892821a955753278a279a1130d9f111bd07644f8657f1ff286a"
+ },
+ "beceriler": [
+  {
+   "ad": "citation-dedupe",
+   "surum": "0.1.0",
+   "sha256": "0a08a96e7fdddf3ed9a4dd67f5c0b938ad92d8a77cb64752599a01e984393c5d",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/citation-dedupe-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "citations"
+  ],
+  "properties": {
+   "citations": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      },
+      "title": {
+       "maxLength": 256,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "title"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "citations",
+   "duplicates"
+  ],
+  "properties": {
+   "citations": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      },
+      "title": {
+       "maxLength": 256,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "title"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "duplicates": {
+    "items": {
+     "maxLength": 64,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "1.18",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-bz2-sikistir-ac",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "bz2-sikistir-ac",
+ "aciklama": "Compress data to a single bzip2 stream at block size level 9 or decompress one or more concatenated bzip2 streams, rejecting trailing bytes, bad CRCs and output over 32768 bytes.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-bz2-sikistir-ac",
+  "alan": "Dosya ve Cihaz Yönetimi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-bz2-sikistir-ac",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-bz2-sikistir-ac.plan.json",
+  "sha256": "f283c75750f4970da1b1efed0666fb8f9e4dc5bd28b699b1eca2a4c1e9244c26"
+ },
+ "beceriler": [
+  {
+   "ad": "bz2-sikistir-ac",
+   "surum": "0.1.0",
+   "sha256": "16f966dd0910979c267466d5090405ce51b2c1dff909c3b5dfd772592b8a3feb",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/bz2-sikistir-ac-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "data_base64",
+   "mode"
+  ],
+  "properties": {
+   "data_base64": {
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "mode": {
+    "enum": [
+     "compress",
+     "decompress"
+    ]
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "data_base64"
+  ],
+  "properties": {
+   "data_base64": {
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "bz2-sikistir-ac",
+  "ui_kind": "form"
+ }
+}

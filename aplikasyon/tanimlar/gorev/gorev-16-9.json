@@ -1,0 +1,168 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-16-9",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Ulaşım planlama",
+ "aciklama": "Ulaşım ağı, zaman ve alternatifler",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-16-9",
+  "alan": "Diğer → Veri / Matematik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-16-9",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-16-9.plan.json",
+  "sha256": "3a7096fd0921fb876053da49a35cd7d3a1b7a271bcbabe6b6fa66ba0d6365111"
+ },
+ "beceriler": [
+  {
+   "ad": "gtfs-trip-duration",
+   "surum": "0.1.0",
+   "sha256": "5b0527c9fb00efaa412054c9a03cbf3e337c90c3184c5c1b4525939200bb325f",
+   "arsiv": "beceriler/16-cografya-ve-ulasim/gtfs-trip-duration-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "arrival_column",
+   "decimals",
+   "departure_column",
+   "duration_column",
+   "first_departure_column",
+   "last_arrival_column",
+   "sequence_column",
+   "stops_column",
+   "table",
+   "trip_column"
+  ],
+  "properties": {
+   "arrival_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "decimals": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "departure_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "duration_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "first_departure_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "last_arrival_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "sequence_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "stops_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "trip_column": {
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "konum"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "16.9",
+  "ui_kind": "uygulama"
+ }
+}

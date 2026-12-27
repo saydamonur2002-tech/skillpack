@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-057-05",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "057-05-birikim-hedefi",
+ "aciklama": "Sektör 57, bankacılık: birikim planlarını (plan, başlangıç anaparası, yıllık nominal oran kesir olarak, tam yıl, her ay sonunda eklenen aylık katkı) CSV'den okur, aylık bileşikle (sıklık istekte sabit 12, katkı contribution_column ile) birikimin vade sonu değerini, katkılar düşülmüş toplam faizi (2 basamak) ve efektif yıllık oranı (4 basamak, kesir) hesaplar ve tek sayfalık XLSX'e yazar. Hedef tutarla karşılaştırma yapılmaz. Veriler uydurma örnektir: mevduat/hesap/müşteri/hareket kodları, tutarlar, faiz ve stopaj oranları ile tarihler gerçek değer değildir; oranlar BDDK, TCMB, TMSF kararlarından ya da vergi mevzuatından alınmamıştır. Çıktı yatırım, vergi ya da hukuki görüş değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-057-05",
+  "alan": "Mevduat",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "057-05-birikim-hedefi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/057-05-birikim-hedefi.plan.json",
+  "sha256": "0995871b48483b98099741dec21dcac56be9723f30b0495477963b52dc06da50"
+ },
+ "beceriler": [
+  {
+   "ad": "compound-interest",
+   "surum": "0.1.0",
+   "sha256": "6388ca7fa08c11fdbdf8a5dcbccb34f568fb6cace5d0ee26eaaf95599ca0003d",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/compound-interest-0.1.0.zip"
+  },
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "birikim_csv"
+  ],
+  "properties": {
+   "birikim_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "057-05",
+  "ui_kind": "form"
+ }
+}

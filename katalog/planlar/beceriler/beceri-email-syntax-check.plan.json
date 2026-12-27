@@ -1,0 +1,38 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-email-syntax-check",
+ "version": "0.1.0",
+ "description": "email-syntax-check becerisini tek başına çalıştırır.",
+ "inputs": {
+  "email": {
+   "schema": {
+    "maxLength": 1000,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "email-syntax-check",
+    "version": "0.1.0",
+    "archive_sha256": "7aa0ed39a8058895f7a43bb94908b9b868d36d1299704628d6b68ccc4404cfe6"
+   },
+   "params": {},
+   "bind": {
+    "email": "inputs.email"
+   }
+  }
+ ],
+ "outputs": {
+  "reason": {
+   "from": "steps.calistir.result.reason",
+   "encoding": "json"
+  },
+  "valid": {
+   "from": "steps.calistir.result.valid",
+   "encoding": "json"
+  }
+ }
+}

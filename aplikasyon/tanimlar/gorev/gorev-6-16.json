@@ -1,0 +1,93 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-6-16",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Görüntü formatı dönüştürme",
+ "aciklama": "Dosya, biçim, boyut, kalite ve çıktı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-6-16",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-6-16",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-6-16.plan.json",
+  "sha256": "ad985193a3debaaa690a2f0909e4fb9bd7e1965c7fbbcb2c7f65a9b1b52abe04"
+ },
+ "beceriler": [
+  {
+   "ad": "image-format-convert",
+   "surum": "0.1.0",
+   "sha256": "06c2c91bab1b2d1e37e7a36a626545d339eb53ef2dd084895244779b062e5264",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/image-format-convert-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "format",
+   "height",
+   "rgb_hex",
+   "width"
+  ],
+  "properties": {
+   "format": {
+    "enum": [
+     "ppm",
+     "pgm"
+    ]
+   },
+   "height": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "rgb_hex": {
+    "maxLength": 6144,
+    "minLength": 6,
+    "pattern": "^(?:[0-9a-f]{6})+$",
+    "type": "string"
+   },
+   "width": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "image_hex"
+  ],
+  "properties": {
+   "image_hex": {
+    "pattern": "^[0-9a-f]+$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "6.16",
+  "ui_kind": "form"
+ }
+}

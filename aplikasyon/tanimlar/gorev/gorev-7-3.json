@@ -1,0 +1,92 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-7-3",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Gürültü temizleme",
+ "aciklama": "Gürültü seviyesi, önce/sonra oynatma",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-7-3",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-7-3",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-7-3.plan.json",
+  "sha256": "b1804148d2b99914d16bb4caa87757232f6be077564ae59ce359d9c9c9ca0780"
+ },
+ "beceriler": [
+  {
+   "ad": "audio-noise-reduce",
+   "surum": "0.1.0",
+   "sha256": "dd20e6fee5e33b9fb734ff83edb60de8fe14c693a7fd16695c2a1c6af6a584a5",
+   "arsiv": "beceriler/07-ses-ve-video/audio-noise-reduce-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "samples",
+   "threshold"
+  ],
+  "properties": {
+   "samples": {
+    "items": {
+     "maximum": 32767,
+     "minimum": -32768,
+     "type": "integer"
+    },
+    "maxItems": 2000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "threshold": {
+    "maximum": 32767,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "samples"
+  ],
+  "properties": {
+   "samples": {
+    "items": {
+     "maximum": 32767,
+     "minimum": -32768,
+     "type": "integer"
+    },
+    "maxItems": 2000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "medya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "7.3",
+  "ui_kind": "widget"
+ }
+}

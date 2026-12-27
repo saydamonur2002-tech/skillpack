@@ -1,0 +1,79 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-16-8",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Arazi analizi",
+ "aciklama": "Topoğrafya, yükselti ve alan grafikleri",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-16-8",
+  "alan": "Diğer → Veri / Matematik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-16-8",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-16-8.plan.json",
+  "sha256": "c730cf14ec855352185ff292b43d8cb66370a0315244f616a772289fe33c6f69"
+ },
+ "beceriler": [
+  {
+   "ad": "terrain-slope",
+   "surum": "0.1.0",
+   "sha256": "2f276c3f0c58f9e93b28de5cedb48cf1a0a5d4fcd9dad8548e65345e37ea0de8",
+   "arsiv": "beceriler/16-cografya-ve-ulasim/terrain-slope-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rise",
+   "run"
+  ],
+  "properties": {
+   "rise": {
+    "maximum": 10000,
+    "minimum": -10000,
+    "type": "number"
+   },
+   "run": {
+    "maximum": 10000,
+    "minimum": 0.001,
+    "type": "number"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "slope_percent"
+  ],
+  "properties": {
+   "slope_percent": {
+    "pattern": "^-?[0-9]+\\.[0-9]{3}$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "konum"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "16.8",
+  "ui_kind": "uygulama"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-circuit-netlist-build",
+ "version": "0.1.0",
+ "description": "circuit-netlist-build becerisini tek başına çalıştırır.",
+ "inputs": {
+  "resistors": {
+   "schema": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "from": {
+       "pattern": "^[A-Za-z0-9_]{1,16}$",
+       "type": "string"
+      },
+      "id": {
+       "pattern": "^R[0-9]{1,5}$",
+       "type": "string"
+      },
+      "ohms": {
+       "maximum": 1000000000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "to": {
+       "pattern": "^[A-Za-z0-9_]{1,16}$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "from",
+      "to",
+      "ohms"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "circuit-netlist-build",
+    "version": "0.1.0",
+    "archive_sha256": "2c69430b9c49e03652295df6d08791e8559b895bb426f3f6180c80a8c921c7bb"
+   },
+   "params": {},
+   "bind": {
+    "resistors": "inputs.resistors"
+   }
+  }
+ ],
+ "outputs": {
+  "netlist": {
+   "from": "steps.calistir.result.netlist",
+   "encoding": "json"
+  }
+ }
+}

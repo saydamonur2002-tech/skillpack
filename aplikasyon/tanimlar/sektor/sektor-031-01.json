@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-031-01",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "031-01-gubre-ihtiyaci",
+ "aciklama": "Sektör 31, bitkisel üretim: parsel–besin satırlarını (hedef saf besin kg/da ve gübre içerik oranı) CSV'den okur, fertilizer-npk-requirement ile her satırda gerekli gübre miktarını (kg ürün/da = hedef / oran, 1 kesir basamağı, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Bir satır tek besin ve tek gübredir; P ve K oksit (P2O5, K2O) olarak verilir, dönüşüm yapılmaz; alan çarpımı yoktur. Veriler uydurma örnektir: parsel ve gübre/ilaç kodları, verimler, içerik oranları, hedef besin miktarları, dozlar, tank hacmi ve tarihler gerçek değer değildir; resmî gübre tavsiye tablosu, ilaç etiketi ya da laboratuvar yorum tablosundan alınmamıştır; çiftçi adı yerine parsel kodu kullanılmıştır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-031-01",
+  "alan": "Bitkisel üretim",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "031-01-gubre-ihtiyaci",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/031-01-gubre-ihtiyaci.plan.json",
+  "sha256": "fa9599de2c9bf8859bd1e4b98e2390d2a366af7fdb662030f83ff6684fc838a6"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "fertilizer-npk-requirement",
+   "surum": "0.1.0",
+   "sha256": "7091158b62c4c92238d63404a9b56a8eb4549e8a531adfb7279f59783c73b0c8",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/fertilizer-npk-requirement-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "031-01",
+  "ui_kind": "form"
+ }
+}

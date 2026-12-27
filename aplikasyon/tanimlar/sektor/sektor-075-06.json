@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-075-06",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "075-06-online-sinav",
+ "aciklama": "Sektör 75, kurs ve eğitim merkezi: online sınav kâğıtlarını CSV'den okur, her satırda net = doğru − yanlış / 3 ve puan = 50 + net × 2 (kesin netten) hesaplar, soru sayısı 30 ile doğru + yanlış üst sınırını denetler ve tek sayfalık XLSX'e yazar. Yanlış götürü katsayısı 3, taban puan 50, net başına puan 2 ve soru sayısı 30 uydurma değerdir; yönetmelikten ya da ÖSYM'den alınmamıştır. Veriler uydurma örnektir (kursiyer, kurs, tarih ve tutar değerleri gerçek değildir). Çıktı resmî sınav sonucu, yerleştirme puanı ya da kursiyer hakkında değerlendirme değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-075-06",
+  "alan": "Kurs ve eğitim merkezleri",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "075-06-online-sinav",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/075-06-online-sinav.plan.json",
+  "sha256": "b3844a50ba23f6f8ef0779ca0674f6c589a1a08caf1014e2fe1e54a23290d94e"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "exam-net-score",
+   "surum": "0.1.0",
+   "sha256": "25bf10c7a35a859a4ed141afdc046b5b85c7e5b1efd5a3268fd0d06b967ef086",
+   "arsiv": "beceriler/12-egitim/exam-net-score-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "075-06",
+  "ui_kind": "form"
+ }
+}

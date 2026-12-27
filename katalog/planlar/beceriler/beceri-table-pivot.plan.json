@@ -1,0 +1,92 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-table-pivot",
+ "version": "0.1.0",
+ "description": "table-pivot becerisini tek başına çalıştırır.",
+ "inputs": {
+  "fill": {
+   "schema": {
+    "type": "string"
+   }
+  },
+  "index_columns": {
+   "schema": {
+    "items": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 16,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": true
+   }
+  },
+  "pivot_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "table": {
+   "schema": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  },
+  "value_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "table-pivot",
+    "version": "0.1.0",
+    "archive_sha256": "b941a7721d619d613497988a02779e05e27db48b808c8ad9a4bf41a3c38c4a1f"
+   },
+   "params": {},
+   "bind": {
+    "fill": "inputs.fill",
+    "index_columns": "inputs.index_columns",
+    "pivot_column": "inputs.pivot_column",
+    "table": "inputs.table",
+    "value_column": "inputs.value_column"
+   }
+  }
+ ],
+ "outputs": {
+  "table": {
+   "from": "steps.calistir.result.table",
+   "encoding": "json"
+  }
+ }
+}

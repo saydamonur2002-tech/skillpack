@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-050-03",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "050-03-hiza-gore-yakit",
+ "aciklama": "Sektör 50, denizcilik: seyir bacağı CSV'sini (gemi, bacak, ref_tuketim_tpg ton/gün, ref_hiz_kn, hiz_kn, mesafe_nm) okur, her satırda günlük yakıt tüketimini kübik kuralla (ref_tüketim × (hız / ref_hız)^3, üs 3 istekte), seyir gününü (mesafe / (hız × 24)) ve sefer tüketimini (kesin günlük × kesin gün) hesaplar, 2 basamağa half_up yuvarlar ve tek sayfalık XLSX'e yazar. Kübik kural yaklaşıktır; hava, akıntı, draft, kirlilik ve yardımcı makine tüketimi modellenmez. Üs 3 genel yaklaşımdır; referans tüketim ve hızlar uydurma katsayılardır. Veriler uydurma örnektir; gemi kodları, tarihler, saatler, tonajlar, hızlar, tüketimler, mesafeler, koordinatlar, ücretler, katsayılar ve sınırlar gerçek değer değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-050-03",
+  "alan": "Denizcilik ve liman",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "050-03-hiza-gore-yakit",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/050-03-hiza-gore-yakit.plan.json",
+  "sha256": "63f6042ffe89e1259c14904d47ed88db6aff6ccc8123fa1c7f8bc73081b07f43"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "ship-fuel-speed",
+   "surum": "0.1.0",
+   "sha256": "75fe0c4cc4b94a73297020a6d418a5d3e4476caf8e495511453ad305cc6b0c70",
+   "arsiv": "beceriler/16-cografya-ve-ulasim/ship-fuel-speed-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "bacak_csv"
+  ],
+  "properties": {
+   "bacak_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "050-03",
+  "ui_kind": "form"
+ }
+}

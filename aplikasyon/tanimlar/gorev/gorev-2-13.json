@@ -1,0 +1,119 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-2-13",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Uygulama kurma ve kaldırma",
+ "aciklama": "Paket arama, bağımlılıklar, kur/kaldır onayı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-2-13",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-2-13",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-2-13.plan.json",
+  "sha256": "26e48157f7f72a2fe8e64649a94df506ba47ff3f280ac2f921b00a2eba7a614a"
+ },
+ "beceriler": [
+  {
+   "ad": "package-dependency-resolve",
+   "surum": "0.1.0",
+   "sha256": "3e7bab9dd2d15bbc6af7ce8eb6e5fb8f1b967f8427112b30fd11dcbadc4e2be3",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/package-dependency-resolve-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "packages",
+   "roots"
+  ],
+  "properties": {
+   "packages": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "pattern": "^[a-z0-9-]{1,64}$",
+       "type": "string"
+      },
+      "requires": {
+       "items": {
+        "pattern": "^[a-z0-9-]{1,64}$",
+        "type": "string"
+       },
+       "maxItems": 100,
+       "minItems": 0,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "name",
+      "requires"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "roots": {
+    "items": {
+     "pattern": "^[a-z0-9-]{1,64}$",
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": true
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "install_order"
+  ],
+  "properties": {
+   "install_order": {
+    "items": {
+     "pattern": "^[a-z0-9-]{1,64}$",
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": true
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "cihaz",
+   "dosya_sistemi"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 15000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "package-install",
+   "package-remove"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "2.13",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-099-07",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "099-07-rezervasyon-cakisma",
+ "aciklama": "Ev temizliği rezervasyonları: ekip başına randevu aralıklarını CSV'den okur, aynı ekipte çakışan randevu çiftlerini (uç uca değme çakışma değildir) çakışma başı, sonu ve dakikasıyla bulur ve tek sayfalık XLSX'e yazar. Müşteri bilgisi içermez. Veriler uydurma örnektir (kodlar, miktarlar, tarihler gerçek değildir); çıktı resmî fiyat teklifi, iş sözleşmesi, hijyen sertifikası, iş güvenliği değerlendirmesi ya da müşteri taahhüdü değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-099-07",
+  "alan": "Temizlik hizmetleri",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "099-07-rezervasyon-cakisma",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/099-07-rezervasyon-cakisma.plan.json",
+  "sha256": "e632dd20f050c76d3a3fc540285662a297501b85c5d041340ff94909437ad5fc"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "schedule-conflict-check",
+   "surum": "0.1.0",
+   "sha256": "5869e9459a832426e2528d3770570ec0661c4b140f7ad339dadb406b56d942cc",
+   "arsiv": "beceriler/10-kisisel-organizasyon/schedule-conflict-check-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "099-07",
+  "ui_kind": "form"
+ }
+}

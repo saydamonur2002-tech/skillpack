@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-013-07",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "013-07-titresim-sinifi",
+ "aciklama": "Sektör 13, bakım: titreşim hız RMS ölçümlerini (mm/s) ve her satırda verilen A/B, B/C, C/D bölge sınırlarını CSV'den okur, ISO 10816 / ISO 20816 değerlendirme bölgesi kavramıyla her ölçüme A–D bölge harfi verir ve tek sayfalık XLSX'e yazar. Sınırlar girdiden gelir; beceri ve plan hiçbir ISO sınır değeri taşımaz.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-013-07",
+  "alan": "Bakım planlama",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "013-07-titresim-sinifi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/013-07-titresim-sinifi.plan.json",
+  "sha256": "94003ae33e8413ff6456c43b081eca2b3e6566372a4bbc3df8925374b9fb70e9"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  },
+  {
+   "ad": "vibration-severity-class",
+   "surum": "0.1.0",
+   "sha256": "047506d31708db235149d324c5c38af0c51ac3153dec960c4486e4d983dfb2f7",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/vibration-severity-class-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "013-07",
+  "ui_kind": "form"
+ }
+}

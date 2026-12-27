@@ -1,0 +1,199 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-9-9",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Veri tabanı yönetimi",
+ "aciklama": "Tablo/indeks/yetki yönetim paneli",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-9-9",
+  "alan": "Veri",
+  "kuyruk": "veri"
+ },
+ "plan": {
+  "ad": "sp03-9-9",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-9-9.plan.json",
+  "sha256": "103422c4aa83bf2db004c8f7702910a94ba8d080111e5500cb0dc8d011c57bad"
+ },
+ "beceriler": [
+  {
+   "ad": "db-schema-diff",
+   "surum": "0.1.0",
+   "sha256": "4eded3feafcca892264d7eab0a7f3b6ea1472aaee88073b9381f845a21bf5409",
+   "arsiv": "beceriler/09-veri-yonetimi/db-schema-diff-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "new",
+   "old"
+  ],
+  "properties": {
+   "new": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "columns": {
+       "items": {
+        "maxLength": 64,
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 100,
+       "minItems": 0,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "table": {
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "table",
+      "columns"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "old": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "columns": {
+       "items": {
+        "maxLength": 64,
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 100,
+       "minItems": 0,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "table": {
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "table",
+      "columns"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "added_tables",
+   "changed",
+   "removed_tables"
+  ],
+  "properties": {
+   "added_tables": {
+    "items": {
+     "maxLength": 64,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "changed": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "added": {
+       "items": {
+        "maxLength": 64,
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 100,
+       "minItems": 0,
+       "type": "array",
+       "uniqueItems": false
+      },
+      "removed": {
+       "items": {
+        "maxLength": 64,
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 100,
+       "minItems": 0,
+       "type": "array",
+       "uniqueItems": false
+      },
+      "table": {
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "table",
+      "added",
+      "removed"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "removed_tables": {
+    "items": {
+     "maxLength": 64,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "database-migrate"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "9.9",
+  "ui_kind": "uygulama"
+ }
+}

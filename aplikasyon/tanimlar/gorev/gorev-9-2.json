@@ -1,0 +1,136 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-9-2",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Veri temizleme",
+ "aciklama": "Tablo, temizlik kuralları, öncesi/sonrası",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-9-2",
+  "alan": "Veri",
+  "kuyruk": "veri"
+ },
+ "plan": {
+  "ad": "sp03-9-2",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-9-2.plan.json",
+  "sha256": "899c06122244b7d56a00f8b74de76d18c1ff0ccc14b323c66efa1720166f2388"
+ },
+ "beceriler": [
+  {
+   "ad": "text-dedupe-lines",
+   "surum": "0.1.0",
+   "sha256": "d7071395ce9cc28cc21ed016433ffd8281b95118ddf186ce3fbd0869dce27521",
+   "arsiv": "beceriler/09-veri-yonetimi/text-dedupe-lines-0.1.0.zip"
+  },
+  {
+   "ad": "text-normalize",
+   "surum": "0.1.0",
+   "sha256": "5a09809f1f40e422b97cd4718343707a9e69e3b4c8d0ee88c9833a6e6fbe6091",
+   "arsiv": "beceriler/09-veri-yonetimi/text-normalize-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "collapse_spaces",
+   "final_newline",
+   "ignore_case",
+   "ignore_whitespace",
+   "keep",
+   "line_endings",
+   "tabs_to_spaces",
+   "text",
+   "trim_trailing",
+   "unicode"
+  ],
+  "properties": {
+   "collapse_spaces": {
+    "type": "boolean"
+   },
+   "final_newline": {
+    "enum": [
+     "keep",
+     "ensure",
+     "strip"
+    ]
+   },
+   "ignore_case": {
+    "type": "boolean"
+   },
+   "ignore_whitespace": {
+    "type": "boolean"
+   },
+   "keep": {
+    "enum": [
+     "first",
+     "last"
+    ]
+   },
+   "line_endings": {
+    "enum": [
+     "keep",
+     "lf",
+     "crlf"
+    ]
+   },
+   "tabs_to_spaces": {
+    "maximum": 16,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "text": {
+    "type": "string"
+   },
+   "trim_trailing": {
+    "type": "boolean"
+   },
+   "unicode": {
+    "enum": [
+     "none",
+     "NFC",
+     "NFKC"
+    ]
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "removed",
+   "text"
+  ],
+  "properties": {
+   "removed": {
+    "description": "Atılan satır sayısı.",
+    "minimum": 0,
+    "type": "integer"
+   },
+   "text": {
+    "description": "Tutulan satırlar LF ile; girdi satır sonuyla bitiyorsa sonda LF.",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 71000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "9.2",
+  "ui_kind": "uygulama"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-invoice-total",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "invoice-total",
+ "aciklama": "Sum invoice line net and per-line half-up tax, in cents.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-invoice-total",
+  "alan": "Ekonomi ve İşletme",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-invoice-total",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-invoice-total.plan.json",
+  "sha256": "5b5f69bb033fcf46a354de090c000ff165176f3179c5b3735fe279abd98f3ecd"
+ },
+ "beceriler": [
+  {
+   "ad": "invoice-total",
+   "surum": "0.1.0",
+   "sha256": "837878b3e7c00c75e1791f1189c554bd2e8a02419884fa9bab8a7a2fcfd977e3",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/invoice-total-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "lines"
+  ],
+  "properties": {
+   "lines": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "quantity": {
+       "maximum": 10000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "tax_basis_points": {
+       "maximum": 10000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "unit_cents": {
+       "maximum": 1000000,
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "unit_cents",
+      "quantity",
+      "tax_basis_points"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "net_cents",
+   "tax_cents",
+   "total_cents"
+  ],
+  "properties": {
+   "net_cents": {
+    "maximum": 1000000000000,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "tax_cents": {
+    "maximum": 1000000000000,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "total_cents": {
+    "maximum": 2000000000000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "invoice-total",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-10-8",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Kişi rehberi yönetimi",
+ "aciklama": "Kişiler listesi, ayrıntılar ve arama",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-10-8",
+  "alan": "Diğer → Ofis / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-10-8",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-10-8.plan.json",
+  "sha256": "81f59c6097a2f2500180036095a64ce4cf4863646b0dfddf7036ff98dad273f4"
+ },
+ "beceriler": [
+  {
+   "ad": "vcard-contact-parse",
+   "surum": "0.1.0",
+   "sha256": "e5aa80c5027687faad5240711ecb85287fe93e35427b7b0c46f9044fac16ad49",
+   "arsiv": "beceriler/10-kisisel-organizasyon/vcard-contact-parse-0.1.0.zip"
+  },
+  {
+   "ad": "vcard-contact-write",
+   "surum": "0.1.0",
+   "sha256": "5ab87ad523fb5950ca6072c97c7eb15a61b9985c0d05b3b733ef8780999f0411",
+   "arsiv": "beceriler/10-kisisel-organizasyon/vcard-contact-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "vcard"
+  ],
+  "properties": {
+   "vcard": {
+    "maxLength": 4096,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "vcard"
+  ],
+  "properties": {
+   "vcard": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kisisel_veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 71000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "10.8",
+  "ui_kind": "uygulama"
+ }
+}

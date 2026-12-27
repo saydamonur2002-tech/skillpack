@@ -1,0 +1,89 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-symbolic-integrate",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "symbolic-integrate",
+ "aciklama": "Symbolic integrate.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-symbolic-integrate",
+  "alan": "Matematik ve Hesaplama",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-symbolic-integrate",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-symbolic-integrate.plan.json",
+  "sha256": "6ed35ab7e93009caef217177d970e4a135936a0d9c5d420cd382a4094e6826a6"
+ },
+ "beceriler": [
+  {
+   "ad": "symbolic-integrate",
+   "surum": "0.1.0",
+   "sha256": "5fdffb991d68be9884eed7b4717e8eda1afa0e4e91bd5166d5d25d058f8958ea",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/symbolic-integrate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "coefficients",
+   "constant"
+  ],
+  "properties": {
+   "coefficients": {
+    "items": {
+     "maximum": 100000,
+     "minimum": -100000,
+     "type": "integer"
+    },
+    "maxItems": 20,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "constant": {
+    "maximum": 100000,
+    "minimum": -100000,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "coefficients"
+  ],
+  "properties": {
+   "coefficients": {
+    "items": {
+     "pattern": "^-?[0-9]+(?:/[1-9][0-9]*)?$",
+     "type": "string"
+    },
+    "maxItems": 21,
+    "minItems": 2,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "symbolic-integrate",
+  "ui_kind": "widget"
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-12-6",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Öğrenme ilerlemesini takip etme",
+ "aciklama": "İlerleme çubuğu, konu ve sonuç",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-12-6",
+  "alan": "Diğer → Ofis / Matematik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-12-6",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-12-6.plan.json",
+  "sha256": "8de851266a58e74b9228a5a2ff9d3c6430098169c6c5e9cfede4995cf57cc828"
+ },
+ "beceriler": [
+  {
+   "ad": "relative-grading",
+   "surum": "0.1.0",
+   "sha256": "df77b3e3ad0d646fcf19597823443ca8930cc75d295163b26da26eceee510418",
+   "arsiv": "beceriler/12-egitim/relative-grading-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "decimals",
+   "fallback_label",
+   "grade_bands",
+   "grade_column",
+   "score_column",
+   "t_column",
+   "table"
+  ],
+  "properties": {
+   "decimals": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "fallback_label": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "grade_bands": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "label": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "min_t": {
+       "pattern": "^-?[0-9]{1,32}(\\.[0-9]{1,8})?$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "label",
+      "min_t"
+     ],
+     "type": "object"
+    },
+    "maxItems": 12,
+    "minItems": 1,
+    "type": "array"
+   },
+   "grade_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "score_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "t_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "12.6",
+  "ui_kind": "widget"
+ }
+}

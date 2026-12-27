@@ -1,0 +1,106 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-geojson-parse",
+ "version": "0.1.0",
+ "description": "geojson-parse becerisini tek başına çalıştırır.",
+ "inputs": {
+  "geojson": {
+   "schema": {
+    "oneOf": [
+     {
+      "additionalProperties": false,
+      "properties": {
+       "coordinates": {
+        "items": false,
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+         {
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+         },
+         {
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       "type": {
+        "const": "Point"
+       }
+      },
+      "required": [
+       "type",
+       "coordinates"
+      ],
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "coordinates": {
+        "items": {
+         "items": false,
+         "maxItems": 2,
+         "minItems": 2,
+         "prefixItems": [
+          {
+           "maximum": 180,
+           "minimum": -180,
+           "type": "number"
+          },
+          {
+           "maximum": 90,
+           "minimum": -90,
+           "type": "number"
+          }
+         ],
+         "type": "array"
+        },
+        "maxItems": 100,
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": false
+       },
+       "type": {
+        "const": "LineString"
+       }
+      },
+      "required": [
+       "type",
+       "coordinates"
+      ],
+      "type": "object"
+     }
+    ]
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "geojson-parse",
+    "version": "0.1.0",
+    "archive_sha256": "9d85e84258e4a50e0b639c16c9820b3de4e0b3577c6fb21306c6641562af8c3b"
+   },
+   "params": {},
+   "bind": {
+    "geojson": "inputs.geojson"
+   }
+  }
+ ],
+ "outputs": {
+  "coordinates": {
+   "from": "steps.calistir.result.coordinates",
+   "encoding": "json"
+  },
+  "geometry_type": {
+   "from": "steps.calistir.result.geometry_type",
+   "encoding": "json"
+  }
+ }
+}

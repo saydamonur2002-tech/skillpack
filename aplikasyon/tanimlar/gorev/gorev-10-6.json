@@ -1,0 +1,95 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-10-6",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Alışkanlık takibi",
+ "aciklama": "Alışkanlık serisi, günlük işaretleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-10-6",
+  "alan": "Diğer → Ofis / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-10-6",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-10-6.plan.json",
+  "sha256": "4baa3e23b46575f2ba450c204bfbe9956f527446b2e7f067e57bacbcef128e02"
+ },
+ "beceriler": [
+  {
+   "ad": "habit-streak",
+   "surum": "0.1.0",
+   "sha256": "c6a5f2a381975beaa07fed9e568543d46fbba05b1a45d1abb923c3e3170a567b",
+   "arsiv": "beceriler/10-kisisel-organizasyon/habit-streak-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "as_of",
+   "dates"
+  ],
+  "properties": {
+   "as_of": {
+    "description": "0001..9999 geçerli Gregoryen tarih.",
+    "maxLength": 10,
+    "minLength": 10,
+    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+    "type": "string"
+   },
+   "dates": {
+    "items": {
+     "description": "0001..9999 geçerli Gregoryen tarih.",
+     "maxLength": 10,
+     "minLength": 10,
+     "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+     "type": "string"
+    },
+    "maxItems": 365,
+    "minItems": 0,
+    "type": "array"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "current",
+   "longest"
+  ],
+  "properties": {
+   "current": {
+    "maximum": 365,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "longest": {
+    "maximum": 365,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kisisel_veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "10.6",
+  "ui_kind": "widget"
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-17-6",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Nesnelerin interneti yönetimi",
+ "aciklama": "IoT cihaz envanteri, bağlantı durumu",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-17-6",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-17-6",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-17-6.plan.json",
+  "sha256": "83bff99a3748fa53ce9aa6b8656c087648fd35aa5fbc78b0b4acb6e710baab1d"
+ },
+ "beceriler": [
+  {
+   "ad": "device-descriptor-parse",
+   "surum": "0.1.0",
+   "sha256": "1f0da4e4201a6b2be9cc2e87efb41b9c6d161c521ff61ea8f054090a5e3b89eb",
+   "arsiv": "beceriler/17-akilli-cihazlar/device-descriptor-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "descriptor"
+  ],
+  "properties": {
+   "descriptor": {
+    "maxLength": 2048,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "id",
+   "type",
+   "version"
+  ],
+  "properties": {
+   "id": {
+    "pattern": "^[A-Za-z0-9_-]{1,64}$",
+    "type": "string"
+   },
+   "type": {
+    "pattern": "^[A-Za-z0-9_-]{1,64}$",
+    "type": "string"
+   },
+   "version": {
+    "pattern": "^[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "cihaz"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "iot-register"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "17.6",
+  "ui_kind": "uygulama"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-uue-kodla",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "uue-kodla",
+ "aciklama": "Encode a Base64 file as traditional uuencode text with a begin 644 line, 45-byte data lines using backtick for zero and an end line.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-uue-kodla",
+  "alan": "Dosya ve Cihaz Yönetimi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-uue-kodla",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-uue-kodla.plan.json",
+  "sha256": "73cc9826d6687f6e43f9167205bd3ce69cfe26bda5e9027c75e2d7c0ce3d14d8"
+ },
+ "beceriler": [
+  {
+   "ad": "uue-kodla",
+   "surum": "0.1.0",
+   "sha256": "1a07ea58daaaed46d2de783a7e31323445071c5354a96c2083263be195945479",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/uue-kodla-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "content_base64",
+   "name"
+  ],
+  "properties": {
+   "content_base64": {
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "name": {
+    "maxLength": 255,
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "uue_text"
+  ],
+  "properties": {
+   "uue_text": {
+    "pattern": "^begin 644 [^\\n]+\\n",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "uue-kodla",
+  "ui_kind": "form"
+ }
+}

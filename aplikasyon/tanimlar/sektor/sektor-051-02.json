@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-051-02",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "051-02-yuk-dengesi",
+ "aciklama": "Sektör 51, hava kargo: dört uydurma yükleme planının bölme (istasyon) ağırlık ve kollarını CSV'den okur, uydurma boş ağırlık 42000 kg ve boş moment 861000 kg·m ekleyerek plan başına toplam ağırlık, moment ve ağırlık merkezini (CG, m) hesaplar, azami ağırlık 60000 kg ve CG aralığı 19.5–22 m'ye göre ok/forward/aft/overweight işaretler ve XLSX'e yazar. Yalnız aritmetik denetimdir; yükleme onayı değildir. Veriler uydurma örnektir: gönderi, uçuş, havalimanı, plan, müşteri kodları, AWB numaraları ve önekleri, ağırlıklar, ölçüler, kollar ve sınırlar gerçek değer değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-051-02",
+  "alan": "Hava kargo",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "051-02-yuk-dengesi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/051-02-yuk-dengesi.plan.json",
+  "sha256": "2722404158aed4164ddfcf489d1b5729052cbaa8f4d577f4d6c1bd6a7aa24c18"
+ },
+ "beceriler": [
+  {
+   "ad": "aircraft-weight-balance",
+   "surum": "0.1.0",
+   "sha256": "5e244526978d046557b4ba7bbcc9ffefc6ec1c3ffe3a5a183a92d8f7811881e4",
+   "arsiv": "beceriler/16-cografya-ve-ulasim/aircraft-weight-balance-0.1.0.zip"
+  },
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "yukleme_csv"
+  ],
+  "properties": {
+   "yukleme_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "051-02",
+  "ui_kind": "form"
+ }
+}

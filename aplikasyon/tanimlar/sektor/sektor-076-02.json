@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-076-02",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "076-02-su-kademeli-tarife",
+ "aciklama": "Belediye, su faturası: abone dönem tüketimlerini (abone, mahalle, donem, tuketim_m3) CSV'den okur, istekte verilen uydurma üç kademeli artan blok tarifeyi (0–10 m³ 6.40, 10–20 m³ 9.60, 20 m³ üstü 14.25 TL/m³; kademe üst sınırı dahil) her satıra ayrı uygular ve bedeli tek seferde 2 basamağa half_up yuvarlar; mahalle başına tüketim ve bedeli kesin toplar (abone ve donem sütunları düşer) ve tek sayfalık XLSX'e yazar. Sabit bedel, vergi ve atık su bedeli kapsam dışıdır. Bütün değerler uydurma örnektir; kanun, tarife ya da meclis kararından alınmamıştır. Çıktı resmî fatura değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-076-02",
+  "alan": "Belediyeler",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "076-02-su-kademeli-tarife",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/076-02-su-kademeli-tarife.plan.json",
+  "sha256": "1bb52073c1300ef8bf70f8aec2fabe0f5289c8865bb68e4141e0b9fe9043533b"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-sum",
+   "surum": "0.1.0",
+   "sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-sum-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  },
+  {
+   "ad": "tiered-rate-apply",
+   "surum": "0.1.0",
+   "sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/tiered-rate-apply-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "tuketim_csv"
+  ],
+  "properties": {
+   "tuketim_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "076-02",
+  "ui_kind": "form"
+ }
+}

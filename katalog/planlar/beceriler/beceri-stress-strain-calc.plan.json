@@ -1,0 +1,63 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-stress-strain-calc",
+ "version": "0.1.0",
+ "description": "stress-strain-calc becerisini tek başına çalıştırır.",
+ "inputs": {
+  "area_mm2": {
+   "schema": {
+    "maximum": 10000,
+    "minimum": 0.001,
+    "type": "number"
+   }
+  },
+  "extension_mm": {
+   "schema": {
+    "maximum": 10000,
+    "minimum": -10000,
+    "type": "number"
+   }
+  },
+  "force_n": {
+   "schema": {
+    "maximum": 10000,
+    "minimum": -10000,
+    "type": "number"
+   }
+  },
+  "length_mm": {
+   "schema": {
+    "maximum": 10000,
+    "minimum": 0.001,
+    "type": "number"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "stress-strain-calc",
+    "version": "0.1.0",
+    "archive_sha256": "e88e09a2473d7911f2a66c1a3b08ae5464178ceb3304ab60688197a956717137"
+   },
+   "params": {},
+   "bind": {
+    "area_mm2": "inputs.area_mm2",
+    "extension_mm": "inputs.extension_mm",
+    "force_n": "inputs.force_n",
+    "length_mm": "inputs.length_mm"
+   }
+  }
+ ],
+ "outputs": {
+  "strain": {
+   "from": "steps.calistir.result.strain",
+   "encoding": "json"
+  },
+  "stress_mpa": {
+   "from": "steps.calistir.result.stress_mpa",
+   "encoding": "json"
+  }
+ }
+}

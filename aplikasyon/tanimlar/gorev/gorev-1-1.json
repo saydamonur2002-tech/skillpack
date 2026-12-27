@@ -1,0 +1,90 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-1-1",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Metin yazma ve düzenleme",
+ "aciklama": "Belge editörü: sayfa, metin, sürüm",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-1-1",
+  "alan": "Ofis",
+  "kuyruk": "ofis"
+ },
+ "plan": {
+  "ad": "sp03-1-1",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-1-1.plan.json",
+  "sha256": "671ea3b6aee10c4523dab16baaa258ab6e1f8f5ac994cbecd94c4c8105c6c6c0"
+ },
+ "beceriler": [
+  {
+   "ad": "docx-text-replace",
+   "surum": "0.1.0",
+   "sha256": "36ece95e730cefe8d07f445e6cba29b18d078560041611c5c194138acb0d65ab",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-text-replace-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "document_xml",
+   "new",
+   "old"
+  ],
+  "properties": {
+   "document_xml": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   },
+   "new": {
+    "maxLength": 256,
+    "minLength": 0,
+    "type": "string"
+   },
+   "old": {
+    "maxLength": 128,
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "document_xml",
+   "replacements"
+  ],
+  "properties": {
+   "document_xml": {
+    "type": "string"
+   },
+   "replacements": {
+    "maximum": 8192,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "1.1",
+  "ui_kind": "uygulama"
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-8-15",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Sanal makine yönetimi",
+ "aciklama": "VM listesi, kaynaklar ve konsol",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-8-15",
+  "alan": "Yazılım",
+  "kuyruk": "yazilim"
+ },
+ "plan": {
+  "ad": "sp03-8-15",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-8-15.plan.json",
+  "sha256": "d0d71d9a1ea9701ce1ca4ed0553360d3ef171bcd67468b334f2d346b18ad7732"
+ },
+ "beceriler": [
+  {
+   "ad": "vm-config-validate",
+   "surum": "0.1.0",
+   "sha256": "2a71fa705814fcd4aabe76878318b5ebb5084e5eaa3394d92861a7053c427574",
+   "arsiv": "beceriler/08-yazilim-gelistirme/vm-config-validate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "disk_gib",
+   "memory_mib",
+   "name",
+   "vcpus"
+  ],
+  "properties": {
+   "disk_gib": {
+    "maximum": 10000,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "memory_mib": {
+    "maximum": 1048576,
+    "minimum": 128,
+    "type": "integer"
+   },
+   "name": {
+    "pattern": "^[A-Za-z0-9_-]{1,64}$",
+    "type": "string"
+   },
+   "vcpus": {
+    "maximum": 256,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "disk_gib",
+   "memory_mib",
+   "name",
+   "vcpus"
+  ],
+  "properties": {
+   "disk_gib": {
+    "maximum": 10000,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "memory_mib": {
+    "maximum": 1048576,
+    "minimum": 128,
+    "type": "integer"
+   },
+   "name": {
+    "pattern": "^[A-Za-z0-9_-]{1,64}$",
+    "type": "string"
+   },
+   "vcpus": {
+    "maximum": 256,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kod_calistirma"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 15000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "vm-start"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "8.15",
+  "ui_kind": "uygulama"
+ }
+}

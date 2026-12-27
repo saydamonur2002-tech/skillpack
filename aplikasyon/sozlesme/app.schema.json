@@ -1,0 +1,53 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "skillpack-app/0.1",
+ "title": "Skillpack aplikasyon tanımı",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["bicim", "app_id", "surum", "tur", "ad", "aciklama", "makine", "koordinator", "plan", "beceriler", "girdi_semasi", "cikti_semasi", "yetki", "hata", "sinirlar", "arayuz"],
+ "$defs": {
+  "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+  "surum": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+  "sema": { "type": "object", "required": ["type", "additionalProperties", "properties", "required"], "properties": { "type": { "const": "object" }, "additionalProperties": { "const": false } } }
+ },
+ "properties": {
+  "bicim": { "const": "skillpack-app/0.1" },
+  "app_id": { "type": "string", "pattern": "^(gorev|sektor|beceri)-[a-z0-9]+(-[a-z0-9]+)*$" },
+  "surum": { "$ref": "#/$defs/surum" },
+  "tur": { "enum": ["gorev", "sektor", "beceri"] },
+  "ad": { "type": "string", "minLength": 1 },
+  "aciklama": { "type": "string" },
+  "makine": { "const": "zincir-app/0.1", "description": "Ortak durum makinesi şablonu: makineler/zincir-app.machine.json" },
+  "koordinator": {
+   "type": "object", "additionalProperties": false, "required": ["kimlik", "alan", "kuyruk"],
+   "properties": { "kimlik": { "type": "string", "pattern": "^koordinator:" }, "alan": { "type": "string" }, "kuyruk": { "enum": ["ofis", "sistem", "internet", "iletisim", "matematik", "tasarim", "yazilim", "veri", "diger"] } }
+  },
+  "plan": {
+   "type": "object", "additionalProperties": false, "required": ["ad", "surum", "dosya", "sha256"],
+   "properties": { "ad": { "type": "string" }, "surum": { "$ref": "#/$defs/surum" }, "dosya": { "type": "string", "pattern": "^planlar/[a-z0-9/.-]+\\.plan\\.json$" }, "sha256": { "$ref": "#/$defs/sha256" } }
+  },
+  "beceriler": {
+   "type": "array", "minItems": 1, "description": "Planın kullanabileceği tek beceri kümesi; sürüm ve arşiv özeti sabittir.",
+   "items": { "type": "object", "additionalProperties": false, "required": ["ad", "surum", "sha256", "arsiv"],
+    "properties": { "ad": { "type": "string" }, "surum": { "$ref": "#/$defs/surum" }, "sha256": { "$ref": "#/$defs/sha256" }, "arsiv": { "type": "string", "pattern": "^beceriler/.+\\.zip$" } } }
+  },
+  "girdi_semasi": { "$ref": "#/$defs/sema" },
+  "cikti_semasi": { "$ref": "#/$defs/sema" },
+  "yetki": {
+   "type": "object", "additionalProperties": false, "required": ["gerekli", "onay"],
+   "properties": { "gerekli": { "type": "array", "uniqueItems": true, "items": { "type": "string" } }, "onay": { "enum": ["yok", "acik_onay"] } }
+  },
+  "hata": {
+   "type": "object", "additionalProperties": false, "required": ["maks_deneme", "sure_siniri_ms"],
+   "properties": { "maks_deneme": { "type": "integer", "minimum": 1, "maximum": 3 }, "sure_siniri_ms": { "type": "integer", "minimum": 1 } }
+  },
+  "sinirlar": {
+   "type": "object", "additionalProperties": false, "required": ["ortam_islemleri"],
+   "properties": { "ortam_islemleri": { "type": "array", "items": { "type": "string" }, "description": "Görevin bu aplikasyonun YAPMADIĞI ortam işlemleri (cihaz, ağ, dosya sistemi)." } }
+  },
+  "arayuz": {
+   "type": "object", "additionalProperties": false, "required": ["kaynak", "kayit", "ui_kind"],
+   "properties": { "kaynak": { "type": "string" }, "kayit": { "type": "string" }, "ui_kind": { "enum": ["widget", "uygulama", "form", "arka_plan", "tarayici", "sohbet"] } }
+  }
+ }
+}

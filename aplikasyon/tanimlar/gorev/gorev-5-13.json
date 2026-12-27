@@ -1,0 +1,124 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-5-13",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Grafik çizme",
+ "aciklama": "Fonksiyon girişi, etkileşimli grafik",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-5-13",
+  "alan": "Matematik",
+  "kuyruk": "matematik"
+ },
+ "plan": {
+  "ad": "sp03-5-13",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-5-13.plan.json",
+  "sha256": "8c2f49bc904e6e8d741af46c4a50af2beee554eaaa02664e6d2597d023f4c3cb"
+ },
+ "beceriler": [
+  {
+   "ad": "table-svg-line-chart",
+   "surum": "0.1.0",
+   "sha256": "5df0344c0dd72be538510d3fd27a7a29fafec633faa67c20e9ba79fa78c21dbc",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-svg-line-chart-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "height",
+   "label_column",
+   "table",
+   "title",
+   "value_column",
+   "width"
+  ],
+  "properties": {
+   "height": {
+    "maximum": 2000,
+    "minimum": 150,
+    "type": "integer"
+   },
+   "label_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "title": {
+    "maxLength": 200,
+    "type": "string"
+   },
+   "value_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "width": {
+    "maximum": 2000,
+    "minimum": 200,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "svg"
+  ],
+  "properties": {
+   "svg": {
+    "description": "SVG metni; her satır LF ile biter.",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "5.13",
+  "ui_kind": "widget"
+ }
+}

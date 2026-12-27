@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-009-09",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "009-09-pcb-iz-genisligi",
+ "aciklama": "Sektör 9, elektronik: PCB ağlarının akım (A), izin verilen sıcaklık artışı (°C), bakır kalınlığı (µm) ve katman türünü CSV'den okur, IPC-2221 eğri uydurmasıyla gereken iz genişliğini mil ve mm olarak (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-009-09",
+  "alan": "Elektronik montaj",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "009-09-pcb-iz-genisligi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/009-09-pcb-iz-genisligi.plan.json",
+  "sha256": "3eb32fec4e486b1d402d7bbc696b782de5a375872a8cedba1d6c5cea23dc0166"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "pcb-trace-width",
+   "surum": "0.1.0",
+   "sha256": "024b0265ea36ec7e781a71da92449c00f8b0af2c5389fd26ceb1cc3c6a8a47f1",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/pcb-trace-width-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "iz_csv"
+  ],
+  "properties": {
+   "iz_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "009-09",
+  "ui_kind": "form"
+ }
+}

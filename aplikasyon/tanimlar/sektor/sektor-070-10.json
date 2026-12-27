@@ -1,0 +1,133 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-070-10",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "070-10-kilo-takibi",
+ "aciklama": "Sektör 70, veteriner: kilo takibi. İlk ölçüm (hayvan, tur, ilk_tarih, ilk_kg) ve son ölçüm (hayvan, son_tarih, son_kg) CSV'lerini ayrı okur, hayvan sütunuyla iç birleşimle birleştirir (son ölçümü olmayan hayvan düşer), degisim_kg = son_kg − ilk_kg (kesin), degisim_orani = degisim_kg / ilk_kg (3 basamak, half_up) hesaplar, yuvarlanmış oranı uydurma eşiklerle (alt -0.1, üst 0.1, dahil) low/ok/high işaretler ve tek sayfalık XLSX'e yazar. Hayvanlar kısa kodla (P-n) yazılır. Değerler (eşik, doz, tarih, kod) uydurmadır; kılavuzdan, prospektüsten ya da mevzuattan alınmamıştır. Çıktı veteriner tanısı, tedavi, doz önerisi, diyet reçetesi ya da klinik karar değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-070-10",
+  "alan": "Veteriner klinikleri",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "070-10-kilo-takibi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/070-10-kilo-takibi.plan.json",
+  "sha256": "c484cc85cb94641ddbc43e023293282d93ac222c39131de4224640c4a50fca44"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-divide",
+   "surum": "0.1.0",
+   "sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-divide-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-subtract",
+   "surum": "0.1.0",
+   "sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-subtract-0.1.0.zip"
+  },
+  {
+   "ad": "table-join",
+   "surum": "0.1.0",
+   "sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-join-0.1.0.zip"
+  },
+  {
+   "ad": "table-threshold-flag",
+   "surum": "0.1.0",
+   "sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04",
+   "arsiv": "beceriler/09-veri-yonetimi/table-threshold-flag-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "ilk_csv",
+   "son_csv"
+  ],
+  "properties": {
+   "ilk_csv": {
+    "type": "string"
+   },
+   "son_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 236000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "070-10",
+  "ui_kind": "form"
+ }
+}

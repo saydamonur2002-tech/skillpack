@@ -1,0 +1,194 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-finite-csp-solve",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "finite-csp-solve",
+ "aciklama": "Solve a finite-domain integer constraint satisfaction problem with eq, neq, lt, le, all_different and sum_eq constraints by backtracking and return the lexicographically first solution with variables in code point order and domains ascending, or null.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-finite-csp-solve",
+  "alan": "Matematik ve Hesaplama",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-finite-csp-solve",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-finite-csp-solve.plan.json",
+  "sha256": "e4983fff41a88f3e057d51392f9ccf8a4d59257cd80ede2feadbcc341a76aa2c"
+ },
+ "beceriler": [
+  {
+   "ad": "finite-csp-solve",
+   "surum": "0.1.0",
+   "sha256": "6a99c6be5887697f5865aee9e1a1cc3c4558a040959b7d1eeaf09b1bc39f4cf1",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/finite-csp-solve-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "constraints",
+   "variables"
+  ],
+  "properties": {
+   "constraints": {
+    "items": {
+     "oneOf": [
+      {
+       "additionalProperties": false,
+       "properties": {
+        "a": {
+         "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+         "type": "string"
+        },
+        "b": {
+         "oneOf": [
+          {
+           "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+           "type": "string"
+          },
+          {
+           "type": "integer"
+          }
+         ]
+        },
+        "type": {
+         "enum": [
+          "eq",
+          "neq",
+          "lt",
+          "le"
+         ]
+        }
+       },
+       "required": [
+        "type",
+        "a",
+        "b"
+       ],
+       "type": "object"
+      },
+      {
+       "additionalProperties": false,
+       "properties": {
+        "type": {
+         "const": "all_different"
+        },
+        "vars": {
+         "items": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+         },
+         "minItems": 2,
+         "type": "array"
+        }
+       },
+       "required": [
+        "type",
+        "vars"
+       ],
+       "type": "object"
+      },
+      {
+       "additionalProperties": false,
+       "properties": {
+        "type": {
+         "const": "sum_eq"
+        },
+        "value": {
+         "maximum": 1000000000,
+         "minimum": -1000000000,
+         "type": "integer"
+        },
+        "vars": {
+         "items": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+         },
+         "minItems": 1,
+         "type": "array"
+        }
+       },
+       "required": [
+        "type",
+        "vars",
+        "value"
+       ],
+       "type": "object"
+      }
+     ]
+    },
+    "maxItems": 200,
+    "type": "array"
+   },
+   "variables": {
+    "additionalProperties": {
+     "items": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "integer"
+     },
+     "maxItems": 100,
+     "minItems": 1,
+     "type": "array",
+     "uniqueItems": true
+    },
+    "maxProperties": 30,
+    "minProperties": 1,
+    "propertyNames": {
+     "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+     "type": "string"
+    },
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "solution"
+  ],
+  "properties": {
+   "solution": {
+    "oneOf": [
+     {
+      "type": "null"
+     },
+     {
+      "additionalProperties": {
+       "maximum": 1000000,
+       "minimum": -1000000,
+       "type": "integer"
+      },
+      "maxProperties": 30,
+      "minProperties": 1,
+      "propertyNames": {
+       "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+       "type": "string"
+      },
+      "type": "object"
+     }
+    ]
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "finite-csp-solve",
+  "ui_kind": "widget"
+ }
+}

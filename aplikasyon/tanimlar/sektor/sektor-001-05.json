@@ -1,0 +1,127 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-001-05",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "001-05-mrp-net-ihtiyac",
+ "aciklama": "Sektör 1, imalat: ürün ağacı CSV'sinden SANDALYE'yi dönem başına sabit 50 adetlik ana üretim çizelgesiyle bütün alt seviyelere patlatır (brüt ihtiyaç), bileşen–dönem stok CSV'si (açık sipariş, eldeki, emniyet, parti) ile component üzerinden iç birleşimle birleştirir, MRP net ihtiyaç, planlı sipariş ve dönem sonu stokunu hesaplar ve tek sayfalık XLSX'e yazar. Brüt ihtiyaç her dönem aynı patlatma miktarıdır; ara montaj stoku alt bileşen ihtiyacını düşürmez (seviye seviye netleştirme yok).",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-001-05",
+  "alan": "Genel imalat (üretim hattı)",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "001-05-mrp-net-ihtiyac",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/001-05-mrp-net-ihtiyac.plan.json",
+  "sha256": "9a0aa62d267a96574cc9dda3fa9fb48e712c19a8f805c64cf8fc4fde18770c25"
+ },
+ "beceriler": [
+  {
+   "ad": "bom-explode",
+   "surum": "0.1.0",
+   "sha256": "fa2f3948cf85193caeba0d43d5a9ffdc463224285b97dcf875006d5cfb94550d",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/bom-explode-0.1.0.zip"
+  },
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "mrp-net-requirement",
+   "surum": "0.1.0",
+   "sha256": "2c22417a4996aa22b6ad9a5d6f2ba7f730245916326603ca15aaa71d1190382b",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/mrp-net-requirement-0.1.0.zip"
+  },
+  {
+   "ad": "table-join",
+   "surum": "0.1.0",
+   "sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-join-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "stok_csv",
+   "urun_agaci_csv"
+  ],
+  "properties": {
+   "stok_csv": {
+    "type": "string"
+   },
+   "urun_agaci_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 203000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "001-05",
+  "ui_kind": "form"
+ }
+}

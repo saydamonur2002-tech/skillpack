@@ -1,0 +1,96 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-5-2",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Cebirsel işlemler",
+ "aciklama": "İfade girişi, adım ve sonuç",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-5-2",
+  "alan": "Matematik",
+  "kuyruk": "matematik"
+ },
+ "plan": {
+  "ad": "sp03-5-2",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-5-2.plan.json",
+  "sha256": "1800193adb61a885036082f2a4e88337da5964ccdfbffb85016eac533bcafe1d"
+ },
+ "beceriler": [
+  {
+   "ad": "polynomial-expand",
+   "surum": "0.1.0",
+   "sha256": "d88c02570f1f4d983a956ff3794954005029b1d83b2082e4d1a45b7ad6f6fe3d",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/polynomial-expand-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "left",
+   "right"
+  ],
+  "properties": {
+   "left": {
+    "items": {
+     "maximum": 1000,
+     "minimum": -1000,
+     "type": "integer"
+    },
+    "maxItems": 20,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "right": {
+    "items": {
+     "maximum": 1000,
+     "minimum": -1000,
+     "type": "integer"
+    },
+    "maxItems": 20,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "coefficients"
+  ],
+  "properties": {
+   "coefficients": {
+    "items": {
+     "maximum": 20000000,
+     "minimum": -20000000,
+     "type": "integer"
+    },
+    "maxItems": 39,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "5.2",
+  "ui_kind": "widget"
+ }
+}

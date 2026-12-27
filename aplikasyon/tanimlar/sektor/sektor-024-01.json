@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-024-01",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "024-01-hakedis",
+ "aciklama": "Sektör 24, inşaat: metraj ve hakediş. Poz satırlarını (kısım, sözleşme miktarı, birim fiyat, kümülatif gerçekleşen miktar, önceki hakediş tutarı) CSV'den okur, progress-payment ile kümülatif iş tutarı = kümülatif miktar × birim fiyat (2 basamak, half_up) ve bu dönem tutarı = kümülatif tutar − önceki tutar hesaplar, kısma göre önceki, kümülatif ve dönem tutarlarını toplar ve tek sayfalık XLSX'e yazar. KDV, teminat, avans mahsubu ve fiyat farkı bu zincirin işi değildir. Veriler uydurma örnektir: metrajlar, birim fiyatlar, iş süreleri, PV/EV/AC değerleri, donatı çap ve boyları, çelik yoğunluğu ve tarihler gerçek değer değildir; resmi birim fiyat tablosundan değer kopyalanmamıştır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-024-01",
+  "alan": "İnşaat taahhüt",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "024-01-hakedis",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/024-01-hakedis.plan.json",
+  "sha256": "7ed0b7257d039364f0e110e80f9ce85f9196e772214b6f2c691f12abc42db1c4"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "progress-payment",
+   "surum": "0.1.0",
+   "sha256": "2c3e072540514cfb6ba2284ebb5a5a6ce13de90c7434b6054d50ba7ec7b19c90",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/progress-payment-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-sum",
+   "surum": "0.1.0",
+   "sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-sum-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "hakedis_csv"
+  ],
+  "properties": {
+   "hakedis_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "024-01",
+  "ui_kind": "form"
+ }
+}

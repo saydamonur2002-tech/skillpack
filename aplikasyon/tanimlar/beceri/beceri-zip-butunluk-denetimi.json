@@ -1,0 +1,121 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-zip-butunluk-denetimi",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "zip-butunluk-denetimi",
+ "aciklama": "Test a Base64 ZIP archive without extracting it: report whether its structure is readable and, per central directory entry, the name, size, CRC-32 and an integrity status.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-zip-butunluk-denetimi",
+  "alan": "Veri Yönetimi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-zip-butunluk-denetimi",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-zip-butunluk-denetimi.plan.json",
+  "sha256": "7e5ca0799c519650afa98aea116eb879f6531631bd8f72c81c1738b373753e19"
+ },
+ "beceriler": [
+  {
+   "ad": "zip-butunluk-denetimi",
+   "surum": "0.1.0",
+   "sha256": "4eee85e626d390ace16bed0ec244a60d34111df93db1060fe8b660e7088ca93f",
+   "arsiv": "beceriler/09-veri-yonetimi/zip-butunluk-denetimi-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "archive_base64"
+  ],
+  "properties": {
+   "archive_base64": {
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "structure_ok",
+   "table",
+   "valid"
+  ],
+  "properties": {
+   "structure_ok": {
+    "type": "boolean"
+   },
+   "table": {
+    "additionalProperties": false,
+    "properties": {
+     "columns": {
+      "const": [
+       "name",
+       "size",
+       "crc32",
+       "status"
+      ]
+     },
+     "rows": {
+      "items": {
+       "maxItems": 4,
+       "minItems": 4,
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "pattern": "^(?:0|[1-9][0-9]*)$",
+         "type": "string"
+        },
+        {
+         "pattern": "^[0-9a-f]{8}$",
+         "type": "string"
+        },
+        {
+         "enum": [
+          "data_error",
+          "encrypted",
+          "ok",
+          "unsupported_method"
+         ]
+        }
+       ],
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "valid": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "zip-butunluk-denetimi",
+  "ui_kind": "form"
+ }
+}

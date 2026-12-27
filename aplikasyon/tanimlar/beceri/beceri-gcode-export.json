@@ -1,0 +1,88 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-gcode-export",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "gcode-export",
+ "aciklama": "Gcode export.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-gcode-export",
+  "alan": "Mühendislik ve Bilim",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-gcode-export",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-gcode-export.plan.json",
+  "sha256": "a90c7468d71498fc0d9c3a0c7b3aeb42c46bcc6a4242d1faf463ed02e51ed12b"
+ },
+ "beceriler": [
+  {
+   "ad": "gcode-export",
+   "surum": "0.1.0",
+   "sha256": "879591c073ef84d6f2be5e5a6518787d7edf515700db4fb8f44573ff180d2b91",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/gcode-export-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "feed",
+   "points"
+  ],
+  "properties": {
+   "feed": {
+    "maximum": 100000,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "points": {
+    "items": {
+     "items": {
+      "maximum": 100000,
+      "minimum": -100000,
+      "type": "integer"
+     },
+     "maxItems": 3,
+     "minItems": 3,
+     "type": "array",
+     "uniqueItems": false
+    },
+    "maxItems": 100,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "gcode"
+  ],
+  "properties": {
+   "gcode": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "gcode-export",
+  "ui_kind": "form"
+ }
+}

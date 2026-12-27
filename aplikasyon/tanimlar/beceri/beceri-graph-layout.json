@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-graph-layout",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "graph-layout",
+ "aciklama": "Graph layout.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-graph-layout",
+  "alan": "Görsel Tasarım",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-graph-layout",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-graph-layout.plan.json",
+  "sha256": "3d8aa09b37aea5caab555b0a7c889ac155451cf3d34bedcb23bea3e6f086da13"
+ },
+ "beceriler": [
+  {
+   "ad": "graph-layout",
+   "surum": "0.1.0",
+   "sha256": "d02f4f97601253d3de0c4f4813547985b28d2dc5b453e276a8bb67ea7a1c65f8",
+   "arsiv": "beceriler/06-gorsel-tasarim/graph-layout-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "columns",
+   "nodes",
+   "spacing"
+  ],
+  "properties": {
+   "columns": {
+    "maximum": 20,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "nodes": {
+    "items": {
+     "maxLength": 64,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": true
+   },
+   "spacing": {
+    "maximum": 1000,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "positions"
+  ],
+  "properties": {
+   "positions": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      },
+      "x": {
+       "maximum": 19000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "y": {
+       "maximum": 99000,
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "id",
+      "x",
+      "y"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "graph-layout",
+  "ui_kind": "form"
+ }
+}

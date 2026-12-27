@@ -1,0 +1,121 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-005-07",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "005-07-depolama-uyumu",
+ "aciklama": "Sektör 5, kimya: depolama uyumluluk denetimi. Bölge–madde stok listesini ve madde–tehlike sınıfı ana verisini iki CSV'den okur, madde sütunuyla iç birleşimle birleştirir, her bölgedeki madde çiftlerini 49 CFR §177.848(d) ayrıştırma tablosuyla karşılaştırıp X (birlikte depolanamaz) ve O (ayrı tutulmalı) çiftlerini listeler ve tek sayfalık XLSX'e yazar.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-005-07",
+  "alan": "Kimya",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "005-07-depolama-uyumu",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/005-07-depolama-uyumu.plan.json",
+  "sha256": "585cf7e12071cafc7b5609ea6403b77945cf67a45d088a42fc57262473b1a4e2"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "storage-compatibility-check",
+   "surum": "0.1.0",
+   "sha256": "a34ad77eec593ce5bfbb05f84110c672553391ed009a4225bea7a0b2f0e7b858",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/storage-compatibility-check-0.1.0.zip"
+  },
+  {
+   "ad": "table-join",
+   "surum": "0.1.0",
+   "sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-join-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "sinif_csv",
+   "stok_csv"
+  ],
+  "properties": {
+   "sinif_csv": {
+    "type": "string"
+   },
+   "stok_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 170000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "005-07",
+  "ui_kind": "form"
+ }
+}

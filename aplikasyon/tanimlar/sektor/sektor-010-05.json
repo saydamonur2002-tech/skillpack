@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-010-05",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "010-05-cozunme-f2",
+ "aciklama": "İlaç, çözünme testi: tek referans/test profil çiftinin zaman noktalarındaki ortalama çözünen yüzdelerini CSV'den okur (grup sütunu yok, bütün tablo tek profil), FDA 1997 çözünme kılavuzuna göre f1 fark ve f2 benzerlik faktörlerini (2 basamak, half_up) hesaplar, f1 ≤ 15 ve f2 ≥ 50 ise similar, değilse not_similar yazar ve tek sayfalık XLSX'e yazar. Nokta seçimi kullanıcının işidir; verilen bütün satırlar kullanılır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-010-05",
+  "alan": "İlaç üretimi",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "010-05-cozunme-f2",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/010-05-cozunme-f2.plan.json",
+  "sha256": "d1e547e2fdea223a32682430e05dd7af8975accfbab1fe8e128a78d26be94732"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "dissolution-f2",
+   "surum": "0.1.0",
+   "sha256": "4819fa97db6cc6613aafd9f41eff96d1cafb099260f4cd2cf1dd64fb7ff8d961",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/dissolution-f2-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "profil_csv"
+  ],
+  "properties": {
+   "profil_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "010-05",
+  "ui_kind": "form"
+ }
+}

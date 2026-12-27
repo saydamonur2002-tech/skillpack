@@ -1,6 +1,6 @@
 {
  "kaynak": "00-kabul-otomasyonlar.json (automation-factory-acceptance/1)",
- "gorev_sayisi": 237,
+ "gorev_sayisi": 241,
  "gorevler": [
   {
    "task_id": "1.1",
@@ -431,6 +431,22 @@
    "task_id": "4.12",
    "adimlar": [
     "message-payload-format"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "4.13",
+   "adimlar": [
+    "g711-encode",
+    "rtp-packetize"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "4.14",
+   "adimlar": [
+    "vp8-packetize",
+    "rtp-packetize"
    ],
    "durum": "passed"
   },
@@ -1508,6 +1524,14 @@
    "durum": "passed"
   },
   {
+   "task_id": "15.4",
+   "adimlar": [
+    "guacamole-instruction-parse",
+    "guacamole-handshake-build"
+   ],
+   "durum": "passed"
+  },
+  {
    "task_id": "15.5",
    "adimlar": [
     "file-checksum-verify"
@@ -1589,6 +1613,13 @@
    "task_id": "16.2",
    "adimlar": [
     "geojson-geometry-edit"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "16.3",
+   "adimlar": [
+    "nmea-position-parse"
    ],
    "durum": "passed"
   },

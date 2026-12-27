@@ -1,0 +1,107 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-14-10",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Alternatif klavye kullanımı",
+ "aciklama": "Alternatif klavye seçimi ve ayarlar",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-14-10",
+  "alan": "Diğer → Veri / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-14-10",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-14-10.plan.json",
+  "sha256": "447997cd219c8d44a98df65661fdffc7e292c39be3ae0e2b867012fc0f82f10d"
+ },
+ "beceriler": [
+  {
+   "ad": "keymap-validate",
+   "surum": "0.1.0",
+   "sha256": "a70517d1ccae57a0e32b1c3c72a3b47ebfdddd970556ba53722e376891a103e0",
+   "arsiv": "beceriler/14-saglik-ve-erisilebilirlik/keymap-validate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "bindings"
+  ],
+  "properties": {
+   "bindings": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "action": {
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      },
+      "key": {
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "key",
+      "action"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "duplicate_keys",
+   "valid"
+  ],
+  "properties": {
+   "duplicate_keys": {
+    "items": {
+     "maxLength": 64,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 50,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": true
+   },
+   "valid": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "saglik_verisi"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "keyboard-input"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "14.10",
+  "ui_kind": "widget"
+ }
+}

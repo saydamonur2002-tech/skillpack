@@ -1,0 +1,88 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-13-2",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Fizik simülasyonu",
+ "aciklama": "Fizik sahnesi, parametreler, zaman",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-13-2",
+  "alan": "Diğer → Matematik / Tasarım / Veri",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-13-2",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-13-2.plan.json",
+  "sha256": "94c712c0b5cf4a4041ca37c3ae2e7c8a3c27c94200e5092b3160e8a12a21a7dc"
+ },
+ "beceriler": [
+  {
+   "ad": "projectile-trajectory",
+   "surum": "0.1.0",
+   "sha256": "92036d7ff4644853631362b393ab9aa653cd2caf97b85423c00d82c54a2618c4",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/projectile-trajectory-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "time_ms",
+   "vx_mm_s",
+   "vy_mm_s"
+  ],
+  "properties": {
+   "time_ms": {
+    "maximum": 10000,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "vx_mm_s": {
+    "maximum": 100000,
+    "minimum": -100000,
+    "type": "integer"
+   },
+   "vy_mm_s": {
+    "maximum": 100000,
+    "minimum": -100000,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "x_mm",
+   "y_mm"
+  ],
+  "properties": {
+   "x_mm": {
+    "pattern": "^-?[0-9]+\\.[0-9]{3}$",
+    "type": "string"
+   },
+   "y_mm": {
+    "pattern": "^-?[0-9]+\\.[0-9]{3}$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "13.2",
+  "ui_kind": "uygulama"
+ }
+}

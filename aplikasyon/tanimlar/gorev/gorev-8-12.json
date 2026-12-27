@@ -1,0 +1,72 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-8-12",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Yazılım dokümantasyonu",
+ "aciklama": "Doküman editörü, önizleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-8-12",
+  "alan": "Yazılım",
+  "kuyruk": "yazilim"
+ },
+ "plan": {
+  "ad": "sp03-8-12",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-8-12.plan.json",
+  "sha256": "c2175c6c3914724da50292ccf8e3b43cf2944674b2642fa24758918e199b2b25"
+ },
+ "beceriler": [
+  {
+   "ad": "markdown-render",
+   "surum": "0.1.0",
+   "sha256": "407268d78d92ca2150faa971732721ce97e88257bafce046b429cfd8927110e5",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/markdown-render-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "markdown"
+  ],
+  "properties": {
+   "markdown": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "html"
+  ],
+  "properties": {
+   "html": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kod_calistirma"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "8.12",
+  "ui_kind": "uygulama"
+ }
+}

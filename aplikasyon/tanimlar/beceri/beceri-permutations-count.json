@@ -1,0 +1,77 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-permutations-count",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "permutations-count",
+ "aciklama": "Count ordered selections without replacement.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-permutations-count",
+  "alan": "Matematik ve Hesaplama",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-permutations-count",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-permutations-count.plan.json",
+  "sha256": "2f4ee1a3331a9a33e7562e5a28b606efd48b1dc2af93f29319d7d9965e4d9e0d"
+ },
+ "beceriler": [
+  {
+   "ad": "permutations-count",
+   "surum": "0.1.0",
+   "sha256": "e9b9a4e8a5d2630dd4538a9fbb28aa90463b0e5f526291d38c01a60708e5d995",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/permutations-count-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "k",
+   "n"
+  ],
+  "properties": {
+   "k": {
+    "maximum": 100,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "n": {
+    "maximum": 100,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "count"
+  ],
+  "properties": {
+   "count": {
+    "pattern": "^(0|[1-9][0-9]*)$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "permutations-count",
+  "ui_kind": "widget"
+ }
+}

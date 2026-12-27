@@ -1,0 +1,86 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-2-16",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Çevre birimlerini yönetme",
+ "aciklama": "Aygıt listesi, eşleştirme ve izinler",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-2-16",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-2-16",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-2-16.plan.json",
+  "sha256": "c28d88da6e09b513d2da0d5917307f5c5239f03cf9848744f4ddf4e69870a9ef"
+ },
+ "beceriler": [
+  {
+   "ad": "peripheral-descriptor-parse",
+   "surum": "0.1.0",
+   "sha256": "84142001c671cb64eca7026f438b5608990124b2fa1cf8f261c72c6219bf2a5d",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/peripheral-descriptor-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "descriptor"
+  ],
+  "properties": {
+   "descriptor": {
+    "maxLength": 256,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "product_id",
+   "serial",
+   "vendor_id"
+  ],
+  "properties": {
+   "product_id": {
+    "pattern": "^[0-9a-f]{4}$",
+    "type": "string"
+   },
+   "serial": {
+    "pattern": "^[A-Za-z0-9_-]{1,64}$",
+    "type": "string"
+   },
+   "vendor_id": {
+    "pattern": "^[0-9a-f]{4}$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "cihaz",
+   "dosya_sistemi"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 15000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "peripheral-configure"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "2.16",
+  "ui_kind": "form"
+ }
+}

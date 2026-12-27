@@ -1,0 +1,100 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-13-11",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Mimari modelleme",
+ "aciklama": "Mimari 2B/3B plan ve katman",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-13-11",
+  "alan": "Diğer → Matematik / Tasarım / Veri",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-13-11",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-13-11.plan.json",
+  "sha256": "9a70d21dffa7ca75769c7641016034e35948a0ef159634c82a4e2056f19ea587"
+ },
+ "beceriler": [
+  {
+   "ad": "mesh-create",
+   "surum": "0.1.0",
+   "sha256": "7b8e36a6bc5d9a84f846691fe861659580c1bbc64aa9f73555e1a1746ee30bc6",
+   "arsiv": "beceriler/06-gorsel-tasarim/mesh-create-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "faces",
+   "vertices"
+  ],
+  "properties": {
+   "faces": {
+    "items": {
+     "items": {
+      "maximum": 99,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "maxItems": 3,
+     "minItems": 3,
+     "type": "array",
+     "uniqueItems": true
+    },
+    "maxItems": 200,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "vertices": {
+    "items": {
+     "items": {
+      "maximum": 10000,
+      "minimum": -10000,
+      "type": "integer"
+     },
+     "maxItems": 3,
+     "minItems": 3,
+     "type": "array",
+     "uniqueItems": false
+    },
+    "maxItems": 100,
+    "minItems": 3,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "obj"
+  ],
+  "properties": {
+   "obj": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "13.11",
+  "ui_kind": "uygulama"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-measurement-unit-normalize",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "measurement-unit-normalize",
+ "aciklama": "Normalize length to fixed six-place meters.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-measurement-unit-normalize",
+  "alan": "Sağlık ve Erişilebilirlik",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-measurement-unit-normalize",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-measurement-unit-normalize.plan.json",
+  "sha256": "dc7fc90f68f7c96355e2be05b983ce0f0708532b60bbbfd2a07487cc8e96f18d"
+ },
+ "beceriler": [
+  {
+   "ad": "measurement-unit-normalize",
+   "surum": "0.1.0",
+   "sha256": "b764cedd9f6f95eb16a8c2dd6c376e0820ea950ed90b9f1c0970571b213c3725",
+   "arsiv": "beceriler/14-saglik-ve-erisilebilirlik/measurement-unit-normalize-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "unit",
+   "value"
+  ],
+  "properties": {
+   "unit": {
+    "enum": [
+     "mm",
+     "cm",
+     "m",
+     "km"
+    ]
+   },
+   "value": {
+    "maximum": 1000000,
+    "minimum": -1000000,
+    "type": "number"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "meters"
+  ],
+  "properties": {
+   "meters": {
+    "pattern": "^-?[0-9]+\\.[0-9]{6}$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "measurement-unit-normalize",
+  "ui_kind": "widget"
+ }
+}

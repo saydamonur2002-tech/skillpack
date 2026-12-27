@@ -1,0 +1,46 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-json-table-read",
+ "version": "0.1.0",
+ "description": "json-table-read becerisini tek başına çalıştırır.",
+ "inputs": {
+  "columns": {
+   "schema": {
+    "items": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 256,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": true
+   }
+  },
+  "json_text": {
+   "schema": {
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "json-table-read",
+    "version": "0.1.0",
+    "archive_sha256": "9f2ff9a2133fc5b39ba7bb014ce8b8e882380271aae78789db89a52db5a279f2"
+   },
+   "params": {},
+   "bind": {
+    "columns": "inputs.columns",
+    "json_text": "inputs.json_text"
+   }
+  }
+ ],
+ "outputs": {
+  "table": {
+   "from": "steps.calistir.result.table",
+   "encoding": "json"
+  }
+ }
+}

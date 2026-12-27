@@ -1,0 +1,139 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-midi-note-sequence",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "midi-note-sequence",
+ "aciklama": "Midi note sequence.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-midi-note-sequence",
+  "alan": "Ses ve Video",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-midi-note-sequence",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-midi-note-sequence.plan.json",
+  "sha256": "4340d27466c71262844c3257db49c7905c7859386ef0af1b13a8ce5f570a1493"
+ },
+ "beceriler": [
+  {
+   "ad": "midi-note-sequence",
+   "surum": "0.1.0",
+   "sha256": "4ffd0ff6a9fa1a689d4183af132bd4039bbdb524eff74cc8158c87eb00d4b2d0",
+   "arsiv": "beceriler/07-ses-ve-video/midi-note-sequence-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "notes"
+  ],
+  "properties": {
+   "notes": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "duration": {
+       "maximum": 1000000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "pitch": {
+       "maximum": 127,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "start": {
+       "maximum": 1000000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "velocity": {
+       "maximum": 127,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "pitch",
+      "start",
+      "duration",
+      "velocity"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "events"
+  ],
+  "properties": {
+   "events": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "pitch": {
+       "maximum": 127,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "tick": {
+       "maximum": 2000000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "type": {
+       "enum": [
+        "note_on",
+        "note_off"
+       ]
+      },
+      "velocity": {
+       "maximum": 127,
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "tick",
+      "type",
+      "pitch",
+      "velocity"
+     ],
+     "type": "object"
+    },
+    "maxItems": 200,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "midi-note-sequence",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-6-3",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Fotoğraf iyileştirme",
+ "aciklama": "Önce/sonra, iyileştirme kaydırıcıları",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-6-3",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-6-3",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-6-3.plan.json",
+  "sha256": "856d3d3918d63fad6580c2368050e565b36956f9184c02475a453e495cffa237"
+ },
+ "beceriler": [
+  {
+   "ad": "image-denoise",
+   "surum": "0.1.0",
+   "sha256": "5a362ed344b54934523bb883bce525c1823bb8ea59c16917c19685de64c420ee",
+   "arsiv": "beceriler/06-gorsel-tasarim/image-denoise-0.1.0.zip"
+  },
+  {
+   "ad": "image-sharpen",
+   "surum": "0.1.0",
+   "sha256": "ceac7f188a541f3fe00f3254b16f7964978a364608681fd6529bced46c0b3018",
+   "arsiv": "beceriler/06-gorsel-tasarim/image-sharpen-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "height",
+   "rgb_hex",
+   "width"
+  ],
+  "properties": {
+   "height": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "rgb_hex": {
+    "maxLength": 6144,
+    "minLength": 6,
+    "pattern": "^(?:[0-9a-f]{6})+$",
+    "type": "string"
+   },
+   "width": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "image"
+  ],
+  "properties": {
+   "image": {
+    "additionalProperties": false,
+    "properties": {
+     "height": {
+      "maximum": 32,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "rgb_hex": {
+      "maxLength": 6144,
+      "minLength": 6,
+      "pattern": "^(?:[0-9a-f]{6})+$",
+      "type": "string"
+     },
+     "width": {
+      "maximum": 32,
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "required": [
+     "width",
+     "height",
+     "rgb_hex"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 71000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "6.3",
+  "ui_kind": "widget"
+ }
+}

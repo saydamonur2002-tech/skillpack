@@ -1,0 +1,93 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-3-7",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "RSS takibi",
+ "aciklama": "RSS abonelikleri ve başlık akışı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-3-7",
+  "alan": "İnternet",
+  "kuyruk": "internet"
+ },
+ "plan": {
+  "ad": "sp03-3-7",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-3-7.plan.json",
+  "sha256": "86f533f0974bf80f4daf98cc8bbf5de7abe3f6bcdd35e50bcd129bf535ae2752"
+ },
+ "beceriler": [
+  {
+   "ad": "rss-feed-parse",
+   "surum": "0.1.0",
+   "sha256": "23e0018bccdfb9c42c59798e75ecd92147adaf0447bd573e7adfcc597eee7046",
+   "arsiv": "beceriler/03-internet-ve-bilgi/rss-feed-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "xml"
+  ],
+  "properties": {
+   "xml": {
+    "maxLength": 4096,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "items"
+  ],
+  "properties": {
+   "items": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "link": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "title",
+      "link"
+     ],
+     "type": "object"
+    },
+    "maxItems": 4096,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "http-fetch"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "3.7",
+  "ui_kind": "widget"
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-9-15",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Veri bütünlüğü denetimi",
+ "aciklama": "Hash/denetim işi; sonuç kartı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-9-15",
+  "alan": "Veri",
+  "kuyruk": "veri"
+ },
+ "plan": {
+  "ad": "sp03-9-15",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-9-15.plan.json",
+  "sha256": "54670baf60b46f8e33581d0be7c4976f8e76128198b731d2790d3ff2c50ec865"
+ },
+ "beceriler": [
+  {
+   "ad": "file-checksum-verify",
+   "surum": "0.1.0",
+   "sha256": "21d0e18151874209bbdb260a723885513f10618fe539ff1a3902968eac573810",
+   "arsiv": "beceriler/15-ag-ve-guvenlik/file-checksum-verify-0.1.0.zip"
+  },
+  {
+   "ad": "sha256-text",
+   "surum": "0.1.0",
+   "sha256": "cf16408422aca0f36efe068f3b72e0d03754b4d7bfde5347af8d2df772027d62",
+   "arsiv": "beceriler/09-veri-yonetimi/sha256-text-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "data_base64",
+   "text"
+  ],
+  "properties": {
+   "data_base64": {
+    "description": "Kanonik standart Base64, boşluk yok.",
+    "maxLength": 8192,
+    "minLength": 0,
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "text": {
+    "description": "Yalnız Unicode skaler değerleri; UTF-8 kodlanır.",
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "match",
+   "sha256"
+  ],
+  "properties": {
+   "match": {
+    "type": "boolean"
+   },
+   "sha256": {
+    "maxLength": 64,
+    "minLength": 64,
+    "pattern": "^[0-9a-f]{64}$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 71000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "9.15",
+  "ui_kind": "arka_plan"
+ }
+}

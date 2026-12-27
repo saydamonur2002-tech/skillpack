@@ -1,0 +1,93 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-sentence-split",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "sentence-split",
+ "aciklama": "Split Turkish or English text into sentences with fixed rules: terminal punctuation with closing quotes, fixed abbreviation lists, single-letter initials, lowercase continuation and paragraph breaks; returns each sentence with its code point start offset.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-sentence-split",
+  "alan": "Dil ve İletişim",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-sentence-split",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-sentence-split.plan.json",
+  "sha256": "da87829355a53f486fe189a5f7973e57fee1730e81d62a49bb899015796715fb"
+ },
+ "beceriler": [
+  {
+   "ad": "sentence-split",
+   "surum": "0.1.0",
+   "sha256": "f75e84968a72fd0fe06e2a31f210d37071c541225ba6a10a891210e0da8c7011",
+   "arsiv": "beceriler/04-dil-ve-iletisim/sentence-split-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "language",
+   "text"
+  ],
+  "properties": {
+   "language": {
+    "enum": [
+     "tr",
+     "en"
+    ]
+   },
+   "text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "sentences"
+  ],
+  "properties": {
+   "sentences": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "start": {
+       "minimum": 0,
+       "type": "integer"
+      },
+      "text": {
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "text",
+      "start"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "sentence-split",
+  "ui_kind": "form"
+ }
+}

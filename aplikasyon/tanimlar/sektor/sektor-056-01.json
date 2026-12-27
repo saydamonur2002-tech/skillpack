@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-056-01",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "056-01-kredi-odeme-plani",
+ "aciklama": "Sektör 56, bankacılık: kredi listesini (kredi, anapara, aylik_oran, vade) CSV'den okur; her kredi için eşit taksitli (annüite) ödeme planını kuruş (2 kesir, half_up) yuvarlamasıyla çıkarır (loan-amortization-schedule; aylik_oran dönem başına kesirdir, yüzde değil; son taksit kalan anaparayı kapatacak biçimde düzeltilir); kredi başına her dönem bir satır olan planı tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; müşteri ve kredi kodları, tutarlar, faiz ve komisyon oranları, gelirler ve kova kodları gerçek değer değildir; oran ve eşikler uydurma değerdir, BDDK/TCMB düzenlemelerinden alınmamıştır. Hiçbir çıktı kredi kararı, kredi notu, yatırım ya da hukuki görüş değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-056-01",
+  "alan": "Bankacılık (kredi)",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "056-01-kredi-odeme-plani",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/056-01-kredi-odeme-plani.plan.json",
+  "sha256": "c1efe46e7c921c7e7e3eb796ce1f13e943dd43a9a6a0cdd39b016efff81e3458"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "loan-amortization-schedule",
+   "surum": "0.1.0",
+   "sha256": "39854c45cee295b94a900ea872a843b8679ee963e8e534c3d0eb82f5ef8a5459",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/loan-amortization-schedule-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "kredi_csv"
+  ],
+  "properties": {
+   "kredi_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "056-01",
+  "ui_kind": "form"
+ }
+}

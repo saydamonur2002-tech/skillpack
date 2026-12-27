@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-094-05",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "094-05-netten-brute",
+ "aciklama": "Sektör 94, insan kaynakları: çalışanların bir ay için hedef net ücretini ve önceki kümülatif matrahını CSV'den okur, payroll-net-to-gross ile 0.01 adımlı brüt üzerinde ikiye bölme aramasıyla brütü bulur, o brütle kesintileri, matrahları, gelir ve damga vergisini ve hesaplanan neti ekler; tek sayfalık XLSX'e yazar. Parametreler 094-04 ile aynı uydurma değerlerdir (0.14 ve 0.01 kesinti, 150000 tavan; dilimler 110000 / 230000 / 870000 sınırlarıyla 0.15, 0.20, 0.27, 0.35; damga 0.00759; 2 basamak). Bütün kodlar, tarihler, ücretler, oranlar, tavanlar, dilimler ve eşikler uydurma örnektir; gerçek resmî değer değildir. Çıktı bordro, resmî izin ya da kıdem hesabı, işe alım kararı ya da hukuki görüş değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-094-05",
+  "alan": "İnsan kaynakları",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "094-05-netten-brute",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/094-05-netten-brute.plan.json",
+  "sha256": "1a5c07099d8c38f8955f6e9290afc073c8afef668f1c667c4378aac7d785f053"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "payroll-net-to-gross",
+   "surum": "0.1.0",
+   "sha256": "eedc8bfefa76654ed0a58f9fe17319f64c92c20771c34dc65b10cb7d880ed89a",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/payroll-net-to-gross-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "hedef_csv"
+  ],
+  "properties": {
+   "hedef_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "094-05",
+  "ui_kind": "form"
+ }
+}

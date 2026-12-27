@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-059-10",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "059-10-maas-bordrosu",
+ "aciklama": "Maaş bordrosu: çalışan başına aylık brüt ücret CSV'sini okur, brütten nete bordro satırlarını hesaplar (sosyal_kesinti %13 ve fon_kesintisi %1, ikisi de tavan 75000; kümülatif matraha üç dilim: 60000'e kadar %10, 180000'e kadar %18, üstü %28; damga %0,5; 2 basamak half_up) ve XLSX'e yazar. Görev adı PDF diyor ama zincir XLSX üretir; PDF kapsam dışıdır. Örnek veridir: sicil ve departman kodları, tarihler ve bütün sınır, bant, eşik, oran, tavan ve dilimler uydurmadır; İş Kanunu, SGK ya da Gelir Vergisi mevzuatından alınmamıştır. Çıktı hukuki, vergi ya da SGK görüşü değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-059-10",
+  "alan": "Bordro",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "059-10-maas-bordrosu",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/059-10-maas-bordrosu.plan.json",
+  "sha256": "97dd6e90c586f76c0e1e936b3edf2bddcd27364a524e6c1ee93a071a7243e2fd"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "payroll-gross-to-net",
+   "surum": "0.1.0",
+   "sha256": "e3cabc8044bef7a1dc0abd88b76eef5ad801460d9ed65d83d2310998bb54fa49",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/payroll-gross-to-net-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "059-10",
+  "ui_kind": "form"
+ }
+}

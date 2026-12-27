@@ -1,0 +1,89 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-table-pseudonymize",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "table-pseudonymize",
+ "aciklama": "Table pseudonymize.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-table-pseudonymize",
+  "alan": "Veri Yönetimi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-table-pseudonymize",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-table-pseudonymize.plan.json",
+  "sha256": "30287329f42c7d07fa5619a01c4986ba41b36c7aeac029d547069ebd9ca4674d"
+ },
+ "beceriler": [
+  {
+   "ad": "table-pseudonymize",
+   "surum": "0.1.0",
+   "sha256": "b686bba45efb2483bd06168a84ec2b8d0073b9615c24bbd9c0d03730c6151efe",
+   "arsiv": "beceriler/09-veri-yonetimi/table-pseudonymize-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "salt",
+   "values"
+  ],
+  "properties": {
+   "salt": {
+    "maxLength": 64,
+    "minLength": 1,
+    "type": "string"
+   },
+   "values": {
+    "items": {
+     "maxLength": 256,
+     "minLength": 0,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "pseudonyms"
+  ],
+  "properties": {
+   "pseudonyms": {
+    "items": {
+     "pattern": "^[0-9a-f]{64}$",
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "table-pseudonymize",
+  "ui_kind": "widget"
+ }
+}

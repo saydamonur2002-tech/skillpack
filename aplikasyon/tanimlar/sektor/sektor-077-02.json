@@ -1,0 +1,127 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-077-02",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "077-02-teklif-degerlendirme",
+ "aciklama": "Sektör 77, kamu ihale: isteklilerin kalem bazında teklif tutarlarını (istekli, kalem, tutar) ihalenin kalem listesiyle (kalem, birim, miktar) kalem sütunu üzerinden iç birleşimle birleştirir (listede olmayan kalem satırı düşer), istekli bazında toplam tutarı toplar, toplama göre artan sıralar (eşitlikte girdi sırası korunur) ve tek sayfalık XLSX'e yazar. Kalem tutarı CSV'de hazır verilir; birim fiyat × miktar çarpımı bu zincirde yapılmaz. Bütün idare, istekli, ihale, kalem, teklif, tutar ve tarih değerleri uydurma örnektir; katsayılar, eşikler ve süreler uydurma ya da bellekten alınmıştır, yürürlükteki mevzuatla karşılaştırılmamıştır. Çıktı resmî ihale kararı, hukuki görüş, teklif tavsiyesi ya da usulsüzlük tespiti değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-077-02",
+  "alan": "Kamu ihale",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "077-02-teklif-degerlendirme",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/077-02-teklif-degerlendirme.plan.json",
+  "sha256": "ec0a6450aba600a1f79b009a136ff3793c5aac27982f2270e3d8fad733f82fd0"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-sum",
+   "surum": "0.1.0",
+   "sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-sum-0.1.0.zip"
+  },
+  {
+   "ad": "table-join",
+   "surum": "0.1.0",
+   "sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-join-0.1.0.zip"
+  },
+  {
+   "ad": "table-sort-rows",
+   "surum": "0.1.0",
+   "sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-sort-rows-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "kalem_csv",
+   "teklif_csv"
+  ],
+  "properties": {
+   "kalem_csv": {
+    "type": "string"
+   },
+   "teklif_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 203000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "077-02",
+  "ui_kind": "form"
+ }
+}

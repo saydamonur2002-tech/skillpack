@@ -1,0 +1,169 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-1-6",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "PDF oluşturma ve düzenleme",
+ "aciklama": "PDF sayfa gezgini, düzenleme ve önizleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-1-6",
+  "alan": "Ofis",
+  "kuyruk": "ofis"
+ },
+ "plan": {
+  "ad": "sp03-1-6",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-1-6.plan.json",
+  "sha256": "c052b68ebcf101f026bd9040000d199c77d494fbfd858379a06f5893b49d7d55"
+ },
+ "beceriler": [
+  {
+   "ad": "pdf-birlestir",
+   "surum": "0.1.0",
+   "sha256": "94e543eaf42f4dd3ff9dd8dad9b2adfeb7f336d71ed72625bd5362718e339ed8",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-birlestir-0.1.0.zip"
+  },
+  {
+   "ad": "pdf-metin-cikar",
+   "surum": "0.1.0",
+   "sha256": "f78df3bb81fcd775114668f5e00dec96b6e80bb97e78a175eb0d51bc803f7f70",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-metin-cikar-0.1.0.zip"
+  },
+  {
+   "ad": "pdf-sayfa-numarasi",
+   "surum": "0.1.0",
+   "sha256": "fd7e7f62f642e76cdb76b64bbe4f40249c0078e0f67cd4ffa182b455d835b4f8",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-sayfa-numarasi-0.1.0.zip"
+  },
+  {
+   "ad": "pdf-sayfa-sec",
+   "surum": "0.1.0",
+   "sha256": "1644bceebdae2f4cd929ace9cf35451816ec8d9ca33e1fb3e2f8349793d222db",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-sayfa-sec-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "font_size",
+   "margin",
+   "pages",
+   "pdfs",
+   "position",
+   "start"
+  ],
+  "properties": {
+   "font_size": {
+    "maximum": 72,
+    "minimum": 6,
+    "type": "integer"
+   },
+   "margin": {
+    "maximum": 200,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "pages": {
+    "items": {
+     "minimum": 1,
+     "type": "integer"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+   },
+   "pdfs": {
+    "items": {
+     "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+     "type": "string"
+    },
+    "maxItems": 20,
+    "minItems": 2,
+    "type": "array"
+   },
+   "position": {
+    "enum": [
+     "bottom-left",
+     "bottom-center",
+     "bottom-right"
+    ],
+    "type": "string"
+   },
+   "start": {
+    "maximum": 999999,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "pdf",
+   "text"
+  ],
+  "properties": {
+   "pdf": {
+    "description": "pypdf PdfWriter.write baytlarının Base64 metni.",
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "text": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: sabit sütunlar page ve text; her sayfa için bir satır, belge sırasıyla.",
+    "properties": {
+     "columns": {
+      "const": [
+       "page",
+       "text"
+      ]
+     },
+     "rows": {
+      "items": {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "pattern": "^[1-9][0-9]*$",
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array"
+      },
+      "minItems": 1,
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "1.6",
+  "ui_kind": "uygulama"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-061-09",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "061-09-sozlesme-ivo",
+ "aciklama": "Sektör 61, finansal kiralama: kiraya verenin bir sözleşmedeki yıllık nakit akışını (dönem 0'da eksi finanse tutarı, sonra kira girişleri) CSV'den okur, npv-irr-calc ile uydurma yıllık 0.10 iskonto oranında net bugünkü değer, iç verim oranı ve basit geri ödeme süresini (4 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Bütün veriler uydurma örnektir: sözleşme, kiracı, ekipman, poliçe kodları, tutarlar, oranlar, tarihler ve vadeler gerçek değildir; oranlar mevzuattan, IFRS 16/TFRS 16 metninden ya da BDDK verilerinden alınmamıştır. Hiçbir çıktı muhasebe, denetim, vergi ya da hukuki görüş değildir. Finanse tutarı, kira tutarları ve 0.10 yıllık iskonto oranı uydurmadır; kiralar eşit anaparalı uydurma ödeme planıyla (her yıl 20000 anapara + kalan bakiyenin 0.10'u) kurulmuştur.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-061-09",
+  "alan": "Finansal kiralama (leasing)",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "061-09-sozlesme-ivo",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/061-09-sozlesme-ivo.plan.json",
+  "sha256": "7257a7caa1cc6562e78a8cacc397cb7256754694ab6ef2a4ccd558dcfd6da43b"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "npv-irr-calc",
+   "surum": "0.1.0",
+   "sha256": "fed62d3e8e47c1f74b531ee4aaf7849420f23c162dbac10491b9968a19770bbc",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/npv-irr-calc-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "nakit_csv"
+  ],
+  "properties": {
+   "nakit_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "061-09",
+  "ui_kind": "form"
+ }
+}

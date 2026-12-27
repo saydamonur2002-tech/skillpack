@@ -1,0 +1,164 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-11-10",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Vergi hesaplama",
+ "aciklama": "Dönem, veri, oran/kural ve sonuç",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-11-10",
+  "alan": "Diğer → Veri / Matematik / Ofis",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-11-10",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-11-10.plan.json",
+  "sha256": "33d2e24cc2430217dd754c1672280ed06b9259a7425137652e41c7b835ef549a"
+ },
+ "beceriler": [
+  {
+   "ad": "tiered-rate-apply",
+   "surum": "0.1.0",
+   "sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/tiered-rate-apply-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "decimals",
+   "output_column",
+   "quantity_column",
+   "table",
+   "tiers"
+  ],
+  "properties": {
+   "decimals": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "output_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "quantity_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "tiers": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "price": {
+       "pattern": "^-?[0-9]{1,32}(\\.[0-9]{1,8})?$",
+       "type": "string"
+      },
+      "up_to": {
+       "pattern": "^-?[0-9]{1,32}(\\.[0-9]{1,8})?$",
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "up_to",
+      "price"
+     ],
+     "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "mali_kayit"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "11.10",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-matrix-determinant",
+ "version": "0.1.0",
+ "description": "matrix-determinant becerisini tek başına çalıştırır.",
+ "inputs": {
+  "matrix": {
+   "schema": {
+    "items": {
+     "items": {
+      "maximum": 100,
+      "minimum": -100,
+      "type": "integer"
+     },
+     "maxItems": 6,
+     "minItems": 1,
+     "type": "array"
+    },
+    "maxItems": 6,
+    "minItems": 1,
+    "type": "array"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "matrix-determinant",
+    "version": "0.1.0",
+    "archive_sha256": "46d130e8a2cb1caf07a06e9c5ae2d378f594bc79a87bc1ac96800cd32a52b0ef"
+   },
+   "params": {},
+   "bind": {
+    "matrix": "inputs.matrix"
+   }
+  }
+ ],
+ "outputs": {
+  "determinant": {
+   "from": "steps.calistir.result.determinant",
+   "encoding": "json"
+  }
+ }
+}

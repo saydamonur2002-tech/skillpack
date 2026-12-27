@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-055-04",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "055-04-otobus-cizelge",
+ "aciklama": "Sektör 55, toplu taşıma: otobüs görevlendirmelerini (gorev, arac, hat, baslangic, bitis; YYYY-MM-DD HH:MM, saat dilimi yok) CSV'den okur; aynı araca verilmiş görevlerin zaman aralıklarını [başlangıç, bitiş) olarak denetler ve çakışan her görev çiftini yazar (schedule-conflict-check, kaynak arac, iş gorev): uç uca değen görevler (biri bitince öteki başlar) çakışma değildir, farklı araçlar çakışmaz; çakışma başlangıcı, bitişi ve dakikası verilir. Şoför ve hat çakışması denetlenmez. Tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; hat, sefer, durak, araç kodları, yolcu sayıları, kapasiteler, süreler, saatler ve tarihler gerçek değer değildir. Hiçbir çıktı işletme, iş hukuku ya da ücret görüşü değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-055-04",
+  "alan": "Toplu taşıma",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "055-04-otobus-cizelge",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/055-04-otobus-cizelge.plan.json",
+  "sha256": "c75708d8b9c08b81dd2320e65ac18f7e328537c874fccb7104081b63c098c9c3"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "schedule-conflict-check",
+   "surum": "0.1.0",
+   "sha256": "5869e9459a832426e2528d3770570ec0661c4b140f7ad339dadb406b56d942cc",
+   "arsiv": "beceriler/10-kisisel-organizasyon/schedule-conflict-check-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "gorev_csv"
+  ],
+  "properties": {
+   "gorev_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "055-04",
+  "ui_kind": "form"
+ }
+}

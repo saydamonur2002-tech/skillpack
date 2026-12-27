@@ -1,0 +1,106 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-4-5",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Cümle çözümleme",
+ "aciklama": "Cümle öğeleri ve çözümleme çıktısı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-4-5",
+  "alan": "İletişim",
+  "kuyruk": "iletisim"
+ },
+ "plan": {
+  "ad": "sp03-4-5",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-4-5.plan.json",
+  "sha256": "35dab7693affa63d0cf996a3e89c230926d5a7e8b8f50222266ebc2a96370072"
+ },
+ "beceriler": [
+  {
+   "ad": "sentence-dependency-parse",
+   "surum": "0.1.0",
+   "sha256": "a435a2fda00d54fa4c1842a1eb47386efdf252e12e752f08963a7408f5e9eafc",
+   "arsiv": "beceriler/04-dil-ve-iletisim/sentence-dependency-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "sentence"
+  ],
+  "properties": {
+   "sentence": {
+    "maxLength": 120,
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "tokens"
+  ],
+  "properties": {
+   "tokens": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "head": {
+       "minimum": -1,
+       "type": "integer"
+      },
+      "index": {
+       "minimum": 0,
+       "type": "integer"
+      },
+      "lemma": {
+       "type": "string"
+      },
+      "pos": {
+       "type": "string"
+      },
+      "relation": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "index",
+      "text",
+      "lemma",
+      "pos",
+      "head",
+      "relation"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "iletisim"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "4.5",
+  "ui_kind": "sohbet"
+ }
+}

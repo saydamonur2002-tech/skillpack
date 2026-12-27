@@ -1,0 +1,107 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-4-3",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Dilbilgisi denetimi",
+ "aciklama": "Dilbilgisi hataları ve açıklamalar",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-4-3",
+  "alan": "İletişim",
+  "kuyruk": "iletisim"
+ },
+ "plan": {
+  "ad": "sp03-4-3",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-4-3.plan.json",
+  "sha256": "3634d12733cdce0f3d04cfdaa38000d157d700c15017e2f3e96de6e400a6537d"
+ },
+ "beceriler": [
+  {
+   "ad": "grammar-error-detect",
+   "surum": "0.1.0",
+   "sha256": "752d8ca66eeb8f5cef9441021d2e08a59874b4562827ab9a243703b7cfda357b",
+   "arsiv": "beceriler/04-dil-ve-iletisim/grammar-error-detect-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "maxLength": 4096,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "issues"
+  ],
+  "properties": {
+   "issues": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "end": {
+       "maximum": 4096,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "replacement": {
+       "type": "string"
+      },
+      "rule": {
+       "enum": [
+        "repeated-word",
+        "article-vowel",
+        "article-consonant",
+        "subject-verb"
+       ]
+      },
+      "start": {
+       "maximum": 4096,
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "start",
+      "end",
+      "rule",
+      "replacement"
+     ],
+     "type": "object"
+    },
+    "maxItems": 4096,
+    "minItems": 0,
+    "type": "array"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "iletisim"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "4.3",
+  "ui_kind": "widget"
+ }
+}

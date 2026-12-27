@@ -1,0 +1,83 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-probability-normal",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "probability-normal",
+ "aciklama": "Probability normal.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-probability-normal",
+  "alan": "Matematik ve Hesaplama",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-probability-normal",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-probability-normal.plan.json",
+  "sha256": "36a27d123a269c3c1c102f7737c178c12d2e30a83a07f44725b55669c87e4d6b"
+ },
+ "beceriler": [
+  {
+   "ad": "probability-normal",
+   "surum": "0.1.0",
+   "sha256": "dc35ddf9851a28c4b013820e3533d4464b6211685a40fb2f399ee030efdb68a1",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/probability-normal-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "mean",
+   "stddev",
+   "x"
+  ],
+  "properties": {
+   "mean": {
+    "maximum": 1000,
+    "minimum": -1000,
+    "type": "number"
+   },
+   "stddev": {
+    "maximum": 1000,
+    "minimum": 0.01,
+    "type": "number"
+   },
+   "x": {
+    "maximum": 1000,
+    "minimum": -1000,
+    "type": "number"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "cdf"
+  ],
+  "properties": {
+   "cdf": {
+    "pattern": "^-?[0-9]+\\.[0-9]{6}$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "probability-normal",
+  "ui_kind": "widget"
+ }
+}

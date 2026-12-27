@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-021-08",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "021-08-kompost",
+ "aciklama": "Sektör 21, atık yönetimi: kompost yığınının bileşen satırlarını (bilesen, kg yaş kütle, nem yüzdesi, kuru madde bazında C ve N yüzdesi) CSV'den okur, bütün tabloyu tek karışım sayarak toplam yaş kütle, karışım nemi ve C/N oranını kesin hesapla 2 basamak (half_up) bulur ve tek sayfalık XLSX'e yazar. Atık verileri (tonajlar, birim maliyetler, C/N ve nem değerleri, koordinatlar) uydurma örnektir, gerçek değer değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-021-08",
+  "alan": "Atık yönetimi",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "021-08-kompost",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/021-08-kompost.plan.json",
+  "sha256": "d909e12235075086caa561614e42653073ea9740d0e308f41ca5f44986cb2c62"
+ },
+ "beceriler": [
+  {
+   "ad": "cn-ratio-mix",
+   "surum": "0.1.0",
+   "sha256": "825c7ac098c33a267d793ab81e8dd63824748fd25c939c5f0018b9977f75a17f",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/cn-ratio-mix-0.1.0.zip"
+  },
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "bilesen_csv"
+  ],
+  "properties": {
+   "bilesen_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "021-08",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-052-10",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "052-10-teslimat-suresi",
+ "aciklama": "Sektör 52, kurye ve son mil teslimat: gönderilerin teslim alma ve teslim tarihlerini CSV'den okur, takvim günü farkını (teslim − alım) hesaplar, farkı gün sınıflarına ayırır (0 gün, 1 gün, 2-3 gün, 4+ gün; alt sınır dahil, üst sınır hariç), sınıf başına gönderi sayar (sınıflar ilk görülme sırasıyla) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: gönderi, kurye, bölge, depo, durak ve müşteri kodları, adresler, koordinatlar, mesafeler, ücretler, tutarlar, tarihler ve saatler gerçek değer değildir; kişi adı, gerçek adres ve telefon yoktur.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-052-10",
+  "alan": "Kurye ve son mil",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "052-10-teslimat-suresi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/052-10-teslimat-suresi.plan.json",
+  "sha256": "6024ab2e8b9d413f8f2c6a39ebb3246507520cbfad250eefd4b3983046150299"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "date-diff-days",
+   "surum": "0.1.0",
+   "sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2",
+   "arsiv": "beceriler/10-kisisel-organizasyon/date-diff-days-0.1.0.zip"
+  },
+  {
+   "ad": "table-bucketize",
+   "surum": "0.1.0",
+   "sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600",
+   "arsiv": "beceriler/09-veri-yonetimi/table-bucketize-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-count",
+   "surum": "0.1.0",
+   "sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-count-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "gonderi_csv"
+  ],
+  "properties": {
+   "gonderi_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 170000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "052-10",
+  "ui_kind": "form"
+ }
+}

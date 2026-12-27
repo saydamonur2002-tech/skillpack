@@ -1,0 +1,126 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-9-11",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Veri görselleştirme",
+ "aciklama": "Veri grafiği panosu ve filtreler",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-9-11",
+  "alan": "Veri",
+  "kuyruk": "veri"
+ },
+ "plan": {
+  "ad": "sp03-9-11",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-9-11.plan.json",
+  "sha256": "c77c5f71db1c10a3046691e8bbf93abe2f8e5c19673b8b8737fb5ab85bbae85a"
+ },
+ "beceriler": [
+  {
+   "ad": "table-svg-bar-chart",
+   "surum": "0.1.0",
+   "sha256": "44461e131b506e35eac35c22944aab7d1b4270c70c62ff55d7e8c90234baa410",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-svg-bar-chart-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "height",
+   "label_column",
+   "table",
+   "title",
+   "value_column",
+   "width"
+  ],
+  "properties": {
+   "height": {
+    "maximum": 2000,
+    "minimum": 150,
+    "type": "integer"
+   },
+   "label_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "title": {
+    "maxLength": 200,
+    "type": "string"
+   },
+   "value_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "width": {
+    "maximum": 2000,
+    "minimum": 200,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "svg"
+  ],
+  "properties": {
+   "svg": {
+    "description": "SVG metni; her satır LF ile biter.",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "9.11",
+  "ui_kind": "uygulama"
+ }
+}

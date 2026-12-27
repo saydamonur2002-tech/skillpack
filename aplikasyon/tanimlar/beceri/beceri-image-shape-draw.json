@@ -1,0 +1,134 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-image-shape-draw",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "image-shape-draw",
+ "aciklama": "Image shape draw.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-image-shape-draw",
+  "alan": "Görsel Tasarım",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-image-shape-draw",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-image-shape-draw.plan.json",
+  "sha256": "e47a88af6efc8cb5acfaa9f7f219bbfe4fc4afceaefb60c8b7d4113c426ffba7"
+ },
+ "beceriler": [
+  {
+   "ad": "image-shape-draw",
+   "surum": "0.1.0",
+   "sha256": "fa47fde26dfedd8ac90cedf49d91b7d04351902e352afa7154866c10ce00400d",
+   "arsiv": "beceriler/06-gorsel-tasarim/image-shape-draw-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "color",
+   "height",
+   "rect_height",
+   "rect_width",
+   "rgb_hex",
+   "width",
+   "x",
+   "y"
+  ],
+  "properties": {
+   "color": {
+    "items": {
+     "maximum": 255,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "maxItems": 3,
+    "minItems": 3,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "height": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "rect_height": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "rect_width": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "rgb_hex": {
+    "maxLength": 6144,
+    "minLength": 6,
+    "pattern": "^(?:[0-9a-f]{6})+$",
+    "type": "string"
+   },
+   "width": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "x": {
+    "maximum": 31,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "y": {
+    "maximum": 31,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "height",
+   "rgb_hex",
+   "width"
+  ],
+  "properties": {
+   "height": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "rgb_hex": {
+    "maxLength": 6144,
+    "minLength": 6,
+    "pattern": "^(?:[0-9a-f]{6})+$",
+    "type": "string"
+   },
+   "width": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "image-shape-draw",
+  "ui_kind": "form"
+ }
+}

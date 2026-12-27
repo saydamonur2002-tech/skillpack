@@ -1,0 +1,92 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-matrix-transpose",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "matrix-transpose",
+ "aciklama": "Transpose an integer matrix.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-matrix-transpose",
+  "alan": "Matematik ve Hesaplama",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-matrix-transpose",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-matrix-transpose.plan.json",
+  "sha256": "cb283c5eef460cb99aec1e8d538d0ba0cbed4c1dc4660654290b2a369b510de8"
+ },
+ "beceriler": [
+  {
+   "ad": "matrix-transpose",
+   "surum": "0.1.0",
+   "sha256": "969ba1c84a598712c10bd95671ae7933cbace7be3a2e03c71dfa63d3ba86bd7d",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/matrix-transpose-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "matrix"
+  ],
+  "properties": {
+   "matrix": {
+    "items": {
+     "items": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "integer"
+     },
+     "maxItems": 32,
+     "minItems": 1,
+     "type": "array"
+    },
+    "maxItems": 32,
+    "minItems": 1,
+    "type": "array"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "matrix"
+  ],
+  "properties": {
+   "matrix": {
+    "items": {
+     "items": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "integer"
+     },
+     "maxItems": 32,
+     "minItems": 1,
+     "type": "array"
+    },
+    "maxItems": 32,
+    "minItems": 1,
+    "type": "array"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "matrix-transpose",
+  "ui_kind": "form"
+ }
+}

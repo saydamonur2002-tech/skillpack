@@ -1,0 +1,77 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-zip-yorumu-oku",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "zip-yorumu-oku",
+ "aciklama": "Read the archive comment (end of central directory comment) of a Base64 ZIP archive and return it as Base64 and, when the bytes are valid UTF-8, as text.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-zip-yorumu-oku",
+  "alan": "Dosya ve Cihaz Yönetimi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-zip-yorumu-oku",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-zip-yorumu-oku.plan.json",
+  "sha256": "b961016560c0c35ce879d6bb50acf0086be1ea671b6b432ed9d8baf4efa60cff"
+ },
+ "beceriler": [
+  {
+   "ad": "zip-yorumu-oku",
+   "surum": "0.1.0",
+   "sha256": "60ef3aebd9fbc472cd3e89897a175d2d21d66706eea3c2148b3252fcea831ee8",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/zip-yorumu-oku-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "archive_base64"
+  ],
+  "properties": {
+   "archive_base64": {
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "comment_base64",
+   "comment_text"
+  ],
+  "properties": {
+   "comment_base64": {
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "comment_text": {
+    "type": [
+     "string",
+     "null"
+    ]
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "zip-yorumu-oku",
+  "ui_kind": "form"
+ }
+}

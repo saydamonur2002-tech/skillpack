@@ -1,0 +1,109 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-truth-table",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "truth-table",
+ "aciklama": "Build the full truth table of a propositional logic expression with the operators not, and, xor, or, implies and iff, listing every assignment of up to twelve variables in binary order with the result and the number of true rows.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-truth-table",
+  "alan": "Matematik ve Hesaplama",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-truth-table",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-truth-table.plan.json",
+  "sha256": "fd5e64314717a847a362f778d6aa6590551cf8e86b1d5cc1a8f197b5e56f9ed4"
+ },
+ "beceriler": [
+  {
+   "ad": "truth-table",
+   "surum": "0.1.0",
+   "sha256": "dd9c4b74482df4c38ccbc48ff55ac51c67b47c41791993c984c563285870fbe7",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/truth-table-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "expression"
+  ],
+  "properties": {
+   "expression": {
+    "maxLength": 1000,
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table",
+   "true_count"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 13,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "enum": [
+         "0",
+         "1"
+        ]
+       },
+       "maxItems": 13,
+       "minItems": 1,
+       "type": "array"
+      },
+      "maxItems": 4096,
+      "minItems": 1,
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "true_count": {
+    "maximum": 4096,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "truth-table",
+  "ui_kind": "form"
+ }
+}

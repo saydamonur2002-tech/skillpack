@@ -1,0 +1,35 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-docx-text-extract",
+ "version": "0.1.0",
+ "description": "docx-text-extract becerisini tek başına çalıştırır.",
+ "inputs": {
+  "document_xml": {
+   "schema": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "docx-text-extract",
+    "version": "0.1.0",
+    "archive_sha256": "a5594a654597229aa9d9e4ab4f25e9e71eca3f61878d2665fe0b39c57b3b94a5"
+   },
+   "params": {},
+   "bind": {
+    "document_xml": "inputs.document_xml"
+   }
+  }
+ ],
+ "outputs": {
+  "paragraphs": {
+   "from": "steps.calistir.result.paragraphs",
+   "encoding": "json"
+  }
+ }
+}

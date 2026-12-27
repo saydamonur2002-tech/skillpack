@@ -1,0 +1,55 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-gcode-export",
+ "version": "0.1.0",
+ "description": "gcode-export becerisini tek başına çalıştırır.",
+ "inputs": {
+  "feed": {
+   "schema": {
+    "maximum": 100000,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "points": {
+   "schema": {
+    "items": {
+     "items": {
+      "maximum": 100000,
+      "minimum": -100000,
+      "type": "integer"
+     },
+     "maxItems": 3,
+     "minItems": 3,
+     "type": "array",
+     "uniqueItems": false
+    },
+    "maxItems": 100,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "gcode-export",
+    "version": "0.1.0",
+    "archive_sha256": "879591c073ef84d6f2be5e5a6518787d7edf515700db4fb8f44573ff180d2b91"
+   },
+   "params": {},
+   "bind": {
+    "feed": "inputs.feed",
+    "points": "inputs.points"
+   }
+  }
+ ],
+ "outputs": {
+  "gcode": {
+   "from": "steps.calistir.result.gcode",
+   "encoding": "json"
+  }
+ }
+}

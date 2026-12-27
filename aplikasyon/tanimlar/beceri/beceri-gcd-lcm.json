@@ -1,0 +1,140 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-gcd-lcm",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "gcd-lcm",
+ "aciklama": "Compute the greatest common divisor and the least common multiple of two non-negative integer columns of the shared table, row by row, and append them as two new columns in that order.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-gcd-lcm",
+  "alan": "Matematik ve Hesaplama",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-gcd-lcm",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-gcd-lcm.plan.json",
+  "sha256": "ff06bbfcab507320829dd587cd1312c010c61b23bfcbb8cc33c450ee656c1a6d"
+ },
+ "beceriler": [
+  {
+   "ad": "gcd-lcm",
+   "surum": "0.1.0",
+   "sha256": "c8375b8e3d5c7eece6ba6e76461b7d6f93d21b005e3f03659070d9d8ba07fc74",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/gcd-lcm-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "a_column",
+   "b_column",
+   "gcd_column",
+   "lcm_column",
+   "table"
+  ],
+  "properties": {
+   "a_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "b_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "gcd_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "lcm_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "gcd-lcm",
+  "ui_kind": "form"
+ }
+}

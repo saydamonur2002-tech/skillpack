@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-11-4",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Fatura oluşturma",
+ "aciklama": "Müşteri, kalemler, tutar, önizleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-11-4",
+  "alan": "Diğer → Veri / Matematik / Ofis",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-11-4",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-11-4.plan.json",
+  "sha256": "23989100d93550ea719d34963426b0f29e444eb8c3818906aa7ffc1a6f70f45f"
+ },
+ "beceriler": [
+  {
+   "ad": "invoice-render",
+   "surum": "0.1.0",
+   "sha256": "7d5f394553472427bc2af9159bfe14649f3b852869a165ffb301106185da89e9",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/invoice-render-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "customer",
+   "lines",
+   "number"
+  ],
+  "properties": {
+   "customer": {
+    "maxLength": 128,
+    "minLength": 1,
+    "type": "string"
+   },
+   "lines": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "description": {
+       "maxLength": 128,
+       "minLength": 1,
+       "type": "string"
+      },
+      "quantity": {
+       "maximum": 10000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "unit_cents": {
+       "maximum": 1000000,
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "description",
+      "quantity",
+      "unit_cents"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "number": {
+    "maxLength": 128,
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "html"
+  ],
+  "properties": {
+   "html": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "mali_kayit"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 15000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "11.4",
+  "ui_kind": "form"
+ }
+}

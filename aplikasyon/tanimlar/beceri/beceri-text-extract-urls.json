@@ -1,0 +1,94 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-text-extract-urls",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "text-extract-urls",
+ "aciklama": "Find http and https addresses in a text with a fixed RFC 3986 character pattern, trim trailing punctuation and unbalanced closing brackets, drop empty authorities, and return them as the shared table with their code point start positions.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-text-extract-urls",
+  "alan": "İnternet ve Bilgi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-text-extract-urls",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-text-extract-urls.plan.json",
+  "sha256": "c9f9e6775348b6433befec83c43e069d2556de81ec7bf38221eb85f15101b9a7"
+ },
+ "beceriler": [
+  {
+   "ad": "text-extract-urls",
+   "surum": "0.1.0",
+   "sha256": "0044cbff33b0b1d8133686c28a7f2c584ccfc1050a36e7b2cfbf20dabfaa04fa",
+   "arsiv": "beceriler/03-internet-ve-bilgi/text-extract-urls-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "text-extract-urls",
+  "ui_kind": "form"
+ }
+}

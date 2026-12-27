@@ -1,0 +1,35 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-word-tokenize",
+ "version": "0.1.0",
+ "description": "word-tokenize becerisini tek başına çalıştırır.",
+ "inputs": {
+  "text": {
+   "schema": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "word-tokenize",
+    "version": "0.1.0",
+    "archive_sha256": "b71b56a0997f6701099bc8cd105e0999fa7b0af888369a5f9f5bb49214e7a0da"
+   },
+   "params": {},
+   "bind": {
+    "text": "inputs.text"
+   }
+  }
+ ],
+ "outputs": {
+  "tokens": {
+   "from": "steps.calistir.result.tokens",
+   "encoding": "json"
+  }
+ }
+}

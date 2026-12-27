@@ -1,0 +1,135 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-ppm-defect-rate",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "ppm-defect-rate",
+ "aciklama": "Compute the defect rate in parts per million (PPM) for each row of the shared table and append it as one new column. Use it for supplier, part or line quality reports.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-ppm-defect-rate",
+  "alan": "Ekonomi ve İşletme",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-ppm-defect-rate",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-ppm-defect-rate.plan.json",
+  "sha256": "4ec181ca82ca888413ee27b75881baa38d08d537a300c271854003412e3b9d9a"
+ },
+ "beceriler": [
+  {
+   "ad": "ppm-defect-rate",
+   "surum": "0.1.0",
+   "sha256": "819d0ee05c3f10cf7af358e66e0f2a4ba49ce0bb4cbf491832e512d0cf529d90",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/ppm-defect-rate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "defect_column",
+   "inspected_column",
+   "output_column",
+   "table"
+  ],
+  "properties": {
+   "defect_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "inspected_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "output_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "ppm-defect-rate",
+  "ui_kind": "form"
+ }
+}

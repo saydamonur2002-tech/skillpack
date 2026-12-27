@@ -1,0 +1,51 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-svg-text-layout",
+ "version": "0.1.0",
+ "description": "svg-text-layout becerisini tek başına çalıştırır.",
+ "inputs": {
+  "text": {
+   "schema": {
+    "maxLength": 512,
+    "minLength": 0,
+    "type": "string"
+   }
+  },
+  "x": {
+   "schema": {
+    "maximum": 10000,
+    "minimum": -10000,
+    "type": "integer"
+   }
+  },
+  "y": {
+   "schema": {
+    "maximum": 10000,
+    "minimum": -10000,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "svg-text-layout",
+    "version": "0.1.0",
+    "archive_sha256": "ecf58a83afb56f61f8f4731fdb24b3c96148b98fc128052f85d3dfeb1501d70f"
+   },
+   "params": {},
+   "bind": {
+    "text": "inputs.text",
+    "x": "inputs.x",
+    "y": "inputs.y"
+   }
+  }
+ ],
+ "outputs": {
+  "svg": {
+   "from": "steps.calistir.result.svg",
+   "encoding": "json"
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-text-extract-urls",
+ "version": "0.1.0",
+ "description": "text-extract-urls becerisini tek başına çalıştırır.",
+ "inputs": {
+  "text": {
+   "schema": {
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "text-extract-urls",
+    "version": "0.1.0",
+    "archive_sha256": "0044cbff33b0b1d8133686c28a7f2c584ccfc1050a36e7b2cfbf20dabfaa04fa"
+   },
+   "params": {},
+   "bind": {
+    "text": "inputs.text"
+   }
+  }
+ ],
+ "outputs": {
+  "table": {
+   "from": "steps.calistir.result.table",
+   "encoding": "json"
+  }
+ }
+}

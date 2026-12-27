@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-053-07",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "053-07-tren-seyir-suresi",
+ "aciklama": "Sektör 53, demiryolu: GTFS stop_times benzeri tren durak zamanlarını CSV'den okur, gtfs-trip-duration ile sefer başına ilk kalkış, son varış, dakika cinsinden seyir süresi (1 kesir basamağı, half_up) ve durak sayısını hesaplar ve tek sayfalık XLSX'e yazar. Zamanlar hizmet gününe göredir; gece yarısını geçen seferde 24 ve üstü saat geçerlidir. Veriler uydurma örnektir: vagon, tren, sefer, hat, istasyon, durak ve bakım kodları, UIC numaraları, ağırlıklar, dingil sayıları, hat sınıfı sınırları, kilometreler, enerji değerleri, tarihler ve saatler gerçek değer değildir; hat sınıfı sınırları EN 15528'den alınmamıştır; gerçek işletme ya da istasyon adı ve kişi adı yoktur.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-053-07",
+  "alan": "Demiryolu",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "053-07-tren-seyir-suresi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/053-07-tren-seyir-suresi.plan.json",
+  "sha256": "2550fa47bdec86a277739bc717b6c21f9cf9f2e1b593ff847778b391bb92bed5"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "gtfs-trip-duration",
+   "surum": "0.1.0",
+   "sha256": "5b0527c9fb00efaa412054c9a03cbf3e337c90c3184c5c1b4525939200bb325f",
+   "arsiv": "beceriler/16-cografya-ve-ulasim/gtfs-trip-duration-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "durak_zaman_csv"
+  ],
+  "properties": {
+   "durak_zaman_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "053-07",
+  "ui_kind": "form"
+ }
+}

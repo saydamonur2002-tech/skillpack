@@ -1,0 +1,125 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-11-1",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Gelir-gider takibi",
+ "aciklama": "Gelir/gider özeti, hızlı kayıt",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-11-1",
+  "alan": "Diğer → Veri / Matematik / Ofis",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-11-1",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-11-1.plan.json",
+  "sha256": "bc66c30f433a409d5b0b10c4a35af6491ea1710534ea73a12a1ba5d7b36bec77"
+ },
+ "beceriler": [
+  {
+   "ad": "monthly-totals-table",
+   "surum": "0.1.0",
+   "sha256": "31d79ed7718cef2a14b6ac9bedaf105f77d5b090f4a075b801b447c1fbd32100",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/monthly-totals-table-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-sum",
+   "surum": "0.1.0",
+   "sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-sum-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "monthly_totals"
+  ],
+  "properties": {
+   "monthly_totals": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "currency": {
+       "pattern": "^[A-Z]{3}$",
+       "type": "string"
+      },
+      "month": {
+       "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+       "type": "string"
+      },
+      "total": {
+       "pattern": "^-?[0-9]{1,32}(\\.[0-9]{1,8})?$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "month",
+      "total",
+      "currency"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "mali_kayit"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 71000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "11.1",
+  "ui_kind": "widget"
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-6-5",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Renk düzenleme",
+ "aciklama": "Renk paleti, eğri/ton önizlemesi",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-6-5",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-6-5",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-6-5.plan.json",
+  "sha256": "ffd55c5cb95b9794c84465bb88c9a5820e3a1576c3f51a351be8ef3670f8de49"
+ },
+ "beceriler": [
+  {
+   "ad": "image-color-adjust",
+   "surum": "0.1.0",
+   "sha256": "e149fac170ff00542584c691e9a548ad3a05213b59b5e0b8221d0ffbe312d416",
+   "arsiv": "beceriler/06-gorsel-tasarim/image-color-adjust-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "height",
+   "offset",
+   "rgb_hex",
+   "width"
+  ],
+  "properties": {
+   "height": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "offset": {
+    "maximum": 255,
+    "minimum": -255,
+    "type": "integer"
+   },
+   "rgb_hex": {
+    "maxLength": 24576,
+    "minLength": 6,
+    "pattern": "^(?:[0-9a-f]{6})+$",
+    "type": "string"
+   },
+   "width": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "image"
+  ],
+  "properties": {
+   "image": {
+    "additionalProperties": false,
+    "properties": {
+     "height": {
+      "maximum": 32,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "rgb_hex": {
+      "maxLength": 24576,
+      "minLength": 6,
+      "pattern": "^(?:[0-9a-f]{6})+$",
+      "type": "string"
+     },
+     "width": {
+      "maximum": 32,
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "required": [
+     "width",
+     "height",
+     "rgb_hex"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "6.5",
+  "ui_kind": "widget"
+ }
+}

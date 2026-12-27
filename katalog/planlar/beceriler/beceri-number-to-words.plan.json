@@ -1,0 +1,43 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-number-to-words",
+ "version": "0.1.0",
+ "description": "number-to-words becerisini tek başına çalıştırır.",
+ "inputs": {
+  "language": {
+   "schema": {
+    "enum": [
+     "tr",
+     "en"
+    ]
+   }
+  },
+  "number": {
+   "schema": {
+    "pattern": "^(?:0|-?[1-9][0-9]{0,20})$",
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "number-to-words",
+    "version": "0.1.0",
+    "archive_sha256": "b45270ec56dedd0c572971bf3eb58719713c8b5ebdd5cc48e912c7833f91dd65"
+   },
+   "params": {},
+   "bind": {
+    "language": "inputs.language",
+    "number": "inputs.number"
+   }
+  }
+ ],
+ "outputs": {
+  "words": {
+   "from": "steps.calistir.result.words",
+   "encoding": "json"
+  }
+ }
+}

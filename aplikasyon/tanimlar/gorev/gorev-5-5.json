@@ -1,0 +1,108 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-5-5",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Matris işlemleri",
+ "aciklama": "Matris ızgarası, operatör ve çıktı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-5-5",
+  "alan": "Matematik",
+  "kuyruk": "matematik"
+ },
+ "plan": {
+  "ad": "sp03-5-5",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-5-5.plan.json",
+  "sha256": "7aca7c69ca6bdc02ea1f3208a52ee8f898a026cdfd7b801e4b86e91c5cf0f4fd"
+ },
+ "beceriler": [
+  {
+   "ad": "matrix-multiply",
+   "surum": "0.1.0",
+   "sha256": "69e9107b39363362d94aed37508b030e85996501764183dd3a3fa22d8e9b06ee",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/matrix-multiply-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "left",
+   "right"
+  ],
+  "properties": {
+   "left": {
+    "items": {
+     "items": {
+      "maximum": 1000,
+      "minimum": -1000,
+      "type": "integer"
+     },
+     "maxItems": 16,
+     "minItems": 1,
+     "type": "array"
+    },
+    "maxItems": 16,
+    "minItems": 1,
+    "type": "array"
+   },
+   "right": {
+    "items": {
+     "items": {
+      "maximum": 1000,
+      "minimum": -1000,
+      "type": "integer"
+     },
+     "maxItems": 16,
+     "minItems": 1,
+     "type": "array"
+    },
+    "maxItems": 16,
+    "minItems": 1,
+    "type": "array"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "matrix"
+  ],
+  "properties": {
+   "matrix": {
+    "items": {
+     "items": {
+      "maximum": 16000000,
+      "minimum": -16000000,
+      "type": "integer"
+     },
+     "maxItems": 16,
+     "minItems": 1,
+     "type": "array"
+    },
+    "maxItems": 16,
+    "minItems": 1,
+    "type": "array"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "5.5",
+  "ui_kind": "uygulama"
+ }
+}

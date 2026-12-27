@@ -1,0 +1,35 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-molecular-coordinate-parse",
+ "version": "0.1.0",
+ "description": "molecular-coordinate-parse becerisini tek başına çalıştırır.",
+ "inputs": {
+  "xyz": {
+   "schema": {
+    "maxLength": 4096,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "molecular-coordinate-parse",
+    "version": "0.1.0",
+    "archive_sha256": "544c1fea1d19c61699016527111558edd4fa5ad5126afc6e4e15d82716f3d7ef"
+   },
+   "params": {},
+   "bind": {
+    "xyz": "inputs.xyz"
+   }
+  }
+ ],
+ "outputs": {
+  "atoms": {
+   "from": "steps.calistir.result.atoms",
+   "encoding": "json"
+  }
+ }
+}

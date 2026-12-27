@@ -1,0 +1,96 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-6-15",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Animasyon oluşturma",
+ "aciklama": "Anahtar kareler, zaman çizgisi",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-6-15",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-6-15",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-6-15.plan.json",
+  "sha256": "018c65e5e4211825d5a30c739479dc773f61a2a7f37f54feec14c4f03ef3cecd"
+ },
+ "beceriler": [
+  {
+   "ad": "animation-gif-write",
+   "surum": "0.1.0",
+   "sha256": "daa976b7951b4a61a59e0113170d31db8abd24258978195c9318ffd744a0ca2b",
+   "arsiv": "beceriler/06-gorsel-tasarim/animation-gif-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "delay_cs",
+   "frames",
+   "height",
+   "width"
+  ],
+  "properties": {
+   "delay_cs": {
+    "maximum": 65535,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "frames": {
+    "items": {
+     "pattern": "^(?:00|01){1,64}$",
+     "type": "string"
+    },
+    "maxItems": 8,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "height": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "width": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "gif_hex"
+  ],
+  "properties": {
+   "gif_hex": {
+    "pattern": "^(?:[0-9a-f]{2})*$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "6.15",
+  "ui_kind": "uygulama"
+ }
+}

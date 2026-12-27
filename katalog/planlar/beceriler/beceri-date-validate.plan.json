@@ -1,0 +1,61 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-date-validate",
+ "version": "0.1.0",
+ "description": "date-validate becerisini tek başına çalıştırır.",
+ "inputs": {
+  "date": {
+   "schema": {
+    "maxLength": 100,
+    "type": "string"
+   }
+  },
+  "format": {
+   "schema": {
+    "enum": [
+     "DD.MM.YYYY",
+     "DD/MM/YYYY",
+     "MM/DD/YYYY",
+     "YYYY-MM-DD"
+    ]
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "date-validate",
+    "version": "0.1.0",
+    "archive_sha256": "9cd8e7c7d15b1e0827166f4a8b1b8e4167f5cdccb0c3c5f9fee9ca64327ab7f8"
+   },
+   "params": {},
+   "bind": {
+    "date": "inputs.date",
+    "format": "inputs.format"
+   }
+  }
+ ],
+ "outputs": {
+  "day_of_year": {
+   "from": "steps.calistir.result.day_of_year",
+   "encoding": "json"
+  },
+  "iso": {
+   "from": "steps.calistir.result.iso",
+   "encoding": "json"
+  },
+  "reason": {
+   "from": "steps.calistir.result.reason",
+   "encoding": "json"
+  },
+  "valid": {
+   "from": "steps.calistir.result.valid",
+   "encoding": "json"
+  },
+  "weekday": {
+   "from": "steps.calistir.result.weekday",
+   "encoding": "json"
+  }
+ }
+}

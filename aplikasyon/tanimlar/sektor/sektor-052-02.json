@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-052-02",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "052-02-teslimat-ucreti",
+ "aciklama": "Sektör 52, kurye ve teslimat: gönderi CSV'sini (gonderi, depo, depo ve teslim noktası enlem/boylamı; ondalık derece, kuzey ve doğu artı) okur, depo ile teslim noktası arasındaki büyük daire mesafesini haversine formülüyle küresel yaklaşımla R = 6371 km ile 2 basamak half_up km olarak bulur, bu yuvarlanmış mesafeye marjinal blok kademeli teslimat ücreti uygular (0–5 km km başına 4.00, 5–15 km 2.50, 15 km üstü 1.80; kademe üst sınırı dahil; sabit ücret ve vergi yok; tutar 2 basamak half_up) ve tek sayfalık XLSX'e yazar. Büyük daire mesafesi yol mesafesi değildir. Veriler uydurma örnektir: gönderi, kurye, bölge, depo, müşteri ve nokta kodları, adresler, koordinatlar, mesafeler, ücretler, tutarlar, tarihler ve saatler gerçek değer değildir; kişi adı, gerçek adres ve telefon yoktur.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-052-02",
+  "alan": "Kurye ve son mil",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "052-02-teslimat-ucreti",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/052-02-teslimat-ucreti.plan.json",
+  "sha256": "843f2cbd05e0b5491ad1b075148fda16dc6a9bbf1e7c9719e24c696bff19f340"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "great-circle-distance",
+   "surum": "0.1.0",
+   "sha256": "4b7e435d7f7d70fdb583f66c4c0be5b89ec1e1b1a1799c44dbb6a3b2be1fbcd4",
+   "arsiv": "beceriler/16-cografya-ve-ulasim/great-circle-distance-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  },
+  {
+   "ad": "tiered-rate-apply",
+   "surum": "0.1.0",
+   "sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/tiered-rate-apply-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "gonderi_csv"
+  ],
+  "properties": {
+   "gonderi_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "052-02",
+  "ui_kind": "form"
+ }
+}

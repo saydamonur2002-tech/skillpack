@@ -1,0 +1,95 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-6-9",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Tipografi düzenleme",
+ "aciklama": "Tipografi örneği, font ve dizgi",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-6-9",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-6-9",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-6-9.plan.json",
+  "sha256": "2726633885599b641916ae66c0d71990fc968475d157ca50f6ed76dc8f42e63a"
+ },
+ "beceriler": [
+  {
+   "ad": "font-metrics-measure",
+   "surum": "0.1.0",
+   "sha256": "49e3f3751de2ec176644c8189f14587080abfc464ab1cd18cb65f4c5368ee653",
+   "arsiv": "beceriler/06-gorsel-tasarim/font-metrics-measure-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "advances",
+   "default_advance",
+   "text"
+  ],
+  "properties": {
+   "advances": {
+    "additionalProperties": {
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "maxProperties": 100,
+    "propertyNames": {
+     "maxLength": 1,
+     "minLength": 1,
+     "type": "string"
+    },
+    "type": "object"
+   },
+   "default_advance": {
+    "maximum": 10000,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "text": {
+    "maxLength": 1024,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "advance"
+  ],
+  "properties": {
+   "advance": {
+    "maximum": 10240000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "6.9",
+  "ui_kind": "uygulama"
+ }
+}

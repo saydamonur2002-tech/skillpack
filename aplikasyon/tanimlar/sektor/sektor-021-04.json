@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-021-04",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "021-04-atik-siniflandirma",
+ "aciklama": "Sektör 21, atık yönetimi: birimlerden gelen atık kayıtlarını (kayit, birim, kod) CSV'den okur, atık kodunu EWC/LoW altı haneli biçim ve bölüm 01–20 kuralıyla denetler (izinli liste verilmez), normalleştirilmiş kod, bölüm, tehlikeli (yalnız sondaki yıldızdan) ve durum sütunlarını ekler ve tek sayfalık XLSX'e yazar. Geçersiz kod satırı korunur ve invalid yazılır. Atık tanım metni kullanılmaz. Veriler uydurma örnektir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-021-04",
+  "alan": "Atık yönetimi",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "021-04-atik-siniflandirma",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/021-04-atik-siniflandirma.plan.json",
+  "sha256": "e8f1977866f0d533972bfc5d4063bfeb9f37479f7b144128d16a812a0fce7d48"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "ewc-code-validate",
+   "surum": "0.1.0",
+   "sha256": "d927b7d63572f37dae08bc0e7ea270a78d8d284bbad2f3b5a1ff653ac1ae4bca",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/ewc-code-validate-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "atik_csv"
+  ],
+  "properties": {
+   "atik_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "021-04",
+  "ui_kind": "form"
+ }
+}

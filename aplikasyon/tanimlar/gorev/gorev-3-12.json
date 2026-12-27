@@ -1,0 +1,139 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-3-12",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Kütüphane kataloglarında arama",
+ "aciklama": "Katalog sorgusu, sonuç rafı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-3-12",
+  "alan": "İnternet",
+  "kuyruk": "internet"
+ },
+ "plan": {
+  "ad": "sp03-3-12",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-3-12.plan.json",
+  "sha256": "42b9b7c72975893d12a3ea92f857cb6edb14fc27ff8c3a3767ca79ee0bebc71c"
+ },
+ "beceriler": [
+  {
+   "ad": "isbn-check",
+   "surum": "0.1.0",
+   "sha256": "4648a7b0d462e64d378a8805c1118632d97b23bdce108a7ad9de323c24005e67",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/isbn-check-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "invalid_label",
+   "isbn_column",
+   "table",
+   "valid_label"
+  ],
+  "properties": {
+   "invalid_label": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "isbn_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "valid_label": {
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "library-query"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "3.12",
+  "ui_kind": "tarayici"
+ }
+}

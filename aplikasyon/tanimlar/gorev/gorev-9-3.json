@@ -1,0 +1,84 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-9-3",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Veri ayrıştırma",
+ "aciklama": "Kaynak biçimi, ayrıştırma alanları, örnek",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-9-3",
+  "alan": "Veri",
+  "kuyruk": "veri"
+ },
+ "plan": {
+  "ad": "sp03-9-3",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-9-3.plan.json",
+  "sha256": "803aab7a238420894d5f1d0eab433440b2f9b769cf317d89d1cad0a0a3686a80"
+ },
+ "beceriler": [
+  {
+   "ad": "xml-record-parse",
+   "surum": "0.1.0",
+   "sha256": "f6ccc0dd0529fb1c9ddea8657f8c43f16f510e459f1cfd9e96197e9f833166d3",
+   "arsiv": "beceriler/09-veri-yonetimi/xml-record-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "xml"
+  ],
+  "properties": {
+   "xml": {
+    "maxLength": 4096,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "records"
+  ],
+  "properties": {
+   "records": {
+    "items": {
+     "additionalProperties": false,
+     "patternProperties": {
+      "^[A-Za-z_][A-Za-z0-9_-]{0,63}$": {
+       "type": "string"
+      }
+     },
+     "type": "object"
+    },
+    "maxItems": 4096,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "9.3",
+  "ui_kind": "form"
+ }
+}

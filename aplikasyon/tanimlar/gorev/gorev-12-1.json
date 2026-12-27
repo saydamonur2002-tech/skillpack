@@ -1,0 +1,97 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-12-1",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Ders içeriği hazırlama",
+ "aciklama": "Ders editörü, bölüm ve materyaller",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-12-1",
+  "alan": "Diğer → Ofis / Matematik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-12-1",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-12-1.plan.json",
+  "sha256": "f77bd7af5de8fa15d4eb645bb6e4768326da4f1c86d28b71fc0e35a4dbc37ea5"
+ },
+ "beceriler": [
+  {
+   "ad": "template-fill",
+   "surum": "0.1.0",
+   "sha256": "a8a0169119dedb77ccb56f54621308e986831b9514b0f45f6b96a44ce77c45fb",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/template-fill-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "missing",
+   "template",
+   "values"
+  ],
+  "properties": {
+   "missing": {
+    "enum": [
+     "error",
+     "empty",
+     "keep"
+    ]
+   },
+   "template": {
+    "type": "string"
+   },
+   "values": {
+    "additionalProperties": {
+     "type": "string"
+    },
+    "propertyNames": {
+     "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+     "type": "string"
+    },
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "missing",
+   "text"
+  ],
+  "properties": {
+   "missing": {
+    "description": "Değeri olmayan adlar, yinelenmesiz, kod noktası sırasıyla.",
+    "items": {
+     "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+     "type": "string"
+    },
+    "type": "array",
+    "uniqueItems": true
+   },
+   "text": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "12.1",
+  "ui_kind": "uygulama"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-slide-create",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "slide-create",
+ "aciklama": "Slide create.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-slide-create",
+  "alan": "Ofis ve Belge İşleri",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-slide-create",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-slide-create.plan.json",
+  "sha256": "645b00a3a66d6dfa597f5cb353ba3d635118a57d6a855f2c2321652a5100e8be"
+ },
+ "beceriler": [
+  {
+   "ad": "slide-create",
+   "surum": "0.1.0",
+   "sha256": "b2def8c78cc1d57a5b60cbe1dee8952b42647f332d97d4ffa552146aeffcb02b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/slide-create-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "name"
+  ],
+  "properties": {
+   "name": {
+    "maxLength": 128,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "slide_xml"
+  ],
+  "properties": {
+   "slide_xml": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "slide-create",
+  "ui_kind": "widget"
+ }
+}

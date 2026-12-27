@@ -1,0 +1,116 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-7-4",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Ses karıştırma",
+ "aciklama": "Çok kanallı mikser ve seviye",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-7-4",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-7-4",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-7-4.plan.json",
+  "sha256": "378ae9444e3cbb8ec41e31a8ec2f9e805b0749132e108646f9ae60db41345bae"
+ },
+ "beceriler": [
+  {
+   "ad": "wav-gain",
+   "surum": "0.1.0",
+   "sha256": "76093c1f96e210d6bf970927d50ed748dbd3a39b0ac5199cab8d5e6d1d5aa2db",
+   "arsiv": "beceriler/07-ses-ve-video/wav-gain-0.1.0.zip"
+  },
+  {
+   "ad": "wav-mix",
+   "surum": "0.1.0",
+   "sha256": "9db315fb14ec51a797cfc2f75e131da7beab7b4b77589339af9f5ebda25abf00",
+   "arsiv": "beceriler/07-ses-ve-video/wav-mix-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "left",
+   "left_gain_percent",
+   "right",
+   "right_gain_percent"
+  ],
+  "properties": {
+   "left": {
+    "items": {
+     "maximum": 32767,
+     "minimum": -32768,
+     "type": "integer"
+    },
+    "maxItems": 2000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "left_gain_percent": {
+    "maximum": 400,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "right": {
+    "items": {
+     "maximum": 32767,
+     "minimum": -32768,
+     "type": "integer"
+    },
+    "maxItems": 2000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "right_gain_percent": {
+    "maximum": 400,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "samples"
+  ],
+  "properties": {
+   "samples": {
+    "items": {
+     "maximum": 32767,
+     "minimum": -32768,
+     "type": "integer"
+    },
+    "maxItems": 2000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "medya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "7.4",
+  "ui_kind": "uygulama"
+ }
+}

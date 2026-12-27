@@ -1,0 +1,149 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-10-10",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Proje yönetimi",
+ "aciklama": "Kanban/takvim ve proje ayrıntıları",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-10-10",
+  "alan": "Diğer → Ofis / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-10-10",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-10-10.plan.json",
+  "sha256": "87115b76b056a753574af2b4b67814e4443b4b197ffcdab79c1db8abae741139"
+ },
+ "beceriler": [
+  {
+   "ad": "earned-value-metrics",
+   "surum": "0.1.0",
+   "sha256": "7287fcef51195db71eee3e9b49718e2c610530e267f83a54b63e2b0f6378cddb",
+   "arsiv": "beceriler/10-kisisel-organizasyon/earned-value-metrics-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "ac_column",
+   "amount_decimals",
+   "ev_column",
+   "index_decimals",
+   "pv_column",
+   "table"
+  ],
+  "properties": {
+   "ac_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "amount_decimals": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "ev_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "index_decimals": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "pv_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kisisel_veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "10.10",
+  "ui_kind": "uygulama"
+ }
+}

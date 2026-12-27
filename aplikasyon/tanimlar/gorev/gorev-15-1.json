@@ -1,0 +1,173 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-15-1",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Ağ bağlantısı yönetimi",
+ "aciklama": "Bağlantı profili, ağ seçimi ve onay",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-15-1",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-15-1",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-15-1.plan.json",
+  "sha256": "72e7c32b851b29c388c7da2eb340422215698a54a7f71cf09b478e9e71fd7668"
+ },
+ "beceriler": [
+  {
+   "ad": "ip-in-cidr",
+   "surum": "0.1.0",
+   "sha256": "a70f3fab50ec67a4d47f6aaf31ceae08785a6353da75a51a0734faea85567b7f",
+   "arsiv": "beceriler/15-ag-ve-guvenlik/ip-in-cidr-0.1.0.zip"
+  },
+  {
+   "ad": "subnet-calc",
+   "surum": "0.1.0",
+   "sha256": "bf34a6da9bfb15df78ac19f7238c2e169d7671446598badb596396373691a6e4",
+   "arsiv": "beceriler/15-ag-ve-guvenlik/subnet-calc-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "blocks",
+   "cidr_column",
+   "label_column",
+   "match_column",
+   "no_match_label",
+   "table"
+  ],
+  "properties": {
+   "blocks": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "cidr": {
+       "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])/(3[0-2]|[12]?[0-9])$",
+       "type": "string"
+      },
+      "label": {
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "cidr",
+      "label"
+     ],
+     "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+   },
+   "cidr_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "label_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "match_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "no_match_label": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag_yonetimi"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 25000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "network-configure"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "15.1",
+  "ui_kind": "form"
+ }
+}

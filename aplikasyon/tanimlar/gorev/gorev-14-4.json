@@ -1,0 +1,95 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-14-4",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Uyku takibi",
+ "aciklama": "Uyku zaman çizgisi, trend",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-14-4",
+  "alan": "Diğer → Veri / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-14-4",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-14-4.plan.json",
+  "sha256": "3874b480a8b4ad4124c43a7f7bb4447df5a25c1452b677a87b57f85dac317cd1"
+ },
+ "beceriler": [
+  {
+   "ad": "sleep-interval-summary",
+   "surum": "0.1.0",
+   "sha256": "78c05395998e8f5708b2790d9e9f73ccfdad96af272ec27a576557548db6a1c9",
+   "arsiv": "beceriler/14-saglik-ve-erisilebilirlik/sleep-interval-summary-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "intervals"
+  ],
+  "properties": {
+   "intervals": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "end": {
+       "maximum": 4102444800,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "start": {
+       "maximum": 4102444800,
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "start",
+      "end"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "seconds"
+  ],
+  "properties": {
+   "seconds": {
+    "maximum": 4102444800,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "saglik_verisi"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "14.4",
+  "ui_kind": "widget"
+ }
+}

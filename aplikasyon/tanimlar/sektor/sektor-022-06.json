@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-022-06",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "022-06-cbam-see",
+ "aciklama": "Sektör 22, karbon/CBAM: üretim süreçlerinin doğrudan ve dolaylı emisyonunu (tCO2e), üretim miktarını (t) ve iki öncülün (pik demir, ferromangan) kütle ve SEE değerlerini CSV'den okur, (AB) 2023/1773 Ek III'teki basit/karmaşık mal formülüyle özgül gömülü emisyonu (see_direct, see_indirect, see_total; tCO2e/t, 3 basamak half_up) hesaplar ve tek sayfalık XLSX'e yazar. Öncülü kullanmayan satırda kütle 0'dır (basit mal). Bütün emisyon, SEE ve üretim değerleri uydurma örnektir; gerçek tesis verisi ya da AB varsayılan değeri değildir, IPCC/DEFRA/EPA/AB tablolarından kopyalanmamıştır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-022-06",
+  "alan": "Karbon ve emisyon muhasebesi",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "022-06-cbam-see",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/022-06-cbam-see.plan.json",
+  "sha256": "00049fc884c5b9a19c2c5ea73c5dfa678a7d5e8e12212b24af73040d530959a8"
+ },
+ "beceriler": [
+  {
+   "ad": "cbam-embedded-emissions",
+   "surum": "0.1.0",
+   "sha256": "55c1506dabc53ff026a3d37cd8ccbc2aaf869697995c072715e9810399c45087",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/cbam-embedded-emissions-0.1.0.zip"
+  },
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "uretim_csv"
+  ],
+  "properties": {
+   "uretim_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "022-06",
+  "ui_kind": "form"
+ }
+}

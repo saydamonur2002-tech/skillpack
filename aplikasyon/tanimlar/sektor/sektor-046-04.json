@@ -1,0 +1,127 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-046-04",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "046-04-metal-portfoy",
+ "aciklama": "Sektör 46, kuyumculuk: müşteri portföyü CSV'sini (musteri, metal, miktar_g) uydurma gram fiyat tablosu CSV'siyle (metal, gram_fiyat) metal kodunda iç birleşimle birleştirir (fiyatı olmayan metal düşer), deger = miktar_g × gram_fiyat (2 basamak, half_up) hesaplar, müşteri bazında toplar ve tek sayfalık XLSX'e yazar. Fiyatlar (AU 3000.00, AG 37.25, PD 1500.00) gerçek piyasa fiyatı değildir. Kuyumculuk verileri uydurma örnektir: ürün, parti, müşteri ve tedarikçi kodları, gramlar, milyemler, has gram fiyatları ve tutarlar gerçek değer değildir; gerçek piyasa fiyatı ya da kur yoktur.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-046-04",
+  "alan": "Kuyumculuk",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "046-04-metal-portfoy",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/046-04-metal-portfoy.plan.json",
+  "sha256": "7e33e23af4bdee01547562cb3e77cea6b63c98c56423955b5460d28f35aede8d"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-multiply",
+   "surum": "0.1.0",
+   "sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-multiply-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-sum",
+   "surum": "0.1.0",
+   "sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-sum-0.1.0.zip"
+  },
+  {
+   "ad": "table-join",
+   "surum": "0.1.0",
+   "sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-join-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "fiyat_csv",
+   "portfoy_csv"
+  ],
+  "properties": {
+   "fiyat_csv": {
+    "type": "string"
+   },
+   "portfoy_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 203000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "046-04",
+  "ui_kind": "form"
+ }
+}

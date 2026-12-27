@@ -1,0 +1,79 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-contrast-ratio",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "contrast-ratio",
+ "aciklama": "Compute rounded WCAG 2.2 contrast ratio between two sRGB colors.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-contrast-ratio",
+  "alan": "Sağlık ve Erişilebilirlik",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-contrast-ratio",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-contrast-ratio.plan.json",
+  "sha256": "d657adb1848f4fa7d358c4d6b5d69e8309cef4e08d716f6f3029711df700ff27"
+ },
+ "beceriler": [
+  {
+   "ad": "contrast-ratio",
+   "surum": "0.1.0",
+   "sha256": "1679776efa373402b7c6c1196893b736e8ac57e2c575ca04b898829483bc7919",
+   "arsiv": "beceriler/14-saglik-ve-erisilebilirlik/contrast-ratio-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "background",
+   "foreground"
+  ],
+  "properties": {
+   "background": {
+    "maxLength": 7,
+    "minLength": 7,
+    "pattern": "^#[0-9a-fA-F]{6}$",
+    "type": "string"
+   },
+   "foreground": {
+    "maxLength": 7,
+    "minLength": 7,
+    "pattern": "^#[0-9a-fA-F]{6}$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "ratio"
+  ],
+  "properties": {
+   "ratio": {
+    "pattern": "^(?:[1-9]|1[0-9]|20)\\.[0-9]{2}$|^21\\.00$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "contrast-ratio",
+  "ui_kind": "widget"
+ }
+}

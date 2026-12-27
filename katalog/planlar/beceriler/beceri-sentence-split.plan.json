@@ -1,0 +1,42 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-sentence-split",
+ "version": "0.1.0",
+ "description": "sentence-split becerisini tek başına çalıştırır.",
+ "inputs": {
+  "language": {
+   "schema": {
+    "enum": [
+     "tr",
+     "en"
+    ]
+   }
+  },
+  "text": {
+   "schema": {
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "sentence-split",
+    "version": "0.1.0",
+    "archive_sha256": "f75e84968a72fd0fe06e2a31f210d37071c541225ba6a10a891210e0da8c7011"
+   },
+   "params": {},
+   "bind": {
+    "language": "inputs.language",
+    "text": "inputs.text"
+   }
+  }
+ ],
+ "outputs": {
+  "sentences": {
+   "from": "steps.calistir.result.sentences",
+   "encoding": "json"
+  }
+ }
+}

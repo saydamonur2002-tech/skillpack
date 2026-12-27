@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-058-03",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "058-03-amortisman",
+ "aciklama": "Sektör 58, muhasebe: sabit kıymet CSV'sini (kiymet, maliyet, hurda, omur, yontem) okur, her kıymet için yıl yıl doğrusal (SL) ya da azalan bakiyeler (DB, katsayı 2) amortisman planını (açılış, amortisman, birikmiş, kapanış; 2 kesir, half_up, son yıl kalan farkı kapatır) çıkarır ve tek sayfalık XLSX'e yazar. Kıst amortisman, VUK oran ve süreleri, yeniden değerleme kapsam dışıdır. DB katsayısı 2 ve ömürler uydurma değerdir, mevzuattan alınmamıştır. Veriler uydurma örnektir; şirket, hesap, fiş, fatura, cari, banka hareketi kodları, tutarlar, kurlar, oranlar ve tarihler gerçek değer değildir. Hiçbir çıktı denetim görüşü, hile tespiti, vergi ya da hukuki görüş değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-058-03",
+  "alan": "Muhasebe",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "058-03-amortisman",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/058-03-amortisman.plan.json",
+  "sha256": "b6558f68edb114ac4e3e5d176ad044222fda2e621b1f699f521ad3b1ad54e412"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "depreciation-schedule",
+   "surum": "0.1.0",
+   "sha256": "fd007cf5240104c00a6155a28db720618e52d2e02a4a9dc2c59fab433e35efe8",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/depreciation-schedule-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "kiymet_csv"
+  ],
+  "properties": {
+   "kiymet_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "058-03",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-cnf-sat-check",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "cnf-sat-check",
+ "aciklama": "Decide whether a propositional formula in conjunctive normal form, given as DIMACS-style integer clauses over up to 64 variables, is satisfiable and return its lexicographically smallest model with false before true.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-cnf-sat-check",
+  "alan": "Matematik ve Hesaplama",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-cnf-sat-check",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-cnf-sat-check.plan.json",
+  "sha256": "f43fc6699ce85e60aa9567dcb9bee55e95d050a3719e38ca5a2b2e6856d417d5"
+ },
+ "beceriler": [
+  {
+   "ad": "cnf-sat-check",
+   "surum": "0.1.0",
+   "sha256": "d302ec3b4e3d56132aa94c1e19c1d3aadc88e88c16c833f17a70ce681b71af3d",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/cnf-sat-check-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "clauses",
+   "variables"
+  ],
+  "properties": {
+   "clauses": {
+    "items": {
+     "items": {
+      "maximum": 64,
+      "minimum": -64,
+      "not": {
+       "const": 0
+      },
+      "type": "integer"
+     },
+     "maxItems": 64,
+     "type": "array"
+    },
+    "maxItems": 2000,
+    "type": "array"
+   },
+   "variables": {
+    "maximum": 64,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "model",
+   "satisfiable"
+  ],
+  "properties": {
+   "model": {
+    "oneOf": [
+     {
+      "type": "null"
+     },
+     {
+      "items": {
+       "maximum": 64,
+       "minimum": -64,
+       "not": {
+        "const": 0
+       },
+       "type": "integer"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array"
+     }
+    ]
+   },
+   "satisfiable": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "cnf-sat-check",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-096-04",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "096-04-cagri-hacmi-tahmini",
+ "aciklama": "Sektör 96, çağrı merkezi: günlük aralık çağrı hacmi CSV'sini (tarih, aralik, hacim; satırlar tarih sırasıyla) okur, her yarım saatlik aralığı (aralik sütunu) günler boyunca ayrı bir seri sayarak basit üstel düzeltme uygular (alpha 0.3, ilk değer serinin ilk gözlemi, 1 basamak, half_up), düzeltilmiş değeri ve bir adım ileri tahmini (önceki günün düzeltilmiş değeri) ekler ve tek sayfalık XLSX'e yazar. Eğilim ve haftalık mevsimsellik yoktur. Veriler uydurma örnektir: kuyruk, temsilci, çağrı, süre, vardiya ve hacim değerleri gerçek değildir; kişi adı yerine kısa kodlar kullanılır. Çıktı resmî personel planı, iş sözleşmesi, performans değerlendirmesi ya da hizmet seviyesi taahhüdü değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-096-04",
+  "alan": "Çağrı merkezi",
+  "kuyruk": "iletisim"
+ },
+ "plan": {
+  "ad": "096-04-cagri-hacmi-tahmini",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/096-04-cagri-hacmi-tahmini.plan.json",
+  "sha256": "3743ebb0e8c68cad67d393d1af8883de8afd5375b908dd95bbe174d9792d06ea"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "exponential-smoothing",
+   "surum": "0.1.0",
+   "sha256": "964e2ac4f29965b2d464424a1e16d3f69f9cbbe0fa24b248243c1f85697fa883",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/exponential-smoothing-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "096-04",
+  "ui_kind": "form"
+ }
+}

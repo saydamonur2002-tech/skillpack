@@ -1,0 +1,59 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-svg-dimension-line",
+ "version": "0.1.0",
+ "description": "svg-dimension-line becerisini tek başına çalıştırır.",
+ "inputs": {
+  "x1": {
+   "schema": {
+    "maximum": 10000,
+    "minimum": -10000,
+    "type": "integer"
+   }
+  },
+  "x2": {
+   "schema": {
+    "maximum": 10000,
+    "minimum": -10000,
+    "type": "integer"
+   }
+  },
+  "y1": {
+   "schema": {
+    "maximum": 10000,
+    "minimum": -10000,
+    "type": "integer"
+   }
+  },
+  "y2": {
+   "schema": {
+    "maximum": 10000,
+    "minimum": -10000,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "svg-dimension-line",
+    "version": "0.1.0",
+    "archive_sha256": "4229cd051cc967a021fef5f0f2f5d35e564c7bb99482b8e2baa97acd52c2741b"
+   },
+   "params": {},
+   "bind": {
+    "x1": "inputs.x1",
+    "x2": "inputs.x2",
+    "y1": "inputs.y1",
+    "y2": "inputs.y2"
+   }
+  }
+ ],
+ "outputs": {
+  "svg": {
+   "from": "steps.calistir.result.svg",
+   "encoding": "json"
+  }
+ }
+}

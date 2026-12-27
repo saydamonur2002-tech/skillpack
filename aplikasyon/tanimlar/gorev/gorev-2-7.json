@@ -1,0 +1,157 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-2-7",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Dosya eşitleme",
+ "aciklama": "Zamanlama ve eşitleme durum kartı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-2-7",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-2-7",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-2-7.plan.json",
+  "sha256": "9ca8042ef57737d36e4db125c5310315c813800cd773364a2bd73e16840ec5b0"
+ },
+ "beceriler": [
+  {
+   "ad": "file-sync-plan",
+   "surum": "0.1.0",
+   "sha256": "2196fb0b852b295384b34cad30a39236bfe6e1122b7d81df84d21f618a6e778e",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/file-sync-plan-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "source",
+   "target"
+  ],
+  "properties": {
+   "source": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "path": {
+       "maxLength": 128,
+       "minLength": 1,
+       "type": "string"
+      },
+      "sha256": {
+       "maxLength": 64,
+       "minLength": 64,
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "sha256"
+     ],
+     "type": "object"
+    },
+    "maxItems": 200,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "target": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "path": {
+       "maxLength": 128,
+       "minLength": 1,
+       "type": "string"
+      },
+      "sha256": {
+       "maxLength": 64,
+       "minLength": 64,
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "sha256"
+     ],
+     "type": "object"
+    },
+    "maxItems": 200,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "copy",
+   "target_only",
+   "unchanged"
+  ],
+  "properties": {
+   "copy": {
+    "items": {
+     "maxLength": 128,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 200,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "target_only": {
+    "items": {
+     "maxLength": 128,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 200,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "unchanged": {
+    "items": {
+     "maxLength": 128,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 200,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "cihaz",
+   "dosya_sistemi"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 15000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "filesystem-sync"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "2.7",
+  "ui_kind": "arka_plan"
+ }
+}

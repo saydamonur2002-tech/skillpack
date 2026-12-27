@@ -1,0 +1,83 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-2-15",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Donanım tanılama",
+ "aciklama": "Test seçenekleri, sağlık durumu ve rapor",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-2-15",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-2-15",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-2-15.plan.json",
+  "sha256": "73a3bc71084de645e5354b4e52b402dfaaeb0592a0ece96db450fc65a3be9d09"
+ },
+ "beceriler": [
+  {
+   "ad": "hardware-report-parse",
+   "surum": "0.1.0",
+   "sha256": "b0ca01c4e0b694f7baac3d8431b333cec6445814256d368470d9769000b740b3",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/hardware-report-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "maxLength": 4096,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "fields"
+  ],
+  "properties": {
+   "fields": {
+    "additionalProperties": false,
+    "patternProperties": {
+     "^[A-Za-z0-9_]{1,64}$": {
+      "maxLength": 256,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "cihaz",
+   "dosya_sistemi"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "hardware-probe"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "2.15",
+  "ui_kind": "widget"
+ }
+}

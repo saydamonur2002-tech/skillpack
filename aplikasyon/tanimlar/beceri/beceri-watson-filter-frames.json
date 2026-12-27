@@ -1,0 +1,162 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-watson-filter-frames",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "watson-filter-frames",
+ "aciklama": "Select Watson frame IDs matching project and tag constraints.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-watson-filter-frames",
+  "alan": "Kişisel Organizasyon",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-watson-filter-frames",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-watson-filter-frames.plan.json",
+  "sha256": "b22e55c869c438c980a5b24ed3783e070692c58b4e22f15742d128a4d8197a30"
+ },
+ "beceriler": [
+  {
+   "ad": "watson-filter-frames",
+   "surum": "0.2.0",
+   "sha256": "c86d1799b998ceda71c07a874dc81b49d31b2a614a8dbe30a876597c868dd2d7",
+   "arsiv": "beceriler/10-kisisel-organizasyon/watson-filter-frames-0.2.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "frames",
+   "projects",
+   "tags"
+  ],
+  "properties": {
+   "frames": {
+    "description": "Tüm ID değerleri benzersiz olmalı; her stop >= start.",
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      },
+      "project": {
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      },
+      "start": {
+       "maximum": 4102444800,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "stop": {
+       "maximum": 4102444800,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "tags": {
+       "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 100,
+       "minItems": 0,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "id",
+      "project",
+      "tags",
+      "start",
+      "stop"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "projects": {
+    "anyOf": [
+     {
+      "items": {
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 100,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "tags": {
+    "anyOf": [
+     {
+      "items": {
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 100,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+     },
+     {
+      "type": "null"
+     }
+    ]
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "ids"
+  ],
+  "properties": {
+   "ids": {
+    "items": {
+     "maxLength": 100,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": true
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "watson-filter-frames",
+  "ui_kind": "form"
+ }
+}

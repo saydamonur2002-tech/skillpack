@@ -1,0 +1,134 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-9-13",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Veri anonimleştirme",
+ "aciklama": "Hassas alanlar, maskeleme, önizleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-9-13",
+  "alan": "Veri",
+  "kuyruk": "veri"
+ },
+ "plan": {
+  "ad": "sp03-9-13",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-9-13.plan.json",
+  "sha256": "e9a66eb3132f8dfc70f698bc356c0dc60f32dca4ddee9b8450785e7875feb016"
+ },
+ "beceriler": [
+  {
+   "ad": "table-column-redact",
+   "surum": "0.1.0",
+   "sha256": "52e1dd3a21fc92e95df904117775be15bd8ab56486db937255b6c21d7b66467b",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-redact-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "columns",
+   "redact",
+   "rows"
+  ],
+  "properties": {
+   "columns": {
+    "items": {
+     "maxLength": 64,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 32,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": true
+   },
+   "redact": {
+    "items": {
+     "maxLength": 64,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 32,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": true
+   },
+   "rows": {
+    "items": {
+     "items": {
+      "maxLength": 256,
+      "minLength": 0,
+      "type": "string"
+     },
+     "maxItems": 32,
+     "minItems": 1,
+     "type": "array",
+     "uniqueItems": false
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "columns",
+   "rows"
+  ],
+  "properties": {
+   "columns": {
+    "items": {
+     "maxLength": 64,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 32,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": true
+   },
+   "rows": {
+    "items": {
+     "items": {
+      "maxLength": 256,
+      "minLength": 0,
+      "type": "string"
+     },
+     "maxItems": 32,
+     "minItems": 1,
+     "type": "array",
+     "uniqueItems": false
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "9.13",
+  "ui_kind": "form"
+ }
+}

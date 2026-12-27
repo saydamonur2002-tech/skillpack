@@ -1,0 +1,27 @@
+{
+ "aciklama": "Stately check_machine kuralları. Koşullar soyutlanmıştır; model denetimi uygulama kodunu kanıtlamaz.",
+ "context": { "kurtarma": "bool", "girdiKotu": "bool", "yetkisiz": "bool", "onaysiz": "bool", "durdur": "bool", "gecici": "bool", "ciktiKotu": "bool", "adim": { "min": 0, "max": 2 }, "deneme": { "min": 1, "max": 4 }, "yer": "bool" },
+ "init": [
+  { "kurtarma": false, "girdiKotu": false, "yetkisiz": false, "onaysiz": false, "durdur": false, "gecici": true, "ciktiKotu": false, "adim": 0, "deneme": 1, "yer": false },
+  { "kurtarma": false, "girdiKotu": false, "yetkisiz": false, "onaysiz": true, "durdur": false, "gecici": false, "ciktiKotu": false, "adim": 0, "deneme": 1, "yer": false },
+  { "kurtarma": false, "girdiKotu": false, "yetkisiz": false, "onaysiz": false, "durdur": true, "gecici": true, "ciktiKotu": true, "adim": 1, "deneme": 1, "yer": false },
+  { "kurtarma": true, "girdiKotu": false, "yetkisiz": false, "onaysiz": false, "durdur": false, "gecici": true, "ciktiKotu": false, "adim": 0, "deneme": 1, "yer": false },
+  { "kurtarma": false, "girdiKotu": true, "yetkisiz": false, "onaysiz": true, "durdur": false, "gecici": true, "ciktiKotu": false, "adim": 0, "deneme": 1, "yer": false },
+  { "kurtarma": false, "girdiKotu": false, "yetkisiz": true, "onaysiz": true, "durdur": false, "gecici": true, "ciktiKotu": false, "adim": 0, "deneme": 1, "yer": false }
+ ],
+ "guards": { "kurtarmaSiniriAsildi": "kurtarma", "girdiGecersiz": "girdiKotu", "yetkiEksik": "yetkisiz", "onayGerekli": "onaysiz", "durdurmaIstendi": "durdur", "onaylayanVar": "event.dolu", "adimKalmadi": "adim >= 2", "yenidenDenenebilir": "gecici && deneme < 3", "ciktiGecerli": "!ciktiKotu" },
+ "events": { "ONAYLA": { "payloads": [{ "dolu": true }, { "dolu": false }] } },
+ "actions": { "onayiYaz": { "onaysiz": "false" }, "durdurmayiIste": { "durdur": "true" }, "durdurmayiKaldir": { "durdur": "false" }, "denemeyiArtir": { "deneme": "deneme + 1" }, "sonucuYaz": { "adim": "adim + 1", "deneme": "1" }, "yerIste": { "yer": "true" }, "yeriBirak": { "yer": "false" }, "iptaliYaz": {}, "reddiYaz": {}, "kurtarmaHatasiniYaz": {}, "girdiHatasiniYaz": {}, "yetkiHatasiniYaz": {}, "sureHatasiniYaz": {}, "adimHatasiniYaz": {}, "ciktiyiYaz": {}, "ciktiHatasiniYaz": {} },
+ "rules": [
+  { "id": "CikmazYok", "kind": "no-dead-ends" },
+  { "id": "DenetimsizCalismaz", "kind": "never", "when": "in('calisiyor') && (kurtarma || girdiKotu || yetkisiz)" },
+  { "id": "OnaysizCalismaz", "kind": "never", "when": "in('calisiyor') && onaysiz" },
+  { "id": "EksikAdimlaBitmez", "kind": "never", "when": "in('tamamlandi') && (adim < 2 || ciktiKotu)" },
+  { "id": "DenemeSiniri", "kind": "never", "when": "deneme > 3" },
+  { "id": "BitenYerTutmaz", "kind": "never", "when": "yer && (in('tamamlandi') || in('basarisiz') || in('iptal') || in('duraklatildi'))" },
+  { "id": "TamamlanmaUlasilir", "kind": "reachable", "then": "in('tamamlandi')" },
+  { "id": "BasarisizUlasilir", "kind": "reachable", "then": "in('basarisiz')" },
+  { "id": "DuraklatmaUlasilir", "kind": "reachable", "then": "in('duraklatildi')" },
+  { "id": "DenemeUlasilir", "kind": "reachable", "then": "in('calisiyor.yenidenDenemeBekle')" }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-023-07",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "023-07-sondaj-analizi",
+ "aciklama": "Sektör 23, madencilik: sondaj karot numunelerinin altın (g/t) ve bakır (%) tenörlerini CSV'den okur, kuyu başına numune sayısı, en küçük, en büyük, ortalama ve örneklem standart sapması (n − 1; 2 basamak, half_up) özetini çıkarır ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; gerçek değer değildir. Tenörler ve derinlikler gerçek sondaj verisi değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-023-07",
+  "alan": "Madencilik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "023-07-sondaj-analizi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/023-07-sondaj-analizi.plan.json",
+  "sha256": "023a9e8cd0a18c31bf01b88b0dbbd4c0ecee7465e781fd5c9750a818defbf34a"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-stats",
+   "surum": "0.1.0",
+   "sha256": "5c3dbfc7b44ad3a844f637817508520c52af7e6cfe55b92eb2ff1d8d99b783fa",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/table-column-stats-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "sondaj_csv"
+  ],
+  "properties": {
+   "sondaj_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "023-07",
+  "ui_kind": "form"
+ }
+}

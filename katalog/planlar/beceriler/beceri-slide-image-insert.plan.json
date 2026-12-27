@@ -1,0 +1,82 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-slide-image-insert",
+ "version": "0.1.0",
+ "description": "slide-image-insert becerisini tek başına çalıştırır.",
+ "inputs": {
+  "height": {
+   "schema": {
+    "maximum": 10000000,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "relationship_id": {
+   "schema": {
+    "pattern": "^rId[1-9][0-9]{0,5}$",
+    "type": "string"
+   }
+  },
+  "shape_id": {
+   "schema": {
+    "maximum": 65535,
+    "minimum": 2,
+    "type": "integer"
+   }
+  },
+  "slide_xml": {
+   "schema": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  },
+  "width": {
+   "schema": {
+    "maximum": 10000000,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "x": {
+   "schema": {
+    "maximum": 10000000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  },
+  "y": {
+   "schema": {
+    "maximum": 10000000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "slide-image-insert",
+    "version": "0.1.0",
+    "archive_sha256": "1090ead6115de5221fc6a2b29ca2cee7a1bad5645422060ce76e6bbc249c0546"
+   },
+   "params": {},
+   "bind": {
+    "height": "inputs.height",
+    "relationship_id": "inputs.relationship_id",
+    "shape_id": "inputs.shape_id",
+    "slide_xml": "inputs.slide_xml",
+    "width": "inputs.width",
+    "x": "inputs.x",
+    "y": "inputs.y"
+   }
+  }
+ ],
+ "outputs": {
+  "slide_xml": {
+   "from": "steps.calistir.result.slide_xml",
+   "encoding": "json"
+  }
+ }
+}

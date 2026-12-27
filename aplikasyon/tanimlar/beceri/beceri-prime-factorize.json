@@ -1,0 +1,130 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-prime-factorize",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "prime-factorize",
+ "aciklama": "Factor an integer from 2 to 1000000000 in a column of the shared table into primes and append the factorization as text, such as 2^3*3^2*5, in a new column.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-prime-factorize",
+  "alan": "Matematik ve Hesaplama",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-prime-factorize",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-prime-factorize.plan.json",
+  "sha256": "b9e2b13e4117f76ef29907571e1f67abab7e09b155719f20e86a39d692329b03"
+ },
+ "beceriler": [
+  {
+   "ad": "prime-factorize",
+   "surum": "0.1.0",
+   "sha256": "53f9364b32c72aec0826cd361a166c17c148298c4b691bed3b5147e1cc59bb9e",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/prime-factorize-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "number_column",
+   "result_column",
+   "table"
+  ],
+  "properties": {
+   "number_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "result_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "prime-factorize",
+  "ui_kind": "form"
+ }
+}

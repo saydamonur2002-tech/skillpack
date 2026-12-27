@@ -1,0 +1,70 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-invoice-total",
+ "version": "0.1.0",
+ "description": "invoice-total becerisini tek başına çalıştırır.",
+ "inputs": {
+  "lines": {
+   "schema": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "quantity": {
+       "maximum": 10000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "tax_basis_points": {
+       "maximum": 10000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "unit_cents": {
+       "maximum": 1000000,
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "unit_cents",
+      "quantity",
+      "tax_basis_points"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "invoice-total",
+    "version": "0.1.0",
+    "archive_sha256": "837878b3e7c00c75e1791f1189c554bd2e8a02419884fa9bab8a7a2fcfd977e3"
+   },
+   "params": {},
+   "bind": {
+    "lines": "inputs.lines"
+   }
+  }
+ ],
+ "outputs": {
+  "net_cents": {
+   "from": "steps.calistir.result.net_cents",
+   "encoding": "json"
+  },
+  "tax_cents": {
+   "from": "steps.calistir.result.tax_cents",
+   "encoding": "json"
+  },
+  "total_cents": {
+   "from": "steps.calistir.result.total_cents",
+   "encoding": "json"
+  }
+ }
+}

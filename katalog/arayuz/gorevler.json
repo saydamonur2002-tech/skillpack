@@ -2,7 +2,7 @@
  "sozlesme": "skillpack-arayuz/0.1",
  "kaynak": "SkillPack_Temporal_Arayuz_Katalogu v1.0 (P-PAT-6, 27.12.2026) + SP03 kabul kaydı",
  "gorev_sayisi": 241,
- "kabul_edilmis_plan": 237,
+ "kabul_edilmis_plan": 241,
  "kategoriler": [
   {
    "no": 1,
@@ -3367,7 +3367,7 @@
    "queue": "iletisim",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "widget",
    "ui_template": "widget",
    "ekran": "Çağrı kartı, mikrofon, kapat",
@@ -3385,21 +3385,31 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [],
+    "durum": "kabul",
+    "adimlar": [
+     {
+      "beceri": "g711-encode",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/04-dil-ve-iletisim/g711-encode-0.1.0.zip"
+     },
+     {
+      "beceri": "rtp-packetize",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/04-dil-ve-iletisim/rtp-packetize-0.1.0.zip"
+     }
+    ],
     "eksik_islemler": [
      "audio-capture",
      "audio-call-connect"
     ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/04-dil-ve-iletisim/g711-encode-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/04-dil-ve-iletisim/rtp-packetize-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "iletisim"
    ],
    "approval_policy": "acik_onay",
-   "timeout_ms": null,
+   "timeout_ms": 20000,
    "retry_policy": {
     "maks_deneme": 1,
     "geri_cekilme": "ustel"
@@ -3418,7 +3428,7 @@
    "queue": "iletisim",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "uygulama",
    "ui_template": "form",
    "ekran": "Görüşme ekranı, kamera/mikrofon",
@@ -3436,21 +3446,31 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [],
+    "durum": "kabul",
+    "adimlar": [
+     {
+      "beceri": "vp8-packetize",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/04-dil-ve-iletisim/vp8-packetize-0.1.0.zip"
+     },
+     {
+      "beceri": "rtp-packetize",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/04-dil-ve-iletisim/rtp-packetize-0.1.0.zip"
+     }
+    ],
     "eksik_islemler": [
      "video-capture",
      "video-call-connect"
     ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/04-dil-ve-iletisim/vp8-packetize-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/04-dil-ve-iletisim/rtp-packetize-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "iletisim"
    ],
    "approval_policy": "acik_onay",
-   "timeout_ms": null,
+   "timeout_ms": 20000,
    "retry_policy": {
     "maks_deneme": 1,
     "geri_cekilme": "ustel"
@@ -11530,7 +11550,7 @@
    "queue": "sistem",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "uygulama",
    "ui_template": "form",
    "ekran": "Yetkili uzak oturum ve bağlantı kontrolü",
@@ -11548,20 +11568,30 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [],
+    "durum": "kabul",
+    "adimlar": [
+     {
+      "beceri": "guacamole-instruction-parse",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/15-ag-ve-guvenlik/guacamole-instruction-parse-0.1.0.zip"
+     },
+     {
+      "beceri": "guacamole-handshake-build",
+      "surum": "0.1.0",
+      "arsiv": "beceriler/15-ag-ve-guvenlik/guacamole-handshake-build-0.1.0.zip"
+     }
+    ],
     "eksik_islemler": [
      "remote-desktop-connect"
     ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/15-ag-ve-guvenlik/guacamole-instruction-parse-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/15-ag-ve-guvenlik/guacamole-handshake-build-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "ag_yonetimi"
    ],
    "approval_policy": "acik_onay",
-   "timeout_ms": null,
+   "timeout_ms": 20000,
    "retry_policy": {
     "maks_deneme": 1,
     "geri_cekilme": "ustel"
@@ -12218,7 +12248,7 @@
     "matematik"
    ],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "widget",
    "ui_template": "harita",
    "ekran": "İzinli konum, koordinat ve doğruluk",
@@ -12236,26 +12266,25 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [
+    "durum": "kabul",
+    "adimlar": [
      {
-      "beceri": "utm-parse",
+      "beceri": "nmea-position-parse",
       "surum": "0.1.0",
-      "arsiv": "beceriler/13-muhendislik-ve-bilim/utm-parse-0.1.0.zip"
+      "arsiv": "beceriler/16-cografya-ve-ulasim/nmea-position-parse-0.1.0.zip"
      }
     ],
     "eksik_islemler": [
      "location-read"
     ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/16-cografya-ve-ulasim/nmea-position-parse-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/16-cografya-ve-ulasim/nmea-position-parse-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "konum"
    ],
    "approval_policy": "yok",
-   "timeout_ms": null,
+   "timeout_ms": 10000,
    "retry_policy": {
     "maks_deneme": 3,
     "geri_cekilme": "ustel"

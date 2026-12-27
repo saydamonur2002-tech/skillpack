@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-038-01",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "038-01-aylik-satis",
+ "aciklama": "Sektör 38, perakende: satış CSV'sini (tarih, tutar) sales-csv-read 0.1.1 ile okur, sales-monthly-total 0.1.1 ile takvim ayı başına kesin ondalık toplar (para birimi TRY), monthly-totals-table 0.1.0 ile aylık toplam listesini değerleri değiştirmeden Ay, Toplam, Para birimi başlıklı ortak tabloya çevirir ve table-xlsx-write 0.1.0 ile tek sayfalık XLSX'e yazar (Toplam sayı hücresi). sales-xlsx-write usta kararıyla zincirden çıkarıldı. Veriler uydurma örnektir; tarihler, tutarlar ve para birimi seçimi gerçek değer değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-038-01",
+  "alan": "Perakende",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "038-01-aylik-satis",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/038-01-aylik-satis.plan.json",
+  "sha256": "9c0f3f4ebb5f55cc5acaf1ff4fbd6f9a622adf1616825361fc5181c76dd2c91f"
+ },
+ "beceriler": [
+  {
+   "ad": "monthly-totals-table",
+   "surum": "0.1.0",
+   "sha256": "31d79ed7718cef2a14b6ac9bedaf105f77d5b090f4a075b801b447c1fbd32100",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/monthly-totals-table-0.1.0.zip"
+  },
+  {
+   "ad": "sales-csv-read",
+   "surum": "0.1.1",
+   "sha256": "51db7266d444544c04264ab9b4dd6d9d08fbe6f1908c3f6d2bb5ece3f3f48a4b",
+   "arsiv": "beceriler/09-veri-yonetimi/sales-csv-read-0.1.1.zip"
+  },
+  {
+   "ad": "sales-monthly-total",
+   "surum": "0.1.1",
+   "sha256": "96f5e28550cc5d666dde51c85a2667062d0eabaf38b9151a40f3cef1f0a1b2e4",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/sales-monthly-total-0.1.1.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "satis_csv"
+  ],
+  "properties": {
+   "satis_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "038-01",
+  "ui_kind": "form"
+ }
+}

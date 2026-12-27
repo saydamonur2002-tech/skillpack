@@ -1,0 +1,94 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-text-extract-emails",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "text-extract-emails",
+ "aciklama": "Find e-mail addresses in a text with a fixed ASCII dot-atom pattern and RFC 5321 length limits, and return them as the shared table with their code point start positions.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-text-extract-emails",
+  "alan": "Dil ve İletişim",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-text-extract-emails",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-text-extract-emails.plan.json",
+  "sha256": "150efe0ac457a29545593ef9b31b65685a20f259eb69ac677eded9ab53b78af2"
+ },
+ "beceriler": [
+  {
+   "ad": "text-extract-emails",
+   "surum": "0.1.0",
+   "sha256": "dfeccabfc04a5eccf5a070a50eca3a3a9078f8e25bb22dc3c85e33585fa654ce",
+   "arsiv": "beceriler/04-dil-ve-iletisim/text-extract-emails-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "text-extract-emails",
+  "ui_kind": "form"
+ }
+}

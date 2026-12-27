@@ -1,0 +1,127 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-001-04",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "001-04-takt-denetim",
+ "aciklama": "Sektör 1, imalat: gün ve vardiya başına müşteri talebi CSV'si ile vardiya net çalışma süresi (molalar düşülmüş, saniye) CSV'sini vardiya üzerinden iç birleşimle birleştirir, takt = net süre / talep (sn/adet, 2 basamak, half_up) hesaplar ve hattın darboğaz çevrim süresi 52 sn'ye göre denetler: takt < 52 → low (hat talebi bu vardiyada karşılayamaz), takt > 60 → high (atıl kapasite), aksi halde ok. Sonucu tek sayfalık XLSX'e yazar.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-001-04",
+  "alan": "Genel imalat (üretim hattı)",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "001-04-takt-denetim",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/001-04-takt-denetim.plan.json",
+  "sha256": "9e8e82869608a37346cd9204d7c01898df64a6862546ab7656881bf0a897ac76"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-join",
+   "surum": "0.1.0",
+   "sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-join-0.1.0.zip"
+  },
+  {
+   "ad": "table-threshold-flag",
+   "surum": "0.1.0",
+   "sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04",
+   "arsiv": "beceriler/09-veri-yonetimi/table-threshold-flag-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  },
+  {
+   "ad": "takt-time-calc",
+   "surum": "0.1.0",
+   "sha256": "1d126ec6550b2b47e78aeb34be06efa00f0643a43c38acf6ef9536092cf9a5da",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/takt-time-calc-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "talep_csv",
+   "vardiya_csv"
+  ],
+  "properties": {
+   "talep_csv": {
+    "type": "string"
+   },
+   "vardiya_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 203000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "001-04",
+  "ui_kind": "form"
+ }
+}

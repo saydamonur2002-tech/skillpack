@@ -1,0 +1,81 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-pdf-form-doldur",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "pdf-form-doldur",
+ "aciklama": "Fill AcroForm text fields of a Base64-encoded PDF with the given values using pypdf 6.17.0 PdfWriter.update_page_form_field_values, without flattening, and return the rewritten PDF.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-pdf-form-doldur",
+  "alan": "Ofis ve Belge İşleri",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-pdf-form-doldur",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-pdf-form-doldur.plan.json",
+  "sha256": "fbdf2cb70c44ed9372c132ac02ba10bc7045aacf1f4ff27d9929c30774701a14"
+ },
+ "beceriler": [
+  {
+   "ad": "pdf-form-doldur",
+   "surum": "0.1.0",
+   "sha256": "d6b1c449ef1b668e531a8299ea97ea647a3396d2d9094172bbd083e4ee89c5af",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-form-doldur-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "fields",
+   "pdf_base64"
+  ],
+  "properties": {
+   "fields": {
+    "additionalProperties": {
+     "maxLength": 1000,
+     "type": "string"
+    },
+    "maxProperties": 200,
+    "minProperties": 1,
+    "type": "object"
+   },
+   "pdf_base64": {
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "pdf_base64"
+  ],
+  "properties": {
+   "pdf_base64": {
+    "description": "pypdf PdfWriter.write baytlarının Base64 metni.",
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "pdf-form-doldur",
+  "ui_kind": "form"
+ }
+}

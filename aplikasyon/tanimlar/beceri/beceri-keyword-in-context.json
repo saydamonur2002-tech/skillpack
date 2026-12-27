@@ -1,0 +1,110 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-keyword-in-context",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "keyword-in-context",
+ "aciklama": "List every non-overlapping occurrence of a keyword in a text with up to a given number of code points of left and right context (KWIC index), optionally ignoring case code point by code point.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-keyword-in-context",
+  "alan": "İnternet ve Bilgi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-keyword-in-context",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-keyword-in-context.plan.json",
+  "sha256": "b014931c12d2cf5c830bd699506baf2da8c7c7f9f6b3163faf66a303146d3c10"
+ },
+ "beceriler": [
+  {
+   "ad": "keyword-in-context",
+   "surum": "0.1.0",
+   "sha256": "3ae3260084d618f2cbcdd867f6b67b4bb164f3e859d689aa190f45ed1a08961d",
+   "arsiv": "beceriler/03-internet-ve-bilgi/keyword-in-context-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "ignore_case",
+   "keyword",
+   "text",
+   "window"
+  ],
+  "properties": {
+   "ignore_case": {
+    "type": "boolean"
+   },
+   "keyword": {
+    "maxLength": 100,
+    "minLength": 1,
+    "type": "string"
+   },
+   "text": {
+    "type": "string"
+   },
+   "window": {
+    "maximum": 200,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "hits"
+  ],
+  "properties": {
+   "hits": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "left": {
+       "type": "string"
+      },
+      "match": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "right": {
+       "type": "string"
+      },
+      "start": {
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "left",
+      "match",
+      "right",
+      "start"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "keyword-in-context",
+  "ui_kind": "form"
+ }
+}

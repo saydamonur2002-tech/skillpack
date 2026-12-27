@@ -1,0 +1,103 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-8-4",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Hata ayıklama",
+ "aciklama": "Hata ayıklayıcı, durak noktası, değişkenler",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-8-4",
+  "alan": "Yazılım",
+  "kuyruk": "yazilim"
+ },
+ "plan": {
+  "ad": "sp03-8-4",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-8-4.plan.json",
+  "sha256": "caff11cd413589485e870999d372064137ee68db9e2832c551a7b50d18acbab4"
+ },
+ "beceriler": [
+  {
+   "ad": "traceback-parse",
+   "surum": "0.1.0",
+   "sha256": "eae2320469716859938368f048325f4d703d7277861230d9ca2b45a9137bd98b",
+   "arsiv": "beceriler/08-yazilim-gelistirme/traceback-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "frames"
+  ],
+  "properties": {
+   "frames": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "function": {
+       "maxLength": 128,
+       "minLength": 1,
+       "type": "string"
+      },
+      "line": {
+       "maximum": 1000000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "path": {
+       "maxLength": 256,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "line",
+      "function"
+     ],
+     "type": "object"
+    },
+    "maxItems": 8192,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kod_calistirma"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "debugger-step"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "8.4",
+  "ui_kind": "uygulama"
+ }
+}

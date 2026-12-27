@@ -1,0 +1,68 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-midi-note-sequence",
+ "version": "0.1.0",
+ "description": "midi-note-sequence becerisini tek başına çalıştırır.",
+ "inputs": {
+  "notes": {
+   "schema": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "duration": {
+       "maximum": 1000000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "pitch": {
+       "maximum": 127,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "start": {
+       "maximum": 1000000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "velocity": {
+       "maximum": 127,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "pitch",
+      "start",
+      "duration",
+      "velocity"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "midi-note-sequence",
+    "version": "0.1.0",
+    "archive_sha256": "4ffd0ff6a9fa1a689d4183af132bd4039bbdb524eff74cc8158c87eb00d4b2d0"
+   },
+   "params": {},
+   "bind": {
+    "notes": "inputs.notes"
+   }
+  }
+ ],
+ "outputs": {
+  "events": {
+   "from": "steps.calistir.result.events",
+   "encoding": "json"
+  }
+ }
+}

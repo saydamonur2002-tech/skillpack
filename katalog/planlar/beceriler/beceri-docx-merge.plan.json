@@ -1,0 +1,41 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-docx-merge",
+ "version": "0.1.0",
+ "description": "docx-merge becerisini tek başına çalıştırır.",
+ "inputs": {
+  "documents": {
+   "schema": {
+    "items": {
+     "maxLength": 8192,
+     "minLength": 0,
+     "type": "string"
+    },
+    "maxItems": 5,
+    "minItems": 2,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "docx-merge",
+    "version": "0.1.0",
+    "archive_sha256": "2a4e6d17f5f53f36c990489bc0517a2d59d5cf8b4cf1a2531e3086eb9311982f"
+   },
+   "params": {},
+   "bind": {
+    "documents": "inputs.documents"
+   }
+  }
+ ],
+ "outputs": {
+  "document_xml": {
+   "from": "steps.calistir.result.document_xml",
+   "encoding": "json"
+  }
+ }
+}

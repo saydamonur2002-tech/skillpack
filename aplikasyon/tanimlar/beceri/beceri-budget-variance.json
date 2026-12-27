@@ -1,0 +1,78 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-budget-variance",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "budget-variance",
+ "aciklama": "Subtract actual spending from budget.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-budget-variance",
+  "alan": "Ekonomi ve İşletme",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-budget-variance",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-budget-variance.plan.json",
+  "sha256": "18a8e5b7c8c6cf184a1fa5f4f00a080c1cb55c526ca112279f4ba9fa6155b447"
+ },
+ "beceriler": [
+  {
+   "ad": "budget-variance",
+   "surum": "0.1.0",
+   "sha256": "aab9ad39de5828afd0a6d82cc8b0aa43feaa0f606fbd074f912b7352aa26a0a0",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/budget-variance-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "actual",
+   "budget"
+  ],
+  "properties": {
+   "actual": {
+    "maximum": 1000000000,
+    "minimum": -1000000000,
+    "type": "integer"
+   },
+   "budget": {
+    "maximum": 1000000000,
+    "minimum": -1000000000,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "variance"
+  ],
+  "properties": {
+   "variance": {
+    "maximum": 2000000000,
+    "minimum": -2000000000,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "budget-variance",
+  "ui_kind": "widget"
+ }
+}

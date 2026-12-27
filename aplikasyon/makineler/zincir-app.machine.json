@@ -1,0 +1,98 @@
+{
+  "id": "zincir-app",
+  "description": "Bütün aplikasyonların ortak durum makinesi. Aplikasyona özgü kural taşımaz; kurallar aplikasyon JSON'unda ve koordinatördedir.",
+  "initial": "hazir",
+  "states": {
+    "hazir": {
+      "description": "Aktör kuruldu, başlatılmadı.",
+      "tags": ["baslat"],
+      "on": { "BASLA": "girdiDenetimi", "IPTAL": { "target": "iptal", "actions": "iptaliYaz" } }
+    },
+    "girdiDenetimi": {
+      "description": "Koordinatör girdiyi, izinleri ve onay kuralını denetler. Kurtarılan koşu da buradan geçer.",
+      "tags": ["bekliyor"],
+      "always": [
+        { "guard": "kurtarmaSiniriAsildi", "target": "basarisiz", "actions": "kurtarmaHatasiniYaz" },
+        { "guard": "girdiGecersiz", "target": "basarisiz", "actions": "girdiHatasiniYaz" },
+        { "guard": "yetkiEksik", "target": "basarisiz", "actions": "yetkiHatasiniYaz" },
+        { "guard": "onayGerekli", "target": "onayBekliyor" },
+        { "guard": "durdurmaIstendi", "target": "duraklatildi" },
+        { "target": "siraBekliyor" }
+      ]
+    },
+    "onayBekliyor": {
+      "description": "Açık onay isteyen görev, onaylayan kişi bildirilmeden çalışmaz.",
+      "tags": ["onay_gerekiyor"],
+      "on": {
+        "ONAYLA": { "guard": "onaylayanVar", "target": "siraBekliyor", "actions": "onayiYaz" },
+        "REDDET": { "target": "iptal", "actions": "reddiYaz" },
+        "IPTAL": { "target": "iptal", "actions": "iptaliYaz" }
+      }
+    },
+    "siraBekliyor": {
+      "description": "Merkezden çalışma yeri istenir. Yer sırayla verilir.",
+      "tags": ["bekliyor"],
+      "entry": "yerIste",
+      "on": {
+        "YER_VERILDI": "calisiyor",
+        "DURDUR": { "target": "duraklatildi", "actions": ["durdurmayiIste", "yeriBirak"] },
+        "IPTAL": { "target": "iptal", "actions": ["iptaliYaz", "yeriBirak"] }
+      }
+    },
+    "calisiyor": {
+      "description": "Plan adımları sırayla yürür. Durdurma adım bitince, iptal hemen uygulanır.",
+      "tags": ["calisiyor"],
+      "initial": "adimSec",
+      "exit": "yeriBirak",
+      "after": { "sureSiniri": { "target": "basarisiz", "actions": "sureHatasiniYaz" } },
+      "on": {
+        "DURDUR": { "actions": "durdurmayiIste" },
+        "DEVAM": { "actions": "durdurmayiKaldir" },
+        "IPTAL": { "target": "iptal", "actions": "iptaliYaz" }
+      },
+      "states": {
+        "adimSec": {
+          "always": [
+            { "guard": "adimKalmadi", "target": "#zincir-app.ciktiDenetimi" },
+            { "guard": "durdurmaIstendi", "target": "#zincir-app.duraklatildi" },
+            { "target": "adimYurut" }
+          ]
+        },
+        "adimYurut": {
+          "description": "Tek beceri, gerçek Runner kafesinde çağrılır.",
+          "invoke": {
+            "id": "beceri",
+            "src": "beceriCalistir",
+            "onDone": { "target": "adimSec", "actions": "sonucuYaz" },
+            "onError": [
+              { "guard": "yenidenDenenebilir", "target": "yenidenDenemeBekle", "actions": "denemeyiArtir" },
+              { "target": "#zincir-app.basarisiz", "actions": "adimHatasiniYaz" }
+            ]
+          }
+        },
+        "yenidenDenemeBekle": {
+          "description": "Bekleme deneme sayısından hesaplanır; rastgelelik yoktur.",
+          "after": { "geriCekilme": "adimSec" }
+        }
+      }
+    },
+    "duraklatildi": {
+      "description": "Adımlar arasında durur. Tamamlanan adımların sonuçları korunur, çalışma yeri bırakılır.",
+      "tags": ["bekliyor"],
+      "on": {
+        "DEVAM": { "target": "siraBekliyor", "actions": "durdurmayiKaldir" },
+        "IPTAL": { "target": "iptal", "actions": "iptaliYaz" }
+      }
+    },
+    "ciktiDenetimi": {
+      "tags": ["calisiyor"],
+      "always": [
+        { "guard": "ciktiGecerli", "target": "tamamlandi", "actions": "ciktiyiYaz" },
+        { "target": "basarisiz", "actions": "ciktiHatasiniYaz" }
+      ]
+    },
+    "tamamlandi": { "type": "final", "tags": ["tamamlandi"] },
+    "basarisiz": { "type": "final", "tags": ["basarisiz"] },
+    "iptal": { "type": "final", "tags": ["iptal"] }
+  }
+}

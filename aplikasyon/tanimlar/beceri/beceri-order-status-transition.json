@@ -1,0 +1,84 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-order-status-transition",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "order-status-transition",
+ "aciklama": "Check exact order state transition permissions.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-order-status-transition",
+  "alan": "Ekonomi ve İşletme",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-order-status-transition",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-order-status-transition.plan.json",
+  "sha256": "bfc123c272c16022dfe4fb5179329bbc7d5ca6ad6167937b22ef3b2d2fa0c388"
+ },
+ "beceriler": [
+  {
+   "ad": "order-status-transition",
+   "surum": "0.1.0",
+   "sha256": "94e2038044c7d50d5c037b4da44a2632889399d92ceb2a30bda8b0bc297eef20",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/order-status-transition-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "current",
+   "next"
+  ],
+  "properties": {
+   "current": {
+    "enum": [
+     "new",
+     "paid",
+     "shipped",
+     "delivered",
+     "cancelled"
+    ]
+   },
+   "next": {
+    "enum": [
+     "new",
+     "paid",
+     "shipped",
+     "delivered",
+     "cancelled"
+    ]
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "allowed"
+  ],
+  "properties": {
+   "allowed": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "order-status-transition",
+  "ui_kind": "widget"
+ }
+}

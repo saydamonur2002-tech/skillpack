@@ -1,0 +1,105 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-json-table-read",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "json-table-read",
+ "aciklama": "Read a JSON text holding an array of flat objects into the shared table shape, with the column order given explicitly and every scalar written as text exactly as spelled in the JSON.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-json-table-read",
+  "alan": "Veri Yönetimi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-json-table-read",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-json-table-read.plan.json",
+  "sha256": "b62a05a45080f929fb6673b6e4ca950867804adb9646920c564985f185d26291"
+ },
+ "beceriler": [
+  {
+   "ad": "json-table-read",
+   "surum": "0.1.0",
+   "sha256": "9f2ff9a2133fc5b39ba7bb014ce8b8e882380271aae78789db89a52db5a279f2",
+   "arsiv": "beceriler/09-veri-yonetimi/json-table-read-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "columns",
+   "json_text"
+  ],
+  "properties": {
+   "columns": {
+    "items": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 256,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": true
+   },
+   "json_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "json-table-read",
+  "ui_kind": "form"
+ }
+}

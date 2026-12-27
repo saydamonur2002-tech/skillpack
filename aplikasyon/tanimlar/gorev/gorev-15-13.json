@@ -1,0 +1,132 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-15-13",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Kayıt analizi",
+ "aciklama": "Kayıt gezgini, filtre ve zaman",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-15-13",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-15-13",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-15-13.plan.json",
+  "sha256": "5fddf95611d3dfa28bb34234273dfb1cbb9c38c399e404080025531fb257190f"
+ },
+ "beceriler": [
+  {
+   "ad": "log-event-aggregate",
+   "surum": "0.1.0",
+   "sha256": "4410e576e4e75f9e80a08982767427d8ad36451f078bb18a22bd632accce6791",
+   "arsiv": "beceriler/15-ag-ve-guvenlik/log-event-aggregate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "events"
+  ],
+  "properties": {
+   "events": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "level": {
+       "enum": [
+        "debug",
+        "info",
+        "warning",
+        "error",
+        "critical"
+       ]
+      },
+      "message": {
+       "maxLength": 512,
+       "minLength": 0,
+       "type": "string"
+      }
+     },
+     "required": [
+      "level",
+      "message"
+     ],
+     "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "counts"
+  ],
+  "properties": {
+   "counts": {
+    "additionalProperties": false,
+    "properties": {
+     "critical": {
+      "maximum": 1000,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "debug": {
+      "maximum": 1000,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "error": {
+      "maximum": 1000,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "info": {
+      "maximum": 1000,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "warning": {
+      "maximum": 1000,
+      "minimum": 0,
+      "type": "integer"
+     }
+    },
+    "required": [
+     "debug",
+     "info",
+     "warning",
+     "error",
+     "critical"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag_yonetimi"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "15.13",
+  "ui_kind": "uygulama"
+ }
+}

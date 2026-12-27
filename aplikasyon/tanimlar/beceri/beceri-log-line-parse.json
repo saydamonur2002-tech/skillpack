@@ -1,0 +1,97 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-log-line-parse",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "log-line-parse",
+ "aciklama": "Parse exact uppercase log level prefixes.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-log-line-parse",
+  "alan": "Ağ ve Güvenlik",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-log-line-parse",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-log-line-parse.plan.json",
+  "sha256": "cce626a87f3928bc210cb01577ec9ecc706e93927bb80766c2308c2d5b134ad2"
+ },
+ "beceriler": [
+  {
+   "ad": "log-line-parse",
+   "surum": "0.1.0",
+   "sha256": "50a153f17970059f9b61f8626f1fce6ba9e1c6cfec91c70bb6215d5ed80a49a7",
+   "arsiv": "beceriler/15-ag-ve-guvenlik/log-line-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "events"
+  ],
+  "properties": {
+   "events": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "level": {
+       "enum": [
+        "debug",
+        "info",
+        "warning",
+        "error",
+        "critical"
+       ]
+      },
+      "message": {
+       "maxLength": 8192,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "level",
+      "message"
+     ],
+     "type": "object"
+    },
+    "maxItems": 8192,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "log-line-parse",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-13-1",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Bilimsel hesaplama",
+ "aciklama": "Bilimsel çalışma defteri, ifade ve sonuç",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-13-1",
+  "alan": "Diğer → Matematik / Tasarım / Veri",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-13-1",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-13-1.plan.json",
+  "sha256": "07ad6acfd1516d62fe69e8c8547425debcc870107009ff653b25d7dee8a7ca9f"
+ },
+ "beceriler": [
+  {
+   "ad": "linear-system-solve",
+   "surum": "0.1.0",
+   "sha256": "727460b1b437e653d9ddefbb4dc70de55f04cafdaa4d08f1a9bd0160d4ace2a4",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/linear-system-solve-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "constant_column",
+   "decimals",
+   "rounding",
+   "table",
+   "variables"
+  ],
+  "properties": {
+   "constant_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "decimals": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "rounding": {
+    "enum": [
+     "half_up",
+     "half_even"
+    ]
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "variables": {
+    "items": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 10,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": true
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "status",
+   "table"
+  ],
+  "properties": {
+   "status": {
+    "enum": [
+     "unique",
+     "none",
+     "infinite"
+    ]
+   },
+   "table": {
+    "additionalProperties": false,
+    "properties": {
+     "columns": {
+      "const": [
+       "variable",
+       "value"
+      ]
+     },
+     "rows": {
+      "items": {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "minLength": 1,
+         "type": "string"
+        },
+        {
+         "pattern": "^-?[0-9]{1,32}(\\.[0-9]{1,8})?$",
+         "type": "string"
+        }
+       ],
+       "type": "array"
+      },
+      "maxItems": 10,
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "13.1",
+  "ui_kind": "uygulama"
+ }
+}

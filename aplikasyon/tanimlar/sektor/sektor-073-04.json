@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-073-04",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "073-04-madde-analizi",
+ "aciklama": "Sektör 73, eğitim: puanlanmış (0/1) sınav cevaplarını CSV'den okur, m1–m5 maddeleri için madde güçlük indeksi (p) ve Kelley %27 üst-alt grup ayırt edicilik indeksini (D) 2 basamak half_up hesaplar, madde başına bir satırlık tabloyu XLSX'e yazar. İyi/zayıf madde eşiği üretilmez. Veriler uydurma örnektir; öğrenci, öğretmen, birim kodları ve değerler gerçek değildir. Hiçbir çıktı resmî not, karne, sınıf geçme kararı, rehberlik ya da ölçme değerlendirme kararı değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-073-04",
+  "alan": "Okullar",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "073-04-madde-analizi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/073-04-madde-analizi.plan.json",
+  "sha256": "9b950f5dff16d6ae6fe1c3a4641e186b2dfea2e7737f116c3045eb9562bc5368"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "item-analysis",
+   "surum": "0.1.0",
+   "sha256": "ab6a386104e74cb6853cf0a0229f40774ec4e19b45c4071fc554802bcdca79d3",
+   "arsiv": "beceriler/12-egitim/item-analysis-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "cevap_csv"
+  ],
+  "properties": {
+   "cevap_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "073-04",
+  "ui_kind": "form"
+ }
+}

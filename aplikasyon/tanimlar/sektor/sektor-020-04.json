@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-020-04",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "020-04-pompa-enerji",
+ "aciklama": "Sektör 20, su: pompa işletme CSV'sini (debi m³/h, toplam basma yüksekliği m, pompa ve motor verimi oran, çalışma saati) okur, ρ = 998.2 kg/m³ ve g = 9.80665 m/s² ile hidrolik gücü, mil gücünü, şebekeden çekilen gücü (kW) ve enerjiyi (kWh) 3 basamakla hesaplar ve tek sayfalık XLSX'e yazar. Su verileri uydurma örnektir: debi, yükseklik, pompa ve motor verimleri gerçek bir tesisten ya da pompa kataloğundan alınmamıştır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-020-04",
+  "alan": "Su ve kanalizasyon",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "020-04-pompa-enerji",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/020-04-pompa-enerji.plan.json",
+  "sha256": "0e5d48fb9a1582cabfd1594fcaca32b57756f36adde3143b1543f26139c4a8a8"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "pump-power-calc",
+   "surum": "0.1.0",
+   "sha256": "c1b2fa20972c24e2ec95acaf221768d9b6badeadf5b439f8676730acc41c8469",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/pump-power-calc-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "pompa_csv"
+  ],
+  "properties": {
+   "pompa_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "020-04",
+  "ui_kind": "form"
+ }
+}

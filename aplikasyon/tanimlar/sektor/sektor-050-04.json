@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-050-04",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "050-04-gemi-takip",
+ "aciklama": "Sektör 50, denizcilik: gemi konum kaydı CSV'sini (gemi, onceki_kayit, onceki_enlem, onceki_boylam, sonraki_enlem, sonraki_boylam; ondalık derece, kuzey ve doğu artı) okur, her gemide önceki ile sonraki konum arasındaki büyük daire mesafesini haversine formülüyle küresel yaklaşımla R = 3440.065 deniz mili (ortalama Dünya yarıçapının deniz mili karşılığı olarak alınmış yaklaşık değer) ile 1 basamak half_up deniz mili olarak bulur ve tek sayfalık XLSX'e yazar. Büyük daire mesafesi izlenen rota değildir; elipsoid düzeltmesi yoktur. Veriler uydurma örnektir; gemi kodları, tarihler, saatler, tonajlar, hızlar, tüketimler, mesafeler, koordinatlar, ücretler, katsayılar ve sınırlar gerçek değer değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-050-04",
+  "alan": "Denizcilik ve liman",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "050-04-gemi-takip",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/050-04-gemi-takip.plan.json",
+  "sha256": "289e0beb7e21f5f22a9ff576bbdc930687844acb05836c21474f5d30457277a5"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "great-circle-distance",
+   "surum": "0.1.0",
+   "sha256": "4b7e435d7f7d70fdb583f66c4c0be5b89ec1e1b1a1799c44dbb6a3b2be1fbcd4",
+   "arsiv": "beceriler/16-cografya-ve-ulasim/great-circle-distance-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "konum_csv"
+  ],
+  "properties": {
+   "konum_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "050-04",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-10-11",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "İş takibi",
+ "aciklama": "İş durum listesi, hızlı güncelleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-10-11",
+  "alan": "Diğer → Ofis / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-10-11",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-10-11.plan.json",
+  "sha256": "16faf455033166b3df014ae417ebafa2a4ed7504abd962f450284c3c49b9cad1"
+ },
+ "beceriler": [
+  {
+   "ad": "weighted-priority-sort",
+   "surum": "0.1.0",
+   "sha256": "b537845b4161546458c99bdcc157852cd4906c180dcceaa5c8d086d19577560a",
+   "arsiv": "beceriler/10-kisisel-organizasyon/weighted-priority-sort-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "items",
+   "weights"
+  ],
+  "properties": {
+   "items": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      },
+      "scores": {
+       "additionalProperties": {
+        "pattern": "^-?[0-9]{1,15}(\\.[0-9]{1,8})?$",
+        "type": "string"
+       },
+       "maxProperties": 20,
+       "minProperties": 1,
+       "propertyNames": {
+        "maxLength": 100,
+        "minLength": 1
+       },
+       "type": "object"
+      }
+     },
+     "required": [
+      "id",
+      "scores"
+     ],
+     "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+   },
+   "weights": {
+    "additionalProperties": {
+     "pattern": "^-?[0-9]{1,15}(\\.[0-9]{1,8})?$",
+     "type": "string"
+    },
+    "maxProperties": 20,
+    "minProperties": 1,
+    "propertyNames": {
+     "maxLength": 100,
+     "minLength": 1
+    },
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "ranking"
+  ],
+  "properties": {
+   "ranking": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      },
+      "rank": {
+       "maximum": 1000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "total": {
+       "pattern": "^(?:0|-?(?:0\\.[0-9]*[1-9]|[1-9][0-9]*(?:\\.[0-9]*[1-9])?))$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "total",
+      "rank"
+     ],
+     "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kisisel_veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "10.11",
+  "ui_kind": "widget"
+ }
+}

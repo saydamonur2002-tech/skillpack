@@ -1,0 +1,123 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-094-02",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "094-02-devir-orani",
+ "aciklama": "Sektör 94, insan kaynakları: işten çıkış kayıtlarını CSV'den okur, çıkış tarihinden ay dönemini (YYYY-MM) date-to-period ile bulur, dönem başına çıkan sayısını table-group-count ile sayar ve sabit uydurma ortalama çalışan sayısı 160'a bölerek aylık devir oranını (kesir, 4 basamak, half_up) hesaplar; tek sayfalık XLSX'e yazar. Çıkışı olmayan dönem tabloda görünmez. Bütün kodlar, tarihler, ücretler, oranlar, tavanlar, dilimler ve eşikler uydurma örnektir; gerçek resmî değer değildir. Çıktı bordro, resmî izin ya da kıdem hesabı, işe alım kararı ya da hukuki görüş değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-094-02",
+  "alan": "İnsan kaynakları",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "094-02-devir-orani",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/094-02-devir-orani.plan.json",
+  "sha256": "b7b4b869d4973cce68645afd2416e244d3dc8f90215cfd41e829968449cfde6f"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "date-to-period",
+   "surum": "0.1.0",
+   "sha256": "f90792b2e6ecbc693d73b4f2552d50ff03411e8a998ea640599857ad88a3b869",
+   "arsiv": "beceriler/10-kisisel-organizasyon/date-to-period-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-divide",
+   "surum": "0.1.0",
+   "sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-divide-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-count",
+   "surum": "0.1.0",
+   "sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-count-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "cikis_csv"
+  ],
+  "properties": {
+   "cikis_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 170000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "094-02",
+  "ui_kind": "form"
+ }
+}

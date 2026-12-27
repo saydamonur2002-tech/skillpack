@@ -1,0 +1,31 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "skillpack-olay/0.1",
+ "title": "Standart çıkış ve olay ucu: merkezin ürettiği olay",
+ "type": "object",
+ "required": ["bicim", "tur", "kosu_id", "app_id", "sira"],
+ "$defs": {
+  "durum": { "enum": ["baslat", "bekliyor", "calisiyor", "onay_gerekiyor", "tamamlandi", "basarisiz", "iptal"] },
+  "hata": { "type": "object", "additionalProperties": false, "required": ["kod", "yer"], "properties": { "kod": { "type": "string" }, "yer": { "type": "string" }, "neden": { "type": "string" } } }
+ },
+ "properties": {
+  "bicim": { "const": "skillpack-olay/0.1" },
+  "tur": { "enum": ["app.durum", "app.sonuc", "app.reddedildi", "app.kurtarildi"] },
+  "kosu_id": { "type": "string" },
+  "app_id": { "type": ["string", "null"] },
+  "sira": { "type": "integer", "minimum": 1 },
+  "durum": { "$ref": "#/$defs/durum" },
+  "makine_durumu": { "type": "string" },
+  "adim": { "type": ["string", "integer", "null"] },
+  "deneme": { "type": "integer", "minimum": 1 },
+  "hata": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/hata" }] },
+  "ciktilar": { "type": ["object", "null"] },
+  "gizli": { "type": "boolean" }
+ },
+ "additionalProperties": false,
+ "allOf": [
+  { "if": { "properties": { "tur": { "const": "app.durum" } } }, "then": { "required": ["durum", "makine_durumu", "adim", "deneme"] } },
+  { "if": { "properties": { "tur": { "const": "app.sonuc" } } }, "then": { "required": ["durum", "hata", "ciktilar", "gizli"] } },
+  { "if": { "properties": { "tur": { "const": "app.reddedildi" } } }, "then": { "required": ["hata"] } }
+ ]
+}

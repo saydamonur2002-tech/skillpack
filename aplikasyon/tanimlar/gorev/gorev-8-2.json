@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-8-2",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Kod derleme",
+ "aciklama": "Derleme işi ve hata/artefakt kartı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-8-2",
+  "alan": "Yazılım",
+  "kuyruk": "yazilim"
+ },
+ "plan": {
+  "ad": "sp03-8-2",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-8-2.plan.json",
+  "sha256": "b5dc73619657b191a00c97a2eed190958b5131f915657b688c58df9c38524b61"
+ },
+ "beceriler": [
+  {
+   "ad": "compiler-diagnostics-parse",
+   "surum": "0.1.0",
+   "sha256": "eb2f5be800e9ec3a2f2a4cc88e99704f86e18bffa05ff18360089e1117eecf68",
+   "arsiv": "beceriler/08-yazilim-gelistirme/compiler-diagnostics-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "diagnostics"
+  ],
+  "properties": {
+   "diagnostics": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "column": {
+       "maximum": 1000000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "line": {
+       "maximum": 1000000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "message": {
+       "maxLength": 8192,
+       "minLength": 1,
+       "type": "string"
+      },
+      "path": {
+       "maxLength": 8192,
+       "minLength": 1,
+       "type": "string"
+      },
+      "severity": {
+       "enum": [
+        "error",
+        "warning",
+        "note"
+       ]
+      }
+     },
+     "required": [
+      "path",
+      "line",
+      "column",
+      "severity",
+      "message"
+     ],
+     "type": "object"
+    },
+    "maxItems": 8192,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kod_calistirma"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "compiler-run"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "8.2",
+  "ui_kind": "arka_plan"
+ }
+}

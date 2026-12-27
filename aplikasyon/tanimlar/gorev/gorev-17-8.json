@@ -1,0 +1,110 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-17-8",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Cihazlar arası iletişim",
+ "aciklama": "İletişim oturumu, bağlantı/teslim durumu",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-17-8",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-17-8",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-17-8.plan.json",
+  "sha256": "837d3e0ddc5205d7f640bd328c2e62b6140d622b844f37733983fdd984612710"
+ },
+ "beceriler": [
+  {
+   "ad": "message-payload-format",
+   "surum": "0.1.0",
+   "sha256": "0671a93eaee3ac32fd16a886dc8e0f6ccd38d32156431b008791455d6acf8b5a",
+   "arsiv": "beceriler/04-dil-ve-iletisim/message-payload-format-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "message",
+   "recipient",
+   "sender"
+  ],
+  "properties": {
+   "message": {
+    "maxLength": 2048,
+    "minLength": 0,
+    "type": "string"
+   },
+   "recipient": {
+    "maxLength": 128,
+    "minLength": 1,
+    "type": "string"
+   },
+   "sender": {
+    "maxLength": 128,
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "payload"
+  ],
+  "properties": {
+   "payload": {
+    "additionalProperties": false,
+    "properties": {
+     "from": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+     },
+     "text": {
+      "maxLength": 2048,
+      "minLength": 0,
+      "type": "string"
+     },
+     "to": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "from",
+     "to",
+     "text"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "cihaz"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 15000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "device-message-receive",
+   "device-message-send"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "17.8",
+  "ui_kind": "arka_plan"
+ }
+}

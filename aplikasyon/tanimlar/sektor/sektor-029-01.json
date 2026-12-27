@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-029-01",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "029-01-aidat-paylastirma",
+ "aciklama": "Site yönetimi: ortak aidat gideri (15000.00 TL) bağımsız bölümlerin arsa payına göre en büyük kalan yöntemiyle kuruş birimiyle dağıtılır; payların toplamı tam tutardır. Bölüm ve arsa payı CSV'den okunur, sonuç tek sayfalık XLSX'e yazılır. Veriler uydurma örnektir (gerçek değer değildir); kişi adı yerine kod kullanılmıştır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-029-01",
+  "alan": "Tesis ve site yönetimi",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "029-01-aidat-paylastirma",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/029-01-aidat-paylastirma.plan.json",
+  "sha256": "c91f8e17f5dceffaa3da3950130dbfcae644e4c7c92936b928320b8b36e47c0b"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-allocate-by-weight",
+   "surum": "0.1.0",
+   "sha256": "d32954f316b293a80514de748c8e1de1467f168e7725bd983df8670b4cc6ff1c",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/table-allocate-by-weight-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "029-01",
+  "ui_kind": "form"
+ }
+}

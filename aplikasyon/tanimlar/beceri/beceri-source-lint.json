@@ -1,0 +1,83 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-source-lint",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "source-lint",
+ "aciklama": "Source lint.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-source-lint",
+  "alan": "Yazılım Geliştirme",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-source-lint",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-source-lint.plan.json",
+  "sha256": "99952c697c5fc00f1fa83c3b9dfd87b2c4901eb909d26ca8eaff263c1854f5d7"
+ },
+ "beceriler": [
+  {
+   "ad": "source-lint",
+   "surum": "0.1.0",
+   "sha256": "a252264281f195acafda3bd633a49411dfea8c4aa7bf490571c5faff68b39924",
+   "arsiv": "beceriler/08-yazilim-gelistirme/source-lint-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "source"
+  ],
+  "properties": {
+   "source": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "line",
+   "message",
+   "valid"
+  ],
+  "properties": {
+   "line": {
+    "maximum": 8192,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "message": {
+    "enum": [
+     "",
+     "syntax-error"
+    ]
+   },
+   "valid": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "source-lint",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-12-5",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Öğrenme kartı oluşturma",
+ "aciklama": "Ön/arka kart, tekrar ve ilerleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-12-5",
+  "alan": "Diğer → Ofis / Matematik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-12-5",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-12-5.plan.json",
+  "sha256": "8d1714a0a51321a9ef793f203a815241a1e56eba0adfce4182f3017701ae8549"
+ },
+ "beceriler": [
+  {
+   "ad": "flashcard-export",
+   "surum": "0.1.0",
+   "sha256": "677a03b8862358ccb944d2add3d8f85c66fd95d3f49923d77678f97b267bf080",
+   "arsiv": "beceriler/12-egitim/flashcard-export-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "cards"
+  ],
+  "properties": {
+   "cards": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "back": {
+       "maxLength": 256,
+       "minLength": 0,
+       "type": "string"
+      },
+      "front": {
+       "maxLength": 256,
+       "minLength": 0,
+       "type": "string"
+      }
+     },
+     "required": [
+      "front",
+      "back"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "tsv"
+  ],
+  "properties": {
+   "tsv": {
+    "maxLength": 102600,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "12.5",
+  "ui_kind": "widget"
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-031-07",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "031-07-toprak-sinif",
+ "aciklama": "Sektör 31, bitkisel üretim: parsel tablosu (parsel, uretici, urun, alan_da) ile toprak analizi tablosunu (parsel, organik_madde, fosfor) parsel sütunuyla iç birleşimle birleştirir (eşleşmeyen parseller düşer), organik madde (%) değerini 1 / 2 / 3 sınırlarıyla (alt sınır dahil) çok düşük, düşük, orta, yüksek sınıflarına ayırır ve tek sayfalık XLSX'e yazar. Sınıf sınırları uydurma örnektir, laboratuvar yorum tablosu değildir. Veriler uydurma örnektir (koordinatlar, parseller, analiz değerleri, sınıf sınırları, kayıtlar gerçek değil; resmi tablodan alınmadı); çiftçi adı yerine üretici kodu kullanılır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-031-07",
+  "alan": "Bitkisel üretim",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "031-07-toprak-sinif",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/031-07-toprak-sinif.plan.json",
+  "sha256": "290436aaac53b000c1baacb15c383fbb88c39574c3eb7a1e802fa6e1590d3d91"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-bucketize",
+   "surum": "0.1.0",
+   "sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600",
+   "arsiv": "beceriler/09-veri-yonetimi/table-bucketize-0.1.0.zip"
+  },
+  {
+   "ad": "table-join",
+   "surum": "0.1.0",
+   "sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-join-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "analiz_csv",
+   "parsel_csv"
+  ],
+  "properties": {
+   "analiz_csv": {
+    "type": "string"
+   },
+   "parsel_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 170000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "031-07",
+  "ui_kind": "form"
+ }
+}

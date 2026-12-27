@@ -1,0 +1,51 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-docx-page-layout",
+ "version": "0.1.0",
+ "description": "docx-page-layout becerisini tek başına çalıştırır.",
+ "inputs": {
+  "document_xml": {
+   "schema": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  },
+  "height_twips": {
+   "schema": {
+    "maximum": 31680,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "width_twips": {
+   "schema": {
+    "maximum": 31680,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "docx-page-layout",
+    "version": "0.1.0",
+    "archive_sha256": "bc7faa5101b0b3736f43d688bea8758afa75fc04a85f38d3291aad9f741df786"
+   },
+   "params": {},
+   "bind": {
+    "document_xml": "inputs.document_xml",
+    "height_twips": "inputs.height_twips",
+    "width_twips": "inputs.width_twips"
+   }
+  }
+ ],
+ "outputs": {
+  "document_xml": {
+   "from": "steps.calistir.result.document_xml",
+   "encoding": "json"
+  }
+ }
+}

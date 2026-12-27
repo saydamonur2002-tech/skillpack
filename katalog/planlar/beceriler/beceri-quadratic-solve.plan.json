@@ -1,0 +1,97 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-quadratic-solve",
+ "version": "0.1.0",
+ "description": "quadratic-solve becerisini tek başına çalıştırır.",
+ "inputs": {
+  "a_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "b_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "c_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "decimals": {
+   "schema": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   }
+  },
+  "rounding": {
+   "schema": {
+    "enum": [
+     "half_up",
+     "half_even"
+    ]
+   }
+  },
+  "table": {
+   "schema": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "quadratic-solve",
+    "version": "0.1.0",
+    "archive_sha256": "f3f956a92b2d170f7d463869b4b1e22f2d3929856ce2b497f549d8fe5a4ead1b"
+   },
+   "params": {},
+   "bind": {
+    "a_column": "inputs.a_column",
+    "b_column": "inputs.b_column",
+    "c_column": "inputs.c_column",
+    "decimals": "inputs.decimals",
+    "rounding": "inputs.rounding",
+    "table": "inputs.table"
+   }
+  }
+ ],
+ "outputs": {
+  "table": {
+   "from": "steps.calistir.result.table",
+   "encoding": "json"
+  }
+ }
+}

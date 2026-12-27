@@ -1,0 +1,71 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-pdf-sikistir",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "pdf-sikistir",
+ "aciklama": "Losslessly shrink a Base64-encoded PDF with pypdf 6.17.0 by rewriting all its pages into a new PdfWriter and calling compress_identical_objects to merge duplicate objects and drop unreferenced ones; content streams are not recompressed.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-pdf-sikistir",
+  "alan": "Ofis ve Belge İşleri",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-pdf-sikistir",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-pdf-sikistir.plan.json",
+  "sha256": "c1adcf65fc2488e3b40b5f7e48a8d6acd5c3a1fc5358cf89c214c5d0bfd43355"
+ },
+ "beceriler": [
+  {
+   "ad": "pdf-sikistir",
+   "surum": "0.1.0",
+   "sha256": "11abab8951c4c0840bc617b02a1a941077ebd4f375b21de7fd790dd9f4cdce98",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-sikistir-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "pdf_base64"
+  ],
+  "properties": {
+   "pdf_base64": {
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "pdf_base64"
+  ],
+  "properties": {
+   "pdf_base64": {
+    "description": "compress_identical_objects sonrası pypdf PdfWriter.write baytlarının Base64 metni.",
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "pdf-sikistir",
+  "ui_kind": "form"
+ }
+}

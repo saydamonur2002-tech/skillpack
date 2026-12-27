@@ -1,0 +1,83 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-pdf-create",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "pdf-create",
+ "aciklama": "Pdf create.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-pdf-create",
+  "alan": "Ofis ve Belge İşleri",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-pdf-create",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-pdf-create.plan.json",
+  "sha256": "565b5292b32daea7f45ac8595f359ceed9d5fa22a4253ed02a26f187d065db1a"
+ },
+ "beceriler": [
+  {
+   "ad": "pdf-create",
+   "surum": "0.1.0",
+   "sha256": "69d46c80346422179234d849335dc43850a9400dab8450e011cc8f08cda82d33",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-create-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "height",
+   "pages",
+   "width"
+  ],
+  "properties": {
+   "height": {
+    "maximum": 2000,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "pages": {
+    "maximum": 10,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "width": {
+    "maximum": 2000,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "pdf_base64"
+  ],
+  "properties": {
+   "pdf_base64": {
+    "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "pdf-create",
+  "ui_kind": "form"
+ }
+}

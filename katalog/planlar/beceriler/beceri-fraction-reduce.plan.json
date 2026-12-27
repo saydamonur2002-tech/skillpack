@@ -1,0 +1,73 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-fraction-reduce",
+ "version": "0.1.0",
+ "description": "fraction-reduce becerisini tek başına çalıştırır.",
+ "inputs": {
+  "fraction_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "result_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "table": {
+   "schema": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "fraction-reduce",
+    "version": "0.1.0",
+    "archive_sha256": "c7e2ff75f7444050f00cd86404fe5993a7bba097ad8342164f539c97a7ec409b"
+   },
+   "params": {},
+   "bind": {
+    "fraction_column": "inputs.fraction_column",
+    "result_column": "inputs.result_column",
+    "table": "inputs.table"
+   }
+  }
+ ],
+ "outputs": {
+  "table": {
+   "from": "steps.calistir.result.table",
+   "encoding": "json"
+  }
+ }
+}

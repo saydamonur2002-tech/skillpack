@@ -1,0 +1,81 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-docx-table-format",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "docx-table-format",
+ "aciklama": "Docx table format.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-docx-table-format",
+  "alan": "Ofis ve Belge İşleri",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-docx-table-format",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-docx-table-format.plan.json",
+  "sha256": "493b8a9d5656bb5ee351fd737564fc148e22986c208038a5d7bef9f3d3845c84"
+ },
+ "beceriler": [
+  {
+   "ad": "docx-table-format",
+   "surum": "0.1.0",
+   "sha256": "1dbfbab90c172e662605867f764994e5b8d2ad966574fcbf108881cecb6ca09d",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-table-format-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "document_xml",
+   "index",
+   "style"
+  ],
+  "properties": {
+   "document_xml": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   },
+   "index": {
+    "maximum": 8192,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "style": {
+    "pattern": "^[A-Za-z0-9_-]{1,64}$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "document_xml"
+  ],
+  "properties": {
+   "document_xml": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "docx-table-format",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-7-7",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Nota düzenleme",
+ "aciklama": "Nota portesi, ölçü ve nota editörü",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-7-7",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-7-7",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-7-7.plan.json",
+  "sha256": "2917868465ab90edf55200d3808d9e3ad224b4fd7265e8ef2ce70f3310f00968"
+ },
+ "beceriler": [
+  {
+   "ad": "musicxml-export",
+   "surum": "0.1.0",
+   "sha256": "d23a3e6171a598eb52a3d5b17bef5cf917316afab1799e533dced4db6d440584",
+   "arsiv": "beceriler/07-ses-ve-video/musicxml-export-0.1.0.zip"
+  },
+  {
+   "ad": "musicxml-note-edit",
+   "surum": "0.1.0",
+   "sha256": "c27637d3f2c0bd1a48670dcd13d55032a4d376e752b57ff09d494ca663ee63b2",
+   "arsiv": "beceriler/07-ses-ve-video/musicxml-note-edit-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "divisions",
+   "duration",
+   "index",
+   "notes"
+  ],
+  "properties": {
+   "divisions": {
+    "maximum": 1000,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "duration": {
+    "maximum": 1000,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "index": {
+    "maximum": 99,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "notes": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "duration": {
+       "maximum": 1000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "octave": {
+       "maximum": 9,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "step": {
+       "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ]
+      }
+     },
+     "required": [
+      "step",
+      "octave",
+      "duration"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "xml"
+  ],
+  "properties": {
+   "xml": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "medya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 71000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "7.7",
+  "ui_kind": "uygulama"
+ }
+}

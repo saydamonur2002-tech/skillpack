@@ -1,0 +1,157 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-11-14",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Üretim planlama",
+ "aciklama": "Üretim takvimi, kapasite ve çizelge",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-11-14",
+  "alan": "Diğer → Veri / Matematik / Ofis",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-11-14",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-11-14.plan.json",
+  "sha256": "adf27309dc397f69bf46fbaae29099426acab9785707a8a1af6bb9d5dcca6d34"
+ },
+ "beceriler": [
+  {
+   "ad": "mrp-net-requirement",
+   "surum": "0.1.0",
+   "sha256": "2c22417a4996aa22b6ad9a5d6f2ba7f730245916326603ca15aaa71d1190382b",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/mrp-net-requirement-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "gross_column",
+   "item_column",
+   "lot_size_column",
+   "on_hand_column",
+   "period_column",
+   "receipts_column",
+   "safety_stock_column",
+   "table"
+  ],
+  "properties": {
+   "gross_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "item_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "lot_size_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "on_hand_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "period_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "receipts_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "safety_stock_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "mali_kayit"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "11.14",
+  "ui_kind": "uygulama"
+ }
+}

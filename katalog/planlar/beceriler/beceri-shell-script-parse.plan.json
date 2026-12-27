@@ -1,0 +1,35 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-shell-script-parse",
+ "version": "0.1.0",
+ "description": "shell-script-parse becerisini tek başına çalıştırır.",
+ "inputs": {
+  "text": {
+   "schema": {
+    "maxLength": 4096,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "shell-script-parse",
+    "version": "0.1.0",
+    "archive_sha256": "2496f5f0dbe5be1816e292d441e73345f7dcec7da49a5c8949bd9e37b677763b"
+   },
+   "params": {},
+   "bind": {
+    "text": "inputs.text"
+   }
+  }
+ ],
+ "outputs": {
+  "tokens": {
+   "from": "steps.calistir.result.tokens",
+   "encoding": "json"
+  }
+ }
+}

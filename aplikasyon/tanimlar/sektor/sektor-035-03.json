@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-035-03",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "035-03-orman-envanteri",
+ "aciklama": "Sektör 35, ormancılık: örnek alan ağaç kayıtlarını (göğüs çapı cm, örnek alan büyüklüğü ha) CSV'den okur, her ağacın hektara düşen göğüs yüzeyi katkısını g / A = π/40000 × d² / A (m²/ha, 4 basamak, half_up) hesaplar, örnek alan bazında toplayarak hektar başına göğüs yüzeyini bulur ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: bölme ve örnek alan kodları, ağaç/tomruk numaraları, çaplar, boylar, açılar, mesafeler, katsayılar ve odun/kömür ağırlıkları gerçek değer değildir; hiçbir resmî tablodan değer alınmamıştır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-035-03",
+  "alan": "Ormancılık",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "035-03-orman-envanteri",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/035-03-orman-envanteri.plan.json",
+  "sha256": "76ebf4341f2fa712e0f793a3e4d1e0d888417fe1d238cfae247fd728435759fd"
+ },
+ "beceriler": [
+  {
+   "ad": "basal-area",
+   "surum": "0.1.0",
+   "sha256": "64e199920b32fbb937357d2a2076e4bf222b2a467fe79909e85815f0ab995e82",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/basal-area-0.1.0.zip"
+  },
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-sum",
+   "surum": "0.1.0",
+   "sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-sum-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "035-03",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-13-15",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Robotik sistem kontrolü",
+ "aciklama": "Robot durumu, güvenli kontrol ve durdurma",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-13-15",
+  "alan": "Diğer → Matematik / Tasarım / Veri",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-13-15",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-13-15.plan.json",
+  "sha256": "3a89d1718078765dd9ec92999ce64e211ec4b7c3dcf7b89c37d133122638b13a"
+ },
+ "beceriler": [
+  {
+   "ad": "robot-kinematics-solve",
+   "surum": "0.1.0",
+   "sha256": "a4f9a0e3d2647690d74db6b1468dec1ffa4a4b8b28421e029338305378b85f6b",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/robot-kinematics-solve-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "angle1_deg",
+   "angle2_deg",
+   "length1",
+   "length2"
+  ],
+  "properties": {
+   "angle1_deg": {
+    "maximum": 360,
+    "minimum": -360,
+    "type": "number"
+   },
+   "angle2_deg": {
+    "maximum": 360,
+    "minimum": -360,
+    "type": "number"
+   },
+   "length1": {
+    "maximum": 1000,
+    "minimum": 0.001,
+    "type": "number"
+   },
+   "length2": {
+    "maximum": 1000,
+    "minimum": 0.001,
+    "type": "number"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "x",
+   "y"
+  ],
+  "properties": {
+   "x": {
+    "pattern": "^-?[0-9]+\\.[0-9]{6}$",
+    "type": "string"
+   },
+   "y": {
+    "pattern": "^-?[0-9]+\\.[0-9]{6}$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 15000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "robot-actuate"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "13.15",
+  "ui_kind": "uygulama"
+ }
+}

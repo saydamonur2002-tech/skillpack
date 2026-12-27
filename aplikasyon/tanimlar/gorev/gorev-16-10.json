@@ -1,0 +1,84 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-16-10",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Hava durumu takibi",
+ "aciklama": "Hava tahmini, konum ve güncelleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-16-10",
+  "alan": "Diğer → Veri / Matematik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-16-10",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-16-10.plan.json",
+  "sha256": "43108b640d940ef0e6f384e0c63365ce7337d8e036bfb2d267f4d4dcf886531c"
+ },
+ "beceriler": [
+  {
+   "ad": "weather-observation-parse",
+   "surum": "0.1.0",
+   "sha256": "1ea7e18681d8ea98b8bb61975b2150083087ce0771b1ddcf85b7ad639ee0aabc",
+   "arsiv": "beceriler/16-cografya-ve-ulasim/weather-observation-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "maxLength": 2048,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "humidity_percent",
+   "station",
+   "temperature_c"
+  ],
+  "properties": {
+   "humidity_percent": {
+    "type": "string"
+   },
+   "station": {
+    "maxLength": 64,
+    "minLength": 1,
+    "type": "string"
+   },
+   "temperature_c": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "konum"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "weather-fetch"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "16.10",
+  "ui_kind": "widget"
+ }
+}

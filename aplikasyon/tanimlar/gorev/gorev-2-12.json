@@ -1,0 +1,108 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-2-12",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Sistem kaynaklarını izleme",
+ "aciklama": "CPU, RAM, disk, anlık göstergeler",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-2-12",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-2-12",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-2-12.plan.json",
+  "sha256": "defcbaa1b908eba494aac0c84cd650128c3cfeec76945eb1c41ae82365adafd4"
+ },
+ "beceriler": [
+  {
+   "ad": "system-metrics-summarize",
+   "surum": "0.1.0",
+   "sha256": "0466ec65d6ad9c68c956b7b1c3c778b2efd7c355acb1fe133600716a63ac6027",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/system-metrics-summarize-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "samples"
+  ],
+  "properties": {
+   "samples": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "cpu_percent": {
+       "maximum": 100,
+       "minimum": 0,
+       "type": "number"
+      },
+      "memory_bytes": {
+       "maximum": 9007199254740991,
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "cpu_percent",
+      "memory_bytes"
+     ],
+     "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "cpu_max",
+   "cpu_mean",
+   "memory_peak_bytes"
+  ],
+  "properties": {
+   "cpu_max": {
+    "pattern": "^-?[0-9]+\\.[0-9]{3}$",
+    "type": "string"
+   },
+   "cpu_mean": {
+    "pattern": "^-?[0-9]+\\.[0-9]{3}$",
+    "type": "string"
+   },
+   "memory_peak_bytes": {
+    "maximum": 9007199254740991,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "cihaz",
+   "dosya_sistemi"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "system-metrics-read"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "2.12",
+  "ui_kind": "widget"
+ }
+}

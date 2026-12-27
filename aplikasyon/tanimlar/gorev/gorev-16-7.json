@@ -1,0 +1,104 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-16-7",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Uydu görüntüsü işleme",
+ "aciklama": "Uydu görüntüsü, bantlar ve katmanlar",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-16-7",
+  "alan": "Diğer → Veri / Matematik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-16-7",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-16-7.plan.json",
+  "sha256": "c8324c138b4a93f60ab54d7ae023a758a1e51fad6caaed457f48d2f6d77477f7"
+ },
+ "beceriler": [
+  {
+   "ad": "raster-band-index",
+   "surum": "0.1.0",
+   "sha256": "6e90a6b845de0fdaba8c159eb9b903d823f114ec77a25dd48c1f453b995a168d",
+   "arsiv": "beceriler/16-cografya-ve-ulasim/raster-band-index-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "nir",
+   "red"
+  ],
+  "properties": {
+   "nir": {
+    "items": {
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "red": {
+    "items": {
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "ndvi"
+  ],
+  "properties": {
+   "ndvi": {
+    "items": {
+     "anyOf": [
+      {
+       "pattern": "^-?[0-9]+\\.[0-9]{6}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "konum"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "16.7",
+  "ui_kind": "uygulama"
+ }
+}

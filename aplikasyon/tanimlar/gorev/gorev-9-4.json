@@ -1,0 +1,72 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-9-4",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Veri doğrulama",
+ "aciklama": "Şema denetimi, hata kartı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-9-4",
+  "alan": "Veri",
+  "kuyruk": "veri"
+ },
+ "plan": {
+  "ad": "sp03-9-4",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-9-4.plan.json",
+  "sha256": "ed1a4cc8b6b2e71668999262ac2ce34db9be3ce19d84abdda737720951227711"
+ },
+ "beceriler": [
+  {
+   "ad": "json-schema-validate",
+   "surum": "0.1.0",
+   "sha256": "b4ea1ebda1a831ed09d25dfe43d11ecdc86f90ffc851c9a9f77e658beb6bb9be",
+   "arsiv": "beceriler/09-veri-yonetimi/json-schema-validate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "instance",
+   "schema"
+  ],
+  "properties": {
+   "instance": {},
+   "schema": {
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "valid"
+  ],
+  "properties": {
+   "valid": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "9.4",
+  "ui_kind": "arka_plan"
+ }
+}

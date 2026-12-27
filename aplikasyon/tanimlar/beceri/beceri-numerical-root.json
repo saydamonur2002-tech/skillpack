@@ -1,0 +1,77 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-numerical-root",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "numerical-root",
+ "aciklama": "Solve a nonzero-slope linear equation.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-numerical-root",
+  "alan": "Matematik ve Hesaplama",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-numerical-root",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-numerical-root.plan.json",
+  "sha256": "eedaf20f06f9b9ef4dff3be0f66b14b0f2c332f0342c62504b2cb80c9860a1bd"
+ },
+ "beceriler": [
+  {
+   "ad": "numerical-root",
+   "surum": "0.1.0",
+   "sha256": "e254f4921c076c105b651e254d5e12c4fe1e049a73e7b659257b1d21631c2f63",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/numerical-root-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "a",
+   "b"
+  ],
+  "properties": {
+   "a": {
+    "maximum": 100000,
+    "minimum": -100000,
+    "type": "integer"
+   },
+   "b": {
+    "maximum": 100000,
+    "minimum": -100000,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "root"
+  ],
+  "properties": {
+   "root": {
+    "pattern": "^-?[0-9]+\\.[0-9]{6}$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "numerical-root",
+  "ui_kind": "widget"
+ }
+}

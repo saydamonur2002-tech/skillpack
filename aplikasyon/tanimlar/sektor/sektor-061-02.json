@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-061-02",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "061-02-leasing-hesaplayici",
+ "aciklama": "Sektör 61, leasing/kiralama: leasing hesaplayıcı. 061-01 ile aynı zincir (csv-table-read → loan-amortization-schedule → table-xlsx-write); farkı tek sözleşme yerine birden çok sözleşmeyi (sozlesme, kiraci, tutar_tl, donem_orani, vade_donem) aynı çağrıda işlemesidir: her satır bir sözleşme, her sözleşmenin dönemleri girdideki sırayla art arda yazılır. Faizsiz (oran 0), tek dönemlik ve üç aylık oranlı sözleşmeler birlikte verilebilir; oran dönemliktir, yüzde değildir; dönem süresini beceri bilmez. Tutarlar 2 basamak half_up. kiraci sütunu plana taşınmaz. Veriler uydurma örnektir: sözleşme, kiracı, ekipman, kira, oran, tarih ve vade değerleri gerçek değildir; kısa kodlar kullanılmıştır. Bütün oranlar uydurma değerdir; mevzuattan, IFRS 16/TFRS 16 metninden ya da BDDK verilerinden alınmamıştır. Çıktı muhasebe, denetim, vergi ya da hukuki görüş değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-061-02",
+  "alan": "Finansal kiralama (leasing)",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "061-02-leasing-hesaplayici",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/061-02-leasing-hesaplayici.plan.json",
+  "sha256": "33e8e2e965059a795aaf0469afb1b9460826ffb5a5243d3ff77c842d5ad23361"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "loan-amortization-schedule",
+   "surum": "0.1.0",
+   "sha256": "39854c45cee295b94a900ea872a843b8679ee963e8e534c3d0eb82f5ef8a5459",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/loan-amortization-schedule-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "sozlesmeler_csv"
+  ],
+  "properties": {
+   "sozlesmeler_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "061-02",
+  "ui_kind": "form"
+ }
+}

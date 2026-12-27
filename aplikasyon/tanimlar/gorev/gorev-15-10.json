@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-15-10",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Yetkilendirme",
+ "aciklama": "Rol/izin matrisi ve değişiklik onayı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-15-10",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-15-10",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-15-10.plan.json",
+  "sha256": "ecbb871c407e0ce74dfe78ae34bada7bd6518ca61a0c8090b65b2c40e6ff711c"
+ },
+ "beceriler": [
+  {
+   "ad": "rbac-permission-check",
+   "surum": "0.1.0",
+   "sha256": "008e8c3b78f4bf9e92dbedd63f8dab85b6d64f0fd9dd97cfd25813dcc5f55b5c",
+   "arsiv": "beceriler/15-ag-ve-guvenlik/rbac-permission-check-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "grants",
+   "permission",
+   "roles"
+  ],
+  "properties": {
+   "grants": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "permission": {
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      },
+      "role": {
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "role",
+      "permission"
+     ],
+     "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "permission": {
+    "maxLength": 100,
+    "minLength": 1,
+    "type": "string"
+   },
+   "roles": {
+    "items": {
+     "maxLength": 100,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "allowed"
+  ],
+  "properties": {
+   "allowed": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag_yonetimi"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 15000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "15.10",
+  "ui_kind": "uygulama"
+ }
+}

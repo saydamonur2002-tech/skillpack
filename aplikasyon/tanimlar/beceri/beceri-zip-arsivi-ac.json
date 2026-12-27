@@ -1,0 +1,87 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-zip-arsivi-ac",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "zip-arsivi-ac",
+ "aciklama": "Extract the files of a Base64 ZIP archive (stored or deflate entries) and return each file with its name and Base64 content, rejecting path traversal, encryption and more than 1 MiB in total.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-zip-arsivi-ac",
+  "alan": "Dosya ve Cihaz Yönetimi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-zip-arsivi-ac",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-zip-arsivi-ac.plan.json",
+  "sha256": "36a3e5a25378055af61a131646db043f4e3b8ceb39e31ac4f50cf63dc63225e1"
+ },
+ "beceriler": [
+  {
+   "ad": "zip-arsivi-ac",
+   "surum": "0.1.0",
+   "sha256": "f6d6d2e45bcefd94b2cd8d10863c8d9413897a5d8a6ab1eb8690a00f5ee38551",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/zip-arsivi-ac-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "archive_base64"
+  ],
+  "properties": {
+   "archive_base64": {
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "files"
+  ],
+  "properties": {
+   "files": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "content_base64": {
+       "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+       "type": "string"
+      },
+      "name": {
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "content_base64"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "zip-arsivi-ac",
+  "ui_kind": "form"
+ }
+}

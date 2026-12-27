@@ -1,0 +1,100 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-4-4",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Sözcük çözümleme",
+ "aciklama": "Kök/ek çözümleme ve metin çıktısı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-4-4",
+  "alan": "İletişim",
+  "kuyruk": "iletisim"
+ },
+ "plan": {
+  "ad": "sp03-4-4",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-4-4.plan.json",
+  "sha256": "4a00623a129c87d13eedbbf5bddc17ecf38e95aec7dffb0084695fc4af86c0e0"
+ },
+ "beceriler": [
+  {
+   "ad": "word-morphology",
+   "surum": "0.1.0",
+   "sha256": "51259260dc4d34b9931fbbdb8c3a3a50509d77fa20383c03db7679418b63f828",
+   "arsiv": "beceriler/04-dil-ve-iletisim/word-morphology-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "word"
+  ],
+  "properties": {
+   "word": {
+    "maxLength": 64,
+    "minLength": 1,
+    "pattern": "^[A-Za-zÇĞİÖŞÜçğıöşü]+(?:'[A-Za-zÇĞİÖŞÜçğıöşü]+)?$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "analyses"
+  ],
+  "properties": {
+   "analyses": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "formatted": {
+       "type": "string"
+      },
+      "lemma": {
+       "type": "string"
+      },
+      "morphemes": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "pos": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "lemma",
+      "pos",
+      "morphemes",
+      "formatted"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "iletisim"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "4.4",
+  "ui_kind": "sohbet"
+ }
+}

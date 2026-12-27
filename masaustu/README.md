@@ -118,3 +118,4 @@ SKILLPACK_RUNNER=/tam/yol/skillpack-factory/chain SKILLPACK_PYTHON=/tam/yol/pyth
 - Home Assistant bağlantısı yalnız okur.
 - M ve G serisi 61 paket Runner'ın function profili dışında olduğundan çalıştırılamaz.
 - 72 aplikasyon yalnız veriyi hazırlar; gerçek ortam işlemini yapmaz. Ekran bunu açıkça yazar.
+- Görüntüden metin okuma (1.15) Ubuntu 22.04'te çalışmaz: `image-ocr` becerisinin hazır ikilisi glibc 2.38 ister. 24.04'te çalışır.

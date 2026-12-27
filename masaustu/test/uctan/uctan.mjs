@@ -18,6 +18,9 @@ const MASA = resolve(BURASI, '../..');
 const DEPO = resolve(MASA, '..');
 const { PAKETLI, SKILLPACK_RUNNER: RUNNER, SKILLPACK_PYTHON: PYTHON = '/usr/bin/python3', IKILI = PAKETLI ? '/usr/bin/skillpack-masaustu' : join(MASA, 'src-tauri/target/release/skillpack-masaustu'), RESIM } = process.env;
 const PARCA = 4;
+// `image-ocr` becerisinin hazır ikilisi glibc 2.38 ister; daha eski sistemde (Ubuntu 22.04) başarısız olması beklenir.
+const GLIBC = Number(/2\.(\d+)/.exec(spawnSync('getconf', ['GNU_LIBC_VERSION'], { encoding: 'utf8' }).stdout)?.[1] ?? 0);
+const DESTEKSIZ = new Set(GLIBC < 38 ? ['gorev-1-15'] : []);
 const ADLAR = ['cekirdek', 'gorsel', 'tarayici', 'klavye', 'cihaz', ...Array.from({ length: PARCA }, (_, i) => `toplu-${i}`)];
 
 const [, , ...istenen] = process.argv;
@@ -178,6 +181,7 @@ const SENARYO = {
     const secici = { svg: '.cizim img', svg_yolu: '.cizim img', kareler: '.cizim canvas', goruntu: '.cizim canvas', resim: '.cizim img', ses: 'audio', dalga: 'svg .mark-line path', belge: '.belge-editoru.salt .ProseMirror', dosya: 'button', kutular: '.cizim svg rect' };
     for (const [g, id] of Object.entries(plan)) {
       if (!id) { dogru(`${g} için örnek aplikasyon`, false); continue; }
+      if (DESTEKSIZ.has(id)) { console.log(`BİLGİ ${g} görünümü denenmedi: ${id} bu sistemde desteklenmiyor`); continue; }
       await calis(id);
       const ok = await var_(id, `[data-gorunum=${g}] ${secici[g]}`);
       const yuklendi = !/img/.test(secici[g]) || await d.kadar('resim', () => d.js(`${APP}const i=A(arguments[0]).querySelector('.cizim img');return i.complete&&i.naturalWidth>0`, id), 5000).catch(() => false);
@@ -322,12 +326,13 @@ for (let i = 0; i < PARCA; i += 1) SENARYO[`toplu-${i}`] = async () => {
       const h = await d.js(`${APP}const a=A(arguments[0]);return {cizim:/Bu bölüm gösterilemedi|çizilemedi/.test(a.innerText),bos:a.querySelectorAll('[data-cikti]').length===0,tasma:a.querySelector('.app-govde').scrollWidth-a.querySelector('.app-govde').clientWidth,t:a.querySelector('.sonuc').innerText.slice(0,300)}`, id);
       sonuc[s] = (sonuc[s] ?? 0) + 1;
       const gizli = /gizli olarak işaretli|Gizli çıktı/.test(h.t);
-      if (s !== 'tamamlandi' || h.cizim || (h.bos && !gizli) || h.tasma > 2) sorun.push(`${id} ${s} ${JSON.stringify(h)}`);
+      if (DESTEKSIZ.has(id) && s === 'basarisiz') { console.log(`BİLGİ ${id} bu sistemde desteklenmiyor (glibc 2.${GLIBC} < 2.38)`); }
+      else if (s !== 'tamamlandi' || h.cizim || (h.bos && !gizli) || h.tasma > 2) sorun.push(`${id} ${s} ${JSON.stringify(h)}`);
     } catch (e) { sorun.push(`${id} ${e.message} durum=${await durum(id)} hata=${await d.js(`${APP}return A(arguments[0])?.querySelector('.sonuc').innerText.slice(0,200)`, id)}`); await d.tus('Esc'); }
     await d.js(`const s=document.querySelector('.flexlayout__tab_button--selected .flexlayout__tab_button_trailing');if(s&&document.querySelectorAll('.flexlayout__tab_button').length>1){s.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));s.click()}`);
   }
   console.log(`BİLGİ ${idler.length} görev: ${JSON.stringify(sonuc)}`);
-  dogru(`${idler.length} görevin hepsi arayüzden çalışıp sonucu çizdi`, sorun.length === 0, sorun);
+  dogru(`${idler.length} görevin ${DESTEKSIZ.size ? 'desteklenenleri' : 'hepsi'} arayüzden çalışıp sonucu çizdi`, sorun.length === 0, sorun);
 };
 
 try { await ac(); await SENARYO[senaryo](); } catch (e) { kaldi += 1; console.log(`HATA ${senaryo}: ${String(e.message).split('\n')[0]}`); await resim(`hata-${senaryo}`)?.catch(() => {}); }

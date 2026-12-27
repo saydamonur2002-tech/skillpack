@@ -8,7 +8,7 @@ Bu dizin, fabrika deposundaki (`skillpack-factory`, `export/sp03-drive-categorie
 |---|---|
 | `beceriler/<kategori>/` | 593 arşiv, 586 tekil beceri (Skillpack Standardı 3.0.0, `function` profili). Arşivler bayt bayt fabrika deposundakiyle aynıdır. |
 | `planlar/100-sektor/` | 100 sektör kataloğunun 997 uygulama planı (`skillchain-plan/0.1`). |
-| `planlar/sp03-otomasyonlar.json` | SP03 kabulünden geçen 221 otomasyonun beceri zinciri. |
+| `planlar/sp03-otomasyonlar.json` | SP03 kabulünden geçen 237 otomasyonun beceri zinciri. |
 | `arayuz/gorevler.json` | 241 tekil görevin arayüz ve yürütme sözleşmesi. |
 | `arayuz/beceriler.json` | 586 becerinin girdi/çıktı alanlarından türetilmiş arayüz tanımı. |
 | `arayuz/uygulamalar-100-sektor.json` | 997 sektör uygulamasının arayüz tanımı. |
@@ -48,7 +48,7 @@ Her becerinin `arayuz.girdi` listesi, arşivdeki `schema/input.schema.json` alan
 
 | # | Kategori | Kuyruk | Beceri | Görev | Kabul edilmiş plan | Sektör uygulaması |
 |---|---|---|---:|---:|---:|---:|
-| 01 | Ofis ve Belge İşleri | `ofis` | 50 | 18 | 2 | 10 |
+| 01 | Ofis ve Belge İşleri | `ofis` | 50 | 18 | 18 | 10 |
 | 02 | Dosya ve Cihaz Yönetimi | `sistem` | 30 | 16 | 16 | 0 |
 | 03 | İnternet ve Bilgi | `internet` | 18 | 14 | 14 | 0 |
 | 04 | Dil ve İletişim | `iletisim` | 23 | 15 | 13 | 10 |
@@ -65,7 +65,7 @@ Her becerinin `arayuz.girdi` listesi, arşivdeki `schema/input.schema.json` alan
 | 15 | Ağ ve Güvenlik | `sistem` | 18 | 14 | 13 | 20 |
 | 16 | Coğrafya ve Ulaşım | `diger → veri / matematik` | 23 | 10 | 9 | 70 |
 | 17 | Akıllı Cihazlar | `sistem` | 6 | 8 | 8 | 0 |
-| | **Toplam** | | **586** | **241** | **221** | **997** |
+| | **Toplam** | | **586** | **241** | **237** | **997** |
 
 Görevlerin birincil arayüz dağılımı: uygulama 120, widget 62, form 35, arka_plan 13, tarayici 6, sohbet 5.
 
@@ -88,11 +88,11 @@ Becerilerin arayüz dağılımı: form 498, widget 88.
 - `usta_kaydi`: güncel arşivin SHA-256 özetine bağlı dış usta onayı (`chain/onay/usta/`). 218 becerinin güncel sürümünde var; kayıtlar imzasızdır.
 - `usta_onayi`: künyedeki alan. Standart §9.2 gereği her zaman `pending` kalır; gerçek onay `usta_kaydi` alanındadır.
 
-`kayit` yolları `skillpack-factory` deposuna göredir (`main`, 90cf66d).
+`kayit` yolları `skillpack-factory` deposuna göredir (`main`, 90cf66d). 1. kategorideki 16 yeni reçete henüz `main`'de değil, `claude/otomasyon-kategori-1` dalındadır (95c09845).
 
-## Reçetesi olmayan 20 görev (`gorevler.json` → `plan`)
+## Reçetesi olmayan 4 görev (`gorevler.json` → `plan`)
 
-`izinli_islemler` fabrikanın `sp03-katalog.json` dosyasından gelir: görevin kullanabileceği becerilerdir, sıralı bir zincir değildir. `eksik_islemler` henüz paketi olmayan ortam işlemleridir. 1. kategorideki 16 görevin becerileri tamdır, yalnız reçetesi yoktur. 4.13, 4.14, 15.4 ve 16.3 için eksik işlem vardır.
+`izinli_islemler` fabrikanın `sp03-katalog.json` dosyasından gelir: görevin kullanabileceği becerilerdir, sıralı bir zincir değildir. `eksik_islemler` henüz paketi olmayan ortam işlemleridir. Kalan dört görevin (4.13, 4.14, 15.4, 16.3) hepsinde eksik işlem vardır.
 
 ## Onay kuralı (`gorevler.json` → `approval_policy`)
 

@@ -2,7 +2,7 @@
  "sozlesme": "skillpack-arayuz/0.1",
  "kaynak": "SkillPack_Temporal_Arayuz_Katalogu v1.0 (P-PAT-6, 27.12.2026) + SP03 kabul kaydı",
  "gorev_sayisi": 241,
- "kabul_edilmis_plan": 221,
+ "kabul_edilmis_plan": 237,
  "kategoriler": [
   {
    "no": 1,
@@ -171,7 +171,7 @@
    "queue": "ofis",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "uygulama",
    "ui_template": "belge",
    "ekran": "Belge editörü: sayfa, metin, sürüm",
@@ -189,34 +189,22 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [
-     {
-      "beceri": "docx-text-extract",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-text-extract-0.1.0.zip"
-     },
+    "durum": "kabul",
+    "adimlar": [
      {
       "beceri": "docx-text-replace",
       "surum": "0.1.0",
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-text-replace-0.1.0.zip"
-     },
-     {
-      "beceri": "markdown-render",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/markdown-render-0.1.0.zip"
      }
-    ],
-    "eksik_islemler": []
+    ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/01-ofis-ve-belge-isleri/docx-text-replace-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/01-ofis-ve-belge-isleri/docx-text-replace-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "dosya"
    ],
    "approval_policy": "yok",
-   "timeout_ms": null,
+   "timeout_ms": 10000,
    "retry_policy": {
     "maks_deneme": 3,
     "geri_cekilme": "ustel"
@@ -235,7 +223,7 @@
    "queue": "ofis",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "uygulama",
    "ui_template": "belge",
    "ekran": "Belge yerleşimi: stil, kenar boşluğu, önizleme",
@@ -253,34 +241,22 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [
+    "durum": "kabul",
+    "adimlar": [
      {
       "beceri": "docx-paragraph-style",
       "surum": "0.1.0",
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-paragraph-style-0.1.0.zip"
-     },
-     {
-      "beceri": "docx-page-layout",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-page-layout-0.1.0.zip"
-     },
-     {
-      "beceri": "docx-table-format",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-table-format-0.1.0.zip"
      }
-    ],
-    "eksik_islemler": []
+    ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/01-ofis-ve-belge-isleri/docx-paragraph-style-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/01-ofis-ve-belge-isleri/docx-paragraph-style-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "dosya"
    ],
    "approval_policy": "yok",
-   "timeout_ms": null,
+   "timeout_ms": 10000,
    "retry_policy": {
     "maks_deneme": 3,
     "geri_cekilme": "ustel"
@@ -299,7 +275,7 @@
    "queue": "ofis",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "uygulama",
    "ui_template": "form",
    "ekran": "Yan yana fark görünümü ve değişiklik seçimi",
@@ -317,29 +293,22 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [
+    "durum": "kabul",
+    "adimlar": [
      {
       "beceri": "text-diff-lines",
       "surum": "0.1.0",
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/text-diff-lines-0.1.0.zip"
-     },
-     {
-      "beceri": "docx-structure-diff",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-structure-diff-0.1.0.zip"
      }
-    ],
-    "eksik_islemler": []
+    ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/01-ofis-ve-belge-isleri/text-diff-lines-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/01-ofis-ve-belge-isleri/text-diff-lines-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "dosya"
    ],
    "approval_policy": "yok",
-   "timeout_ms": null,
+   "timeout_ms": 10000,
    "retry_policy": {
     "maks_deneme": 3,
     "geri_cekilme": "ustel"
@@ -358,7 +327,7 @@
    "queue": "ofis",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "form",
    "ui_template": "dosya_secici",
    "ekran": "Dosya seçici, sıra, birleştirme onayı",
@@ -376,29 +345,22 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [
-     {
-      "beceri": "docx-merge",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-merge-0.1.0.zip"
-     },
+    "durum": "kabul",
+    "adimlar": [
      {
       "beceri": "pdf-birlestir",
       "surum": "0.1.0",
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-birlestir-0.1.0.zip"
      }
-    ],
-    "eksik_islemler": []
+    ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/01-ofis-ve-belge-isleri/pdf-birlestir-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/01-ofis-ve-belge-isleri/pdf-birlestir-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "dosya"
    ],
    "approval_policy": "acik_onay",
-   "timeout_ms": null,
+   "timeout_ms": 10000,
    "retry_policy": {
     "maks_deneme": 1,
     "geri_cekilme": "ustel"
@@ -417,7 +379,7 @@
    "queue": "ofis",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "form",
    "ui_template": "harita",
    "ekran": "Kaynak ve hedef format, çıktı konumu",
@@ -435,34 +397,22 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [
-     {
-      "beceri": "markdown-render",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/markdown-render-0.1.0.zip"
-     },
+    "durum": "kabul",
+    "adimlar": [
      {
       "beceri": "docx-to-html",
       "surum": "0.1.0",
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-to-html-0.1.0.zip"
-     },
-     {
-      "beceri": "jpeg-pdf-donustur",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/jpeg-pdf-donustur-0.1.0.zip"
      }
-    ],
-    "eksik_islemler": []
+    ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/01-ofis-ve-belge-isleri/docx-to-html-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/01-ofis-ve-belge-isleri/docx-to-html-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "dosya"
    ],
    "approval_policy": "yok",
-   "timeout_ms": null,
+   "timeout_ms": 10000,
    "retry_policy": {
     "maks_deneme": 3,
     "geri_cekilme": "ustel"
@@ -481,7 +431,7 @@
    "queue": "ofis",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "uygulama",
    "ui_template": "belge",
    "ekran": "PDF sayfa gezgini, düzenleme ve önizleme",
@@ -499,33 +449,12 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [
+    "durum": "kabul",
+    "adimlar": [
      {
       "beceri": "pdf-birlestir",
       "surum": "0.1.0",
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-birlestir-0.1.0.zip"
-     },
-     {
-      "beceri": "pdf-bol",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-bol-0.1.0.zip"
-     },
-     {
-      "beceri": "pdf-dondur",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-dondur-0.1.0.zip"
-     },
-     {
-      "beceri": "pdf-kirp",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-kirp-0.1.0.zip"
-     },
-     {
-      "beceri": "pdf-filigran",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-filigran-0.1.0.zip"
      },
      {
       "beceri": "pdf-sayfa-sec",
@@ -533,45 +462,24 @@
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-sayfa-sec-0.1.0.zip"
      },
      {
-      "beceri": "pdf-metin-cikar",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-metin-cikar-0.1.0.zip"
-     },
-     {
-      "beceri": "pdf-onar",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-onar-0.1.0.zip"
-     },
-     {
-      "beceri": "pdf-sikistir",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-sikistir-0.1.0.zip"
-     },
-     {
       "beceri": "pdf-sayfa-numarasi",
       "surum": "0.1.0",
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-sayfa-numarasi-0.1.0.zip"
      },
      {
-      "beceri": "pdf-form-doldur",
+      "beceri": "pdf-metin-cikar",
       "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-form-doldur-0.1.0.zip"
-     },
-     {
-      "beceri": "pdf-create",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-create-0.1.0.zip"
+      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-metin-cikar-0.1.0.zip"
      }
-    ],
-    "eksik_islemler": []
+    ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/01-ofis-ve-belge-isleri/pdf-birlestir-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/01-ofis-ve-belge-isleri/pdf-metin-cikar-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "dosya"
    ],
    "approval_policy": "yok",
-   "timeout_ms": null,
+   "timeout_ms": 40000,
    "retry_policy": {
     "maks_deneme": 3,
     "geri_cekilme": "ustel"
@@ -590,7 +498,7 @@
    "queue": "ofis",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "form",
    "ui_template": "belge",
    "ekran": "Belge, imza alanı, kimlik ve son onay",
@@ -608,9 +516,8 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [
+    "durum": "kabul",
+    "adimlar": [
      {
       "beceri": "pdf-signature-prepare",
       "surum": "0.1.0",
@@ -626,16 +533,15 @@
       "surum": "0.1.1",
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-signature-verify-0.1.1.zip"
      }
-    ],
-    "eksik_islemler": []
+    ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/01-ofis-ve-belge-isleri/pdf-signature-prepare-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/01-ofis-ve-belge-isleri/pdf-signature-verify-0.1.1.zip#schema/output.schema.json",
    "permission": [
     "dosya"
    ],
    "approval_policy": "acik_onay",
-   "timeout_ms": null,
+   "timeout_ms": 30000,
    "retry_policy": {
     "maks_deneme": 1,
     "geri_cekilme": "ustel"
@@ -654,7 +560,7 @@
    "queue": "ofis",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "uygulama",
    "ui_template": "tablo",
    "ekran": "Hücre ızgarası, formül çubuğu, sekmeler",
@@ -672,29 +578,22 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [
+    "durum": "kabul",
+    "adimlar": [
      {
       "beceri": "table-xlsx-write",
       "surum": "0.1.0",
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
-     },
-     {
-      "beceri": "table-csv-write",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/09-veri-yonetimi/table-csv-write-0.1.0.zip"
      }
-    ],
-    "eksik_islemler": []
+    ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "dosya"
    ],
    "approval_policy": "yok",
-   "timeout_ms": null,
+   "timeout_ms": 10000,
    "retry_policy": {
     "maks_deneme": 3,
     "geri_cekilme": "ustel"
@@ -713,7 +612,7 @@
    "queue": "ofis",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "widget",
    "ui_template": "widget",
    "ekran": "Formül girişi, sonuç ve hata kartı",
@@ -731,29 +630,22 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [
-     {
-      "beceri": "expression-evaluate",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/12-egitim/expression-evaluate-0.1.0.zip"
-     },
+    "durum": "kabul",
+    "adimlar": [
      {
       "beceri": "spreadsheet-formula-evaluate",
       "surum": "0.1.0",
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/spreadsheet-formula-evaluate-0.1.0.zip"
      }
-    ],
-    "eksik_islemler": []
+    ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/01-ofis-ve-belge-isleri/spreadsheet-formula-evaluate-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/01-ofis-ve-belge-isleri/spreadsheet-formula-evaluate-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "dosya"
    ],
    "approval_policy": "yok",
-   "timeout_ms": null,
+   "timeout_ms": 10000,
    "retry_policy": {
     "maks_deneme": 3,
     "geri_cekilme": "ustel"
@@ -881,7 +773,7 @@
    "queue": "ofis",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "uygulama",
    "ui_template": "tuval",
    "ekran": "Slayt gezgini, tuval, sunum modu",
@@ -899,34 +791,22 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [
-     {
-      "beceri": "slide-create",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/slide-create-0.1.0.zip"
-     },
+    "durum": "kabul",
+    "adimlar": [
      {
       "beceri": "slide-text-insert",
       "surum": "0.1.0",
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/slide-text-insert-0.1.0.zip"
-     },
-     {
-      "beceri": "slide-image-insert",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/slide-image-insert-0.1.0.zip"
      }
-    ],
-    "eksik_islemler": []
+    ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/01-ofis-ve-belge-isleri/slide-text-insert-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/01-ofis-ve-belge-isleri/slide-text-insert-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "dosya"
    ],
    "approval_policy": "yok",
-   "timeout_ms": null,
+   "timeout_ms": 10000,
    "retry_policy": {
     "maks_deneme": 3,
     "geri_cekilme": "ustel"
@@ -945,7 +825,7 @@
    "queue": "ofis",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "widget",
    "ui_template": "grafik",
    "ekran": "Grafik seçici, veri, küçük önizleme",
@@ -963,29 +843,22 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [
+    "durum": "kabul",
+    "adimlar": [
      {
       "beceri": "table-svg-bar-chart",
       "surum": "0.1.0",
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-svg-bar-chart-0.1.0.zip"
-     },
-     {
-      "beceri": "table-svg-line-chart",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-svg-line-chart-0.1.0.zip"
      }
-    ],
-    "eksik_islemler": []
+    ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/01-ofis-ve-belge-isleri/table-svg-bar-chart-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/01-ofis-ve-belge-isleri/table-svg-bar-chart-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "dosya"
    ],
    "approval_policy": "yok",
-   "timeout_ms": null,
+   "timeout_ms": 10000,
    "retry_policy": {
     "maks_deneme": 3,
     "geri_cekilme": "ustel"
@@ -1004,7 +877,7 @@
    "queue": "ofis",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "uygulama",
    "ui_template": "form",
    "ekran": "Form oluşturucu, alanlar, canlı önizleme",
@@ -1022,9 +895,8 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [
+    "durum": "kabul",
+    "adimlar": [
      {
       "beceri": "form-field-schema",
       "surum": "0.1.0",
@@ -1034,22 +906,16 @@
       "beceri": "form-response-validate",
       "surum": "0.1.0",
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/form-response-validate-0.1.0.zip"
-     },
-     {
-      "beceri": "pdf-form-doldur",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-form-doldur-0.1.0.zip"
      }
-    ],
-    "eksik_islemler": []
+    ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/01-ofis-ve-belge-isleri/form-field-schema-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/01-ofis-ve-belge-isleri/form-response-validate-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "dosya"
    ],
    "approval_policy": "yok",
-   "timeout_ms": null,
+   "timeout_ms": 20000,
    "retry_policy": {
     "maks_deneme": 3,
     "geri_cekilme": "ustel"
@@ -1068,7 +934,7 @@
    "queue": "ofis",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "form",
    "ui_template": "dosya_secici",
    "ekran": "Dosya/kamera, dil, OCR sonuç önizlemesi",
@@ -1086,24 +952,22 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [
+    "durum": "kabul",
+    "adimlar": [
      {
       "beceri": "image-ocr",
       "surum": "0.2.0",
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/image-ocr-0.2.0.zip"
      }
-    ],
-    "eksik_islemler": []
+    ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/01-ofis-ve-belge-isleri/image-ocr-0.2.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/01-ofis-ve-belge-isleri/image-ocr-0.2.0.zip#schema/output.schema.json",
    "permission": [
     "dosya"
    ],
    "approval_policy": "yok",
-   "timeout_ms": null,
+   "timeout_ms": 10000,
    "retry_policy": {
     "maks_deneme": 3,
     "geri_cekilme": "ustel"
@@ -1122,7 +986,7 @@
    "queue": "ofis",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "uygulama",
    "ui_template": "belge",
    "ekran": "Şablon tasarım editörü, değişken alanlar",
@@ -1140,29 +1004,22 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [
-     {
-      "beceri": "template-fill",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/template-fill-0.1.0.zip"
-     },
+    "durum": "kabul",
+    "adimlar": [
      {
       "beceri": "docx-template-fill",
       "surum": "0.1.0",
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-template-fill-0.1.0.zip"
      }
-    ],
-    "eksik_islemler": []
+    ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/01-ofis-ve-belge-isleri/docx-template-fill-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/01-ofis-ve-belge-isleri/docx-template-fill-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "dosya"
    ],
    "approval_policy": "yok",
-   "timeout_ms": null,
+   "timeout_ms": 10000,
    "retry_policy": {
     "maks_deneme": 3,
     "geri_cekilme": "ustel"
@@ -1181,7 +1038,7 @@
    "queue": "ofis",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "uygulama",
    "ui_template": "belge",
    "ekran": "Rapor editörü, bölüm ve çıktı önizlemesi",
@@ -1199,34 +1056,22 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [
-     {
-      "beceri": "table-markdown-write",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-markdown-write-0.1.0.zip"
-     },
+    "durum": "kabul",
+    "adimlar": [
      {
       "beceri": "data-to-text",
       "surum": "0.1.0",
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/data-to-text-0.1.0.zip"
-     },
-     {
-      "beceri": "template-fill",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/template-fill-0.1.0.zip"
      }
-    ],
-    "eksik_islemler": []
+    ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/01-ofis-ve-belge-isleri/data-to-text-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/01-ofis-ve-belge-isleri/data-to-text-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "dosya"
    ],
    "approval_policy": "yok",
-   "timeout_ms": null,
+   "timeout_ms": 10000,
    "retry_policy": {
     "maks_deneme": 3,
     "geri_cekilme": "ustel"
@@ -1245,7 +1090,7 @@
    "queue": "ofis",
    "yonlendirme": [],
    "workflow_type": "SkillPackTaskWorkflow",
-   "activity_type": null,
+   "activity_type": "skillpack.run_chain",
    "ui_kind": "form",
    "ui_template": "form",
    "ekran": "Kaynak alanları, biçem, kaynakça önizleme",
@@ -1263,34 +1108,22 @@
     ]
    },
    "plan": {
-    "durum": "recete_yok",
-    "adimlar": [],
-    "izinli_islemler": [
-     {
-      "beceri": "isbn-check",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/01-ofis-ve-belge-isleri/isbn-check-0.1.0.zip"
-     },
-     {
-      "beceri": "citation-format",
-      "surum": "0.1.0",
-      "arsiv": "beceriler/03-internet-ve-bilgi/citation-format-0.1.0.zip"
-     },
+    "durum": "kabul",
+    "adimlar": [
      {
       "beceri": "citation-dedupe",
       "surum": "0.1.0",
       "arsiv": "beceriler/01-ofis-ve-belge-isleri/citation-dedupe-0.1.0.zip"
      }
-    ],
-    "eksik_islemler": []
+    ]
    },
-   "input_schema": null,
-   "output_schema": null,
+   "input_schema": "beceriler/01-ofis-ve-belge-isleri/citation-dedupe-0.1.0.zip#schema/input.schema.json",
+   "output_schema": "beceriler/01-ofis-ve-belge-isleri/citation-dedupe-0.1.0.zip#schema/output.schema.json",
    "permission": [
     "dosya"
    ],
    "approval_policy": "yok",
-   "timeout_ms": null,
+   "timeout_ms": 10000,
    "retry_policy": {
     "maks_deneme": 3,
     "geri_cekilme": "ustel"

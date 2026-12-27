@@ -1,0 +1,136 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "006-02-talasli-teklif",
+  "version": "0.1.0",
+  "description": "Sektör 6, talaşlı imalat: operasyon CSV'si (parca, islem, tezgah, sure_dk) ile tezgah dakika ücreti CSV'sini tezgah sütunuyla iç birleşimle birleştirir, her operasyonun tutarını sure_dk × dk_ucret_tl (2 basamak, half_up) hesaplar, parça başına süre ve tutarı toplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "operasyon_csv": {
+      "description": "UTF-8 CSV; başlıkta parca, islem, tezgah, sure_dk (parça başı dakika).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "ucret_csv": {
+      "description": "UTF-8 CSV; başlıkta tezgah, dk_ucret_tl (TL/dk).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_operasyon",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.operasyon_csv"
+      }
+    },
+    {
+      "id": "oku_ucret",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.ucret_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "tezgah"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_operasyon.result.table",
+        "right": "steps.oku_ucret.result.table"
+      }
+    },
+    {
+      "id": "tutar",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "sure_dk",
+        "right": {
+          "column": "dk_ucret_tl"
+        },
+        "result_column": "tutar_tl",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "parca"
+        ],
+        "sum_columns": [
+          "sure_dk",
+          "tutar_tl"
+        ]
+      },
+      "bind": {
+        "table": "steps.tutar.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Teklif",
+        "number_columns": [
+          "sure_dk",
+          "tutar_tl"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "talasli-teklif.xlsx"
+    }
+  }
+}

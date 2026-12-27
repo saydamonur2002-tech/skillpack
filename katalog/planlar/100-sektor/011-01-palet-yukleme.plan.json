@@ -1,0 +1,93 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "011-01-palet-yukleme",
+  "version": "0.1.0",
+  "description": "Sektör 11, lojistik ve ambalaj: palet ve koli ölçülerini, yükseklik ve ağırlık sınırlarını CSV'den okur, her satır için tek yönlü ızgara yerleşimiyle palete sığan koli sayısını (kat başına koli, kat sayısı, bağlayan sınır) hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "palet_csv": {
+      "description": "UTF-8 CSV; başlıkta sku, palet_uzunluk_mm, palet_genislik_mm, palet_yukseklik_mm, maks_yukseklik_mm (palet dahil zeminden), maks_agirlik_kg (yalnız koliler), koli_uzunluk_mm, koli_genislik_mm, koli_yukseklik_mm, koli_agirlik_kg.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.palet_csv"
+      }
+    },
+    {
+      "id": "yerlestir",
+      "skill": {
+        "name": "pallet-load-count",
+        "version": "0.1.0",
+        "archive_sha256": "18e9827da00263f190c8061de37e33eb62b84bd854f9b40d3e5086e60eb64236"
+      },
+      "params": {
+        "pallet_length_column": "palet_uzunluk_mm",
+        "pallet_width_column": "palet_genislik_mm",
+        "pallet_height_column": "palet_yukseklik_mm",
+        "max_height_column": "maks_yukseklik_mm",
+        "max_weight_column": "maks_agirlik_kg",
+        "carton_length_column": "koli_uzunluk_mm",
+        "carton_width_column": "koli_genislik_mm",
+        "carton_height_column": "koli_yukseklik_mm",
+        "carton_weight_column": "koli_agirlik_kg"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Palet plani",
+        "number_columns": [
+          "palet_uzunluk_mm",
+          "palet_genislik_mm",
+          "palet_yukseklik_mm",
+          "maks_yukseklik_mm",
+          "maks_agirlik_kg",
+          "koli_uzunluk_mm",
+          "koli_genislik_mm",
+          "koli_yukseklik_mm",
+          "koli_agirlik_kg",
+          "cartons_per_layer",
+          "layers",
+          "count_by_height",
+          "count_by_weight",
+          "carton_count"
+        ]
+      },
+      "bind": {
+        "table": "steps.yerlestir.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.yerlestir.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "palet-yukleme.xlsx"
+    }
+  }
+}

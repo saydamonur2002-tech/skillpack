@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "032-10-sulama-verimliligi",
+  "version": "0.1.0",
+  "description": "Sektör 32, sulama: parsel başına sezonluk net sulama ihtiyacını ve uygulanan suyu (aynı birimde, mm) CSV'den okur, sulama verimliliğini = net ihtiyaç / uygulanan su olarak kesin böler, 3 basamak half_up yazar ve tek sayfalık XLSX'e yazar. Uygulanan suyu 0 olan parsel girdiye konmaz (sıfır payda bütün girdiyi geçersiz kılar). Veriler uydurma örnektir: parsel kodları, net sulama ihtiyaçları ve uygulanan su miktarları gerçek değer değildir; FAO-56 Kc tablosu, toprak tablosu ya da birlik tarifesinden değer kopyalanmadı; çiftçi adı yerine kod kullanıldı.",
+  "inputs": {
+    "sulama_csv": {
+      "description": "UTF-8 CSV; başlıkta parsel, net_ihtiyac_mm, uygulanan_mm (ikisi aynı birimde; uygulanan_mm sıfırdan büyük).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sulama_csv"
+      }
+    },
+    {
+      "id": "verim",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "net_ihtiyac_mm",
+        "denominator": {
+          "column": "uygulanan_mm"
+        },
+        "result_column": "verimlilik",
+        "decimals": 3,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Sulama verimi",
+        "number_columns": [
+          "net_ihtiyac_mm",
+          "uygulanan_mm",
+          "verimlilik"
+        ]
+      },
+      "bind": {
+        "table": "steps.verim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.verim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "sulama-verimliligi.xlsx"
+    }
+  }
+}

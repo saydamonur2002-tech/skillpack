@@ -1,0 +1,132 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "042-05-etiket-kasa",
+  "version": "0.1.0",
+  "description": "Etiket-kasa fiyat kontrolü: raf etiket fiyatlarını (raf, urun, etiket_fiyat_tl) kasa fiyatlarıyla (urun, kasa_fiyat_tl) ürün kodunda iç birleşimle birleştirir, fark_tl = kasa_fiyat_tl − etiket_fiyat_tl (kesin, yuvarlamasız) hesaplar, iki yönlü sabit eşikle işaretler (fark < −0.50 → low: kasa etiketten ucuz; fark > 0.50 → high: kasa etiketten pahalı; eşitler ok) ve tek sayfalık XLSX'e yazar. İç birleşim: kasada olmayan etiket ve etiketi olmayan kasa satırı tabloya girmez. Veriler uydurma örnektir: şube, ürün, raf ve kasa kodları, tarihler, tutarlar, fiyatlar ve adetler gerçek değer değildir; gerçek bir market zincirinin verisi değildir.",
+  "inputs": {
+    "etiket_csv": {
+      "description": "UTF-8 CSV; başlıkta raf, urun, etiket_fiyat_tl.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "kasa_csv": {
+      "description": "UTF-8 CSV; başlıkta urun, kasa_fiyat_tl; ürün başına bir satır.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_etiket",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.etiket_csv"
+      }
+    },
+    {
+      "id": "oku_kasa",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kasa_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "urun"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_etiket.result.table",
+        "right": "steps.oku_kasa.result.table"
+      }
+    },
+    {
+      "id": "fark",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "kasa_fiyat_tl",
+        "subtrahend": {
+          "column": "etiket_fiyat_tl"
+        },
+        "result_column": "fark_tl"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "fark_tl",
+        "lower": "-0.50",
+        "upper": "0.50",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.fark.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Fiyat kontrol",
+        "number_columns": [
+          "etiket_fiyat_tl",
+          "kasa_fiyat_tl",
+          "fark_tl"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "etiket-kasa.xlsx"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "054-03-gtip-bicim",
+  "version": "0.1.0",
+  "description": "Sektör 54, gümrük: kalem listesini (kalem, gtip) CSV'den okur; her GTİP kodunun biçimini (rakam grupları, nokta ya da boşluk ayıraç), ayıraçsız hane uzunluğunu (6, 8, 10, 12) ve fasılını (ilk iki hane) istekte verilen bölüm-fasıl aralıklarına (Bölüm-1 01–24, Bölüm-2 25–40, Bölüm-3 41–83, Bölüm-4 84–92) ve kullanılmayan fasıla (77) göre denetler; hane, fasıl, bölüm, geçerlilik ve gerekçe sütunlarını ekleyip tek sayfalık XLSX'e yazar. Hane sütunu baştaki sıfırı korumak için metin hücresidir. Bölüm aralıkları ve kullanılmayan fasıl istekte verilen uydurma değerlerdir, Gümrük Tarife Cetveli'nden ya da mevzuattan alınmamıştır. Denetim yalnız biçim ve aralıktır; kodun tarifede bulunduğunu göstermez. Veriler uydurma örnektir; beyanname, kalem, firma, ürün, antrepo ve stok kodları, GTİP kodları, tutarlar, oranlar ve tarihler gerçek değer değildir. Hiçbir çıktı gümrük kıymeti tespiti, tarife sınıflandırma kararı ya da vergi görüşü değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta kalem, gtip; GTİP metin olarak, nokta ya da boşluk ayıraçlı.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "denetle",
+      "skill": {
+        "name": "hs-code-validate",
+        "version": "0.1.0",
+        "archive_sha256": "95df2c7851fab3c6e32d497bdaf14b0c18d366dd6825b23653ce3e9dcb5c38f6"
+      },
+      "params": {
+        "code_column": "gtip",
+        "allowed_lengths": [
+          6,
+          8,
+          10,
+          12
+        ],
+        "sections": [
+          {
+            "section": "Bölüm-1",
+            "from": "01",
+            "to": "24"
+          },
+          {
+            "section": "Bölüm-2",
+            "from": "25",
+            "to": "40"
+          },
+          {
+            "section": "Bölüm-3",
+            "from": "41",
+            "to": "83"
+          },
+          {
+            "section": "Bölüm-4",
+            "from": "84",
+            "to": "92"
+          }
+        ],
+        "reserved_chapters": [
+          "77"
+        ],
+        "digits_column": "hane",
+        "chapter_column": "fasil",
+        "section_column": "bolum",
+        "valid_column": "gecerli",
+        "reason_column": "neden"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "GTİP denetimi"
+      },
+      "bind": {
+        "table": "steps.denetle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denetle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gtip-denetimi.xlsx"
+    }
+  }
+}

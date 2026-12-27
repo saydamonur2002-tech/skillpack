@@ -1,0 +1,98 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "019-01-sm3-kwh",
+  "version": "0.1.0",
+  "description": "Sektör 19, doğalgaz dağıtım: abone/dönem tüketimlerini (Sm³) ve dönemin üst ısıl değerini (kcal/Sm³) CSV'den okur, her satırın enerjisini E = V × H × 0.001163 kWh (2 basamak, half_up) hesaplar, abone başına hacim ve enerjiyi toplar ve tek sayfalık XLSX'e yazar. Doğalgaz verileri uydurma örnektir; ısıl değerler gerçek şebeke değeri değildir. Toplam enerji, yuvarlanmış satır değerlerinin toplamıdır.",
+  "inputs": {
+    "tuketim_csv": {
+      "description": "UTF-8 CSV; başlıkta abone, donem, hacim_sm3, ust_isil_kcal (kcal/Sm³).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.tuketim_csv"
+      }
+    },
+    {
+      "id": "enerji",
+      "skill": {
+        "name": "gas-sm3-to-kwh",
+        "version": "0.1.0",
+        "archive_sha256": "1bf2aff343974d87ac2835a35edc8a19320ee34444cea11e165aaff1e436e292"
+      },
+      "params": {
+        "volume_column": "hacim_sm3",
+        "calorific_value": {
+          "column": "ust_isil_kcal"
+        },
+        "calorific_unit": "kcal/Sm3",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "abone"
+        ],
+        "sum_columns": [
+          "hacim_sm3",
+          "energy_kwh"
+        ]
+      },
+      "bind": {
+        "table": "steps.enerji.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Enerji",
+        "number_columns": [
+          "hacim_sm3",
+          "energy_kwh"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "sm3-kwh.xlsx"
+    }
+  }
+}

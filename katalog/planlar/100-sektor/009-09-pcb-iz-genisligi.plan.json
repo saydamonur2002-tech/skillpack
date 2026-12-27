@@ -1,0 +1,88 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "009-09-pcb-iz-genisligi",
+  "version": "0.1.0",
+  "description": "Sektör 9, elektronik: PCB ağlarının akım (A), izin verilen sıcaklık artışı (°C), bakır kalınlığı (µm) ve katman türünü CSV'den okur, IPC-2221 eğri uydurmasıyla gereken iz genişliğini mil ve mm olarak (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "iz_csv": {
+      "description": "UTF-8 CSV; başlıkta net, akim_a, dt_c, bakir_um, katman; katman 'external' ya da 'internal'; 0 < akim_a ≤ 35, 10 ≤ dt_c ≤ 100, 17.5 ≤ bakir_um ≤ 105.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.iz_csv"
+      }
+    },
+    {
+      "id": "genislik",
+      "skill": {
+        "name": "pcb-trace-width",
+        "version": "0.1.0",
+        "archive_sha256": "024b0265ea36ec7e781a71da92449c00f8b0af2c5389fd26ceb1cc3c6a8a47f1"
+      },
+      "params": {
+        "current": {
+          "column": "akim_a"
+        },
+        "temp_rise": {
+          "column": "dt_c"
+        },
+        "copper_thickness_um": {
+          "column": "bakir_um"
+        },
+        "layer": {
+          "column": "katman"
+        },
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Iz genisligi",
+        "number_columns": [
+          "akim_a",
+          "dt_c",
+          "bakir_um",
+          "width_mil",
+          "width_mm"
+        ]
+      },
+      "bind": {
+        "table": "steps.genislik.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.genislik.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "pcb-iz-genisligi.xlsx"
+    }
+  }
+}

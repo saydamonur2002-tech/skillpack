@@ -1,0 +1,114 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "039-10-bolge-satis",
+  "version": "0.1.0",
+  "description": "Sektör 39, toptan ticaret: fatura bazında satış CSV'sini müşteri-bölge CSV'siyle musteri sütununda iç birleşimle birleştirir, bölge bazında satış tutarını kesin toplar (yuvarlama yok, ilk görülme sırası) ve XLSX'e yazar. Bölge tablosunda olmayan müşterinin satışı düşer. Toptan ticaret verileri uydurma örnektir: müşteri, ürün, fatura, sevkiyat ve bölge kodları, tarihler, tutarlar ve faiz oranı gerçek değer değildir; gerçek bir firmanın verisi ya da resmî oran tablosu kullanılmadı.",
+  "inputs": {
+    "satis_csv": {
+      "description": "UTF-8 CSV; başlıkta fatura, musteri, tutar.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "bolge_csv": {
+      "description": "UTF-8 CSV; başlıkta musteri, bolge; müşteri başına bir satır.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_satis",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.satis_csv"
+      }
+    },
+    {
+      "id": "oku_bolge",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.bolge_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "musteri"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_satis.result.table",
+        "right": "steps.oku_bolge.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "bolge"
+        ],
+        "sum_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Bolge satis",
+        "number_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "bolge-satis.xlsx"
+    }
+  }
+}

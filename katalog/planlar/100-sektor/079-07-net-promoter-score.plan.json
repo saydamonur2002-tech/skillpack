@@ -1,0 +1,83 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "079-07-net-promoter-score",
+  "version": "0.1.0",
+  "description": "Sektör 79, anket: 0–10 tavsiye puanlarını (bir satır bir yanıt) CSV'den okur, şube başına yanıt sayısını, destekçi (9–10), pasif (7–8) ve kötüleyen (0–6) yüzdelerini ve NPS'yi kesin değerden 1 kesir basamağıyla (half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; sonuç bilimsel ya da resmî bir sonuç değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta kod, sube, puan (puan 0–10 tam sayı metni).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "nps",
+      "skill": {
+        "name": "nps-calc",
+        "version": "0.1.0",
+        "archive_sha256": "c6f9dc09598392e1a550870c3e3f0fde758ee2bf35797d5dbea54c2427697cd3"
+      },
+      "params": {
+        "score_column": "puan",
+        "group_column": "sube",
+        "decimals": 1,
+        "count_column": "yanit",
+        "promoter_column": "destekci_yuzde",
+        "passive_column": "pasif_yuzde",
+        "detractor_column": "kotuleyen_yuzde",
+        "nps_column": "nps"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "NPS",
+        "number_columns": [
+          "yanit",
+          "destekci_yuzde",
+          "pasif_yuzde",
+          "kotuleyen_yuzde",
+          "nps"
+        ]
+      },
+      "bind": {
+        "table": "steps.nps.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.nps.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "net-promoter-score.xlsx"
+    }
+  }
+}

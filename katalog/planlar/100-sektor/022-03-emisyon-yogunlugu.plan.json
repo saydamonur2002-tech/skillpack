@@ -1,0 +1,100 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "022-03-emisyon-yogunlugu",
+  "version": "0.1.0",
+  "description": "Sektör 22, emisyon: üretim birimlerinin aylık CO2e emisyonu (kg) ve üretim miktarını (ton) tek CSV'den okur, birime göre ikisini birlikte toplar, toplam emisyonu toplam üretime bölerek emisyon yoğunluğunu (kg CO2e / ton) bulur ve tek sayfalık XLSX'e yazar. Faaliyet miktarları, emisyon faktörleri, GWP değerleri, şebeke faktörü, karbon fiyatları, birim çarpanları ve koordinatlar uydurma örnek değerlerdir; IPCC/DEFRA/EPA/AB tablolarından alınmamıştır, gerçek değer değildir.",
+  "inputs": {
+    "aylik_csv": {
+      "description": "UTF-8 CSV; başlıkta birim, ay, co2e_kg, uretim_ton; her satır bir birimin bir aylık emisyonu ve üretimi.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.aylik_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "birim"
+        ],
+        "sum_columns": [
+          "co2e_kg",
+          "uretim_ton"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "bol",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "co2e_kg",
+        "denominator": {
+          "column": "uretim_ton"
+        },
+        "result_column": "yogunluk_kg_ton",
+        "decimals": 3,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yogunluk",
+        "number_columns": [
+          "co2e_kg",
+          "uretim_ton",
+          "yogunluk_kg_ton"
+        ]
+      },
+      "bind": {
+        "table": "steps.bol.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.bol.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "emisyon-yogunlugu.xlsx"
+    }
+  }
+}

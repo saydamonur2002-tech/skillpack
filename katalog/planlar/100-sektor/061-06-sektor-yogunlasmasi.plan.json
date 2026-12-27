@@ -1,0 +1,120 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "061-06-sektor-yogunlasmasi",
+  "version": "0.1.0",
+  "description": "Sektör 61, finansal kiralama: kiracı sözleşmelerinin kalan anaparasını CSV'den okur, table-group-sum ile sektör (ve her satırda aynı yazılan portföy toplamı) bazında toplar, table-column-divide ile pay = kalan_anapara / portfoy_toplam (4 kesir basamağı, half_up) hesaplar, payı table-sort-rows ile azalan sıralar (eşit paylı sektörler ilk görülme sırasını korur) ve tek sayfalık XLSX'e yazar. Portföy toplamı veride hazır sütundur; table-group-sum yalnız anahtar ve toplam sütunlarını taşıdığından portfoy_toplam ikinci gruplama anahtarıdır ve bütün satırlarda birebir aynı metinle yazılmalıdır. Bütün veriler uydurma örnektir: sözleşme, kiracı, ekipman, poliçe kodları, tutarlar, oranlar, tarihler ve vadeler gerçek değildir; oranlar mevzuattan, IFRS 16/TFRS 16 metninden ya da BDDK verilerinden alınmamıştır. Hiçbir çıktı muhasebe, denetim, vergi ya da hukuki görüş değildir.",
+  "inputs": {
+    "portfoy_csv": {
+      "description": "UTF-8 CSV; başlıkta sozlesme, kiraci, sektor, kalan_anapara, portfoy_toplam. Her satır bir sözleşme; portfoy_toplam bütün satırlarda aynı metin ve kalan_anapara sütununun toplamına eşit.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.portfoy_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "sektor",
+          "portfoy_toplam"
+        ],
+        "sum_columns": [
+          "kalan_anapara"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "pay",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "kalan_anapara",
+        "denominator": {
+          "column": "portfoy_toplam"
+        },
+        "result_column": "pay",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "pay",
+            "order": "desc",
+            "type": "decimal"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.pay.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Sektor payi",
+        "number_columns": [
+          "portfoy_toplam",
+          "kalan_anapara",
+          "pay"
+        ]
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sirala.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "sektor-yogunlasmasi.xlsx"
+    }
+  }
+}

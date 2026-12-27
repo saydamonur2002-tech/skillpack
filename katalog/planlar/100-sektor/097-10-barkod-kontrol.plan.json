@@ -1,0 +1,72 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "097-10-barkod-kontrol",
+  "version": "0.1.0",
+  "description": "Sektör 97, matbaa: kontrol haneli uydurma GTIN-8 numaralarını CSV'den okur, GS1 mod-10 kontrol hanesini doğrulayıp durum sütununa valid ya da invalid yazar (gs1-check-digit, verify) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; çıktı resmî fiyat teklifi, renk yönetimi (ICC profili) sonucu, prova onayı, sipariş taahhüdü ya da tedarikçi belgesi değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta urun, barkod (kontrol haneli tam GTIN, yalnız ASCII rakam).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "dogrula",
+      "skill": {
+        "name": "gs1-check-digit",
+        "version": "0.1.0",
+        "archive_sha256": "f3e643be05361786ab9dace34f59ccb06077b909352b78e6dbe621fc45f75738"
+      },
+      "params": {
+        "code_column": "barkod",
+        "mode": "verify",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Barkod kontrol",
+        "number_columns": []
+      },
+      "bind": {
+        "table": "steps.dogrula.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.dogrula.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "barkod-kontrol.xlsx"
+    }
+  }
+}

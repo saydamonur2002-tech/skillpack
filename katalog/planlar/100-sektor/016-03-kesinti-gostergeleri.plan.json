@@ -1,0 +1,77 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "016-03-kesinti-gostergeleri",
+  "version": "0.1.0",
+  "description": "Sektör 16, elektrik dağıtımı: bir dönemin kesinti kayıtlarını (etkilenen abone sayısı, kesinti süresi dakika) CSV'den okur, istekte sabit verilen toplam abone sayısıyla (8000) SAIDI (abone başına dakika), SAIFI (abone başına kesinti) ve CAIDI (kesinti başına dakika) göstergelerini kesin kesirle hesaplayıp 3 basamağa half_up yuvarlar ve tek satırlık özeti XLSX'e yazar. Anlık kesinti ve büyük olay günü ayıklaması yapılmaz; kayıtlar önceden süzülmüş kabul edilir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta olay, fider, baslangic, abone, sure_dk, neden.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "gosterge",
+      "skill": {
+        "name": "reliability-saidi-saifi",
+        "version": "0.1.0",
+        "archive_sha256": "420eae86fa7f86e73369bbdb4b93494078209a6d297227a5f52af7f0e93ffaf9"
+      },
+      "params": {
+        "customers_column": "abone",
+        "duration_column": "sure_dk",
+        "total_customers": "8000",
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Guvenilirlik",
+        "number_columns": [
+          "saidi",
+          "saifi",
+          "caidi"
+        ]
+      },
+      "bind": {
+        "table": "steps.gosterge.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.gosterge.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kesinti-gostergeleri.xlsx"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "015-08-buhar-tablosu",
+  "version": "0.1.0",
+  "description": "Buhar hatları: hat başına doyma basıncı ölçümlerini ve kullanıcının kendi doyma tablosunu (basınç, hf, hg, vg) iki ayrı CSV'den okur; her hat için hf, hfg = hg − hf, hg (1 basamak) ve vg (4 basamak) değerlerini tablo üzerinde doğrusal aradeğerlemeyle bulur ve XLSX'e yazar. UYARI: örnek koşudaki doyma tablosu uydurma örnek değerdir, gerçek buhar tablosu (IAPWS-IF97) değildir; sonuç yalnız verilen tablo kadar doğrudur. Tablo dışı basınçta dört hücre boş kalır (bu planda sayı sütunu olarak yazılamaz).",
+  "inputs": {
+    "olcum_csv": {
+      "description": "UTF-8 CSV; başlıkta hat, p_bar (doyma tablosuyla aynı basınç birimi; nokta ondalık ayraç).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "doyma_csv": {
+      "description": "UTF-8 CSV; başlıkta P_bar, h_f, h_g, v_g (ve denetlenmeyen ek sütunlar); en az 2 satır, P_bar kesin artan. Kullanıcının kendi doyma tablosu.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_olcum",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.olcum_csv"
+      }
+    },
+    {
+      "id": "oku_doyma",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.doyma_csv"
+      }
+    },
+    {
+      "id": "buhar",
+      "skill": {
+        "name": "steam-properties",
+        "version": "0.1.0",
+        "archive_sha256": "0479adcd963b2c539e03e9735f2dc55578e44fbb4283d285d00f946c63a804a0"
+      },
+      "params": {
+        "key_column": "p_bar",
+        "steam_columns": {
+          "key": "P_bar",
+          "hf": "h_f",
+          "hg": "h_g",
+          "vg": "v_g"
+        },
+        "enthalpy_decimals": 1,
+        "volume_decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku_olcum.result.table",
+        "steam_table": "steps.oku_doyma.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Buhar",
+        "number_columns": [
+          "p_bar",
+          "hf",
+          "hfg",
+          "hg",
+          "vg"
+        ]
+      },
+      "bind": {
+        "table": "steps.buhar.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.buhar.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "buhar-tablosu.xlsx"
+    }
+  }
+}

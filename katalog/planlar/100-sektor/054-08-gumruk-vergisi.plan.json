@@ -1,0 +1,136 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "054-08-gumruk-vergisi",
+  "version": "0.1.0",
+  "description": "Sektör 54, dış ticaret: kalem CSV'si (beyanname, kalem, gtip, cif) ile GTİP başına gümrük vergisi oranı CSV'sini (gtip, gv_orani; kesir, 0.12 = %12) gtip üzerinden iç birleşimle birleştirir, gumruk_vergisi = cif × gv_orani (2 basamak half_up) hesaplar, beyanname başına cif ve gumruk_vergisi toplar ve tek sayfalık XLSX'e yazar. Oran tablosunda olmayan GTİP'li kalem düşer. Veriler (beyanname, kalem ve GTİP kodları, CIF tutarları) ve gümrük vergisi oranları uydurma örnektir; oranlar Gümrük Tarife Cetveli'nden ya da mevzuattan alınmamıştır. Çıktı gümrük kıymeti tespiti, tarife sınıflandırma kararı ya da vergi görüşü değildir.",
+  "inputs": {
+    "kalem_csv": {
+      "description": "UTF-8 CSV; başlıkta beyanname, kalem, gtip, cif; gtip noktalı metin, cif nokta ondalıklı.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "oran_csv": {
+      "description": "UTF-8 CSV; başlıkta gtip, gv_orani; oran kesir olarak (0.12 = %12), uydurma değer.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_kalem",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kalem_csv"
+      }
+    },
+    {
+      "id": "oku_oran",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.oran_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "gtip"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_kalem.result.table",
+        "right": "steps.oku_oran.result.table"
+      }
+    },
+    {
+      "id": "vergi",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "cif",
+        "right": {
+          "column": "gv_orani"
+        },
+        "result_column": "gumruk_vergisi",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "beyanname"
+        ],
+        "sum_columns": [
+          "cif",
+          "gumruk_vergisi"
+        ]
+      },
+      "bind": {
+        "table": "steps.vergi.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Gumruk vergisi",
+        "number_columns": [
+          "cif",
+          "gumruk_vergisi"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gumruk-vergisi.xlsx"
+    }
+  }
+}

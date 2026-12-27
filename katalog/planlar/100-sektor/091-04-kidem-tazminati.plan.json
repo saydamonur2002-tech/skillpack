@@ -1,0 +1,89 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "091-04-kidem-tazminati",
+  "version": "0.1.0",
+  "description": "Hukuk bürosu: çalışan listesini (personel kodu, birim, hizmet günü, son aylık giydirilmiş brüt ücret) CSV'den okur; 365 gün eşiğiyle hak, 41000 uydurma tavanla esas ücret, yıl kesri gün/365 ile brüt tazminat, 0.006 uydurma damga oranıyla damga ve net tazminatı 2 basamak half_up hesaplayıp tek sayfalık XLSX'e yazar. Tavan ve damga oranı gerçek değerler değildir. Resmî hesap, bordro ya da hukuki görüş değildir; sonucu yetkili kişi denetlemelidir.",
+  "inputs": {
+    "calisan_csv": {
+      "description": "UTF-8 CSV; başlıkta personel (benzersiz), birim, hizmet_gun (0–36600 tam sayı, baştaki sıfırsız), son_brut (ondalık, ≥ 0).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.calisan_csv"
+      }
+    },
+    {
+      "id": "kidem",
+      "skill": {
+        "name": "severance-pay",
+        "version": "0.1.0",
+        "archive_sha256": "e9f62e0481c3b67869863a5668f2136dc9d2e90e457b7e76e93613040b24efe0"
+      },
+      "params": {
+        "id_column": "personel",
+        "days_column": "hizmet_gun",
+        "wage_column": "son_brut",
+        "ceiling": "41000",
+        "min_days": 365,
+        "days_per_year": 365,
+        "stamp_rate": "0.006",
+        "eligible_column": "hak",
+        "capped_wage_column": "esas_ucret",
+        "gross_column": "brut_tazminat",
+        "stamp_column": "damga",
+        "net_column": "net_tazminat",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kıdem",
+        "number_columns": [
+          "hizmet_gun",
+          "son_brut",
+          "esas_ucret",
+          "brut_tazminat",
+          "damga",
+          "net_tazminat"
+        ]
+      },
+      "bind": {
+        "table": "steps.kidem.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kidem.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kidem-tazminati.xlsx"
+    }
+  }
+}

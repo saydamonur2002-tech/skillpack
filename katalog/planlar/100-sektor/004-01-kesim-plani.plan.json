@@ -1,0 +1,81 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "004-01-kesim-plani",
+  "version": "0.1.0",
+  "description": "Sektör 4, konfeksiyon: model ve beden başına sipariş adetleriyle tek pastalın beden oranını CSV'den okur, azami 60 kat serimle kesim planını (beden başına kesilen ve fazla adet, toplam kat, pastal sayısı, son pastalın katı) çıkarır ve tek sayfalık XLSX'e yazar. Pastal oranı ve kat üst sınırı tek pastal türü içindir; oran eniyilemesi ve kumaş metrajı bu zincirde yoktur.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta model, beden, siparis_adet, oran; bir satır bir beden, beden adları benzersiz; adet ve oran tam sayı değerli.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "planla",
+      "skill": {
+        "name": "size-ratio-cut-plan",
+        "version": "0.1.0",
+        "archive_sha256": "3451b57a34ae923559439a467900f2012e110cfced7401b2e14168c564763c74"
+      },
+      "params": {
+        "size_column": "beden",
+        "quantity_column": "siparis_adet",
+        "ratio_column": "oran",
+        "max_plies": 60
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kesim planı",
+        "number_columns": [
+          "siparis_adet",
+          "oran",
+          "cut_quantity",
+          "excess_quantity",
+          "total_plies",
+          "lay_count",
+          "last_lay_plies"
+        ]
+      },
+      "bind": {
+        "table": "steps.planla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.planla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kesim-plani.xlsx"
+    }
+  }
+}

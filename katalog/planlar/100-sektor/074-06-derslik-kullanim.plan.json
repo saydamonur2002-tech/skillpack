@@ -1,0 +1,98 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "074-06-derslik-kullanim",
+  "version": "0.1.0",
+  "description": "Sektör 74, üniversite: haftalık ders programı CSV'sini (derslik, ders, gun, saat) okur, derslik başına haftalık kullanılan saati toplar, uydurma sabit haftalık açık saate (40 saat, bütün derslikler için aynı) böler ve kullanım oranını (2 basamak, half_up) tek sayfalık XLSX'e yazar. table-group-sum ders ve gun sütunlarını düşürür. Açık saat uydurmadır, bir yönetmelikten alınmamıştır. Veriler uydurma örnektir (öğrenci, öğretim üyesi, ders, derslik kodları gerçek değildir). Çıktı resmî bir derslik tahsisi, program ya da idari karar değildir.",
+  "inputs": {
+    "program_csv": {
+      "description": "UTF-8 CSV; başlıkta derslik, ders, gun, saat (saat ondalık metin, bir satır bir ders bloğu).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.program_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "derslik"
+        ],
+        "sum_columns": [
+          "saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "saat",
+        "denominator": {
+          "constant": "40"
+        },
+        "result_column": "kullanim_orani",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Derslik kullanim",
+        "number_columns": [
+          "saat",
+          "kullanim_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "derslik-kullanim.xlsx"
+    }
+  }
+}

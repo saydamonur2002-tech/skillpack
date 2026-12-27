@@ -1,0 +1,81 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "100-05-olcum-belirsizligi",
+  "version": "0.1.0",
+  "description": "Sektör 100, Ar-Ge: belirsizlik bileşenleri CSV'sini okur, ölçüm sonucu başına bileşenlerin standart belirsizliklerini dağılım bölenleri ve duyarlılık katsayılarıyla birleştirip birleşik standart belirsizliği ve uydurma kapsam faktörü k = 2.20 ile genişletilmiş belirsizliği (4 basamak) hesaplar ve tek sayfalık XLSX'e yazar. Çıktı kalibrasyon sertifikası ya da resmî rapor değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta olcum, bilesen, a, dagilim, k_i, c; dagilim normal, rectangular, triangular ya da u-shaped; normal olmayan satırda k_i boş.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "butce",
+      "skill": {
+        "name": "uncertainty-budget",
+        "version": "0.1.0",
+        "archive_sha256": "b7fad35b7ce25f01dcd0c1f9b72320116440cffd5d8731e4b45cc49095d0748e"
+      },
+      "params": {
+        "value_column": "a",
+        "distribution_column": "dagilim",
+        "coverage_factor_column": "k_i",
+        "sensitivity_column": "c",
+        "group_column": "olcum",
+        "coverage_factor": "2.20",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Belirsizlik",
+        "number_columns": [
+          "components",
+          "combined_u",
+          "k",
+          "expanded_u"
+        ]
+      },
+      "bind": {
+        "table": "steps.butce.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.butce.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "olcum-belirsizligi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "043-10-tank-kalibrasyon",
+  "version": "0.1.0",
+  "description": "Sektör 43, akaryakıt: yakıt tankı seviye ölçümlerini (mm) CSV'den okur, plan içinde verilen uydurma yatay silindir benzeri kalibrasyon cetveliyle (seviye mm → hacim litre, ilk seviye 20 mm, 1180–1200 mm arası düz bölüm) parçalı doğrusal aradeğerlemeyle litreye çevirir (1 basamak, half_up; dışdeğerleme yok) ve tek sayfalık XLSX'e yazar. Sıcaklık düzeltmesi yapılmaz. Veriler uydurma örnektir: kodlar, tarihler, litreler ve fiyatlar gerçek değer değildir. Cetvel hiçbir gerçek tankın cetveli değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta tank, olcum_no, seviye_mm; seviye 20–1200 mm aralığında, nokta ayraçlı ondalık.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "hacim",
+      "skill": {
+        "name": "tank-strapping-lookup",
+        "version": "0.1.0",
+        "archive_sha256": "1c3af35ca0437a25d401c969ef0cd7f516da79de262caf13cf8efe61f7b58182"
+      },
+      "params": {
+        "level_column": "seviye_mm",
+        "calibration": [
+          [
+            "20",
+            "35"
+          ],
+          [
+            "100",
+            "180"
+          ],
+          [
+            "300",
+            "1150"
+          ],
+          [
+            "600",
+            "3020"
+          ],
+          [
+            "900",
+            "4890"
+          ],
+          [
+            "1100",
+            "5860"
+          ],
+          [
+            "1180",
+            "6005"
+          ],
+          [
+            "1200",
+            "6005"
+          ]
+        ],
+        "output_column": "litre",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Tank",
+        "number_columns": [
+          "seviye_mm",
+          "litre"
+        ]
+      },
+      "bind": {
+        "table": "steps.hacim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hacim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "tank-kalibrasyon.xlsx"
+    }
+  }
+}

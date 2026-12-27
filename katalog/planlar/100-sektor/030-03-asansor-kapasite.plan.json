@@ -1,0 +1,86 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "030-03-asansor-kapasite",
+  "version": "0.1.0",
+  "description": "Sektör 30, denetim: asansör gruplarının ortalama yolcu sayısı, ana kat üstü kat sayısı, kat yüksekliği (m), anma hızı (m/s) ve asansör sayısını CSV'den okur, elevator-handling-capacity ile yükseliş tepe trafiği tur süresi, bekleme aralığı ve 5 dakikalık taşıma kapasitesini (durak kaybı 9 s, yolcu geçiş süresi 1.1 s, 2 basamak half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; ekipman, denetçi ve tesisat kodları gerçek kişi ya da kurum değildir, değerler hiçbir standart ya da yönetmelik tablosundan alınmamıştır. t_s ve t_p örnek parametredir; EN 81 ya da CIBSE değeri değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta grup, bina, yolcu (tam sayı P), kat (tam sayı N), kat_h (m), hiz (m/s), adet (tam sayı L).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "elevator-handling-capacity",
+        "version": "0.1.0",
+        "archive_sha256": "87af02e4f12a464c95d7e1aa0c0406c3f8d9b30c8e073eacb5bb26ea09ec9c10"
+      },
+      "params": {
+        "passengers_column": "yolcu",
+        "floors_column": "kat",
+        "floor_height_column": "kat_h",
+        "speed_column": "hiz",
+        "cars_column": "adet",
+        "stop_time_s": "9",
+        "passenger_time_s": "1.1",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Asansor kapasite",
+        "number_columns": [
+          "yolcu",
+          "kat",
+          "kat_h",
+          "hiz",
+          "adet",
+          "rtt_s",
+          "interval_s",
+          "hc5"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "asansor-kapasite.xlsx"
+    }
+  }
+}

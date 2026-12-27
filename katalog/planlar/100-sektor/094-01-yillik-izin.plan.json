@@ -1,0 +1,104 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "094-01-yillik-izin",
+  "version": "0.1.0",
+  "description": "Sektör 94, insan kaynakları: çalışanların işe giriş tarihlerini CSV'den okur, sabit bugün 2026-12-31'e kadar takvim günü kıdemini date-diff-days ile hesaplar, kıdemi 365, 1825 ve 5475 gün sınırlarıyla (365 günlük yıl yaklaşımıyla 1, 5 ve 15 yıl) dört kovaya ayırır; izin günü karşılığı kova etiketine yazılır (0, 12, 18, 24 gün, uydurma). Tek sayfalık XLSX'e yazar. Bütün kodlar, tarihler, ücretler, oranlar, tavanlar, dilimler ve eşikler uydurma örnektir; gerçek resmî değer değildir. Çıktı bordro, resmî izin ya da kıdem hesabı, işe alım kararı ya da hukuki görüş değildir.",
+  "inputs": {
+    "calisan_csv": {
+      "description": "UTF-8 CSV; başlıkta calisan, departman, ise_giris (YYYY-MM-DD).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.calisan_csv"
+      }
+    },
+    {
+      "id": "kidem",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "ise_giris"
+        },
+        "end": {
+          "constant": "2026-12-31"
+        },
+        "output_column": "kidem_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "kova",
+      "skill": {
+        "name": "table-bucketize",
+        "version": "0.1.0",
+        "archive_sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600"
+      },
+      "params": {
+        "column": "kidem_gun",
+        "breaks": [
+          "365",
+          "1825",
+          "5475"
+        ],
+        "labels": [
+          "1 yildan az - izin 0 gun",
+          "1-5 yil - izin 12 gun",
+          "5-15 yil - izin 18 gun",
+          "15 yil ve ustu - izin 24 gun"
+        ],
+        "output_column": "kidem_kovasi"
+      },
+      "bind": {
+        "table": "steps.kidem.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yillik izin",
+        "number_columns": [
+          "kidem_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.kova.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kova.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yillik-izin.xlsx"
+    }
+  }
+}

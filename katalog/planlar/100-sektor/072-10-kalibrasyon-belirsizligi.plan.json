@@ -1,0 +1,84 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "072-10-kalibrasyon-belirsizligi",
+  "version": "0.1.0",
+  "description": "Medikal cihaz servisi, kalibrasyon belirsizliği: bir sıcaklık ölçerin iki kalibrasyon noktasına (N-37, N-42) ait belirsizlik bileşenlerini (nokta, bilesen, a_c, dagilim, k_i, c; °C) CSV'den okur, uncertainty-budget ile JCGM 100 (GUM) yolundan her bileşenin standart belirsizliğini, varyans payı olarak katkı yüzdesini ve nokta başına u_c ile U = k·u_c (k = 2) değerlerini bütçe tablosu (per_component, 4 basamak) olarak hesaplar ve tek sayfalık XLSX'e yazar. Belirsizlik bileşenleri, değerleri, dağılımları, k_i ve kapsam çarpanı k = 2 uydurma değerdir; mevzuattan, standarttan, sertifikadan ya da üretici belgesinden alınmamıştır. Veriler uydurma örnektir: cihaz, model, teknisyen, müşteri, ücret ve tarih değerleri gerçek değildir; gerçek üretici, hastane, kişi ya da marka adı yazılmamış, kısa kod kullanılmıştır. Çıktı cihaz güvenliği, uygunluk, kalibrasyon sertifikası ya da klinik karar değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta nokta, bilesen, a_c, dagilim, k_i, c. dagilim normal/rectangular/triangular/u-shaped; k_i yalnız normal satırda dolu, diğerlerinde boş; c duyarlılık katsayısı.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "butce",
+      "skill": {
+        "name": "uncertainty-budget",
+        "version": "0.1.0",
+        "archive_sha256": "b7fad35b7ce25f01dcd0c1f9b72320116440cffd5d8731e4b45cc49095d0748e"
+      },
+      "params": {
+        "value_column": "a_c",
+        "distribution_column": "dagilim",
+        "coverage_factor_column": "k_i",
+        "sensitivity_column": "c",
+        "group_column": "nokta",
+        "coverage_factor": "2",
+        "per_component": true,
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Belirsizlik",
+        "number_columns": [
+          "a_c",
+          "c",
+          "standard_u",
+          "contribution_pct",
+          "combined_u",
+          "expanded_u"
+        ]
+      },
+      "bind": {
+        "table": "steps.butce.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.butce.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kalibrasyon-belirsizligi.xlsx"
+    }
+  }
+}

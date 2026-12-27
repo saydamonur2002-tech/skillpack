@@ -1,0 +1,84 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "063-03-oynaklik-sharpe",
+  "version": "0.1.0",
+  "description": "Sektör 63, portföy yönetimi: 12 aylık portföy getirisini (kesir) CSV'den okur; gözlem sayısı, aritmetik ortalama, örneklem standart sapması (n − 1), yıllık oynaklık = sd × √12 ve yıllık Sharpe oranı = (ortalama − aylık risksiz oran) × √12 / sd değerlerini 4 basamak half_up, karekökler kesin tamsayı yöntemiyle hesaplar ve tek satırlık özeti tek sayfalık XLSX'e yazar. Aylık risksiz oran 0.0031 uydurma bir değerdir. Bütün varlık, tutar, değer ve getiri değerleri uydurma örnektir; gerçek fon, hisse, tahvil ya da kurum verisi değildir. Çıktı yatırım tavsiyesi, alım-satım emri ya da lisanslı yatırım danışmanlığı değildir; yalnız verilen değerlerden aritmetik hesaptır.",
+  "inputs": {
+    "getiri_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta ay, getiri (aylık getiri, kesir; 0.0124 = %1,24).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.getiri_csv"
+      }
+    },
+    {
+      "id": "sharpe",
+      "skill": {
+        "name": "sharpe-ratio",
+        "version": "0.1.0",
+        "archive_sha256": "dfabfef5703d94534dc96bd75ec17ebc876b75992ba3900ec998da6f73cfa597"
+      },
+      "params": {
+        "return_column": "getiri",
+        "risk_free_rate": "0.0031",
+        "periods_per_year": 12,
+        "count_column": "gozlem",
+        "mean_column": "ortalama",
+        "stdev_column": "standart_sapma",
+        "annual_volatility_column": "yillik_oynaklik",
+        "sharpe_column": "sharpe",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Sharpe",
+        "number_columns": [
+          "gozlem",
+          "ortalama",
+          "standart_sapma",
+          "yillik_oynaklik",
+          "sharpe"
+        ]
+      },
+      "bind": {
+        "table": "steps.sharpe.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sharpe.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "oynaklik-sharpe.xlsx"
+    }
+  }
+}

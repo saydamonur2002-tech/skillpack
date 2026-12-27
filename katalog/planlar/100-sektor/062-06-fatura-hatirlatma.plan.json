@@ -1,0 +1,113 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "062-06-fatura-hatirlatma",
+  "version": "0.1.0",
+  "description": "Sektör 62, alacak ve tahsilat: açık faturaları CSV'den okur, date-diff-days ile vade tarihinden uydurma rapor tarihi 2026-12-15'e kadar geçen takvim günü farkını (gecikme_gun; vadesi gelmemişte eksi) hesaplar, iki table-filter-rows adımıyla 1 ≤ gecikme_gun ≤ 30 olan, hatırlatma gereken faturaları süzer ve tek sayfalık XLSX'e yazar. Bütün veriler uydurma örnektir: müşteri ve fatura kodları, tutarlar, tarihler, vadeler ve eşikler gerçek değildir. Gecikme faizi hesaplanmaz; zincirde faiz oranı yoktur ve hiçbir değer mevzuattan (ör. 3095 sayılı Kanun, ticari gecikme faizi) alınmamıştır. Hiçbir çıktı hukuki, icra ya da muhasebe görüşü değildir.",
+  "inputs": {
+    "faturalar_csv": {
+      "description": "UTF-8 CSV; başlıkta fatura, musteri, vade_tarihi (YYYY-MM-DD), tutar.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.faturalar_csv"
+      }
+    },
+    {
+      "id": "gecikme",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "vade_tarihi"
+        },
+        "end": {
+          "constant": "2026-12-15"
+        },
+        "output_column": "gecikme_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "suz_alt",
+      "skill": {
+        "name": "table-filter-rows",
+        "version": "0.1.0",
+        "archive_sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e"
+      },
+      "params": {
+        "column": "gecikme_gun",
+        "operator": "ge",
+        "type": "decimal",
+        "value": "1"
+      },
+      "bind": {
+        "table": "steps.gecikme.result.table"
+      }
+    },
+    {
+      "id": "suz_ust",
+      "skill": {
+        "name": "table-filter-rows",
+        "version": "0.1.0",
+        "archive_sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e"
+      },
+      "params": {
+        "column": "gecikme_gun",
+        "operator": "le",
+        "type": "decimal",
+        "value": "30"
+      },
+      "bind": {
+        "table": "steps.suz_alt.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Fatura hatirlatma",
+        "number_columns": [
+          "tutar",
+          "gecikme_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.suz_ust.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.suz_ust.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "fatura-hatirlatma.xlsx"
+    }
+  }
+}

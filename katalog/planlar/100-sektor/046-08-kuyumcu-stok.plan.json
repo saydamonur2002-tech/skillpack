@@ -1,0 +1,93 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "046-08-kuyumcu-stok",
+  "version": "0.1.0",
+  "description": "Sektör 46, kuyumculuk: stok hareketlerini (giriş artı, çıkış eksi gram) CSV'den okur, ürün başına kalan gramı kesin toplar, kalan gramı sabit 50 gram kritik alt eşiğiyle (dahil) low/ok olarak işaretler ve tek sayfalık XLSX'e yazar. Bütün veriler uydurma örnektir: ürün, kasa ve para birimi kodları, gramlar, has gram fiyatları, döviz kurları, işçilik ve tutarlar gerçek değer değildir; gerçek piyasa fiyatı ya da kur değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta tarih, urun_kodu, hareket (giris/cikis, bilgi amaçlı), gram (giriş artı, çıkış eksi işaretli ondalık).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "urun_kodu"
+        ],
+        "sum_columns": [
+          "gram"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "gram",
+        "lower": "50",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Stok durumu",
+        "number_columns": [
+          "gram"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kuyumcu-stok.xlsx"
+    }
+  }
+}

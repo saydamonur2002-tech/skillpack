@@ -1,0 +1,100 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "094-07-ise-alim-suresi",
+  "version": "0.1.0",
+  "description": "Sektör 94, insan kaynakları: açık pozisyon adaylarının ilan ve teklif kabul tarihlerini CSV'den okur, date-diff-days ile ilan tarihinden kabul tarihine takvim günü farkını bulur, table-column-stats ile departman başına gün sayısı, en küçük, en büyük, ortalama ve örneklem standart sapmasını (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. İnsan kaynakları verileri uydurma örnektir: çalışan, aday, departman ve pozisyon kodları, tarihler, ücretler, hizmet günleri ve eğitim saatleri gerçek değildir; gerçek kişi ya da kurum yoktur. Hiçbir çıktı bordro, resmî izin hesabı, kıdem tazminatı hesabı, işe alım kararı ya da hukuki görüş değildir.",
+  "inputs": {
+    "ilan_csv": {
+      "description": "UTF-8 CSV; başlıkta aday, departman, ilan_tarihi, kabul_tarihi (YYYY-MM-DD); kabul ilandan önce olmaz.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.ilan_csv"
+      }
+    },
+    {
+      "id": "sure",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "ilan_tarihi"
+        },
+        "end": {
+          "column": "kabul_tarihi"
+        },
+        "output_column": "gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "ozet",
+      "skill": {
+        "name": "table-column-stats",
+        "version": "0.1.0",
+        "archive_sha256": "5c3dbfc7b44ad3a844f637817508520c52af7e6cfe55b92eb2ff1d8d99b783fa"
+      },
+      "params": {
+        "value_columns": [
+          "gun"
+        ],
+        "group_column": "departman",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.sure.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Ise alim suresi",
+        "number_columns": [
+          "count",
+          "min",
+          "max",
+          "mean",
+          "stdev"
+        ]
+      },
+      "bind": {
+        "table": "steps.ozet.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.ozet.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ise-alim-suresi.xlsx"
+    }
+  }
+}

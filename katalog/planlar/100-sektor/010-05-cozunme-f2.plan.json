@@ -1,0 +1,77 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "010-05-cozunme-f2",
+  "version": "0.1.0",
+  "description": "İlaç, çözünme testi: tek referans/test profil çiftinin zaman noktalarındaki ortalama çözünen yüzdelerini CSV'den okur (grup sütunu yok, bütün tablo tek profil), FDA 1997 çözünme kılavuzuna göre f1 fark ve f2 benzerlik faktörlerini (2 basamak, half_up) hesaplar, f1 ≤ 15 ve f2 ≥ 50 ise similar, değilse not_similar yazar ve tek sayfalık XLSX'e yazar. Nokta seçimi kullanıcının işidir; verilen bütün satırlar kullanılır.",
+  "inputs": {
+    "profil_csv": {
+      "description": "UTF-8 CSV; başlıkta dakika, referans_yuzde, test_yuzde (her zaman noktasında 12 birimin ortalama çözünen yüzdesi).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.profil_csv"
+      }
+    },
+    {
+      "id": "kiyasla",
+      "skill": {
+        "name": "dissolution-f2",
+        "version": "0.1.0",
+        "archive_sha256": "4819fa97db6cc6613aafd9f41eff96d1cafb099260f4cd2cf1dd64fb7ff8d961"
+      },
+      "params": {
+        "time_column": "dakika",
+        "reference_column": "referans_yuzde",
+        "test_column": "test_yuzde",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Cozunme f2",
+        "number_columns": [
+          "n",
+          "f1",
+          "f2"
+        ]
+      },
+      "bind": {
+        "table": "steps.kiyasla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kiyasla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "cozunme-f2.xlsx"
+    }
+  }
+}

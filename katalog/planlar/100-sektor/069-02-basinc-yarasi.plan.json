@@ -1,0 +1,87 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "069-02-basinc-yarasi",
+  "version": "0.1.0",
+  "description": "Sektör 69, hasta ve yaşlı bakımı: hasta başına Braden ölçeğinin altı alt ölçek puanını (duyu, nem, aktivite, hareket, beslenme, surtunme) CSV'den okur, braden-score ile toplam puanı (6–23) ve sözleşmedeki sabit kesim noktalarına göre risk düzeyini (very_high, high, moderate, mild, none) ekler ve tek sayfalık XLSX'e yazar. Alt ölçek puanları uydurma örnektir, bir değerlendirmeden alınmamıştır. Veriler uydurma örnektir (hasta, personel, bakıcı, vardiya ve puan değerleri gerçek değildir). Çıktı tıbbi tanı, bakım planı, ilaç dozu önerisi ya da klinik karar değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta hasta, duyu, nem, aktivite, hareket, beslenme, surtunme; puan hücreleri tek rakam (surtunme 1–3, diğerleri 1–4).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "puanla",
+      "skill": {
+        "name": "braden-score",
+        "version": "0.1.0",
+        "archive_sha256": "0c43b6dc8ad9600576c0d14b1a93a46b6026e48c0a40cc9b42165ce48854dd0d"
+      },
+      "params": {
+        "item_columns": {
+          "sensory_perception": "duyu",
+          "moisture": "nem",
+          "activity": "aktivite",
+          "mobility": "hareket",
+          "nutrition": "beslenme",
+          "friction_shear": "surtunme"
+        },
+        "total_column": "braden_toplam",
+        "level_column": "braden_risk"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Braden",
+        "number_columns": [
+          "duyu",
+          "nem",
+          "aktivite",
+          "hareket",
+          "beslenme",
+          "surtunme",
+          "braden_toplam"
+        ]
+      },
+      "bind": {
+        "table": "steps.puanla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.puanla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "braden-risk.xlsx"
+    }
+  }
+}

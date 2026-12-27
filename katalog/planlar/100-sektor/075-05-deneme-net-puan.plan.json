@@ -1,0 +1,84 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "075-05-deneme-net-puan",
+  "version": "0.1.0",
+  "description": "Sektör 75, kurs ve eğitim merkezi: deneme sınavı CSV'sini (kursiyer, deneme, test, dogru, yanlis; bir satır bir kâğıt) okur, her satırda net = dogru − yanlis / 4 (dört yanlış bir doğruyu götürür; 40 soru üst sınır denetimi) ve puan = 100 + kesin net × 2.5 hesaplar (net 1, puan 2 basamak, half_up; eksi net kırpılmaz) ve tek sayfalık XLSX'e yazar. Yanlış götürü sayısı 4, soru sayısı 40, taban puan 100 ve net başına puan 2.5 uydurma değerdir; ÖSYM'den, MEB'den ya da bir yönetmelikten alınmamıştır. Veriler uydurma örnektir; kursiyer, kurs, sınıf, makbuz ve plan kodları ile bütün değerler gerçek değildir. Hiçbir çıktı resmî sınav sonucu, yerleştirme puanı, sertifika kararı, kredi teklifi ya da mali tavsiye değildir.",
+  "inputs": {
+    "sinav_csv": {
+      "description": "UTF-8 CSV; başlıkta kursiyer, deneme, test, dogru, yanlis; dogru ve yanlis baştaki sıfırsız negatif olmayan tam sayı, dogru + yanlis en çok 40.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sinav_csv"
+      }
+    },
+    {
+      "id": "puanla",
+      "skill": {
+        "name": "exam-net-score",
+        "version": "0.1.0",
+        "archive_sha256": "25bf10c7a35a859a4ed141afdc046b5b85c7e5b1efd5a3268fd0d06b967ef086"
+      },
+      "params": {
+        "correct_column": "dogru",
+        "wrong_column": "yanlis",
+        "wrong_per_correct": 4,
+        "question_count": 40,
+        "base_score": "100",
+        "points_per_net": "2.5",
+        "net_column": "net",
+        "score_column": "puan",
+        "net_decimals": 1,
+        "score_decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Deneme net",
+        "number_columns": [
+          "dogru",
+          "yanlis",
+          "net",
+          "puan"
+        ]
+      },
+      "bind": {
+        "table": "steps.puanla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.puanla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "deneme-net-puan.xlsx"
+    }
+  }
+}

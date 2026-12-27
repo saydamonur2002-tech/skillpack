@@ -1,0 +1,134 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "054-06-doviz-cevrimi",
+  "version": "0.1.0",
+  "description": "Sektör 54, dış ticaret: fatura kalemleri CSV'si (kalem, para_birimi, tutar) ile kur CSV'sini (para_birimi, kur; 1 birim döviz = kur TRY) para_birimi üzerinden iç birleşimle birleştirir, tutar × kur çarpımını 6 kesir basamağında kesin yazar (bu veride yuvarlama olmaz), sonra tutar_try sütununu 2 basamağa half_up yuvarlar ve tek sayfalık XLSX'e yazar. Kur tablosunda olmayan para birimli kalem düşer. Veriler uydurma örnektir; kurlar gerçek kur değildir, hiçbir resmi kaynaktan alınmamıştır. Çıktı gümrük kıymeti tespiti ya da vergi görüşü değildir.",
+  "inputs": {
+    "fatura_csv": {
+      "description": "UTF-8 CSV; başlıkta kalem, para_birimi, tutar (para birimi kodu USD, EUR, TRY gibi; tutar nokta ondalıklı).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "kur_csv": {
+      "description": "UTF-8 CSV; başlıkta para_birimi, kur (1 birim dövizin uydurma TRY karşılığı; TRY için 1).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_fatura",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.fatura_csv"
+      }
+    },
+    {
+      "id": "oku_kur",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kur_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "para_birimi"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_fatura.result.table",
+        "right": "steps.oku_kur.result.table"
+      }
+    },
+    {
+      "id": "carp",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "tutar",
+        "right": {
+          "column": "kur"
+        },
+        "result_column": "tutar_try",
+        "decimals": 6,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yuvarla",
+      "skill": {
+        "name": "table-column-round",
+        "version": "0.1.0",
+        "archive_sha256": "26d81be5e97a8f0accde7f1e933f43acca7978d19978f92228c0b84ce09a4b49"
+      },
+      "params": {
+        "columns": [
+          "tutar_try"
+        ],
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.carp.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Doviz cevrimi",
+        "number_columns": [
+          "tutar",
+          "kur",
+          "tutar_try"
+        ]
+      },
+      "bind": {
+        "table": "steps.yuvarla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.yuvarla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "doviz-cevrimi.xlsx"
+    }
+  }
+}

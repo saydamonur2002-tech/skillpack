@@ -1,0 +1,84 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "056-08-faiz-tahakkuku",
+  "version": "0.1.0",
+  "description": "Sektör 56, bankacılık: tahakkuk satırlarını (tahakkuk, kredi, anapara, yillik_oran, baslangic, bitis, kural) CSV'den okur; her satırda kural sütunundaki gün sayım kuralıyla (ACT/360, ACT/365F, 30E/360) gün sayısını, yıl kesrini (10 kesir, half_up) ve basit faiz tahakkukunu (anapara × oran × gün / taban, 2 kesir, half_up) hesaplar (day-count-accrual); tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; başvuru, müşteri, kredi, hesap ve kart kodları, tutarlar, faiz ve komisyon oranları, gelirler, skor kartı puanları, tarihler ve IBAN'lar gerçek değer değildir. Anaparalar ve yıllık oranlar uydurmadır; BDDK/TCMB düzenlemelerinden alınmamıştır. Hangi gün sayım kuralının bir sözleşmeye uygulanacağına karar verilmez. Hiçbir çıktı kredi kararı, kredi notu, yatırım ya da hukuki görüş değildir.",
+  "inputs": {
+    "tahakkuk_csv": {
+      "description": "UTF-8 CSV; başlıkta tahakkuk, kredi, anapara, yillik_oran (kesir, ör. 0.42), baslangic, bitis (YYYY-AA-GG), kural (ACT/360, ACT/365F ya da 30E/360).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.tahakkuk_csv"
+      }
+    },
+    {
+      "id": "tahakkuk",
+      "skill": {
+        "name": "day-count-accrual",
+        "version": "0.1.0",
+        "archive_sha256": "0c297aa0a3a472bc6e92428741a81e967179141279a0074b20e3196681fe8ef6"
+      },
+      "params": {
+        "id_column": "tahakkuk",
+        "amount_column": "anapara",
+        "rate_column": "yillik_oran",
+        "start_column": "baslangic",
+        "end_column": "bitis",
+        "convention_column": "kural",
+        "days_column": "gun",
+        "year_fraction_column": "yil_kesri",
+        "accrual_column": "faiz",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Faiz tahakkuku",
+        "number_columns": [
+          "anapara",
+          "yillik_oran",
+          "gun",
+          "faiz"
+        ]
+      },
+      "bind": {
+        "table": "steps.tahakkuk.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.tahakkuk.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "faiz-tahakkuku.xlsx"
+    }
+  }
+}

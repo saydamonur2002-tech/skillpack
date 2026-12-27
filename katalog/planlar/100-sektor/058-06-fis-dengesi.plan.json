@@ -1,0 +1,115 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "058-06-fis-dengesi",
+  "version": "0.1.0",
+  "description": "Sektör 58, muhasebe: yevmiye satırlarını (fis, hesap, aciklama, borc, alacak) CSV'den okur, fiş bazında borç ve alacağı ayrı ayrı toplar (table-group-sum, kesin, yuvarlamasız), fark = borç − alacak hesaplar (table-column-subtract) ve farkı sabit, uydurma ±0.01 toleransla işaretler (table-threshold-flag: fark < −0.01 low, fark > 0.01 high, aksi ok; eşikler dahil); tek sayfalık XLSX'e yazar. Tolerans mevzuattan alınmamıştır. Veriler uydurma örnektir; şirket, hesap, fiş, fatura, cari ve kalem kodları, tutarlar, KDV oranları, tolerans eşikleri ve tarihler gerçek değer değildir; hesap kodları Tek Düzen Hesap Planı'ndan alınmamış kısa kodlardır; oranlar ve eşikler vergi ya da muhasebe mevzuatından alınmamıştır. Hiçbir çıktı denetim görüşü, hile tespiti, vergi ya da hukuki görüş değildir.",
+  "inputs": {
+    "yevmiye_csv": {
+      "description": "UTF-8 CSV; başlıkta fis, hesap, aciklama, borc, alacak; borc ve alacak 2 kesir basamaklı ondalık metin, satırın olmayan tarafında 0.00.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.yevmiye_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "fis"
+        ],
+        "sum_columns": [
+          "borc",
+          "alacak"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "fark",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "borc",
+        "subtrahend": {
+          "column": "alacak"
+        },
+        "result_column": "fark"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "fark",
+        "lower": "-0.01",
+        "upper": "0.01",
+        "output_column": "denge"
+      },
+      "bind": {
+        "table": "steps.fark.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Fis dengesi",
+        "number_columns": [
+          "borc",
+          "alacak",
+          "fark"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "fis-dengesi.xlsx"
+    }
+  }
+}

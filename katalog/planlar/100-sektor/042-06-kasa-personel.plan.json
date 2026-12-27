@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "042-06-kasa-personel",
+  "version": "0.1.0",
+  "description": "Sektör 42, market perakendesi: bir şubenin yarım saatlik kasa aralıkları CSV'sini (sube, aralik, musteri, islem_sn) okur, erlang-c-staffing ile her aralık için trafik A = musteri × islem_sn / 1800, 'müşterilerin %80'i en çok 20 saniye beklesin' hedefini (target_service_level 0.80, target_answer_seconds 20) sağlayan en az kasa sayısı N (Erlang C, en çok 20 kasa) ve o N'deki hizmet düzeyini (2 basamak, half_up) ekler ve tek sayfalık XLSX'e yazar. Kayıp payı (mola, devamsızlık) ve terk eden müşteri hesaba katılmaz. Veriler uydurma örnektir: şube, ürün, kasa, raf ve personel kodları, tarihler, tutarlar, fiyatlar, adetler ve müşteri sayıları gerçek değer değildir; gerçek bir market zincirinin verisinden alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta sube, aralik, musteri, islem_sn (aralıkta kasaya gelen müşteri sayısı ve ortalama işlem süresi, saniye).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "kasiyer",
+      "skill": {
+        "name": "erlang-c-staffing",
+        "version": "0.1.0",
+        "archive_sha256": "50700cd05712890b3c791c6ff49eea341fc49a222c61bf17fcfe92dfcb5b76c3"
+      },
+      "params": {
+        "calls_column": "musteri",
+        "aht_column": "islem_sn",
+        "interval_seconds": 1800,
+        "target_service_level": "0.80",
+        "target_answer_seconds": "20",
+        "traffic_column": "trafik",
+        "agents_column": "kasa_sayisi",
+        "service_level_column": "hizmet_duzeyi",
+        "max_agents": 20,
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kasa ihtiyacı",
+        "number_columns": [
+          "musteri",
+          "islem_sn",
+          "trafik",
+          "kasa_sayisi",
+          "hizmet_duzeyi"
+        ]
+      },
+      "bind": {
+        "table": "steps.kasiyer.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kasiyer.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kasa-personel.xlsx"
+    }
+  }
+}

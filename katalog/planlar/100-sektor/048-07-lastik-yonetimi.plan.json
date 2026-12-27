@@ -1,0 +1,95 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "048-07-lastik-yonetimi",
+  "version": "0.1.0",
+  "description": "Sektör 48, filo: lastik diş derinliği ölçümlerini CSV'den okur, sabit uydurma eşiklerle işaretler (alt 3.0 mm altı low, üst 9.0 mm üstü high ölçüm denetimi; eşikler dahil ok; 3.0 mm yasal sınır değil, uydurma değerdir), diş derinliğine göre sayısal artan sıralar (eşit değerler girdi sırasını korur) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; araç, lastik kodları, km, litre, gün, tutar, oran ve katsayılar gerçek değer değildir.",
+  "inputs": {
+    "lastik_csv": {
+      "description": "UTF-8 CSV; başlıkta lastik, arac, konum, dis_mm (mm, nokta ondalık).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.lastik_csv"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "dis_mm",
+        "lower": "3.0",
+        "upper": "9.0",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "dis_mm",
+            "order": "asc",
+            "type": "decimal"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Lastik",
+        "number_columns": [
+          "dis_mm"
+        ]
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sirala.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "lastik-yonetimi.xlsx"
+    }
+  }
+}

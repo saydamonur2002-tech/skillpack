@@ -1,0 +1,136 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "016-02-fider-kayip-kacak",
+  "version": "0.1.0",
+  "description": "Sektör 16, elektrik dağıtımı: fider ve ay bazındaki verilen enerji ile tahakkuk eden (faturalanan) enerjiyi CSV'den okur, fider başına toplar, kayıp-kaçak enerjiyi (verilen − tahakkuk) ve kayıp-kaçak oranını (kayıp / verilen, 4 basamak, half_up) hesaplar, oranı alt eşik 0 (eksi kayıp: ölçüm ya da tahakkuk hatası şüphesi) ve üst eşik 0.08 ile low/ok/high işaretler ve tek sayfalık XLSX'e yazar. Eşikler örnek değerdir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta fider, ay, verilen_kwh, tahakkuk_kwh.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "fider"
+        ],
+        "sum_columns": [
+          "verilen_kwh",
+          "tahakkuk_kwh"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "kayip",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "verilen_kwh",
+        "subtrahend": {
+          "column": "tahakkuk_kwh"
+        },
+        "result_column": "kayip_kwh"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "kayip_kwh",
+        "denominator": {
+          "column": "verilen_kwh"
+        },
+        "result_column": "kayip_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.kayip.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "kayip_orani",
+        "lower": "0",
+        "upper": "0.08",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kayip kacak",
+        "number_columns": [
+          "verilen_kwh",
+          "tahakkuk_kwh",
+          "kayip_kwh",
+          "kayip_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "fider-kayip-kacak.xlsx"
+    }
+  }
+}

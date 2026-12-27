@@ -1,0 +1,74 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "011-04-palet-etiketi",
+  "version": "0.1.0",
+  "description": "Sektör 11, lojistik ve ambalaj: sevk paletlerinin 17 haneli SSCC verisini (genişletme hanesi, firma öneki, seri referans) CSV'den okur, GS1 mod-10 kontrol hanesini hesaplayıp 18 haneli SSCC'yi ekler ve etiket listesi olarak tek sayfalık XLSX'e yazar; SSCC metin hücresi kalır.",
+  "inputs": {
+    "palet_csv": {
+      "description": "UTF-8 CSV; başlıkta palet_no, sevkiyat, koli_adedi, sscc_veri (17 rakam, kontrol hanesiz, baştaki sıfır anlamlı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.palet_csv"
+      }
+    },
+    {
+      "id": "kontrol",
+      "skill": {
+        "name": "gs1-check-digit",
+        "version": "0.1.0",
+        "archive_sha256": "f3e643be05361786ab9dace34f59ccb06077b909352b78e6dbe621fc45f75738"
+      },
+      "params": {
+        "code_column": "sscc_veri",
+        "mode": "compute",
+        "output_column": "sscc"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "SSCC etiketleri",
+        "number_columns": [
+          "koli_adedi"
+        ]
+      },
+      "bind": {
+        "table": "steps.kontrol.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kontrol.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "palet-etiketi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "015-09-motor-verimliligi",
+  "version": "0.1.0",
+  "description": "Motor verimliliği: motor listesini (çıkış gücü kW, yük %, yıllık çalışma saati, mevcut ve yeni verim %, birim enerji fiyatı, yatırım) CSV'den okur; her motor için yıllık enerji tasarrufu kWh = P × L/100 × h × (100/η_eski − 100/η_yeni) (0 basamak), parasal tasarruf (2 basamak) ve basit geri ödeme yılı (2 basamak, tasarruf ≤ 0 ise boş) hesaplar ve XLSX'e yazar. Geri ödeme boş kalabileceği için o sütun metin olarak yazılır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta motor, P_kW, yuk_yuzde, saat_yil, eta_eski, eta_yeni, birim_fiyat (para/kWh), yatirim (aynı para birimi); verim ve yük yüzde sayısı.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "geri_odeme",
+      "skill": {
+        "name": "motor-replacement-payback",
+        "version": "0.1.0",
+        "archive_sha256": "6c30dadbfc52036ae1373b8d2e6f5d39ffebfde752ab95d7a00d39cc47c3370d"
+      },
+      "params": {
+        "power_column": "P_kW",
+        "load_column": "yuk_yuzde",
+        "hours_column": "saat_yil",
+        "old_efficiency_column": "eta_eski",
+        "new_efficiency_column": "eta_yeni",
+        "price": {
+          "column": "birim_fiyat"
+        },
+        "investment_column": "yatirim",
+        "energy_output": {
+          "column": "tasarruf_kwh",
+          "decimals": 0
+        },
+        "money_output": {
+          "column": "tasarruf_para",
+          "decimals": 2
+        },
+        "payback_output": {
+          "column": "geri_odeme_yil",
+          "decimals": 2
+        }
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Motor",
+        "number_columns": [
+          "P_kW",
+          "yuk_yuzde",
+          "saat_yil",
+          "eta_eski",
+          "eta_yeni",
+          "birim_fiyat",
+          "yatirim",
+          "tasarruf_kwh",
+          "tasarruf_para"
+        ]
+      },
+      "bind": {
+        "table": "steps.geri_odeme.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.geri_odeme.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "motor-verimliligi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "053-01-dingil-yuku",
+  "version": "0.1.0",
+  "description": "Sektör 53, demiryolu: vagon listesini (vagon, dara_t, yuk_t, dingil, hat_sinifi) CSV'den okur; her vagonda brüt = dara + yük, dingil yükü = brüt / dingil sayısı (yük dingillere eşit dağılır varsayımı), kalan = hat sınıfı sınırı − dingil yükü hesaplar, sınırı aşanı over, aşmayanı ok işaretler (2 kesir, half_up) ve tek sayfalık XLSX'e yazar. Hat sınıfı sınırları (S-A 16 t, S-B 20 t, S-C 22.5 t) istekte verilen uydurma değerlerdir, EN 15528'den ya da bir işletme yönetmeliğinden alınmamıştır. Veriler uydurma örnektir; vagon, hat ve sefer kodları, ağırlıklar, dingil sayıları, süreler, tarihler gerçek değer değildir. Beceri yalnız aritmetik karşılaştırma yapar, işletme onayı ya da güvenlik kararı değildir.",
+  "inputs": {
+    "vagon_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta vagon, dara_t, yuk_t (ton, ondalık nokta), dingil (1–12 tam sayı), hat_sinifi (S-A, S-B ya da S-C).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.vagon_csv"
+      }
+    },
+    {
+      "id": "denetle",
+      "skill": {
+        "name": "axle-load-check",
+        "version": "0.1.0",
+        "archive_sha256": "5ae0eb739d443788c3a57fc49be01d6850dfeba0b3d2f29bc9360d8886760926"
+      },
+      "params": {
+        "id_column": "vagon",
+        "tare_column": "dara_t",
+        "load_column": "yuk_t",
+        "axles_column": "dingil",
+        "class_column": "hat_sinifi",
+        "limits": [
+          {
+            "class": "S-A",
+            "max_axle_t": "16"
+          },
+          {
+            "class": "S-B",
+            "max_axle_t": "20"
+          },
+          {
+            "class": "S-C",
+            "max_axle_t": "22.5"
+          }
+        ],
+        "gross_column": "brut_t",
+        "axle_load_column": "dingil_yuku_t",
+        "margin_column": "kalan_t",
+        "status_column": "durum",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Dingil yükü",
+        "number_columns": [
+          "dara_t",
+          "yuk_t",
+          "dingil",
+          "brut_t",
+          "dingil_yuku_t",
+          "kalan_t"
+        ]
+      },
+      "bind": {
+        "table": "steps.denetle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denetle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "dingil-yuku.xlsx"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "026-05-bina-alani",
+  "version": "0.1.0",
+  "description": "Sektör 26, mimarlık: kat planı köşe koordinatları CSV'sinden (cizim kimliği, x_m, y_m; köşe sırası satır sırası) her çokgenin alanını Gauss (ayakkabı bağı) formülüyle kesin hesaplar, 2 basamak half_up yazar ve tek sayfalık XLSX'e yazar. Taramadaki table-group-sum adımı çıkarıldı: polygon-area yalnız [cizim, area] döndürür, gruplanacak başka sütun kalmaz. Koordinatlar uydurma örnektir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta cizim, x_m, y_m (m). Bir satır bir köşe; köşe sırası satır sırasıdır, satırları sıralamayın.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "alan",
+      "skill": {
+        "name": "polygon-area",
+        "version": "0.1.0",
+        "archive_sha256": "b29d5a13ed4c0f8347d814706061278dce0de053b1592606154751b73cf696ba"
+      },
+      "params": {
+        "polygon_column": "cizim",
+        "x_column": "x_m",
+        "y_column": "y_m",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Bina alani",
+        "number_columns": [
+          "area"
+        ]
+      },
+      "bind": {
+        "table": "steps.alan.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.alan.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "bina-alani.xlsx"
+    }
+  }
+}

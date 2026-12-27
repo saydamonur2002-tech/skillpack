@@ -1,0 +1,81 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "097-04-kagit-agirligi",
+  "version": "0.1.0",
+  "description": "Sektör 4, matbaa: kâğıt satırlarını (is, en_mm, boy_mm, gramaj g/m², tabaka) CSV'den okur, nominal kâğıt ağırlığını ağırlık_kg = en × boy × gramaj × tabaka / 10^9 ile kilogram olarak (3 kesir, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Nem ve gramaj toleransı içermez. Veriler uydurma örnektir; hiçbir çıktı resmî fiyat teklifi, renk yönetimi (ICC profili) sonucu, prova onayı, sipariş taahhüdü ya da tedarikçi belgesi değildir.",
+  "inputs": {
+    "kagit_csv": {
+      "description": "UTF-8 CSV; başlıkta is, en_mm, boy_mm, gramaj, tabaka.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kagit_csv"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "paper-weight-calc",
+        "version": "0.1.0",
+        "archive_sha256": "49b1f5134109e725071760de590bef5bef370a915fee1d63aea2aade1cab36c8"
+      },
+      "params": {
+        "width_column": "en_mm",
+        "height_column": "boy_mm",
+        "grammage_column": "gramaj",
+        "sheets_column": "tabaka",
+        "output_column": "agirlik_kg",
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kağıt ağırlığı",
+        "number_columns": [
+          "en_mm",
+          "boy_mm",
+          "gramaj",
+          "tabaka",
+          "agirlik_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kagit-agirligi.xlsx"
+    }
+  }
+}

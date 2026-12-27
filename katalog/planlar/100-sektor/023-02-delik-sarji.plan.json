@@ -1,0 +1,101 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "023-02-delik-sarji",
+  "version": "0.1.0",
+  "description": "Sektör 23, madencilik: basamak patlatmasında delik başına çap (mm), delik boyu, sıkılama, patlayıcı yoğunluğu, yük ve aralığı CSV'den okur; blast-design-charge ile 10 m sabit basamak yüksekliğinde doğrusal şarj (kg/m), delik şarjı (kg) ve özgül şarjı (kg/m³) 3 basamak half_up hesaplar ve tek sayfalık XLSX'e yazar. Madencilik verileri uydurma örnektir; delik ölçüleri, patlayıcı yoğunlukları, yük, aralık ve basamak yüksekliği gerçek değer değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta delik, cap_mm (mm), boy_m, sikilama_m, yogunluk_g_cm3 (g/cm³), yuk_m, aralik_m (m).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "sarj",
+      "skill": {
+        "name": "blast-design-charge",
+        "version": "0.1.0",
+        "archive_sha256": "966c524dc2ae6e56253a037bfeb22a61c9fb373d0b9d80bf85bcdf641cd327da"
+      },
+      "params": {
+        "diameter": {
+          "column": "cap_mm"
+        },
+        "hole_length": {
+          "column": "boy_m"
+        },
+        "stemming": {
+          "column": "sikilama_m"
+        },
+        "density": {
+          "column": "yogunluk_g_cm3"
+        },
+        "burden": {
+          "column": "yuk_m"
+        },
+        "spacing": {
+          "column": "aralik_m"
+        },
+        "bench_height": {
+          "constant": "10"
+        },
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Delik şarjı",
+        "number_columns": [
+          "cap_mm",
+          "boy_m",
+          "sikilama_m",
+          "yogunluk_g_cm3",
+          "yuk_m",
+          "aralik_m",
+          "linear_charge_kg_m",
+          "hole_charge_kg",
+          "specific_charge_kg_m3"
+        ]
+      },
+      "bind": {
+        "table": "steps.sarj.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sarj.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "delik-sarji.xlsx"
+    }
+  }
+}

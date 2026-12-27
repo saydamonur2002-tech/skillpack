@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "058-09-kdv-ozeti",
+  "version": "0.1.0",
+  "description": "Sektör 58, muhasebe: satış ve alış faturalarını (fatura, tur, kdv_orani, matrah, kdv; matrah ve KDV tutarı faturada hazır) CSV'den okur, tür ve KDV oranı bazında matrah ve KDV'yi ayrı ayrı toplar (table-group-sum, kesin, yuvarlamasız; iade faturaları eksi tutarla girer) ve tek sayfalık XLSX'e yazar. KDV oranları (5 ve 15) uydurma değerlerdir, KDV mevzuatından alınmamıştır; tablo bir beyanname değildir. Veriler uydurma örnektir; şirket, hesap, fiş, fatura, cari ve kalem kodları, tutarlar, KDV oranları, tolerans eşikleri ve tarihler gerçek değer değildir; hesap kodları Tek Düzen Hesap Planı'ndan alınmamış kısa kodlardır; oranlar ve eşikler vergi ya da muhasebe mevzuatından alınmamıştır. Hiçbir çıktı denetim görüşü, hile tespiti, vergi ya da hukuki görüş değildir.",
+  "inputs": {
+    "fatura_csv": {
+      "description": "UTF-8 CSV; başlıkta fatura, tur (satis ya da alis), kdv_orani (yüzde, tam sayı metin), matrah, kdv; matrah ve kdv 2 kesir basamaklı ondalık metin, iadede eksi.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.fatura_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "tur",
+          "kdv_orani"
+        ],
+        "sum_columns": [
+          "matrah",
+          "kdv"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "KDV ozeti",
+        "number_columns": [
+          "matrah",
+          "kdv"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kdv-ozeti.xlsx"
+    }
+  }
+}

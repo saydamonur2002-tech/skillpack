@@ -1,0 +1,96 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "067-09-randevu-takvimi",
+  "version": "0.1.0",
+  "description": "Sektör 67, diyetisyenlik: danışanların son görüşme tarihini (YYYY-MM-DD) ve kontrol aralığını (gün, satıra göre sütun) CSV'den okur, son görüşmeye aralığı ekleyerek sonraki randevu tarihini bulur, sonraki randevuya göre artan sıralar (YYYY-MM-DD sabit genişlikli olduğundan metin sıralaması tarih sırasıyla aynıdır; eşitlerde girdi sırası korunur) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: danışan kodları, tarihler ve değerler gerçek değildir. Çıktı tıbbi tanı, diyet reçetesi, kilo verme ya da kalori kısıtlama hedefi ya da tedavi önerisi değildir; hedef ya da 'olması gereken' değer üretilmez.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta danisan, son_gorusme (YYYY-MM-DD), aralik_gun (tam sayı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "sonraki",
+      "skill": {
+        "name": "date-add-days",
+        "version": "0.1.0",
+        "archive_sha256": "e9aee083e35e8e49d0d4916529e7c3b22e6513ddc3a39d923d5d2b8a336b384c"
+      },
+      "params": {
+        "date_column": "son_gorusme",
+        "days": {
+          "column": "aralik_gun"
+        },
+        "output_column": "sonraki_randevu"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "sonraki_randevu",
+            "order": "asc",
+            "type": "text"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.sonraki.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Randevu",
+        "number_columns": [
+          "aralik_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sirala.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "randevu-takvimi.xlsx"
+    }
+  }
+}

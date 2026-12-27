@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "015-02-guc-faktoru",
+  "version": "0.1.0",
+  "description": "Sektör 15, enerji: pano başına aktif güç (kW) ve mevcut güç faktörü CSV'sini okur, hedef güç faktörü 0.95 için gereken kondansatör gücünü Qc = P·(tan φ1 − tan φ2) kVAr (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Harmonik, kademe ve standart kondansatör boyutu modellenmez.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, ayraç virgül; başlıkta pano, P_kW, pf_mevcut (0–1 kesri, endüktif yük; hedef 0.95'ten büyük olmamalı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "kompanzasyon",
+      "skill": {
+        "name": "power-factor-correction",
+        "version": "0.1.0",
+        "archive_sha256": "94f39ed3a755197b3e90a8deaa6048d2ee77ab60a3da2fd9faf2d14c8ae80da5"
+      },
+      "params": {
+        "power_column": "P_kW",
+        "pf_current_column": "pf_mevcut",
+        "pf_target": {
+          "constant": "0.95"
+        },
+        "output_column": "Qc_kVAr",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kompanzasyon",
+        "number_columns": [
+          "P_kW",
+          "pf_mevcut",
+          "Qc_kVAr"
+        ]
+      },
+      "bind": {
+        "table": "steps.kompanzasyon.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kompanzasyon.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "guc-faktoru.xlsx"
+    }
+  }
+}

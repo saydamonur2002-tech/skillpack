@@ -1,0 +1,136 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "087-05-hata-yogunlugu",
+  "version": "0.1.0",
+  "description": "Yazılım: dönem bazlı hata sayılarını (modul, donem, hata) CSV'den okur, modül başına hata sayısını toplar, modül KLOC tablosuyla (modul, kloc) modul sütunu üzerinden iç birleşimle birleştirir (eşi olmayan modüller düşer), hata / kloc oranını 2 basamak half_up ile hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurmadır; çıktı bir performans değerlendirmesi ya da ticari karar değildir.",
+  "inputs": {
+    "hata_csv": {
+      "description": "UTF-8 CSV; başlıkta modul, donem, hata; hata ondalıksız sayı metni.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "kloc_csv": {
+      "description": "UTF-8 CSV; başlıkta modul, kloc; kloc bin satır kod, sıfırdan büyük ondalık metin.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_hata",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.hata_csv"
+      }
+    },
+    {
+      "id": "oku_kloc",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kloc_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "modul"
+        ],
+        "sum_columns": [
+          "hata"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku_hata.result.table"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "modul"
+        ]
+      },
+      "bind": {
+        "left": "steps.topla.result.table",
+        "right": "steps.oku_kloc.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "hata",
+        "denominator": {
+          "column": "kloc"
+        },
+        "result_column": "hata_kloc",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Hata yogunlugu",
+        "number_columns": [
+          "hata",
+          "kloc",
+          "hata_kloc"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "hata-yogunlugu.xlsx"
+    }
+  }
+}

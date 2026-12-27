@@ -1,0 +1,76 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "029-01-aidat-paylastirma",
+  "version": "0.1.0",
+  "description": "Site yönetimi: ortak aidat gideri (15000.00 TL) bağımsız bölümlerin arsa payına göre en büyük kalan yöntemiyle kuruş birimiyle dağıtılır; payların toplamı tam tutardır. Bölüm ve arsa payı CSV'den okunur, sonuç tek sayfalık XLSX'e yazılır. Veriler uydurma örnektir (gerçek değer değildir); kişi adı yerine kod kullanılmıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta daire, kat, arsa_payi (birimsiz ağırlık, ondalık metin).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "dagit",
+      "skill": {
+        "name": "table-allocate-by-weight",
+        "version": "0.1.0",
+        "archive_sha256": "d32954f316b293a80514de748c8e1de1467f168e7725bd983df8670b4cc6ff1c"
+      },
+      "params": {
+        "weight_column": "arsa_payi",
+        "amount": "15000.00",
+        "decimals": 2,
+        "output_column": "aidat_payi"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Aidat",
+        "number_columns": [
+          "arsa_payi",
+          "aidat_payi"
+        ]
+      },
+      "bind": {
+        "table": "steps.dagit.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.dagit.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "aidat-paylastirma.xlsx"
+    }
+  }
+}

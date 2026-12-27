@@ -1,0 +1,109 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "038-09-sadakat-puani",
+  "version": "0.1.0",
+  "description": "Sektör 38, perakende: müşteri fişlerini CSV'den okur, her fiş tutarına kademeli puan oranı uygular (0–500 TL TL başına 0.01, 500–2000 TL 0.02, 2000 TL üstü 0.03 puan; fiş başına tam puana half_up yuvarlanır), sonra müşteri başına fiş tutarını ve puanı toplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: mağaza, kasa, fiş, ürün, personel ve müşteri kodları, tarihler, tutarlar, prim ve puan dilimleri gerçek değer değildir; gerçek bir zincirin verisi ya da resmî oran tablosu değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta musteri, fis, tutar_tl (fiş tutarı, TL, 2 kesir basamağı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "puanla",
+      "skill": {
+        "name": "tiered-rate-apply",
+        "version": "0.1.0",
+        "archive_sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb"
+      },
+      "params": {
+        "quantity_column": "tutar_tl",
+        "tiers": [
+          {
+            "up_to": "500",
+            "price": "0.01"
+          },
+          {
+            "up_to": "2000",
+            "price": "0.02"
+          },
+          {
+            "up_to": null,
+            "price": "0.03"
+          }
+        ],
+        "output_column": "puan",
+        "decimals": 0
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "musteri"
+        ],
+        "sum_columns": [
+          "tutar_tl",
+          "puan"
+        ]
+      },
+      "bind": {
+        "table": "steps.puanla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Sadakat puanı",
+        "number_columns": [
+          "tutar_tl",
+          "puan"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "sadakat-puani.xlsx"
+    }
+  }
+}

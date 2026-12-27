@@ -1,0 +1,81 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "034-06-kumes-havalandirma",
+  "version": "0.1.0",
+  "description": "Sektör 34, kanatlı yetiştiriciliği: kümes satırlarını (kumes, hayvan_sayisi, ort_agirlik_kg, ic_sicaklik_c) CSV'den okur, her satırda minimum havalandırma debisini Q = N × W^0.75 × (k_min + k_temp × max(0, T − T_base)) ile (k_min 0.5, k_temp 0.04, T_base 22 °C; 2 basamak half_up) hesaplayıp ventilation_m3h sütununu ekler ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: kümes ve parti kodları, hayvan sayıları, ağırlıklar, sıcaklık ve nem değerleri, katsayılar, hedefler ve eşikler gerçek değer değildir; ırk performans kataloğundan, hedef eğriden ya da üretici kılavuzundan alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta kumes, hayvan_sayisi (adet), ort_agirlik_kg (kg/hayvan), ic_sicaklik_c (°C).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "debi",
+      "skill": {
+        "name": "poultry-ventilation-rate",
+        "version": "0.1.0",
+        "archive_sha256": "76ba37166ade56c1cfd0f9552b3d37a6e241c8c78248147a08760c74124508b1"
+      },
+      "params": {
+        "count_column": "hayvan_sayisi",
+        "weight_column": "ort_agirlik_kg",
+        "temperature_column": "ic_sicaklik_c",
+        "k_min": "0.5",
+        "k_temp": "0.04",
+        "t_base": "22",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Havalandirma",
+        "number_columns": [
+          "hayvan_sayisi",
+          "ort_agirlik_kg",
+          "ic_sicaklik_c",
+          "ventilation_m3h"
+        ]
+      },
+      "bind": {
+        "table": "steps.debi.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.debi.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kumes-havalandirma.xlsx"
+    }
+  }
+}

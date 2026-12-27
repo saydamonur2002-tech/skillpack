@@ -1,0 +1,82 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "026-01-emsal-taks",
+  "version": "0.1.0",
+  "description": "Sektör 26, mimarlık: parsel CSV'sinden (ada_parsel, parsel, taban ve emsale esas inşaat alanı, parsele özgü TAKS ve KAKS sınırı) TAKS = taban/parsel ve KAKS = inşaat/parsel oranlarını kesin hesaplar, satırdaki sınırla karşılaştırır (sınıra eşitlik uygun), 4 basamak half_up yazar ve tek sayfalık XLSX'e yazar. Alanlar ve sınırlar uydurma örnektir, imar yönetmeliğinden alınmış değer değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta ada_parsel, parsel_m2, taban_m2, insaat_m2, taks_sinir, kaks_sinir.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "denetle",
+      "skill": {
+        "name": "floor-area-ratio-check",
+        "version": "0.1.0",
+        "archive_sha256": "2108dff7956116a22a74e52847e85abd4f758826f5b663a5a7c8dee577ad0070"
+      },
+      "params": {
+        "parcel_area_column": "parsel_m2",
+        "footprint_area_column": "taban_m2",
+        "gross_floor_area_column": "insaat_m2",
+        "taks_limit_column": "taks_sinir",
+        "kaks_limit_column": "kaks_sinir"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Emsal TAKS",
+        "number_columns": [
+          "parsel_m2",
+          "taban_m2",
+          "insaat_m2",
+          "taks_sinir",
+          "kaks_sinir",
+          "taks",
+          "kaks"
+        ]
+      },
+      "bind": {
+        "table": "steps.denetle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denetle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "emsal-taks.xlsx"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "072-06-garanti-bitisi",
+  "version": "0.1.0",
+  "description": "Medikal cihaz servisi, garanti bitişi: cihazların garanti bitiş tarihini CSV'den okur, 2026-12-18 rapor gününden garanti bitişine kalan takvim gününü bulur (date-diff-days, bitiş − rapor günü; bitmişse eksi), kalan günü bitti / bugün bitiyor / 1-30 gün / 31-90 gün / 91+ gün aralıklarına böler (table-bucketize, alt sınır dahil) ve tek sayfalık XLSX'e yazar. Rapor günü ve aralık sınırları uydurma değerdir; mevzuattan, standarttan ya da üretici belgesinden alınmamıştır. Veriler uydurma örnektir: cihaz, model, teknisyen, müşteri, ücret ve tarih değerleri gerçek değildir; gerçek üretici, hastane, kişi ya da marka adı yazılmamış, kısa kod kullanılmıştır. Çıktı cihaz güvenliği, uygunluk, kalibrasyon sertifikası ya da klinik karar değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta cihaz, model, garanti_bitis (YYYY-MM-DD).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "kalan",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "constant": "2026-12-18"
+        },
+        "end": {
+          "column": "garanti_bitis"
+        },
+        "output_column": "kalan_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "aralik",
+      "skill": {
+        "name": "table-bucketize",
+        "version": "0.1.0",
+        "archive_sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600"
+      },
+      "params": {
+        "column": "kalan_gun",
+        "breaks": [
+          "0",
+          "1",
+          "31",
+          "91"
+        ],
+        "labels": [
+          "bitti",
+          "bugün bitiyor",
+          "1-30 gün",
+          "31-90 gün",
+          "91+ gün"
+        ],
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.kalan.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Garanti",
+        "number_columns": [
+          "kalan_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.aralik.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.aralik.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "garanti-bitisi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "027-06-kademeli-komisyon",
+  "version": "0.1.0",
+  "description": "Sektör 27, emlak: satış kayıtlarını CSV'den okur, her satışın fiyatına kademeli komisyon tablosunu uygular ((0, 2 000 000] TL × 0.03, (2 000 000, 5 000 000] × 0.02, 5 000 000 üstü × 0.01; her kademeye düşen tutar yalnız o kademenin oranıyla) ve komisyonu 2 basamak half_up yeni sütun olarak tek sayfalık XLSX'e yazar. Satış fiyatları, tarihler ve komisyon oranları uydurma örnektir; gerçek komisyon ya da resmi tarife değildir.",
+  "inputs": {
+    "satis_csv": {
+      "description": "UTF-8 CSV; başlıkta ilan_no, danisman, satis_tarihi, satis_fiyati_tl (nokta ayraçlı ondalık).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.satis_csv"
+      }
+    },
+    {
+      "id": "komisyon",
+      "skill": {
+        "name": "tiered-rate-apply",
+        "version": "0.1.0",
+        "archive_sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb"
+      },
+      "params": {
+        "quantity_column": "satis_fiyati_tl",
+        "tiers": [
+          {
+            "up_to": "2000000",
+            "price": "0.03"
+          },
+          {
+            "up_to": "5000000",
+            "price": "0.02"
+          },
+          {
+            "up_to": null,
+            "price": "0.01"
+          }
+        ],
+        "output_column": "komisyon_tl",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Komisyon",
+        "number_columns": [
+          "satis_fiyati_tl",
+          "komisyon_tl"
+        ]
+      },
+      "bind": {
+        "table": "steps.komisyon.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.komisyon.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kademeli-komisyon.xlsx"
+    }
+  }
+}

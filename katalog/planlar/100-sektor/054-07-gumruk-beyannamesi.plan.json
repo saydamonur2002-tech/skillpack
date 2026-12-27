@@ -1,0 +1,82 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "054-07-gumruk-beyannamesi",
+  "version": "0.1.0",
+  "description": "Sektör 54, dış ticaret: beyanname kalemleri CSV'sini (beyanname, kalem, gtip, para_birimi, fob, navlun, sigorta_bedeli; aynı para biriminde) okur, her kalemde CIF = FOB + navlun + sigorta bedeli hesaplar (cif-value-calc, sigorta sütundan; sigorta ve CIF ayrı ayrı 2 basamak half_up) ve tek sayfalık XLSX'e yazar. Veriler (beyanname, kalem ve GTİP kodları, tutarlar, navlun, sigorta) uydurma örnektir; Gümrük Tarife Cetveli'nden ya da mevzuattan alınmamıştır. Çıktı gümrük kıymeti tespiti, tarife sınıflandırma kararı ya da vergi görüşü değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta beyanname, kalem, gtip, para_birimi, fob, navlun, sigorta_bedeli; kalem benzersiz; tutarlar nokta ondalıklı, ≥ 0, aynı para biriminde.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "cif",
+      "skill": {
+        "name": "cif-value-calc",
+        "version": "0.1.0",
+        "archive_sha256": "b2e3ffcb1d8631c931b0c1ee19713b9f66de1d115f24998f66eda18fa61111f8"
+      },
+      "params": {
+        "id_column": "kalem",
+        "fob_column": "fob",
+        "freight_column": "navlun",
+        "insurance_column": "sigorta_bedeli",
+        "insurance_out_column": "sigorta",
+        "cif_column": "cif",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Beyanname",
+        "number_columns": [
+          "fob",
+          "navlun",
+          "sigorta_bedeli",
+          "sigorta",
+          "cif"
+        ]
+      },
+      "bind": {
+        "table": "steps.cif.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.cif.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gumruk-beyannamesi.xlsx"
+    }
+  }
+}

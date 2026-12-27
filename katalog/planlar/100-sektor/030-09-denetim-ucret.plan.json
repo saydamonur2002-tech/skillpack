@@ -1,0 +1,107 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "030-09-denetim-ucret",
+  "version": "0.1.0",
+  "description": "Sektör 30, muayene ve denetim: kaldırma ekipmanı denetim kayıtlarını CSV'den okur, ekipman kapasitesine (kg) uydurma kademeli tarife uygular (0–1000 kg 0.45, 1000–5000 kg 0.275, 5000 kg üstü 0.12 para birimi/kg; alt sınır hariç üst sınır dahil; 2 basamak, half_up), ücretleri müşteri koduna göre toplar ve XLSX'e yazar. Veriler uydurma örnektir; tarihler, ekipman, denetçi ve müşteri kodları, katsayılar, sınır değerleri ve ücret kademeleri gerçek değer değildir, hiçbir standart ya da yönetmelik tablosundan alınmamıştır; kişi adı yerine kod kullanılır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta musteri, ekipman, kapasite_kg; ondalık ayraç nokta.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "ucretle",
+      "skill": {
+        "name": "tiered-rate-apply",
+        "version": "0.1.0",
+        "archive_sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb"
+      },
+      "params": {
+        "quantity_column": "kapasite_kg",
+        "tiers": [
+          {
+            "up_to": "1000",
+            "price": "0.45"
+          },
+          {
+            "up_to": "5000",
+            "price": "0.275"
+          },
+          {
+            "up_to": null,
+            "price": "0.12"
+          }
+        ],
+        "output_column": "ucret",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "musteri"
+        ],
+        "sum_columns": [
+          "ucret"
+        ]
+      },
+      "bind": {
+        "table": "steps.ucretle.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Denetim ucreti",
+        "number_columns": [
+          "ucret"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "denetim-ucret.xlsx"
+    }
+  }
+}

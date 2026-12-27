@@ -1,0 +1,114 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "096-08-saatlik-yogunluk",
+  "version": "0.1.0",
+  "description": "Sektör 96, çağrı merkezi: çağrı başlangıç zaman damgalarını CSV'den okur, dört saatlik dilim tablosuna göre (08-12, 12-16, 16-20 ve gece yarısını aşan 20-08; başlangıç dahil, bitiş hariç) dilim koduna ve dilim gününe çevirir, gün ve dilim başına çağrı sayar ve XLSX'e yazar. Veriler uydurma örnektir (temsilci, takım, çağrı, kuyruk, süre ve puan değerleri gerçek değildir); çıktı resmî personel planı, iş sözleşmesi, performans değerlendirmesi ya da hizmet seviyesi taahhüdü değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta cagri, baslangic, kuyruk; baslangic 'YYYY-MM-DD HH:MM' ya da 'YYYY-MM-DD HH:MM:SS'.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "dilim",
+      "skill": {
+        "name": "timestamp-to-shift",
+        "version": "0.1.0",
+        "archive_sha256": "76297902c298f3caf6c321846b344234783fa1e2e4af95947f905de829372539"
+      },
+      "params": {
+        "time_column": "baslangic",
+        "shifts": [
+          {
+            "code": "S08-12",
+            "start": "08:00",
+            "end": "12:00"
+          },
+          {
+            "code": "S12-16",
+            "start": "12:00",
+            "end": "16:00"
+          },
+          {
+            "code": "S16-20",
+            "start": "16:00",
+            "end": "20:00"
+          },
+          {
+            "code": "S20-08",
+            "start": "20:00",
+            "end": "08:00"
+          }
+        ],
+        "shift_column": "dilim",
+        "shift_day_column": "dilim_gunu"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "say",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "dilim_gunu",
+          "dilim"
+        ],
+        "output_column": "cagri_sayisi"
+      },
+      "bind": {
+        "table": "steps.dilim.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Saatlik yoğunluk",
+        "number_columns": [
+          "cagri_sayisi"
+        ]
+      },
+      "bind": {
+        "table": "steps.say.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.say.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "saatlik-yogunluk.xlsx"
+    }
+  }
+}

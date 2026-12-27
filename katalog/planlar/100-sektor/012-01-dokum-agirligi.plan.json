@@ -1,0 +1,83 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "012-01-dokum-agirligi",
+  "version": "0.1.0",
+  "description": "Döküm hazırlığı: parça listesini CSV'den okur, her parçanın döküm (ham parça) ağırlığı ve döküm veriminden dökülecek metal ağırlığını (P = W × 100 / verim), besleyici+yolluk payını (P − W) ve %4 sabit ergitme kaybıyla ergitilecek metal ağırlığını (P × 100 / 96) kg olarak 2 basamakta (half_up) hesaplar ve XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta parca, tanim, agirlik_kg (döküm ağırlığı, kg), verim_yuzde (döküm verimi, %).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "casting-pour-weight",
+        "version": "0.1.0",
+        "archive_sha256": "45ca323fcc59dc11dd99195f1ace0e95b5caaeead39628e3dffe7750369ef383"
+      },
+      "params": {
+        "weight_column": "agirlik_kg",
+        "yield": {
+          "column": "verim_yuzde"
+        },
+        "melt_loss": {
+          "constant": "4"
+        },
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Döküm ağırlığı",
+        "number_columns": [
+          "agirlik_kg",
+          "verim_yuzde",
+          "pour_kg",
+          "feeder_gating_kg",
+          "melt_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "dokum-agirligi.xlsx"
+    }
+  }
+}

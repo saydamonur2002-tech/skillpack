@@ -1,0 +1,73 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "005-10-denklem-denklestirme",
+  "version": "0.1.0",
+  "description": "Sektör 5, kimya: kimyasal denklem denkleştirme. Katsayısız tepkime denklemlerini CSV'den okur, atom korunumundan kurulan doğrusal sistemin rasyonel sıfır uzayıyla en küçük pozitif tam sayı katsayıları bulur, denkleştirilmiş denklemi yeni sütun olarak ekler ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta no, tepkime; tepkime katsayısız, ok ->, = ya da →.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "denklestir",
+      "skill": {
+        "name": "chemical-equation-balance",
+        "version": "0.1.0",
+        "archive_sha256": "6c170b73a77ded416e522ffefb3cb0aabdf74c2fb3163a79fcf1b0725254c9af"
+      },
+      "params": {
+        "equation_column": "tepkime",
+        "output_column": "denk"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Denklemler",
+        "number_columns": [
+          "no"
+        ]
+      },
+      "bind": {
+        "table": "steps.denklestir.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denklestir.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "denklemler.xlsx"
+    }
+  }
+}

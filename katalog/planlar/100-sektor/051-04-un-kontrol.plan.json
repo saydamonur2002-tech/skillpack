@@ -1,0 +1,113 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "051-04-un-kontrol",
+  "version": "0.1.0",
+  "description": "Sektör 51, hava kargo: gönderi CSV'sini (gonderi, ucus, un_kodu, koli, net_kg) uydurma tehlikeli madde tablosu CSV'siyle (un_kodu, sinif, yolcu_ucagi) un_kodu üzerinden iç birleşimle birleştirir, yolcu uçağına yasak (yolcu_ucagi = yasak) gönderileri süzer ve XLSX'e yazar. İç birleşimde tabloda bulunmayan UN kodlu gönderi düşer, ayrıca raporlanmaz. Veriler uydurma örnektir: gönderi, uçuş, havalimanı, plan, müşteri kodları, AWB numaraları ve önekleri, ağırlıklar, ölçüler, kollar ve sınırlar gerçek değer değildir. UN kodları (UX-…) ve tehlikeli madde sınıfları (S-…) uydurma kısa kodlardır; gerçek UN listesinden alınmamıştır.",
+  "inputs": {
+    "gonderi_csv": {
+      "description": "UTF-8 CSV; başlıkta gonderi, ucus, un_kodu, koli, net_kg.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "tehlikeli_madde_csv": {
+      "description": "UTF-8 CSV; başlıkta un_kodu, sinif, yolcu_ucagi (izinli ya da yasak); uydurma kodlar.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_gonderi",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.gonderi_csv"
+      }
+    },
+    {
+      "id": "oku_madde",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.tehlikeli_madde_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "un_kodu"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_gonderi.result.table",
+        "right": "steps.oku_madde.result.table"
+      }
+    },
+    {
+      "id": "suz",
+      "skill": {
+        "name": "table-filter-rows",
+        "version": "0.1.0",
+        "archive_sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e"
+      },
+      "params": {
+        "column": "yolcu_ucagi",
+        "operator": "eq",
+        "type": "text",
+        "value": "yasak"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yolcu ucagina yasak",
+        "number_columns": [
+          "koli",
+          "net_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.suz.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.suz.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yolcu-ucagina-yasak.xlsx"
+    }
+  }
+}

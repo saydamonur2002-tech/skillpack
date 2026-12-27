@@ -1,0 +1,139 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "056-06-skor-karti",
+  "version": "0.1.0",
+  "description": "Sektör 56, bankacılık: başvuru yanıtlarını (basvuru, ozellik, deger_kodu) ve skor kartı puan tablosunu (ozellik, deger_kodu, puan) CSV'den okur; iki tabloyu ozellik ve deger_kodu çok anahtarıyla iç birleşimle birleştirir (table-join; puan tablosunda bulunmayan yanıt satırı düşer); başvuru bazında puanları kesin toplar (table-group-sum; başvurular ilk görülme sırasıyla); toplam puanı bantlara ayırır (table-bucketize, sınırlar 85 ve 120; alt sınır dahil, üst sınır hariç: <85 C, 85–120 altı B, ≥120 A); tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; başvuru, müşteri, kredi, hesap ve kart kodları, tutarlar, faiz ve komisyon oranları, gelirler, skor kartı puanları, tarihler ve IBAN'lar gerçek değer değildir. Özellikler, değer kodları, puanlar ve bant sınırları (85, 120) uydurmadır; BDDK/TCMB düzenlemelerinden ya da gerçek bir skor kartından alınmamıştır. Hiçbir çıktı kredi kararı, kredi notu, yatırım ya da hukuki görüş değildir.",
+  "inputs": {
+    "basvuru_csv": {
+      "description": "UTF-8 CSV; başlıkta basvuru, ozellik, deger_kodu (başvuru başına özellik yanıtları).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "puan_csv": {
+      "description": "UTF-8 CSV; başlıkta ozellik, deger_kodu, puan (skor kartı puan tablosu, uydurma).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_basvuru",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.basvuru_csv"
+      }
+    },
+    {
+      "id": "oku_puan",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.puan_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "ozellik",
+          "deger_kodu"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_basvuru.result.table",
+        "right": "steps.oku_puan.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "basvuru"
+        ],
+        "sum_columns": [
+          "puan"
+        ]
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "bantla",
+      "skill": {
+        "name": "table-bucketize",
+        "version": "0.1.0",
+        "archive_sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600"
+      },
+      "params": {
+        "column": "puan",
+        "breaks": [
+          "85",
+          "120"
+        ],
+        "labels": [
+          "C",
+          "B",
+          "A"
+        ],
+        "output_column": "bant"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Skor karti",
+        "number_columns": [
+          "puan"
+        ]
+      },
+      "bind": {
+        "table": "steps.bantla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.bantla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "skor-karti.xlsx"
+    }
+  }
+}

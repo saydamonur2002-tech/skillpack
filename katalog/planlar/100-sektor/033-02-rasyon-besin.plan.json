@@ -1,0 +1,158 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "033-02-rasyon-besin",
+  "version": "0.1.0",
+  "description": "Sektör 33, süt hayvancılığı: rasyon bileşen CSV'si (rasyon, yem_kodu, miktar_kg kuru madde) ile yem besin değeri CSV'sini (yem_kodu, nel_mj_kg, hp_g_kg) yem_kodu ile iç birleşimle bağlar, miktar × NEL (2 basamak) ve miktar × ham protein (0 basamak) çarpımlarını half_up hesaplar, rasyon başına miktar, NEL ve ham proteini toplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; inek kodları, miktarlar ve besin değerleri gerçek değer değildir.",
+  "inputs": {
+    "rasyon_csv": {
+      "description": "UTF-8 CSV; başlıkta rasyon, yem_kodu, miktar_kg (kg kuru madde/gün).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "besin_csv": {
+      "description": "UTF-8 CSV; başlıkta yem_kodu, nel_mj_kg (MJ/kg KM), hp_g_kg (g ham protein/kg KM).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_rasyon",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.rasyon_csv"
+      }
+    },
+    {
+      "id": "oku_besin",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.besin_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "yem_kodu"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_rasyon.result.table",
+        "right": "steps.oku_besin.result.table"
+      }
+    },
+    {
+      "id": "carp_nel",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "miktar_kg",
+        "right": {
+          "column": "nel_mj_kg"
+        },
+        "result_column": "nel_mj",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "carp_hp",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "miktar_kg",
+        "right": {
+          "column": "hp_g_kg"
+        },
+        "result_column": "hp_g",
+        "decimals": 0,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.carp_nel.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "rasyon"
+        ],
+        "sum_columns": [
+          "miktar_kg",
+          "nel_mj",
+          "hp_g"
+        ]
+      },
+      "bind": {
+        "table": "steps.carp_hp.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Rasyon",
+        "number_columns": [
+          "miktar_kg",
+          "nel_mj",
+          "hp_g"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "rasyon-besin.xlsx"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "006-01-kesme-suresi",
+  "version": "0.1.0",
+  "description": "Sektör 6, talaşlı imalat: işlem listesini CSV'den okur, her işlemin kesme süresini t = L / (f·n) (tornalama, delme) ya da t = L / vf (frezeleme) ile dakika olarak hesaplar (2 basamak, half_up), parça başına toplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "islem_csv": {
+      "description": "UTF-8 CSV; başlıkta parca, islem, L_mm, f_mm_dev, n_dev_dk, vf_mm_dk; her satırda ya f ve n dolu vf boş ya da f ve n boş vf dolu.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.islem_csv"
+      }
+    },
+    {
+      "id": "sure",
+      "skill": {
+        "name": "cnc-cutting-time",
+        "version": "0.1.0",
+        "archive_sha256": "7e11c18cdc55b45dc53286eb0b6c8ab30b630a25366790a2ad21412f7ab392e5"
+      },
+      "params": {
+        "length_column": "L_mm",
+        "feed_per_rev_column": "f_mm_dev",
+        "spindle_speed_column": "n_dev_dk",
+        "feed_rate_column": "vf_mm_dk",
+        "output_column": "kesme_dk",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "parca"
+        ],
+        "sum_columns": [
+          "kesme_dk"
+        ]
+      },
+      "bind": {
+        "table": "steps.sure.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kesme suresi",
+        "number_columns": [
+          "kesme_dk"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kesme-suresi.xlsx"
+    }
+  }
+}

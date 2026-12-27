@@ -1,0 +1,82 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "079-05-likert-ortalama",
+  "version": "0.1.0",
+  "description": "Anket Likert ölçeği: 1–5 puanlı madde sütunlarını (m1–m4) CSV'den okur, her madde için sayı, en küçük, en büyük, ortalama ve örneklem standart sapmasını (n − 1, 2 basamak) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; çıktı bilimsel ya da resmî bir sonuç, karar veya tavsiye değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta kod, m1, m2, m3, m4; puanlar 1–5 tam sayı.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "ozet",
+      "skill": {
+        "name": "table-column-stats",
+        "version": "0.1.0",
+        "archive_sha256": "5c3dbfc7b44ad3a844f637817508520c52af7e6cfe55b92eb2ff1d8d99b783fa"
+      },
+      "params": {
+        "value_columns": [
+          "m1",
+          "m2",
+          "m3",
+          "m4"
+        ],
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Likert",
+        "number_columns": [
+          "count",
+          "min",
+          "max",
+          "mean",
+          "stdev"
+        ]
+      },
+      "bind": {
+        "table": "steps.ozet.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.ozet.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "likert-ortalama.xlsx"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "017-06-golgelenme",
+  "version": "0.1.0",
+  "description": "Sektör 17, güneş enerjisi: eğik panel sıralarının tablosunu (eğimli boy, eğim, tasarım güneş yüksekliği, güneşin panel yönünden azimut sapması) CSV'den okur, her satırda öndeki sıranın gölge boyunu, gölgesiz sıra boşluğunu ve sıra adımını (Δh = L·sin β, boşluk = Δh·cos γ / tan h, adım = L·cos β + boşluk; 3 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Tasarım güneş yüksekliği ve azimut sapması kullanıcı girdisidir; beceri güneş konumu hesaplamaz.",
+  "inputs": {
+    "sira_csv": {
+      "description": "UTF-8 CSV; başlıkta sira, an, boy_m (eğimli boy, m), egim_der (yataydan, derece), gunes_yuk_der (tasarım güneş yüksekliği, derece), azimut_sapma_der (güneş azimutunun panel yönünden sapması, derece).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sira_csv"
+      }
+    },
+    {
+      "id": "golge",
+      "skill": {
+        "name": "row-spacing-shading",
+        "version": "0.1.0",
+        "archive_sha256": "7e3fcce3e506b06d98727f2e866d46b0f12ff622a34c60fe3dd6631183c0f996"
+      },
+      "params": {
+        "length_column": "boy_m",
+        "tilt_column": "egim_der",
+        "sun_elevation_column": "gunes_yuk_der",
+        "azimuth_offset_column": "azimut_sapma_der",
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Sıra aralığı",
+        "number_columns": [
+          "boy_m",
+          "egim_der",
+          "gunes_yuk_der",
+          "azimut_sapma_der",
+          "shadow_length",
+          "row_gap",
+          "row_pitch"
+        ]
+      },
+      "bind": {
+        "table": "steps.golge.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.golge.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "golgelenme.xlsx"
+    }
+  }
+}

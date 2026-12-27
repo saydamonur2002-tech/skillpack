@@ -1,0 +1,96 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "067-08-bel-kalca",
+  "version": "0.1.0",
+  "description": "Sektör 67, diyetisyenlik: bel ve kalça çevresi ölçümlerini (cm) CSV'den okur, bel-kalça oranı = bel / kalça (3 basamak, half_up) hesaplar, oranı tek sabit üst eşik 0.90 ile işaretler (değer > 0.90 → high, aksi ok; eşik dahil) ve tek sayfalık XLSX'e yazar. 0.90 eşiği uydurma ya da yaygın örnek değerdir, rehberden ya da kılavuzdan alınmadı; cinsiyete göre ayrı eşik uygulanmaz. İşaret yalnız eşik karşılaştırmasıdır. Veriler uydurma örnektir: danışan kodları, tarihler ve değerler gerçek değildir. Çıktı tıbbi tanı, diyet reçetesi, kilo verme ya da kalori kısıtlama hedefi ya da tedavi önerisi değildir; hedef ya da 'olması gereken' değer üretilmez.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta danisan, bel_cm, kalca_cm (nokta ayraçlı ondalık, kalça sıfır olamaz).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "bel_cm",
+        "denominator": {
+          "column": "kalca_cm"
+        },
+        "result_column": "bel_kalca_orani",
+        "decimals": 3,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "bel_kalca_orani",
+        "upper": "0.90",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Bel kalca",
+        "number_columns": [
+          "bel_cm",
+          "kalca_cm",
+          "bel_kalca_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "bel-kalca.xlsx"
+    }
+  }
+}

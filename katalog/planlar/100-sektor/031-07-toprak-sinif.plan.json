@@ -1,0 +1,123 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "031-07-toprak-sinif",
+  "version": "0.1.0",
+  "description": "Sektör 31, bitkisel üretim: parsel tablosu (parsel, uretici, urun, alan_da) ile toprak analizi tablosunu (parsel, organik_madde, fosfor) parsel sütunuyla iç birleşimle birleştirir (eşleşmeyen parseller düşer), organik madde (%) değerini 1 / 2 / 3 sınırlarıyla (alt sınır dahil) çok düşük, düşük, orta, yüksek sınıflarına ayırır ve tek sayfalık XLSX'e yazar. Sınıf sınırları uydurma örnektir, laboratuvar yorum tablosu değildir. Veriler uydurma örnektir (koordinatlar, parseller, analiz değerleri, sınıf sınırları, kayıtlar gerçek değil; resmi tablodan alınmadı); çiftçi adı yerine üretici kodu kullanılır.",
+  "inputs": {
+    "parsel_csv": {
+      "description": "UTF-8 CSV; başlıkta parsel, uretici, urun, alan_da.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "analiz_csv": {
+      "description": "UTF-8 CSV; başlıkta parsel, organik_madde (%), fosfor (ppm); nokta ondalık ayraç.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_parsel",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.parsel_csv"
+      }
+    },
+    {
+      "id": "oku_analiz",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.analiz_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "parsel"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_parsel.result.table",
+        "right": "steps.oku_analiz.result.table"
+      }
+    },
+    {
+      "id": "sinifla",
+      "skill": {
+        "name": "table-bucketize",
+        "version": "0.1.0",
+        "archive_sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600"
+      },
+      "params": {
+        "column": "organik_madde",
+        "breaks": [
+          "1",
+          "2",
+          "3"
+        ],
+        "labels": [
+          "çok düşük",
+          "düşük",
+          "orta",
+          "yüksek"
+        ],
+        "output_column": "om_sinifi"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Toprak sinif",
+        "number_columns": [
+          "alan_da",
+          "organik_madde",
+          "fosfor"
+        ]
+      },
+      "bind": {
+        "table": "steps.sinifla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sinifla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "toprak-sinif.xlsx"
+    }
+  }
+}

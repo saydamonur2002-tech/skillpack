@@ -1,0 +1,79 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "079-02-orneklem-buyuklugu",
+  "version": "0.1.0",
+  "description": "Anket planlama: her satırı bir senaryo olan CSV'yi (z, hata payı e, beklenen oran p, isteğe bağlı evren N; boş N sonsuz evren) okur, oran tahmini için gerekli örneklem büyüklüğünü n0 = z²·p(1−p)/e² ve sonlu evren düzeltmesiyle tavan tam sayı olarak hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; z ve kritik değer kullanıcının verdiği uydurma girdilerdir; çıktı bilimsel ya da resmî bir sonuç, karar veya tavsiye değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta senaryo, z, e, p, N; N boş olabilir (sonsuz evren).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "sample-size-calc",
+        "version": "0.1.0",
+        "archive_sha256": "f8edb64a1c3a6aa61e8e510501ba460f455e89a2986cb38d7e067d9e62c03391"
+      },
+      "params": {
+        "z_column": "z",
+        "margin_column": "e",
+        "proportion_column": "p",
+        "population_column": "N",
+        "output_column": "n"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Orneklem",
+        "number_columns": [
+          "z",
+          "e",
+          "p",
+          "n"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "orneklem-buyuklugu.xlsx"
+    }
+  }
+}

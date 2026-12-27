@@ -1,0 +1,97 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "006-07-sac-acinim",
+  "version": "0.1.0",
+  "description": "Sektör 6, sac işleme: tek bükümlü sac parçaların kalınlık, büküm açısı (sacın döndürüldüğü açı), iç yarıçap, K faktörü ve iki düz flanş boyunu (teğet çizgisinden kenara) CSV'den okur, her satırda büküm payını BA = A·π/180·(R + K·T) ve açınım boyunu L1 + L2 + BA olarak mm cinsinden (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta parca, malzeme, T_mm, A_derece, R_mm, K, L1_mm, L2_mm (L1, L2 düz bacak boyu, dış ölçü değil).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "acinim",
+      "skill": {
+        "name": "bend-allowance",
+        "version": "0.1.0",
+        "archive_sha256": "1fcd4c2ef76b63450c2b6cd723e55a2f3aa4a3250931c5056d38f762d97882dc"
+      },
+      "params": {
+        "thickness": {
+          "column": "T_mm"
+        },
+        "angle": {
+          "column": "A_derece"
+        },
+        "inner_radius": {
+          "column": "R_mm"
+        },
+        "k_factor": {
+          "column": "K"
+        },
+        "flange_1": {
+          "column": "L1_mm"
+        },
+        "flange_2": {
+          "column": "L2_mm"
+        },
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Acinim",
+        "number_columns": [
+          "T_mm",
+          "A_derece",
+          "R_mm",
+          "K",
+          "L1_mm",
+          "L2_mm",
+          "bend_allowance_mm",
+          "flat_length_mm"
+        ]
+      },
+      "bind": {
+        "table": "steps.acinim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.acinim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "sac-acinim.xlsx"
+    }
+  }
+}

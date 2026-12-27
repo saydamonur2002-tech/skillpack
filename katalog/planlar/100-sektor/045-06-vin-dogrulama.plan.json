@@ -1,0 +1,72 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "045-06-vin-dogrulama",
+  "version": "0.1.0",
+  "description": "Sektör 45, oto galeri: stok listesindeki araç şasi numaralarını (VIN) CSV'den okur, 49 CFR 565 kurallarıyla biçim ve 9. konum kontrol hanesini denetler, 10. konum kodundan model yılını çözer (ok/check/format işareti, hesaplanan hane, model yılı) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: araç, stok, müşteri, satıcı ve galeri kodları, VIN'ler, tarihler, kilometreler, fiyatlar, komisyon oranları ve düzeltme yüzdeleri gerçek değer değildir; gerçek bir aracın, kişinin ya da galerinin verisinden alınmamıştır.",
+  "inputs": {
+    "stok_csv": {
+      "description": "UTF-8 CSV; başlıkta stok, vin, sinif.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.stok_csv"
+      }
+    },
+    {
+      "id": "denetle",
+      "skill": {
+        "name": "vin-check-digit",
+        "version": "0.1.0",
+        "archive_sha256": "ed0335c181c8db26fbff7c9c8b33cbe62c752bcaaf807d403f57f5c6f96f3689"
+      },
+      "params": {
+        "vin_column": "vin",
+        "status_column": "durum",
+        "check_column": "kontrol",
+        "model_year_column": "model_yili"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "VIN denetimi"
+      },
+      "bind": {
+        "table": "steps.denetle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denetle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "vin-dogrulama.xlsx"
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "008-01-levha-ihtiyaci",
+  "version": "0.1.0",
+  "description": "Sektör 8, mobilya: parça listesini (parca, malzeme, boy_mm, en_mm, adet) CSV'den okur, parça alanını boy × en, satır alanını parça alanı × adet olarak mm² cinsinden hesaplar, malzeme başına toplar ve 2800 × 2070 mm levha, %15 fireyle alan bazlı tam levha sayısını (yukarı yuvarlayarak) bulup tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "parca_csv": {
+      "description": "UTF-8 CSV; başlıkta parca, malzeme, boy_mm, en_mm, adet (ölçüler mm).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.parca_csv"
+      }
+    },
+    {
+      "id": "parca_alan",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "boy_mm",
+        "right": {
+          "column": "en_mm"
+        },
+        "result_column": "parca_alan_mm2",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "satir_alan",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "parca_alan_mm2",
+        "right": {
+          "column": "adet"
+        },
+        "result_column": "toplam_alan_mm2",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.parca_alan.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "malzeme"
+        ],
+        "sum_columns": [
+          "toplam_alan_mm2"
+        ]
+      },
+      "bind": {
+        "table": "steps.satir_alan.result.table"
+      }
+    },
+    {
+      "id": "levha",
+      "skill": {
+        "name": "panel-sheet-requirement",
+        "version": "0.1.0",
+        "archive_sha256": "6ea2c476b024678c40243bbe710a8d1e7ae43657cd3f98d2fa15b2a8bf54e1b7"
+      },
+      "params": {
+        "area_column": "toplam_alan_mm2",
+        "area_unit": "mm2",
+        "sheet_length_mm": {
+          "constant": "2800"
+        },
+        "sheet_width_mm": {
+          "constant": "2070"
+        },
+        "waste_percent": {
+          "constant": "15"
+        },
+        "output_column": "levha_adet"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Levha",
+        "number_columns": [
+          "toplam_alan_mm2",
+          "levha_adet"
+        ]
+      },
+      "bind": {
+        "table": "steps.levha.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.levha.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "levha-ihtiyaci.xlsx"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "029-03-isinma-gideri",
+  "version": "0.1.0",
+  "description": "Merkezi ısıtma gider paylaştırma: dönemin toplam ısınma giderini (18750.15 TL) ortak oran 0.3 ile ortak kısım ve tüketim kısmına ayırır; ortak kısmı m² ağırlığına, tüketim kısmını pay ölçer dönem okumasına göre en büyük kalan yöntemiyle kuruş birimiyle dağıtır ve tek sayfalık XLSX'e yazar. Ortak oran yönetmelikten alınmamıştır, örnek parametredir. Veriler uydurma örnektir (gerçek değer değildir); kişi adı yerine kod kullanılmıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta daire, m2, okuma (pay ölçer dönem tüketimi, ondalık metin).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "dagit",
+      "skill": {
+        "name": "heat-cost-allocation",
+        "version": "0.1.0",
+        "archive_sha256": "60173483a6ca94032d198b6cb148c86b9f376572fa676f1db0b1dce646a10f95"
+      },
+      "params": {
+        "weight_column": "m2",
+        "reading_column": "okuma",
+        "amount": "18750.15",
+        "common_ratio": "0.3",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Isinma",
+        "number_columns": [
+          "m2",
+          "okuma",
+          "common_cost",
+          "consumption_cost",
+          "total_cost"
+        ]
+      },
+      "bind": {
+        "table": "steps.dagit.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.dagit.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "isinma-gideri.xlsx"
+    }
+  }
+}

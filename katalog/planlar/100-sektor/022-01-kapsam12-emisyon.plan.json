@@ -1,0 +1,131 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "022-01-kapsam12-emisyon",
+  "version": "0.1.0",
+  "description": "Sektör 22, emisyon: tesislerin Kapsam 1 (doğal gaz, dizel) ve Kapsam 2 (satın alınan elektrik) faaliyet verisini CSV'den okur, kaynak türüne göre CO2, CH4, N2O emisyon faktörlerini ve GWP ile CO2e'yi uygular, tesise göre toplar ve tek sayfalık XLSX'e yazar. Faaliyet miktarları, emisyon faktörleri, GWP değerleri, şebeke faktörü, karbon fiyatları, birim çarpanları ve koordinatlar uydurma örnek değerlerdir; IPCC/DEFRA/EPA/AB tablolarından alınmamıştır, gerçek değer değildir.",
+  "inputs": {
+    "faaliyet_csv": {
+      "description": "UTF-8 CSV; başlıkta tesis, kapsam, kaynak, birim, miktar; kaynak dogalgaz (Sm3), dizel (litre) ya da elektrik (kWh).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.faaliyet_csv"
+      }
+    },
+    {
+      "id": "emisyon",
+      "skill": {
+        "name": "emission-factor-apply",
+        "version": "0.1.0",
+        "archive_sha256": "75ac89104b92d6ca4689af146824a9184fb75bd43423eb4b04d06a5fa077b41f"
+      },
+      "params": {
+        "activity_column": "miktar",
+        "key_column": "kaynak",
+        "gases": [
+          "CO2",
+          "CH4",
+          "N2O"
+        ],
+        "factors": {
+          "dogalgaz": {
+            "CO2": "1.95",
+            "CH4": "0.00004",
+            "N2O": "0.000004"
+          },
+          "dizel": {
+            "CO2": "2.61",
+            "CH4": "0.0003",
+            "N2O": "0.00002"
+          },
+          "elektrik": {
+            "CO2": "0.43",
+            "CH4": "0",
+            "N2O": "0"
+          },
+          "lpg": {
+            "CO2": "2.94",
+            "CH4": "0.002",
+            "N2O": "0.0001"
+          }
+        },
+        "gwp": {
+          "CO2": "1",
+          "CH4": "26",
+          "N2O": "280"
+        },
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "tesis"
+        ],
+        "sum_columns": [
+          "CO2_kg",
+          "CH4_kg",
+          "N2O_kg",
+          "co2e_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.emisyon.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kapsam 1-2",
+        "number_columns": [
+          "CO2_kg",
+          "CH4_kg",
+          "N2O_kg",
+          "co2e_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kapsam12-emisyon.xlsx"
+    }
+  }
+}

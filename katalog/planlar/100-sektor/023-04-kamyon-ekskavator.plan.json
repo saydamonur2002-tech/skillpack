@@ -1,0 +1,104 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "023-04-kamyon-ekskavator",
+  "version": "0.1.0",
+  "description": "Sektör 23, madencilik: ekskavatör-kamyon düzenlerini (kova hacmi, doluluk, gevşek yoğunluk, kamyon kapasitesi, kova çevrimi, kamyonun yükleme dışı çevrimi, ekskavatör sayısı) CSV'den okur; truck-shovel-match ile kova geçiş sayısı (aşağı), kamyon yükü, kamyon çevrimi, gereken kamyon sayısı (yukarı) ve eşleşme faktörünü 3 basamak half_up hesaplar ve tek sayfalık XLSX'e yazar. Madencilik verileri uydurma örnektir; kova hacimleri, doluluk faktörleri, yoğunluklar, kamyon kapasiteleri ve çevrim süreleri gerçek değer değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta duzen, kova_m3, doluluk, gevsek_yogunluk_t_m3, kamyon_kapasite_t (t), kova_cevrim_s, kamyon_yol_s (s), ekskavator_sayisi (tam sayı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "eslesme",
+      "skill": {
+        "name": "truck-shovel-match",
+        "version": "0.1.0",
+        "archive_sha256": "1d9a99bdfb0bd0bab3ef4103bf2a5afbbd7ad8f9b83a1381993c0fecd6b02125"
+      },
+      "params": {
+        "bucket_capacity": {
+          "column": "kova_m3"
+        },
+        "fill_factor": {
+          "column": "doluluk"
+        },
+        "loose_density": {
+          "column": "gevsek_yogunluk_t_m3"
+        },
+        "truck_payload": {
+          "column": "kamyon_kapasite_t"
+        },
+        "shovel_cycle_time": {
+          "column": "kova_cevrim_s"
+        },
+        "truck_travel_time": {
+          "column": "kamyon_yol_s"
+        },
+        "shovel_count": {
+          "column": "ekskavator_sayisi"
+        },
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kamyon-ekskavatör",
+        "number_columns": [
+          "kova_m3",
+          "doluluk",
+          "gevsek_yogunluk_t_m3",
+          "kamyon_kapasite_t",
+          "kova_cevrim_s",
+          "kamyon_yol_s",
+          "ekskavator_sayisi",
+          "passes",
+          "truck_load",
+          "truck_count",
+          "truck_cycle_time",
+          "match_factor"
+        ]
+      },
+      "bind": {
+        "table": "steps.eslesme.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.eslesme.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kamyon-ekskavator.xlsx"
+    }
+  }
+}

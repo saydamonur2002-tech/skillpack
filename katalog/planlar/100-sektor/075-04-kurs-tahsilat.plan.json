@@ -1,0 +1,94 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "075-04-kurs-tahsilat",
+  "version": "0.1.0",
+  "description": "Sektör 75, kurs ve eğitim merkezi, kurs yönetim sistemi: ücret tahsilat CSV'sini (makbuz, kurs, tarih, tutar) okur, kurs başına tahsil edilen tutarı kesin toplar (makbuz ve tarih sütunları düşer), toplamı 6000 eşiğini aşan (gt, sayısal karşılaştırma; eşiğe eşit toplam elenir) kursları süzer ve tek sayfalık XLSX'e yazar. 6000 eşiği ve tutarlar uydurma değerdir. Veriler uydurma örnektir; kursiyer, kurs, sınıf, makbuz ve plan kodları ile bütün değerler gerçek değildir. Hiçbir çıktı resmî sınav sonucu, yerleştirme puanı, sertifika kararı, kredi teklifi ya da mali tavsiye değildir.",
+  "inputs": {
+    "tahsilat_csv": {
+      "description": "UTF-8 CSV; başlıkta makbuz, kurs, tarih, tutar; tutar ondalık metin (nokta ayraç).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.tahsilat_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "kurs"
+        ],
+        "sum_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "suz",
+      "skill": {
+        "name": "table-filter-rows",
+        "version": "0.1.0",
+        "archive_sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e"
+      },
+      "params": {
+        "column": "tutar",
+        "operator": "gt",
+        "type": "decimal",
+        "value": "6000"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Tahsilat",
+        "number_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.suz.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.suz.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kurs-tahsilat.xlsx"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "087-06-dora-metrikleri",
+  "version": "0.1.0",
+  "description": "Yazılım teslimi: dağıtım kayıtlarını (kod, dagitim, commit, durum, geri_gelme) CSV'den okur, 2026-11-14 – 2026-11-30 kapalı dönemi (iki uç dahil, 17 gün) için dört DORA metriğini (dağıtım sıklığı, değişiklik süresi ortancası, değişiklik hata oranı, geri dönüş süresi ortancası; 2 basamak, half_up) hesaplar ve tek satırlık sonucu XLSX'e yazar. Uydurma örnek veridir; çıktı hukuki lisans görüşü, SLA sözleşmesi, fatura, performans değerlendirmesi ya da ticari karar değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta kod, dagitim, commit, durum, geri_gelme; zamanlar YYYY-MM-DD HH:MM; durum basarili ya da basarisiz; başarılı satırda geri_gelme boş.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "olc",
+      "skill": {
+        "name": "dora-metrics",
+        "version": "0.1.0",
+        "archive_sha256": "4f9ec746922caae39c27aab373813d60c8f044416e759e3466b3c16c8b87250d"
+      },
+      "params": {
+        "deployed_at_column": "dagitim",
+        "committed_at_column": "commit",
+        "status_column": "durum",
+        "restored_at_column": "geri_gelme",
+        "status_labels": {
+          "failed": "basarisiz",
+          "succeeded": "basarili"
+        },
+        "period_start": "2026-11-14",
+        "period_end": "2026-11-30",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "DORA",
+        "number_columns": [
+          "deployment_frequency",
+          "lead_time_minutes",
+          "change_failure_rate",
+          "time_to_restore_minutes"
+        ]
+      },
+      "bind": {
+        "table": "steps.olc.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.olc.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "dora-metrikleri.xlsx"
+    }
+  }
+}

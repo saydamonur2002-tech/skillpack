@@ -1,0 +1,83 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "045-08-ikinci-el-degerleme",
+  "version": "0.1.0",
+  "description": "Sektör 45, oto galeri: değerlenen ikinci el araca benzer emsal satışları CSV'den okur, her emsal fiyatına kilometre, yaş ve donanım yüzde düzeltmelerinin toplamını uygular (toplamsal, IRS Publication 561 karşılaştırmalı satış yöntemi), düzeltilmiş fiyatı tam liraya half_up yuvarlar ve tek sayfalık XLSX'e yazar. Her emsal tek araç olduğundan miktar ve birim değer kullanılmaz. Veriler uydurma örnektir: araç, stok, müşteri, satıcı ve galeri kodları, VIN'ler, tarihler, kilometreler, fiyatlar, komisyon oranları ve düzeltme yüzdeleri gerçek değer değildir; gerçek bir aracın, kişinin ya da galerinin verisinden alınmamıştır.",
+  "inputs": {
+    "emsal_csv": {
+      "description": "UTF-8 CSV; başlıkta emsal, sinif, fiyat, km, yas, donanim; düzeltmeler yüzde (5 = %5), değerlenen araca göre.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.emsal_csv"
+      }
+    },
+    {
+      "id": "duzelt",
+      "skill": {
+        "name": "sales-comparison-adjust",
+        "version": "0.1.0",
+        "archive_sha256": "f390d774be978165b893fb47e650418144eaf2aeb0e7ae9fe4bea53c5dd1052f"
+      },
+      "params": {
+        "price_column": "fiyat",
+        "adjustment_columns": [
+          "km",
+          "yas",
+          "donanim"
+        ],
+        "adjusted_column": "duzeltilmis_fiyat",
+        "decimals": 0
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Emsal degerleme",
+        "number_columns": [
+          "fiyat",
+          "km",
+          "yas",
+          "donanim",
+          "duzeltilmis_fiyat"
+        ]
+      },
+      "bind": {
+        "table": "steps.duzelt.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.duzelt.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ikinci-el-degerleme.xlsx"
+    }
+  }
+}

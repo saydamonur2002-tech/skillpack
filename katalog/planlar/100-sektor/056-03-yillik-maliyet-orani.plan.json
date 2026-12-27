@@ -1,0 +1,87 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "056-03-yillik-maliyet-orani",
+  "version": "0.1.0",
+  "description": "Sektör 56, bankacılık: kredi tutarı, peşin masraf, eşit aylık taksit ve taksit sayısını CSV'den okur; net kullanım = tutar − masraf için iç verim yöntemiyle dönem oranını, yıllık nominal oranı (dönem oranı × 12) ve yıllık efektif oranı ((1 + dönem oranı)^12 − 1) hesaplar (apr-calc, periods_per_year 12, 6 kesir half_up; oranlar kesirdir, yüzde değil); tek sayfalık XLSX'e yazar. Hesaplanan oran yasal yıllık maliyet oranı beyanı değildir. Veriler uydurma örnektir; müşteri ve kredi kodları, tutarlar, faiz ve komisyon oranları, gelirler ve kova kodları gerçek değer değildir; oran ve eşikler uydurma değerdir, BDDK/TCMB düzenlemelerinden alınmamıştır. Hiçbir çıktı kredi kararı, kredi notu, yatırım ya da hukuki görüş değildir.",
+  "inputs": {
+    "kredi_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta kredi (benzersiz kod), tutar (> 0), masraf (≥ 0, tutardan küçük), taksit (> 0, eşit aylık), adet (1–600 tam sayı, baştaki sıfır yok); adet × taksit ≥ tutar − masraf.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kredi_csv"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "apr-calc",
+        "version": "0.1.0",
+        "archive_sha256": "78642d9cf9877ecd9a3b5b90224dbeb6c35a197a8646ca39b571dfe137d40a05"
+      },
+      "params": {
+        "id_column": "kredi",
+        "principal_column": "tutar",
+        "fee_column": "masraf",
+        "payment_column": "taksit",
+        "count_column": "adet",
+        "periods_per_year": 12,
+        "period_rate_column": "donem_orani",
+        "nominal_column": "yillik_nominal",
+        "effective_column": "yillik_efektif",
+        "decimals": 6
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yillik maliyet",
+        "number_columns": [
+          "tutar",
+          "masraf",
+          "taksit",
+          "adet",
+          "donem_orani",
+          "yillik_nominal",
+          "yillik_efektif"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yillik-maliyet-orani.xlsx"
+    }
+  }
+}

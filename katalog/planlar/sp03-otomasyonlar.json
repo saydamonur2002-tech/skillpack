@@ -1,0 +1,1583 @@
+{
+ "kaynak": "00-kabul-otomasyonlar.json (automation-factory-acceptance/1)",
+ "gorev_sayisi": 221,
+ "gorevler": [
+  {
+   "task_id": "1.10",
+   "adimlar": [
+    "table-filter-rows",
+    "table-sort-rows"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "1.11",
+   "adimlar": [
+    "table-group-sum"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "2.1",
+   "adimlar": [
+    "text-search-bm25"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "2.2",
+   "adimlar": [
+    "file-rename-plan"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "2.3",
+   "adimlar": [
+    "file-type-detect"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "2.4",
+   "adimlar": [
+    "tar-arsivi-olustur",
+    "gz-sikistir-ac",
+    "gz-sikistir-ac",
+    "tar-arsivi-ac"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "2.5",
+   "adimlar": [
+    "image-format-convert"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "2.6",
+   "adimlar": [
+    "file-encrypt",
+    "file-decrypt"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "2.7",
+   "adimlar": [
+    "file-sync-plan"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "2.8",
+   "adimlar": [
+    "backup-manifest"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "2.9",
+   "adimlar": [
+    "archive-recover"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "2.10",
+   "adimlar": [
+    "directory-size-aggregate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "2.11",
+   "adimlar": [
+    "partition-layout-validate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "2.12",
+   "adimlar": [
+    "system-metrics-summarize"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "2.13",
+   "adimlar": [
+    "package-dependency-resolve"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "2.14",
+   "adimlar": [
+    "package-update-plan"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "2.15",
+   "adimlar": [
+    "hardware-report-parse"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "2.16",
+   "adimlar": [
+    "peripheral-descriptor-parse"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "3.1",
+   "adimlar": [
+    "html-links-extract"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "3.2",
+   "adimlar": [
+    "text-search-bm25"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "3.3",
+   "adimlar": [
+    "source-evidence-compare"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "3.4",
+   "adimlar": [
+    "citation-format"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "3.5",
+   "adimlar": [
+    "html-table-extract"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "3.6",
+   "adimlar": [
+    "article-dedupe"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "3.7",
+   "adimlar": [
+    "rss-feed-parse"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "3.8",
+   "adimlar": [
+    "archive-manifest"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "3.9",
+   "adimlar": [
+    "html-structure-diff"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "3.10",
+   "adimlar": [
+    "dataset-metadata-parse"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "3.11",
+   "adimlar": [
+    "record-query-build"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "3.12",
+   "adimlar": [
+    "isbn-check"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "3.13",
+   "adimlar": [
+    "lexicon-label"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "3.14",
+   "adimlar": [
+    "source-evidence-compare"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "4.1",
+   "adimlar": [
+    "text-translate",
+    "glossary-replace"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "4.2",
+   "adimlar": [
+    "spelling-candidates"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "4.3",
+   "adimlar": [
+    "grammar-error-detect"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "4.4",
+   "adimlar": [
+    "word-morphology"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "4.5",
+   "adimlar": [
+    "sentence-dependency-parse"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "4.6",
+   "adimlar": [
+    "dictionary-lookup"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "4.7",
+   "adimlar": [
+    "synonym-lookup"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "4.8",
+   "adimlar": [
+    "speech-synthesize"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "4.9",
+   "adimlar": [
+    "speech-transcribe"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "4.10",
+   "adimlar": [
+    "srt-write"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "4.11",
+   "adimlar": [
+    "email-message-parse"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "4.12",
+   "adimlar": [
+    "message-payload-format"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "4.15",
+   "adimlar": [
+    "video-encode"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "5.1",
+   "adimlar": [
+    "expression-evaluate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "5.2",
+   "adimlar": [
+    "polynomial-expand"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "5.3",
+   "adimlar": [
+    "linear-system-solve"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "5.4",
+   "adimlar": [
+    "polygon-area"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "5.5",
+   "adimlar": [
+    "matrix-multiply"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "5.6",
+   "adimlar": [
+    "table-column-stats"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "5.7",
+   "adimlar": [
+    "probability-binomial"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "5.8",
+   "adimlar": [
+    "combinations-count"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "5.9",
+   "adimlar": [
+    "numerical-integrate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "5.10",
+   "adimlar": [
+    "symbolic-differentiate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "5.11",
+   "adimlar": [
+    "linear-program-solve"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "5.12",
+   "adimlar": [
+    "unit-convert"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "5.13",
+   "adimlar": [
+    "table-svg-line-chart"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "5.14",
+   "adimlar": [
+    "simulation-event-step",
+    "simulation-event-step"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "5.15",
+   "adimlar": [
+    "rule-forward-chain"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "6.1",
+   "adimlar": [
+    "image-create"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "6.2",
+   "adimlar": [
+    "image-composite",
+    "image-rotate",
+    "image-resize"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "6.3",
+   "adimlar": [
+    "image-denoise",
+    "image-sharpen"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "6.4",
+   "adimlar": [
+    "image-crop"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "6.5",
+   "adimlar": [
+    "image-color-adjust"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "6.6",
+   "adimlar": [
+    "svg-path-build"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "6.7",
+   "adimlar": [
+    "cad-sketch-export"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "6.8",
+   "adimlar": [
+    "svg-path-build"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "6.9",
+   "adimlar": [
+    "font-metrics-measure"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "6.10",
+   "adimlar": [
+    "page-grid-layout"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "6.11",
+   "adimlar": [
+    "svg-diagram-render"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "6.12",
+   "adimlar": [
+    "table-svg-bar-chart"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "6.13",
+   "adimlar": [
+    "ui-component-render"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "6.14",
+   "adimlar": [
+    "mesh-create"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "6.15",
+   "adimlar": [
+    "animation-gif-write"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "6.16",
+   "adimlar": [
+    "image-format-convert"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "7.1",
+   "adimlar": [
+    "wav-pcm-write"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "7.2",
+   "adimlar": [
+    "wav-trim",
+    "wav-gain"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "7.3",
+   "adimlar": [
+    "audio-noise-reduce"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "7.4",
+   "adimlar": [
+    "wav-gain",
+    "wav-gain",
+    "wav-mix"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "7.5",
+   "adimlar": [
+    "audio-oscillator",
+    "wav-pcm-write"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "7.6",
+   "adimlar": [
+    "midi-write"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "7.7",
+   "adimlar": [
+    "musicxml-note-edit",
+    "musicxml-export"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "7.8",
+   "adimlar": [
+    "video-metadata-read"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "7.9",
+   "adimlar": [
+    "video-trim"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "7.10",
+   "adimlar": [
+    "video-transition"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "7.11",
+   "adimlar": [
+    "video-transcode"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "7.12",
+   "adimlar": [
+    "video-encode"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "7.13",
+   "adimlar": [
+    "video-encode"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "7.14",
+   "adimlar": [
+    "srt-time-shift",
+    "srt-write"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "7.15",
+   "adimlar": [
+    "av-offset-estimate",
+    "av-offset-apply"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.1",
+   "adimlar": [
+    "text-patch-apply",
+    "text-diff-lines"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.2",
+   "adimlar": [
+    "compiler-diagnostics-parse"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.3",
+   "adimlar": [
+    "expression-evaluate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.4",
+   "adimlar": [
+    "traceback-parse"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.5",
+   "adimlar": [
+    "test-report-parse"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.6",
+   "adimlar": [
+    "python-ast-metrics"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.7",
+   "adimlar": [
+    "package-dependency-resolve"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.8",
+   "adimlar": [
+    "git-diff-parse"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.9",
+   "adimlar": [
+    "zip-arsivi-olustur"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.10",
+   "adimlar": [
+    "openapi-schema-build"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.11",
+   "adimlar": [
+    "http-response-validate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.12",
+   "adimlar": [
+    "markdown-render"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.13",
+   "adimlar": [
+    "deployment-manifest-validate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.14",
+   "adimlar": [
+    "container-config-validate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.15",
+   "adimlar": [
+    "vm-config-validate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.16",
+   "adimlar": [
+    "template-fill"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.17",
+   "adimlar": [
+    "workflow-topological-order"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "8.18",
+   "adimlar": [
+    "template-fill"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "9.1",
+   "adimlar": [
+    "csv-table-read"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "9.2",
+   "adimlar": [
+    "text-normalize",
+    "text-dedupe-lines"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "9.3",
+   "adimlar": [
+    "xml-record-parse"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "9.4",
+   "adimlar": [
+    "json-schema-validate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "9.5",
+   "adimlar": [
+    "table-column-round",
+    "table-json-write"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "9.6",
+   "adimlar": [
+    "table-join"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "9.7",
+   "adimlar": [
+    "table-sql-create"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "9.8",
+   "adimlar": [
+    "sql-parameter-bind"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "9.9",
+   "adimlar": [
+    "db-schema-diff"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "9.10",
+   "adimlar": [
+    "kmeans-cluster"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "9.11",
+   "adimlar": [
+    "table-svg-bar-chart"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "9.12",
+   "adimlar": [
+    "market-basket-pairs"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "9.13",
+   "adimlar": [
+    "table-column-redact"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "9.14",
+   "adimlar": [
+    "table-csv-write"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "9.15",
+   "adimlar": [
+    "sha256-text",
+    "file-checksum-verify"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "10.1",
+   "adimlar": [
+    "schedule-conflict-check"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "10.2",
+   "adimlar": [
+    "cron-next-runs"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "10.3",
+   "adimlar": [
+    "critical-path-method"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "10.4",
+   "adimlar": [
+    "markdown-render"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "10.5",
+   "adimlar": [
+    "date-format-localize"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "10.6",
+   "adimlar": [
+    "habit-streak"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "10.7",
+   "adimlar": [
+    "watson-report"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "10.8",
+   "adimlar": [
+    "vcard-contact-parse",
+    "vcard-contact-write"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "10.9",
+   "adimlar": [
+    "archive-manifest"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "10.10",
+   "adimlar": [
+    "earned-value-metrics"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "10.11",
+   "adimlar": [
+    "weighted-priority-sort"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "10.12",
+   "adimlar": [
+    "calendar-free-slots"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "11.1",
+   "adimlar": [
+    "monthly-totals-table",
+    "table-group-sum"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "11.2",
+   "adimlar": [
+    "table-allocate-by-weight"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "11.3",
+   "adimlar": [
+    "trial-balance-check"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "11.4",
+   "adimlar": [
+    "invoice-render"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "11.5",
+   "adimlar": [
+    "safety-stock-service-level",
+    "reorder-point"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "11.6",
+   "adimlar": [
+    "order-total"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "11.7",
+   "adimlar": [
+    "moving-average-cost"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "11.8",
+   "adimlar": [
+    "cashflow-balance"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "11.9",
+   "adimlar": [
+    "npv-irr-calc"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "11.10",
+   "adimlar": [
+    "tiered-rate-apply"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "11.11",
+   "adimlar": [
+    "rfm-score"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "11.12",
+   "adimlar": [
+    "percent-change"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "11.13",
+   "adimlar": [
+    "eoq-calc"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "11.14",
+   "adimlar": [
+    "mrp-net-requirement"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "11.15",
+   "adimlar": [
+    "critical-path-method"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "12.1",
+   "adimlar": [
+    "template-fill"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "12.2",
+   "adimlar": [
+    "question-template-fill"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "12.3",
+   "adimlar": [
+    "question-shuffle"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "12.4",
+   "adimlar": [
+    "question-template-fill"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "12.5",
+   "adimlar": [
+    "flashcard-export"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "12.6",
+   "adimlar": [
+    "relative-grading"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "12.7",
+   "adimlar": [
+    "dictionary-lookup"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "12.8",
+   "adimlar": [
+    "expression-evaluate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "12.9",
+   "adimlar": [
+    "simulation-event-step"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "12.10",
+   "adimlar": [
+    "archive-manifest"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "12.11",
+   "adimlar": [
+    "weighted-priority-sort"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "12.12",
+   "adimlar": [
+    "schedule-conflict-check"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "13.1",
+   "adimlar": [
+    "linear-system-solve"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "13.2",
+   "adimlar": [
+    "projectile-trajectory"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "13.3",
+   "adimlar": [
+    "chemical-equation-balance"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "13.4",
+   "adimlar": [
+    "molecule-descriptor"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "13.5",
+   "adimlar": [
+    "resistor-color-code",
+    "resistor-color-code",
+    "voltage-divider"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "13.6",
+   "adimlar": [
+    "circuit-nodal-solve"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "13.7",
+   "adimlar": [
+    "iso286-fit-limits"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "13.8",
+   "adimlar": [
+    "beam-load-solve"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "13.9",
+   "adimlar": [
+    "fluid-reynolds-number"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "13.10",
+   "adimlar": [
+    "u-value-calc"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "13.11",
+   "adimlar": [
+    "mesh-create"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "13.12",
+   "adimlar": [
+    "mesh-slice"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "13.13",
+   "adimlar": [
+    "table-column-stats"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "13.14",
+   "adimlar": [
+    "sample-id-validate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "13.15",
+   "adimlar": [
+    "robot-kinematics-solve"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "13.16",
+   "adimlar": [
+    "point-in-polygon"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "14.1",
+   "adimlar": [
+    "health-record-parse"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "14.2",
+   "adimlar": [
+    "schedule-conflict-check"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "14.3",
+   "adimlar": [
+    "cron-next-runs"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "14.4",
+   "adimlar": [
+    "sleep-interval-summary"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "14.5",
+   "adimlar": [
+    "activity-duration-sum"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "14.6",
+   "adimlar": [
+    "measurement-record-validate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "14.7",
+   "adimlar": [
+    "speech-synthesize"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "14.8",
+   "adimlar": [
+    "image-crop",
+    "image-resize"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "14.9",
+   "adimlar": [
+    "speech-transcribe",
+    "keyword-route"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "14.10",
+   "adimlar": [
+    "keymap-validate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "14.11",
+   "adimlar": [
+    "image-color-adjust"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "14.12",
+   "adimlar": [
+    "docx-accessibility-check"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "15.1",
+   "adimlar": [
+    "subnet-calc",
+    "ip-in-cidr"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "15.2",
+   "adimlar": [
+    "ip-in-cidr"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "15.3",
+   "adimlar": [
+    "packet-header-parse"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "15.5",
+   "adimlar": [
+    "file-checksum-verify"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "15.6",
+   "adimlar": [
+    "password-policy-validate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "15.7",
+   "adimlar": [
+    "totp-verify"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "15.8",
+   "adimlar": [
+    "x509-certificate-parse",
+    "x509-expiry-check"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "15.9",
+   "adimlar": [
+    "firewall-rule-validate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "15.10",
+   "adimlar": [
+    "rbac-permission-check"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "15.11",
+   "adimlar": [
+    "cvss31-base-score"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "15.12",
+   "adimlar": [
+    "malware-signature-match"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "15.13",
+   "adimlar": [
+    "log-event-aggregate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "15.14",
+   "adimlar": [
+    "message-payload-format"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "16.1",
+   "adimlar": [
+    "map-tile-coordinate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "16.2",
+   "adimlar": [
+    "geojson-geometry-edit"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "16.4",
+   "adimlar": [
+    "graph-shortest-path"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "16.5",
+   "adimlar": [
+    "great-circle-distance"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "16.6",
+   "adimlar": [
+    "point-in-polygon"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "16.7",
+   "adimlar": [
+    "raster-band-index"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "16.8",
+   "adimlar": [
+    "terrain-slope"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "16.9",
+   "adimlar": [
+    "gtfs-trip-duration"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "16.10",
+   "adimlar": [
+    "weather-observation-parse"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "17.1",
+   "adimlar": [
+    "sensor-payload-parse"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "17.2",
+   "adimlar": [
+    "device-command-validate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "17.3",
+   "adimlar": [
+    "rule-forward-chain"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "17.4",
+   "adimlar": [
+    "energy-interval-sum"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "17.5",
+   "adimlar": [
+    "cron-next-runs"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "17.6",
+   "adimlar": [
+    "device-descriptor-parse"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "17.7",
+   "adimlar": [
+    "rule-forward-chain"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "17.8",
+   "adimlar": [
+    "message-payload-format"
+   ],
+   "durum": "passed"
+  }
+ ]
+}

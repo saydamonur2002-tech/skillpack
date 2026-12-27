@@ -1,0 +1,131 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "001-04-takt-denetim",
+  "version": "0.1.0",
+  "description": "Sektör 1, imalat: gün ve vardiya başına müşteri talebi CSV'si ile vardiya net çalışma süresi (molalar düşülmüş, saniye) CSV'sini vardiya üzerinden iç birleşimle birleştirir, takt = net süre / talep (sn/adet, 2 basamak, half_up) hesaplar ve hattın darboğaz çevrim süresi 52 sn'ye göre denetler: takt < 52 → low (hat talebi bu vardiyada karşılayamaz), takt > 60 → high (atıl kapasite), aksi halde ok. Sonucu tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "talep_csv": {
+      "description": "UTF-8 CSV; başlıkta gun, vardiya, talep_adet (tam sayı değerli adet).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "vardiya_csv": {
+      "description": "UTF-8 CSV; başlıkta vardiya, net_sure_sn (molalar ve planlı duruşlar düşülmüş saniye).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_talep",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.talep_csv"
+      }
+    },
+    {
+      "id": "oku_vardiya",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.vardiya_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "vardiya"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_talep.result.table",
+        "right": "steps.oku_vardiya.result.table"
+      }
+    },
+    {
+      "id": "takt",
+      "skill": {
+        "name": "takt-time-calc",
+        "version": "0.1.0",
+        "archive_sha256": "1d126ec6550b2b47e78aeb34be06efa00f0643a43c38acf6ef9536092cf9a5da"
+      },
+      "params": {
+        "available_time_column": "net_sure_sn",
+        "demand_column": "talep_adet",
+        "output_column": "takt_sn",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "takt_sn",
+        "lower": "52",
+        "upper": "60",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.takt.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Takt denetimi",
+        "number_columns": [
+          "talep_adet",
+          "net_sure_sn",
+          "takt_sn"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "takt-denetim.xlsx"
+    }
+  }
+}

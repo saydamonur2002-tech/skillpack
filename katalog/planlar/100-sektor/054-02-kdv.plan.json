@@ -1,0 +1,137 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "054-02-kdv",
+  "version": "0.1.0",
+  "description": "Sektör 54, gümrük: kalem CSV'sini (beyanname, kalem, gtip, para_birimi, kdv_matrahi) GTİP'e göre KDV oranı CSV'siyle (gtip, kdv_orani) iç birleşimle birleştirir; oran tablosunda bulunmayan GTİP'li kalem düşer. Her kalemde KDV = KDV matrahı × oran (2 kesir, half_up) hesaplar, beyanname ve para birimi bazında matrahı ve KDV'yi toplar ve tek sayfalık XLSX'e yazar. KDV matrahı (CIF + gümrük vergisi) başka yerde hesaplanmış olarak tabloda verilir; bu zincir onu hesaplamaz. KDV oranları istekte verilen uydurma değerlerdir, Gümrük Tarife Cetveli'nden ya da mevzuattan alınmamıştır. Veriler uydurma örnektir; beyanname, kalem, firma, ürün, antrepo ve stok kodları, GTİP kodları, tutarlar, oranlar ve tarihler gerçek değer değildir. Hiçbir çıktı gümrük kıymeti tespiti, tarife sınıflandırma kararı ya da vergi görüşü değildir.",
+  "inputs": {
+    "kalem_csv": {
+      "description": "UTF-8 CSV; başlıkta beyanname, kalem, gtip, para_birimi, kdv_matrahi; GTİP noktalı grup biçiminde, matrah 2 kesirli ondalık metin.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "oran_csv": {
+      "description": "UTF-8 CSV; başlıkta gtip, kdv_orani; oran kesir olarak (0.20 yüzde 20 demektir), uydurma değer.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_kalem",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kalem_csv"
+      }
+    },
+    {
+      "id": "oku_oran",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.oran_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "gtip"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_kalem.result.table",
+        "right": "steps.oku_oran.result.table"
+      }
+    },
+    {
+      "id": "carp",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "kdv_matrahi",
+        "right": {
+          "column": "kdv_orani"
+        },
+        "result_column": "kdv",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "beyanname",
+          "para_birimi"
+        ],
+        "sum_columns": [
+          "kdv_matrahi",
+          "kdv"
+        ]
+      },
+      "bind": {
+        "table": "steps.carp.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "KDV",
+        "number_columns": [
+          "kdv_matrahi",
+          "kdv"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kdv.xlsx"
+    }
+  }
+}

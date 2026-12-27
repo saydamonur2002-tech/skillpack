@@ -1,0 +1,143 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "065-01-yatak-doluluk",
+  "version": "0.1.0",
+  "description": "Sektör 65, sağlık: yatış kayıtlarını CSV'den okur, yatış ve taburcu tarihi arasındaki takvim günü farkını yatış günü olarak hesaplar (aynı gün taburcu 0 gün; saat yok), servis ve uydurma yatak-gün kapasitesi anahtarıyla yatış günü ve yatış adedini toplar, doluluk oranı = yatış günü / kapasite (4 basamak, half_up) ve ortalama yatış süresi = yatış günü / yatış adedi (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir (hasta, servis, oda ve tarih değerleri gerçek değildir); eşik ve kapasite değerleri uydurmadır, mevzuattan ya da klinik kılavuzdan alınmamıştır. Çıktı klinik karar, tanı, kodlama denetimi, geri ödeme ya da kalite raporu değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta hasta, servis, kapasite_yatak_gun, yatis_tarihi, taburcu_tarihi (YYYY-MM-DD), yatis_adet (her satır 1).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "gun",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "yatis_tarihi"
+        },
+        "end": {
+          "column": "taburcu_tarihi"
+        },
+        "output_column": "yatis_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "servis",
+          "kapasite_yatak_gun"
+        ],
+        "sum_columns": [
+          "yatis_gun",
+          "yatis_adet"
+        ]
+      },
+      "bind": {
+        "table": "steps.gun.result.table"
+      }
+    },
+    {
+      "id": "doluluk",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "yatis_gun",
+        "denominator": {
+          "column": "kapasite_yatak_gun"
+        },
+        "result_column": "doluluk_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "ortalama",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "yatis_gun",
+        "denominator": {
+          "column": "yatis_adet"
+        },
+        "result_column": "ort_yatis_gun",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.doluluk.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yatak doluluk",
+        "number_columns": [
+          "kapasite_yatak_gun",
+          "yatis_gun",
+          "yatis_adet",
+          "doluluk_orani",
+          "ort_yatis_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.ortalama.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.ortalama.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yatak-doluluk.xlsx"
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "078-06-hibe-yonetimi",
+  "version": "0.1.0",
+  "description": "Vakıf ve dernekler, hibe yönetimi: hibe listesini CSV'den okur, her hibenin başlangıç ve bitiş tarihleri arasındaki takvim günü farkını (bitiş − başlangıç) sure_gun sütununa yazar, program bazında toplam süre günü ve toplam hibe tutarını kesin toplar ve tek sayfalık XLSX'e yazar. Uydurma örnek verilerle çalışır; çıktı resmî hibe raporu değildir.",
+  "inputs": {
+    "hibe_csv": {
+      "description": "UTF-8 CSV; başlıkta hibe, program, baslangic, bitis (YYYY-MM-DD), tutar (ondalık metin, nokta ayraç).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.hibe_csv"
+      }
+    },
+    {
+      "id": "sure",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "baslangic"
+        },
+        "end": {
+          "column": "bitis"
+        },
+        "output_column": "sure_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "program"
+        ],
+        "sum_columns": [
+          "sure_gun",
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.sure.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Hibe",
+        "number_columns": [
+          "sure_gun",
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "hibe-yonetimi.xlsx"
+    }
+  }
+}

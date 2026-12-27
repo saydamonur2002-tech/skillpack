@@ -1,0 +1,151 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "060-10-yenileme-orani",
+  "version": "0.1.0",
+  "description": "Sektör 6, sigorta: dönemde vadesi dolan poliçeler (police, brans, vade_bitis) ile bunlardan yenilenenlerin listesini (police, brans, yeni_police) ayrı CSV'lerden okur, her listeyi branş başına sayar, iki sayımı brans üzerinden iç birleşimle birleştirir ve yenileme oranı = yenilenen / vade_dolan (2 kesir basamağı, half_up) hesaplayıp tek sayfalık XLSX'e yazar. Hiç yenilenmeyen branş iç birleşimde düşer (oran 0 yazılmaz). Bütün veriler, oranlar ve tablolar uydurma örnektir; mevzuattan, Teknik Karşılıklar Yönetmeliği'nden, TRAMER'den ya da yayımlanmış mortalite tablolarından alınmamıştır. Çıktı aktüer görüşü, rezerv yeterlilik raporu ya da hukuki görüş değildir.",
+  "inputs": {
+    "vade_csv": {
+      "description": "UTF-8 CSV; başlıkta police, brans, vade_bitis. Dönemde vadesi dolan her poliçe bir satır.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "yenileme_csv": {
+      "description": "UTF-8 CSV; başlıkta police, brans, yeni_police. Vadesi dolup yenilenen her poliçe bir satır; police ve brans vade listesindekiyle aynı.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_vade",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.vade_csv"
+      }
+    },
+    {
+      "id": "oku_yenileme",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.yenileme_csv"
+      }
+    },
+    {
+      "id": "say_vade",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "brans"
+        ],
+        "output_column": "vade_dolan"
+      },
+      "bind": {
+        "table": "steps.oku_vade.result.table"
+      }
+    },
+    {
+      "id": "say_yenileme",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "brans"
+        ],
+        "output_column": "yenilenen"
+      },
+      "bind": {
+        "table": "steps.oku_yenileme.result.table"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "brans"
+        ]
+      },
+      "bind": {
+        "left": "steps.say_vade.result.table",
+        "right": "steps.say_yenileme.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "yenilenen",
+        "denominator": {
+          "column": "vade_dolan"
+        },
+        "result_column": "yenileme_orani",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yenileme",
+        "number_columns": [
+          "vade_dolan",
+          "yenilenen",
+          "yenileme_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yenileme-orani.xlsx"
+    }
+  }
+}

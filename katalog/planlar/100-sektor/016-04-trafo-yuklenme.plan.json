@@ -1,0 +1,134 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "016-04-trafo-yuklenme",
+  "version": "0.1.0",
+  "description": "Sektör 16, elektrik dağıtımı: dağıtım trafosu envanterini (trafo_id, fider, guc_kva) ve aylık tepe yük ölçümlerini (trafo_id, olcum_ayi, tepe_kva) iki CSV'den okur, trafo_id üzerinden iç birleşimle birleştirir (ölçümü olmayan trafo ve envanterde olmayan ölçüm düşer), yüklenme oranı = tepe_kva / guc_kva (4 basamak, half_up) hesaplar, oranı alt eşik 0.2 (düşük yüklü) ve üst eşik 1.0 (aşırı yük) ile low/ok/high işaretler ve tek sayfalık XLSX'e yazar. Eşikler örnek değerdir.",
+  "inputs": {
+    "envanter_csv": {
+      "description": "UTF-8 CSV; başlıkta trafo_id, fider, guc_kva (anma gücü, kVA).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "olcum_csv": {
+      "description": "UTF-8 CSV; başlıkta trafo_id, olcum_ayi, tepe_kva (ölçülen tepe yük, kVA).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_envanter",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.envanter_csv"
+      }
+    },
+    {
+      "id": "oku_olcum",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.olcum_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "trafo_id"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_envanter.result.table",
+        "right": "steps.oku_olcum.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "tepe_kva",
+        "denominator": {
+          "column": "guc_kva"
+        },
+        "result_column": "yuklenme_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "yuklenme_orani",
+        "lower": "0.2",
+        "upper": "1.0",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Trafo yuklenme",
+        "number_columns": [
+          "guc_kva",
+          "tepe_kva",
+          "yuklenme_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "trafo-yuklenme.xlsx"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "072-09-udi-ayristirma",
+  "version": "0.1.0",
+  "description": "Medikal cihaz servisi, UDI ayrıştırma: cihaz etiketlerindeki GS1 DataMatrix'ten okunmuş ham UDI içeriklerini (eleman dizgisi; alan ayırıcı CSV'de görünür olsun diye \"|\" yer tutucusu, isteğe bağlı ]d2 öneki) CSV'den okur, gs1-element-string-parse ile (01) GTIN (UDI-DI; kontrol hanesi doğrulanır), (17) son kullanma (yüzyıl 20, GG 00 ayın son günü), (10) parti ve (21) seri alanlarına ayırır ve tek sayfalık XLSX'e yazar. UDI içerikleri uydurmadır: GTIN'ler GTIN-13 karşılığı 200 ile başlayan kısıtlı dolaşım önekli uydurma numaralardır (kontrol hanesi doğru), gerçek bir cihazın GTIN'i ya da UDI'si değildir; parti ve seri değerleri de uydurmadır. Veriler uydurma örnektir: cihaz, model, teknisyen, müşteri, ücret ve tarih değerleri gerçek değildir; gerçek üretici, hastane, kişi ya da marka adı yazılmamış, kısa kod kullanılmıştır. Çıktı cihaz güvenliği, uygunluk, kalibrasyon sertifikası ya da klinik karar değildir.",
+  "inputs": {
+    "udi_csv": {
+      "description": "UTF-8 CSV; başlıkta satir, cihaz, udi (ham eleman dizgisi, ayırıcı |, isteğe bağlı ]d2 öneki).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.udi_csv"
+      }
+    },
+    {
+      "id": "ayristir",
+      "skill": {
+        "name": "gs1-element-string-parse",
+        "version": "0.1.0",
+        "archive_sha256": "d0ec3be6ea0124b20f918fb0b438b56867b7515e706e5f552bd729bd775578cf"
+      },
+      "params": {
+        "code_column": "udi",
+        "separator": "|",
+        "century": "20",
+        "gtin_column": "gtin",
+        "expiry_column": "skt",
+        "batch_column": "parti",
+        "serial_column": "seri"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "UDI",
+        "number_columns": [
+          "satir"
+        ]
+      },
+      "bind": {
+        "table": "steps.ayristir.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.ayristir.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "udi-ayristirma.xlsx"
+    }
+  }
+}

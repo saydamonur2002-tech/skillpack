@@ -1,0 +1,82 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "071-08-bazal-kalori",
+  "version": "0.1.0",
+  "description": "Spor salonu, kalori hesaplayıcı: üyelerin cinsiyet (K kadın, E erkek), yaş (18–120 tam yıl), boy (cm) ve kilo (kg) kayıtlarını CSV'den okur, bmr-mifflin-st-jeor ile Mifflin-St Jeor bazal enerji ihtiyacını (10 × kilo + 6.25 × boy − 5 × yaş, erkekte +5, kadında −161) kcal/gün olarak tam sayıya (half_up) yuvarlayıp ekler ve XLSX'e yazar. Aktivite katsayısıyla çarpılmaz; hedef kalori ya da kalori açığı üretilmez. Üye kodları ve ölçümler uydurmadır. Veriler uydurma örnektir; çıktı tıbbi değerlendirme, egzersiz reçetesi, antrenman programı, diyet ya da sağlık tavsiyesi değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta uye, cinsiyet, yas, boy_cm, kilo_kg; cinsiyet K ya da E, yaş tam sayı 18–120, boy cm, kilo kg.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "bmr",
+      "skill": {
+        "name": "bmr-mifflin-st-jeor",
+        "version": "0.1.0",
+        "archive_sha256": "97c36cb436998553bb1994f0d4265af5040232d887702917055457d94eb5eb11"
+      },
+      "params": {
+        "weight_column": "kilo_kg",
+        "height_column": "boy_cm",
+        "age_column": "yas",
+        "sex_column": "cinsiyet",
+        "female_label": "K",
+        "male_label": "E",
+        "output_column": "bmr_kcal",
+        "decimals": 0
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Bazal kalori",
+        "number_columns": [
+          "yas",
+          "boy_cm",
+          "kilo_kg",
+          "bmr_kcal"
+        ]
+      },
+      "bind": {
+        "table": "steps.bmr.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.bmr.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "bazal-kalori.xlsx"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "089-02-destek-sla",
+  "version": "0.1.0",
+  "description": "BT hizmetleri: destek taleplerini CSV'den okur, açılış ile çözüm tarihi arasındaki takvim gününü hesaplar, uydurma 3 günlük üst eşikle işaretler (3'ten büyük → high, eşik dahil → ok) ve öncelik ile işaret çiftine göre talep sayar, tek sayfalık XLSX'e yazar. Uydurma örnek veridir; çıktı SLA sözleşmesi, fatura, garanti belgesi, güvenlik denetimi, kapasite planlama onayı ya da ağ yapılandırma onayı değildir, yalnız aritmetik hesaptır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta talep, oncelik, acilis, cozum (tarihler YYYY-MM-DD).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "gun",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "acilis"
+        },
+        "end": {
+          "column": "cozum"
+        },
+        "output_column": "cozum_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "cozum_gun",
+        "upper": "3",
+        "output_column": "sla_durum"
+      },
+      "bind": {
+        "table": "steps.gun.result.table"
+      }
+    },
+    {
+      "id": "say",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "oncelik",
+          "sla_durum"
+        ],
+        "output_column": "talep_sayisi"
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Destek SLA",
+        "number_columns": [
+          "talep_sayisi"
+        ]
+      },
+      "bind": {
+        "table": "steps.say.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.say.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "destek-sla.xlsx"
+    }
+  }
+}

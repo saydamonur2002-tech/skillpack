@@ -1,0 +1,83 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "006-03-ham-agirlik",
+  "version": "0.1.0",
+  "description": "Sektör 6, talaşlı imalat: ham parça listesini CSV'den okur, profil tipi, ölçüler (mm), boy (mm) ve yoğunluktan (g/cm³) her ham parçanın ağırlığını kg olarak hesaplar (3 basamak, half_up) ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "parca_csv": {
+      "description": "UTF-8 CSV; başlıkta parca, profil (round_bar, square_bar, rect_bar, round_tube, plate), a_mm, b_mm (round_bar ve square_bar için boş), boy_mm, yogunluk_g_cm3.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.parca_csv"
+      }
+    },
+    {
+      "id": "agirlik",
+      "skill": {
+        "name": "stock-weight-calc",
+        "version": "0.1.0",
+        "archive_sha256": "db774860882c881828350e5dcd29a3083e37ea130a4a1396e5d254a7e47b2364"
+      },
+      "params": {
+        "shape_column": "profil",
+        "dim_a_column": "a_mm",
+        "dim_b_column": "b_mm",
+        "length_column": "boy_mm",
+        "density": {
+          "column": "yogunluk_g_cm3"
+        },
+        "output_column": "agirlik_kg",
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Ham agirlik",
+        "number_columns": [
+          "a_mm",
+          "boy_mm",
+          "yogunluk_g_cm3",
+          "agirlik_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.agirlik.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.agirlik.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ham-agirlik.xlsx"
+    }
+  }
+}

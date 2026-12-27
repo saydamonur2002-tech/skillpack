@@ -1,0 +1,94 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "095-07-utm-ayristirma",
+  "version": "0.1.0",
+  "description": "Sektör 95, reklam ve pazarlama: ziyaret CSV'sini (url, tarih) okur, utm-parse ile URL sorgusundan utm_source, utm_medium ve utm_campaign değerlerini kaynak, ortam ve kampanya sütunlarına ayırır (eksik ya da boş parametre '(yok)' etiketiyle yazılır; '#' sonrası okunmaz; yüzde kodlama UTF-8 olarak çözülür), table-group-count ile kaynak ve ortam bazında ziyaret sayısını ilk görülme sırasıyla sayar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: kanal, kampanya, gösterim, tıklama, harcama, gelir, dönüşüm, müşteri ve bütçe değerleri gerçek değildir. Hiçbir çıktı reklam bütçesi kararı, istatistik danışmanlığı, denetlenmiş kampanya raporu ya da yatırım tavsiyesi değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta url (yalnız example.com adresleri), tarih (YYYY-MM-DD).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "ayristir",
+      "skill": {
+        "name": "utm-parse",
+        "version": "0.1.0",
+        "archive_sha256": "b7a8298673a1bc0bd2d5b025257551d82824d5031b47afb315a55aae4cbea495"
+      },
+      "params": {
+        "url_column": "url",
+        "source_column": "kaynak",
+        "medium_column": "ortam",
+        "campaign_column": "kampanya",
+        "missing_label": "(yok)"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "say",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "kaynak",
+          "ortam"
+        ],
+        "output_column": "ziyaret"
+      },
+      "bind": {
+        "table": "steps.ayristir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "UTM",
+        "number_columns": [
+          "ziyaret"
+        ]
+      },
+      "bind": {
+        "table": "steps.say.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.say.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "utm-ayristirma.xlsx"
+    }
+  }
+}

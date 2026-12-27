@@ -1,0 +1,77 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "017-08-ges-geri-odeme",
+  "version": "0.1.0",
+  "description": "Sektör 17, güneş enerjisi: tek bir çatı GES projesinin yıllık nakit akışlarını (yıl 0 yatırım, sonraki yıllar net tasarruf) CSV'den okur, %8 yıllık iskonto oranıyla net bugünkü değeri, iç verim oranını ve iskontosuz basit geri ödeme süresini (4 basamak, half_up) tek satırlık özet olarak hesaplar ve XLSX'e yazar. Tutarlar örnektir; gerçek teklif ya da tarife değildir.",
+  "inputs": {
+    "nakit_csv": {
+      "description": "UTF-8 CSV; başlıkta yil (0, 1, 2, … sırayla), akis_usd (eksi yatırım/gider, artı net tasarruf), aciklama. Tek proje.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.nakit_csv"
+      }
+    },
+    {
+      "id": "degerle",
+      "skill": {
+        "name": "npv-irr-calc",
+        "version": "0.1.0",
+        "archive_sha256": "fed62d3e8e47c1f74b531ee4aaf7849420f23c162dbac10491b9968a19770bbc"
+      },
+      "params": {
+        "period_column": "yil",
+        "cash_flow_column": "akis_usd",
+        "rate": "0.08",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Geri ödeme",
+        "number_columns": [
+          "npv",
+          "irr",
+          "payback_period"
+        ]
+      },
+      "bind": {
+        "table": "steps.degerle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.degerle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ges-geri-odeme.xlsx"
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "072-04-cihaz-mtbf",
+  "version": "0.1.0",
+  "description": "Sektör 72, tıbbi cihaz servisi: aylık çalışma saati kayıtlarını ve arıza (onarım) kayıtlarını iki ayrı CSV'den okur, cihaz başına çalışma saatini ve onarım saatini toplar (table-group-sum), arıza sayısını sayar (table-group-count), üç sonucu cihaz üzerinden iç birleşimle birleştirir (table-join; arızası olmayan cihaz düşer), MIL-HDBK-338B tanımlarıyla MTBF, MTTR (2 basamak) ve içsel kullanılabilirliği (4 basamak, half_up) hesaplar (mtbf-mttr) ve tek sayfalık XLSX'e yazar. Bütün cihaz, model, tarih ve değerler uydurma örnektir. Çalışma ve onarım saatleri mevzuattan, standarttan ya da üretici belgesinden alınmamıştır. Çıktı cihaz güvenliği, uygunluk, kalibrasyon sertifikası ya da klinik karar değildir.",
+  "inputs": {
+    "calisma_csv": {
+      "description": "UTF-8 CSV; başlıkta cihaz, ay (YYYY-MM), calisma_saat (saat, nokta ondalık).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "ariza_csv": {
+      "description": "UTF-8 CSV; her satır bir arıza; başlıkta cihaz, ariza_tarihi (YYYY-MM-DD), onarim_saat (saat, nokta ondalık).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_calisma",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.calisma_csv"
+      }
+    },
+    {
+      "id": "oku_ariza",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.ariza_csv"
+      }
+    },
+    {
+      "id": "topla_calisma",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "cihaz"
+        ],
+        "sum_columns": [
+          "calisma_saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku_calisma.result.table"
+      }
+    },
+    {
+      "id": "topla_onarim",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "cihaz"
+        ],
+        "sum_columns": [
+          "onarim_saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku_ariza.result.table"
+      }
+    },
+    {
+      "id": "say",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "cihaz"
+        ],
+        "output_column": "ariza_adet"
+      },
+      "bind": {
+        "table": "steps.oku_ariza.result.table"
+      }
+    },
+    {
+      "id": "birlestir_onarim",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "cihaz"
+        ]
+      },
+      "bind": {
+        "left": "steps.topla_calisma.result.table",
+        "right": "steps.topla_onarim.result.table"
+      }
+    },
+    {
+      "id": "birlestir_sayi",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "cihaz"
+        ]
+      },
+      "bind": {
+        "left": "steps.birlestir_onarim.result.table",
+        "right": "steps.say.result.table"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "mtbf-mttr",
+        "version": "0.1.0",
+        "archive_sha256": "53a32c00f4831a518af718e6cbd35d324606bd576fe56b327839c991c45c42ac"
+      },
+      "params": {
+        "uptime_column": "calisma_saat",
+        "failures_column": "ariza_adet",
+        "repair_column": "onarim_saat",
+        "decimals": 2,
+        "availability_decimals": 4
+      },
+      "bind": {
+        "table": "steps.birlestir_sayi.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "MTBF MTTR",
+        "number_columns": [
+          "calisma_saat",
+          "onarim_saat",
+          "ariza_adet",
+          "mtbf",
+          "mttr",
+          "availability"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "cihaz-mtbf.xlsx"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "057-03-bilesik-faiz-hesabi",
+  "version": "0.1.0",
+  "description": "Sektör 57, bankacılık: hesapları (hesap, anapara, yıllık nominal oran kesir olarak, tam yıl, bileşik sıklığı: 1 yıllık, 4 üç aylık, 12 aylık) CSV'den okur, sıklığı satırdan alarak bileşik faizle vade sonu değerini, toplam faizi (2 basamak) ve efektif yıllık oranı (4 basamak, kesir) hesaplar ve tek sayfalık XLSX'e yazar; aynı nominal oranın sıklığa göre farklı efektif oran verdiği görülür. Veriler uydurma örnektir: mevduat/hesap/müşteri/hareket kodları, tutarlar, faiz ve stopaj oranları ile tarihler gerçek değer değildir; oranlar BDDK, TCMB, TMSF kararlarından ya da vergi mevzuatından alınmamıştır. Çıktı yatırım, vergi ya da hukuki görüş değildir.",
+  "inputs": {
+    "hesap_csv": {
+      "description": "UTF-8 CSV; başlıkta hesap, anapara, oran, yil, siklik; oran kesir, yil 0–100 tam sayı, siklik 1–365 tam sayı (1, 4, 12).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.hesap_csv"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "compound-interest",
+        "version": "0.1.0",
+        "archive_sha256": "6388ca7fa08c11fdbdf8a5dcbccb34f568fb6cace5d0ee26eaaf95599ca0003d"
+      },
+      "params": {
+        "id_column": "hesap",
+        "principal_column": "anapara",
+        "rate_column": "oran",
+        "years_column": "yil",
+        "compounding_column": "siklik",
+        "future_value_column": "vade_sonu",
+        "interest_column": "toplam_faiz",
+        "effective_column": "efektif_oran",
+        "decimals": 2,
+        "rate_decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Bilesik faiz",
+        "number_columns": [
+          "anapara",
+          "oran",
+          "yil",
+          "siklik",
+          "vade_sonu",
+          "toplam_faiz",
+          "efektif_oran"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "bilesik-faiz-hesabi.xlsx"
+    }
+  }
+}

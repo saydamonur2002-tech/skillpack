@@ -1,0 +1,140 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "042-01-abc-stok",
+  "version": "0.1.0",
+  "description": "Market ABC stok sınıflandırması: ürünlerin yıllık satış tutarlarını CSV'den okur, tutara göre azalan sıralar (eşitlerde girdi sırası korunur), kümülatif satışı alır, her satırdaki toplam_satis_tl sütununa bölerek kümülatif payı 4 basamak half_up hesaplar, payı 0.80 ve 0.95 sınırlarıyla A/B/C sınıfına ayırır (alt sınır dahil: pay < 0.80 → A, 0.80 ≤ pay < 0.95 → B, pay ≥ 0.95 → C) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: şube, ürün, raf ve kasa kodları, tarihler, tutarlar, fiyatlar ve adetler gerçek değer değildir; gerçek bir market zincirinin verisi değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta urun, yillik_satis_tl, toplam_satis_tl; toplam_satis_tl bütün ürünlerin yıllık satış toplamıdır ve her satırda aynı değerdir.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "yillik_satis_tl",
+            "order": "desc",
+            "type": "decimal"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "kumulatif",
+      "skill": {
+        "name": "table-running-total",
+        "version": "0.1.0",
+        "archive_sha256": "11fce33b721ace90fd84ac7be10556ed91b95ac8ee03715c5ac0783ce8911c53"
+      },
+      "params": {
+        "value_column": "yillik_satis_tl",
+        "output_column": "kumulatif_tl"
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    },
+    {
+      "id": "pay",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "kumulatif_tl",
+        "denominator": {
+          "column": "toplam_satis_tl"
+        },
+        "result_column": "kumulatif_pay",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.kumulatif.result.table"
+      }
+    },
+    {
+      "id": "sinifla",
+      "skill": {
+        "name": "table-bucketize",
+        "version": "0.1.0",
+        "archive_sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600"
+      },
+      "params": {
+        "column": "kumulatif_pay",
+        "breaks": [
+          "0.80",
+          "0.95"
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ],
+        "output_column": "sinif"
+      },
+      "bind": {
+        "table": "steps.pay.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "ABC",
+        "number_columns": [
+          "yillik_satis_tl",
+          "toplam_satis_tl",
+          "kumulatif_tl",
+          "kumulatif_pay"
+        ]
+      },
+      "bind": {
+        "table": "steps.sinifla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sinifla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "abc-stok.xlsx"
+    }
+  }
+}

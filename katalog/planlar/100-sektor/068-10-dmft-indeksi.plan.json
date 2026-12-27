@@ -1,0 +1,84 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "068-10-dmft-indeksi",
+  "version": "0.1.0",
+  "description": "Sektör 68, diş kliniği: hasta başına diş durum kayıtlarını (hasta, dis FDI kimliği, durum) CSV'den okur, durum etiketi 'curuk' olanları D, 'eksik' olanları M, 'dolgulu' olanları F sayar, DMFT = D + M + F ile hasta başına bir satır üretir (hastalar ilk görülme sırasıyla; başka etiketler sayılmaz) ve tek sayfalık XLSX'e yazar. Girdideki etiketi sayar; dişin durumuna beceri karar vermez. Veriler uydurma örnektir: hasta, hekim, koltuk, tedavi, ücret, taksit ve tarih değerleri gerçek değildir; kişi ve hekimler yalnız kısa kodla yazılmıştır. Tedavi ücretleri, faiz oranı, koltuk kapasitesi ve eşikler uydurma değerdir; TDB asgari ücret tarifesinden, SUT'tan ya da mevzuattan alınmamıştır. Hiçbir çıktı tıbbi tanı, tedavi planı, klinik karar, fiyat teklifi ya da kredi teklifi değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta hasta, dis, durum; durum curuk, eksik, dolgulu ya da sayım dışı bir etiket (ör. saglam, ortucu); bir hastada aynı diş bir kez.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "dmft",
+      "skill": {
+        "name": "dmft-index",
+        "version": "0.1.0",
+        "archive_sha256": "e0740048b5a2401ba4d37a69cb48bd6594e331e261eaa0fb564e6c98c6a6670d"
+      },
+      "params": {
+        "patient_column": "hasta",
+        "tooth_column": "dis",
+        "status_column": "durum",
+        "decayed_label": "curuk",
+        "missing_label": "eksik",
+        "filled_label": "dolgulu",
+        "d_column": "D",
+        "m_column": "M",
+        "f_column": "F",
+        "dmft_column": "DMFT"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "DMFT",
+        "number_columns": [
+          "D",
+          "M",
+          "F",
+          "DMFT"
+        ]
+      },
+      "bind": {
+        "table": "steps.dmft.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.dmft.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "dmft-indeksi.xlsx"
+    }
+  }
+}

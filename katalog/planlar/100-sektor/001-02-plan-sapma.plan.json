@@ -1,0 +1,136 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "001-02-plan-sapma",
+  "version": "0.1.0",
+  "description": "Sektör 1, imalat: iş emri başına planlanan üretim (kg) CSV'si ile gerçekleşen üretim CSV'sini is_emri üzerinden iç birleşimle birleştirir, sapma_kg = gercek_kg − plan_kg (kesin) ve sapma_orani = sapma_kg / plan_kg (4 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Yalnız iki tarafta da bulunan iş emirleri raporlanır.",
+  "inputs": {
+    "plan_csv": {
+      "description": "UTF-8 CSV; başlıkta is_emri, urun, plan_kg.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "gerceklesen_csv": {
+      "description": "UTF-8 CSV; başlıkta is_emri, gercek_kg.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_plan",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.plan_csv"
+      }
+    },
+    {
+      "id": "oku_gercek",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.gerceklesen_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "is_emri"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_plan.result.table",
+        "right": "steps.oku_gercek.result.table"
+      }
+    },
+    {
+      "id": "fark",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "gercek_kg",
+        "subtrahend": {
+          "column": "plan_kg"
+        },
+        "result_column": "sapma_kg"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "sapma_kg",
+        "denominator": {
+          "column": "plan_kg"
+        },
+        "result_column": "sapma_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.fark.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Plan sapma",
+        "number_columns": [
+          "plan_kg",
+          "gercek_kg",
+          "sapma_kg",
+          "sapma_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "plan-sapma.xlsx"
+    }
+  }
+}

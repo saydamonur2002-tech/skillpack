@@ -1,0 +1,78 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "063-02-para-agirlikli-getiri",
+  "version": "0.1.0",
+  "description": "Sektör 63, portföy yönetimi: tarihli nakit akışlarını (tarih, tutar; yatırılan eksi, geri dönen artı, kalan portföy değeri son tarihte artı akış) CSV'den okur; gün sayısı / 365 üslü bugünkü değer toplamını sıfırlayan yıllık para ağırlıklı getiriyi (XIRR) −0.5 ile 1 arasında sözleşmedeki ikiye bölme yöntemiyle 4 basamak bulur ve tek satırlık özeti (akış sayısı, ilk ve son tarih, oran) tek sayfalık XLSX'e yazar. Bütün varlık, tutar, değer ve getiri değerleri uydurma örnektir; gerçek fon, hisse, tahvil ya da kurum verisi değildir. Çıktı yatırım tavsiyesi, alım-satım emri ya da lisanslı yatırım danışmanlığı değildir; yalnız verilen değerlerden aritmetik hesaptır.",
+  "inputs": {
+    "akis_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta tarih, tutar, aciklama. tarih YYYY-MM-DD, tutar ondalık metin (eksi yatırım, artı geri dönüş; kalan değer son tarihte artı satır). Tarih sırası serbesttir; 2–1000 veri satırı (xirr-calc sözleşme kuralı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.akis_csv"
+      }
+    },
+    {
+      "id": "xirr",
+      "skill": {
+        "name": "xirr-calc",
+        "version": "0.1.0",
+        "archive_sha256": "65781cf4715c9322ad6ed39a01edc2d722fff699e783e5af97310d8d4b238a3e"
+      },
+      "params": {
+        "date_column": "tarih",
+        "amount_column": "tutar",
+        "lower_rate": "-0.5",
+        "upper_rate": "1",
+        "output_column": "yillik_getiri",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "XIRR",
+        "number_columns": [
+          "flow_count",
+          "yillik_getiri"
+        ]
+      },
+      "bind": {
+        "table": "steps.xirr.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.xirr.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "para-agirlikli-getiri.xlsx"
+    }
+  }
+}

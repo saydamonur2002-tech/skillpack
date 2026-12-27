@@ -1,0 +1,97 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "032-01-bitki-su-ihtiyaci",
+  "version": "0.1.0",
+  "description": "Sektör 32, sulama: parsel ve ay satırlarında aylık ET0 (mm), bitki katsayısı Kc ve aylık etkili yağış Pe (mm) tablosunu (parsel, uretici, ay, et0_mm, kc, pe_mm) CSV'den okur, her satırda ETc = ET0 × Kc ve net sulama ihtiyacı = max(0, ETc − Pe) hesaplar (1 basamak, half_up), sonra parsel ve üreticiye göre etc ile net_irrigation sütunlarını toplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: iklim değerleri, ET0, Kc, yağış, toprak su tutma (TAW), tükenme oranı, nem ölçümleri, parsel, istasyon ve üretici kodları ile tarihler gerçek değer değildir; FAO-56 Kc tablosu, toprak tablosu ya da birlik tarifesinden alınmadı; çiftçi adı yerine üretici kodu kullanılır.",
+  "inputs": {
+    "aylik_csv": {
+      "description": "UTF-8 CSV; başlıkta parsel, uretici, ay, et0_mm, kc, pe_mm (ET0 ve Pe aynı ayın mm toplamı; Kc birimsiz).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.aylik_csv"
+      }
+    },
+    {
+      "id": "ihtiyac",
+      "skill": {
+        "name": "crop-water-requirement",
+        "version": "0.1.0",
+        "archive_sha256": "356eb9c11bee682b3144e5a944b125fb7927a146c8bfeeae2df8b40d24f7308e"
+      },
+      "params": {
+        "et0_column": "et0_mm",
+        "kc_column": "kc",
+        "effective_rainfall_column": "pe_mm",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "parsel",
+          "uretici"
+        ],
+        "sum_columns": [
+          "etc",
+          "net_irrigation"
+        ]
+      },
+      "bind": {
+        "table": "steps.ihtiyac.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Su ihtiyaci",
+        "number_columns": [
+          "etc",
+          "net_irrigation"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "bitki-su-ihtiyaci.xlsx"
+    }
+  }
+}

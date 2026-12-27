@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "045-02-tasit-kredisi",
+  "version": "0.1.0",
+  "description": "Sektör 45, oto galeri: taşıt kredilerini (kredi, anapara, aylık dönem oranı, vade ay) CSV'den okur, her kredi için eşit taksitli (annüite) ödeme planını kuruş yuvarlamasıyla, son taksitte kalan farkı kapatarak çıkarır ve tek sayfalık XLSX'e yazar. Oran yüzde değil, aylık dönem oranıdır (%2,19 → 0.0219); yıllık orandan dönüşüm zincirde yoktur. Galeri verileri uydurma örnektir: araç, stok, şube ve demirbaş kodları, sınıf adları, tarihler, fiyatlar, faiz oranları ve tutarlar gerçek değer değildir.",
+  "inputs": {
+    "kredi_csv": {
+      "description": "UTF-8 CSV; başlıkta kredi, anapara, aylik_oran (dönem başına oran, yüzde değil), vade (ay).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kredi_csv"
+      }
+    },
+    {
+      "id": "plan",
+      "skill": {
+        "name": "loan-amortization-schedule",
+        "version": "0.1.0",
+        "archive_sha256": "39854c45cee295b94a900ea872a843b8679ee963e8e534c3d0eb82f5ef8a5459"
+      },
+      "params": {
+        "loan_id_column": "kredi",
+        "principal_column": "anapara",
+        "rate_column": "aylik_oran",
+        "periods_column": "vade",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Taksit plani",
+        "number_columns": [
+          "period",
+          "payment",
+          "interest",
+          "principal_paid",
+          "balance"
+        ]
+      },
+      "bind": {
+        "table": "steps.plan.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.plan.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "taksit-plani.xlsx"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "061-07-ekipman-deger-kaybi",
+  "version": "0.1.0",
+  "description": "Sektör 61, finansal kiralama: kiraya verilen ekipmanların maliyet, kalıntı (hurda) değeri, ömür (yıl) ve yöntemini (SL doğrusal, DB azalan bakiyeler) CSV'den okur, depreciation-schedule ile yıl yıl açılış, amortisman, birikmiş amortisman ve kapanış tablosunu (db_factor 2, 2 kesir basamağı, half_up; DB'de kapanış kalıntı değerin altına inmez, son yıl kalan fark) üretir ve tek sayfalık XLSX'e yazar. Kıst amortisman, VUK oranları ve DB'den SL'ye geçiş uygulanmaz. Bütün veriler uydurma örnektir: sözleşme, kiracı, ekipman, poliçe kodları, tutarlar, oranlar, tarihler ve vadeler gerçek değildir; oranlar mevzuattan, IFRS 16/TFRS 16 metninden ya da BDDK verilerinden alınmamıştır. Hiçbir çıktı muhasebe, denetim, vergi ya da hukuki görüş değildir.",
+  "inputs": {
+    "ekipman_csv": {
+      "description": "UTF-8 CSV; başlıkta ekipman, sozlesme, maliyet, kalinti, omur, yontem. Her satır bir ekipman; omur 1–100 tam yıl, yontem SL ya da DB; sozlesme hesaba girmez.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.ekipman_csv"
+      }
+    },
+    {
+      "id": "amortisman",
+      "skill": {
+        "name": "depreciation-schedule",
+        "version": "0.1.0",
+        "archive_sha256": "fd007cf5240104c00a6155a28db720618e52d2e02a4a9dc2c59fab433e35efe8"
+      },
+      "params": {
+        "asset_column": "ekipman",
+        "cost_column": "maliyet",
+        "salvage_column": "kalinti",
+        "life_column": "omur",
+        "method_column": "yontem",
+        "db_factor": "2",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Amortisman",
+        "number_columns": [
+          "year",
+          "opening",
+          "depreciation",
+          "accumulated",
+          "closing"
+        ]
+      },
+      "bind": {
+        "table": "steps.amortisman.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.amortisman.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ekipman-amortisman.xlsx"
+    }
+  }
+}

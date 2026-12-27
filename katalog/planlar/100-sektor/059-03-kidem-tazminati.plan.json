@@ -1,0 +1,109 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "059-03-kidem-tazminati",
+  "version": "0.1.0",
+  "description": "Sektör 59, ücret ve bordro: çalışanların işe giriş ve çıkış tarihini ve son aylık brüt ücretini CSV'den okur, date-diff-days ile hizmet gününü (çıkış − giriş) bulur, severance-pay ile hak, tavanlı esas ücret, brüt tazminat, damga ve net tazminatı hesaplar ve tek sayfalık XLSX'e yazar. Uydurma parametreler: kıdem tavanı 41250 (aylık), asgari hizmet 365 gün, yıl tabanı 365 gün, damga oranı 0.00759, 2 kesir basamağı, half_up; hizmet günü = çıkış − giriş takvim günü farkı (date-diff-days; aynı gün 0, iki uçtan yalnız biri sayılmış olur). Bütün oran, tavan, dilim, damga oranı, kıdem tavanı, asgari gün, ihbar bandı ve haftalık sınır değerleri uydurma örnek değerdir; İş Kanunu, SGK ya da Gelir Vergisi mevzuatından alınmamıştır. Çalışan, sicil, departman kodları, ücretler ve tarihler uydurmadır. Hiçbir çıktı hukuki, vergi ya da SGK görüşü değildir.",
+  "inputs": {
+    "calisan_csv": {
+      "description": "UTF-8 CSV; başlıkta sicil, giris, cikis (YYYY-MM-DD), son_brut; çıkış girişten önce olmaz.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.calisan_csv"
+      }
+    },
+    {
+      "id": "gun",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "giris"
+        },
+        "end": {
+          "column": "cikis"
+        },
+        "output_column": "hizmet_gunu"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "tazminat",
+      "skill": {
+        "name": "severance-pay",
+        "version": "0.1.0",
+        "archive_sha256": "e9f62e0481c3b67869863a5668f2136dc9d2e90e457b7e76e93613040b24efe0"
+      },
+      "params": {
+        "id_column": "sicil",
+        "days_column": "hizmet_gunu",
+        "wage_column": "son_brut",
+        "ceiling": "41250",
+        "min_days": 365,
+        "days_per_year": 365,
+        "stamp_rate": "0.00759",
+        "eligible_column": "hak",
+        "capped_wage_column": "esas_ucret",
+        "gross_column": "brut_tazminat",
+        "stamp_column": "damga",
+        "net_column": "net_tazminat",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.gun.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kıdem",
+        "number_columns": [
+          "son_brut",
+          "hizmet_gunu",
+          "esas_ucret",
+          "brut_tazminat",
+          "damga",
+          "net_tazminat"
+        ]
+      },
+      "bind": {
+        "table": "steps.tazminat.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.tazminat.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kidem-tazminati.xlsx"
+    }
+  }
+}

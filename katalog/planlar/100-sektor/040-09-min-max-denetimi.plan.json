@@ -1,0 +1,116 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "040-09-min-max-denetimi",
+  "version": "0.1.0",
+  "description": "Sektör 40, stok ve depo yönetimi: ürün başına günlük ortalama tüketim, gün sayısı ve eldeki miktarı CSV'den okur, maksimum seviye = günlük ortalama tüketim × gün sayısı (0 basamak, half_up) hesaplar, fark = eldeki miktar − maksimum seviye bulur, farkı 0 üst eşiğiyle işaretler (fark > 0 → high: maksimum seviyenin üstünde fazla stok; aksi halde ok) ve tek sayfalık XLSX'e yazar. Eşik satıra bağlı olduğu için table-threshold-flag'den önce table-column-subtract kullanılır. Stok verileri uydurma örnektir: depo, ürün, lot ve tedarikçi kodları, tarihler, miktarlar, maliyetler, talep ve z değerleri gerçek değer değildir; gerçek bir firmanın verisi ya da resmî bir tablo kullanılmadı.",
+  "inputs": {
+    "seviye_csv": {
+      "description": "UTF-8 CSV; başlıkta urun, depo, gunluk_ort_tuketim, gun_sayisi, eldeki_miktar.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.seviye_csv"
+      }
+    },
+    {
+      "id": "max_seviye",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "gunluk_ort_tuketim",
+        "right": {
+          "column": "gun_sayisi"
+        },
+        "result_column": "max_seviye",
+        "decimals": 0,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "fark",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "eldeki_miktar",
+        "subtrahend": {
+          "column": "max_seviye"
+        },
+        "result_column": "fark"
+      },
+      "bind": {
+        "table": "steps.max_seviye.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "fark",
+        "upper": "0",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.fark.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Min max",
+        "number_columns": [
+          "gunluk_ort_tuketim",
+          "gun_sayisi",
+          "eldeki_miktar",
+          "max_seviye",
+          "fark"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "min-max-denetimi.xlsx"
+    }
+  }
+}

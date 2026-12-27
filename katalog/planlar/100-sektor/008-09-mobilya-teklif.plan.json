@@ -1,0 +1,134 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "008-09-mobilya-teklif",
+  "version": "0.1.0",
+  "description": "Sektör 8, mobilya ve ahşap: teklif kalemleri CSV'si (oda, model_kodu, adet) ile model birim fiyat listesini model_kodu üzerinden iç birleşimle (birebir dizgi eşitliği) birleştirir, kalem tutarını adet × birim fiyat (2 basamak, half_up) olarak hesaplar, oda başına toplar ve tek sayfalık XLSX'e yazar. Fiyat listesinde birebir karşılığı olmayan kalem düşer.",
+  "inputs": {
+    "teklif_csv": {
+      "description": "UTF-8 CSV; başlıkta oda, model_kodu, adet (adet ya da m², nokta ondalık).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "fiyat_csv": {
+      "description": "UTF-8 CSV; başlıkta model_kodu, birim_fiyat_tl (birim başına TL, KDV hariç, nokta ondalık).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_teklif",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.teklif_csv"
+      }
+    },
+    {
+      "id": "oku_fiyat",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.fiyat_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "model_kodu"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_teklif.result.table",
+        "right": "steps.oku_fiyat.result.table"
+      }
+    },
+    {
+      "id": "tutar",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "adet",
+        "right": {
+          "column": "birim_fiyat_tl"
+        },
+        "result_column": "tutar_tl",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "oda"
+        ],
+        "sum_columns": [
+          "tutar_tl"
+        ]
+      },
+      "bind": {
+        "table": "steps.tutar.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Fiyat teklifi",
+        "number_columns": [
+          "tutar_tl"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "mobilya-teklif.xlsx"
+    }
+  }
+}

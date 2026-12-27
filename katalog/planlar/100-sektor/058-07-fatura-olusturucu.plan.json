@@ -1,0 +1,98 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "058-07-fatura-olusturucu",
+  "version": "0.1.0",
+  "description": "Sektör 58, muhasebe: fatura kalem satırlarını (fatura, cari, kalem, miktar, birim_fiyat) CSV'den okur, her kalemde tutar = miktar × birim fiyat hesaplar ve 2 kesir basamağına half_up yuvarlar (table-column-multiply), fatura ve cari bazında yuvarlanmış kalem tutarlarını toplar (table-group-sum; fatura toplamı yuvarlanmış satırların toplamıdır, kesin çarpımların toplamı değildir) ve tek sayfalık XLSX'e yazar. Tutarlar KDV hariçtir; KDV ve iskonto bu zincirde hesaplanmaz. Veriler uydurma örnektir; şirket, hesap, fiş, fatura, cari ve kalem kodları, tutarlar, KDV oranları, tolerans eşikleri ve tarihler gerçek değer değildir; hesap kodları Tek Düzen Hesap Planı'ndan alınmamış kısa kodlardır; oranlar ve eşikler vergi ya da muhasebe mevzuatından alınmamıştır. Hiçbir çıktı denetim görüşü, hile tespiti, vergi ya da hukuki görüş değildir.",
+  "inputs": {
+    "kalem_csv": {
+      "description": "UTF-8 CSV; başlıkta fatura, cari, kalem, miktar, birim_fiyat; miktar ve birim_fiyat ondalık metin (iade satırında miktar eksi).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kalem_csv"
+      }
+    },
+    {
+      "id": "tutar",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "miktar",
+        "right": {
+          "column": "birim_fiyat"
+        },
+        "result_column": "tutar",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "fatura",
+          "cari"
+        ],
+        "sum_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.tutar.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Faturalar",
+        "number_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "faturalar.xlsx"
+    }
+  }
+}

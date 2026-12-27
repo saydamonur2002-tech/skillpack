@@ -1,0 +1,120 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "065-03-ameliyathane-kullanim",
+  "version": "0.1.0",
+  "description": "Sektör 65, sağlık: ameliyathane rezervasyonlarını CSV'den okur, başlangıç ve bitiş tarihi arasındaki takvim günü farkını rezervasyon günü olarak hesaplar (saat yok; kullanım yalnız gün çözünürlüğündedir), ameliyathane ve uydurma kullanılabilir gün anahtarıyla rezervasyon günlerini toplar, kullanım oranı = rezervasyon günü / kullanılabilir gün (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir (hasta, servis, oda ve tarih değerleri gerçek değildir); eşik ve kapasite değerleri uydurmadır, mevzuattan ya da klinik kılavuzdan alınmamıştır. Çıktı klinik karar, tanı, kodlama denetimi, geri ödeme ya da kalite raporu değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta rezervasyon, ameliyathane, kullanilabilir_gun, baslangic_tarihi, bitis_tarihi (YYYY-MM-DD).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "gun",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "baslangic_tarihi"
+        },
+        "end": {
+          "column": "bitis_tarihi"
+        },
+        "output_column": "rezervasyon_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "ameliyathane",
+          "kullanilabilir_gun"
+        ],
+        "sum_columns": [
+          "rezervasyon_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.gun.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "rezervasyon_gun",
+        "denominator": {
+          "column": "kullanilabilir_gun"
+        },
+        "result_column": "kullanim_orani",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Ameliyathane",
+        "number_columns": [
+          "kullanilabilir_gun",
+          "rezervasyon_gun",
+          "kullanim_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ameliyathane-kullanim.xlsx"
+    }
+  }
+}

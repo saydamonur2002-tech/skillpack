@@ -1,0 +1,77 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "064-05-capraz-kur",
+  "version": "0.1.0",
+  "description": "Sektör 64, döviz: her satırda ortak birim TRY'ye göre iki uydurma kur (eur_try = 1 EUR kaç TRY, usd_try = 1 USD kaç TRY) taşıyan CSV'yi okur, cross-rate ile eur_usd = eur_try / usd_try (1 EUR kaç USD; kesin kesir, 4 basamak, half_up) ekler ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: kurlar, tutarlar, kodlar ve tarihler gerçek değildir, hiçbir resmî ya da piyasa kuru değildir. Çıktı kur kotasyonu, alım-satım işlemi, yasal bildirim ya da vergi hesabı değildir.",
+  "inputs": {
+    "kurlar_csv": {
+      "description": "UTF-8 CSV; başlıkta tarih, eur_try, usd_try (uydurma değerler, > 0).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kurlar_csv"
+      }
+    },
+    {
+      "id": "capraz",
+      "skill": {
+        "name": "cross-rate",
+        "version": "0.1.0",
+        "archive_sha256": "aa8943b3a0a21789a8ab69a7fa04a2ed34b69c64cf2e3b88a154973c71a93838"
+      },
+      "params": {
+        "rate_a_column": "eur_try",
+        "rate_b_column": "usd_try",
+        "cross_rate_column": "eur_usd",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Capraz kur",
+        "number_columns": [
+          "eur_try",
+          "usd_try",
+          "eur_usd"
+        ]
+      },
+      "bind": {
+        "table": "steps.capraz.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.capraz.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "capraz-kur.xlsx"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "005-05-harman-orani",
+  "version": "0.1.0",
+  "description": "Sektör 5, kimya: iki asit çözeltisinin kütlece derişiminden (a_yuzde, b_yuzde) hedef derişimi (hedef_yuzde) veren kütle kesirlerini doğrusal karışım kuralıyla (x_A = (T − P_B) / (P_A − P_B), 4 basamak half_up, x_B = 1 − x_A) sipariş başına hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "harman_csv": {
+      "description": "UTF-8 CSV; başlıkta siparis, a_yuzde, b_yuzde, hedef_yuzde (kütlece %).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.harman_csv"
+      }
+    },
+    {
+      "id": "oranla",
+      "skill": {
+        "name": "blend-ratio-two-component",
+        "version": "0.1.0",
+        "archive_sha256": "44469fde4c156b2660e5373603203c1f563e023d18783b856b2ae76f040139ce"
+      },
+      "params": {
+        "property_a": {
+          "column": "a_yuzde"
+        },
+        "property_b": {
+          "column": "b_yuzde"
+        },
+        "target": {
+          "column": "hedef_yuzde"
+        },
+        "fraction_a_column": "oran_a",
+        "fraction_b_column": "oran_b",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Harman",
+        "number_columns": [
+          "a_yuzde",
+          "b_yuzde",
+          "hedef_yuzde",
+          "oran_a",
+          "oran_b"
+        ]
+      },
+      "bind": {
+        "table": "steps.oranla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oranla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "harman-orani.xlsx"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "094-03-fazla-mesai",
+  "version": "0.1.0",
+  "description": "Sektör 94, insan kaynakları yönetim sistemi: çalışan başına fazla mesai saatlerini CSV'den okur, departman başına kesin toplar (table-group-sum), toplamı uydurma 40 saat eşiğini aşan (büyüktür) departmanları süzer (table-filter-rows, decimal karşılaştırma) ve tek sayfalık XLSX'e yazar. Eşiğe tam eşit toplam elenir. Bütün kodlar, tarihler, ücretler, oranlar, tavanlar, dilimler ve eşikler uydurma örnektir; gerçek resmî değer değildir. Çıktı bordro, resmî izin ya da kıdem hesabı, işe alım kararı ya da hukuki görüş değildir.",
+  "inputs": {
+    "mesai_csv": {
+      "description": "UTF-8 CSV; başlıkta calisan, departman, fazla_mesai_saat (nokta ayraçlı ondalık).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.mesai_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "departman"
+        ],
+        "sum_columns": [
+          "fazla_mesai_saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "suz",
+      "skill": {
+        "name": "table-filter-rows",
+        "version": "0.1.0",
+        "archive_sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e"
+      },
+      "params": {
+        "column": "fazla_mesai_saat",
+        "operator": "gt",
+        "type": "decimal",
+        "value": "40"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Fazla mesai",
+        "number_columns": [
+          "fazla_mesai_saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.suz.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.suz.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "fazla-mesai.xlsx"
+    }
+  }
+}

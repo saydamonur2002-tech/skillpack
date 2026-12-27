@@ -1,0 +1,86 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "051-02-yuk-dengesi",
+  "version": "0.1.0",
+  "description": "Sektör 51, hava kargo: dört uydurma yükleme planının bölme (istasyon) ağırlık ve kollarını CSV'den okur, uydurma boş ağırlık 42000 kg ve boş moment 861000 kg·m ekleyerek plan başına toplam ağırlık, moment ve ağırlık merkezini (CG, m) hesaplar, azami ağırlık 60000 kg ve CG aralığı 19.5–22 m'ye göre ok/forward/aft/overweight işaretler ve XLSX'e yazar. Yalnız aritmetik denetimdir; yükleme onayı değildir. Veriler uydurma örnektir: gönderi, uçuş, havalimanı, plan, müşteri kodları, AWB numaraları ve önekleri, ağırlıklar, ölçüler, kollar ve sınırlar gerçek değer değildir.",
+  "inputs": {
+    "yukleme_csv": {
+      "description": "UTF-8 CSV; başlıkta plan, istasyon, agirlik_kg, kol_m (kol referans noktasından metre).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.yukleme_csv"
+      }
+    },
+    {
+      "id": "denge",
+      "skill": {
+        "name": "aircraft-weight-balance",
+        "version": "0.1.0",
+        "archive_sha256": "5e244526978d046557b4ba7bbcc9ffefc6ec1c3ffe3a5a183a92d8f7811881e4"
+      },
+      "params": {
+        "group_column": "plan",
+        "weight_column": "agirlik_kg",
+        "arm_column": "kol_m",
+        "empty_weight": "42000",
+        "empty_moment": "861000",
+        "max_weight": "60000",
+        "cg_min": "19.5",
+        "cg_max": "22",
+        "total_weight_column": "toplam_kg",
+        "total_moment_column": "moment_kgm",
+        "cg_column": "cg_m",
+        "status_column": "durum",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yuk dengesi",
+        "number_columns": [
+          "toplam_kg",
+          "moment_kgm",
+          "cg_m"
+        ]
+      },
+      "bind": {
+        "table": "steps.denge.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denge.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yuk-dengesi.xlsx"
+    }
+  }
+}

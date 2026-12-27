@@ -1,0 +1,125 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "004-07-termin-takibi",
+  "version": "0.1.0",
+  "description": "Sektör 4, tekstil ve hazır giyim: sipariş listesini CSV'den okur, her sipariş için termin tarihi ile planlanan sevk tarihi arasındaki takvim günü farkını (tampon gün = termin − plan sevk) hesaplar, farkı gecikecek / kritik / dar / rahat aralıklarına ayırır, en az tamponlu siparişten başlayarak sıralar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta siparis, musteri, model, adet, plan_sevk, termin; tarihler YYYY-MM-DD.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "fark",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "plan_sevk"
+        },
+        "end": {
+          "column": "termin"
+        },
+        "output_column": "tampon_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "aralik",
+      "skill": {
+        "name": "table-bucketize",
+        "version": "0.1.0",
+        "archive_sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600"
+      },
+      "params": {
+        "column": "tampon_gun",
+        "breaks": [
+          "0",
+          "3",
+          "10"
+        ],
+        "labels": [
+          "gecikecek",
+          "kritik",
+          "dar",
+          "rahat"
+        ],
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.fark.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "tampon_gun",
+            "order": "asc",
+            "type": "decimal"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.aralik.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Termin",
+        "number_columns": [
+          "adet",
+          "tampon_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sirala.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "termin-takibi.xlsx"
+    }
+  }
+}

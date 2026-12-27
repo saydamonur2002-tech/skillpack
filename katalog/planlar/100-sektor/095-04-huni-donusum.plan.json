@@ -1,0 +1,96 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "095-04-huni-donusum",
+  "version": "0.1.0",
+  "description": "Sektör 95, reklam ve pazarlama: huni olay satırlarını (bir satır, bir kişinin bir aşamaya ulaşması) CSV'den okur, aşama başına kişi sayısını sayar ve her aşamanın sayısını ilk aşamanın kişi sayısına (sabit payda 8; bu örnek verinin 1-ziyaret sayısı) bölerek dönüşüm oranını (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Aşamalar CSV'de ilk görülme sırasıyla gelir. Veriler uydurma örnektir: kampanya, kanal, gösterim, tıklama, harcama, gelir, dönüşüm, segment ve bütçe değerleri gerçek değildir. Hiçbir çıktı reklam bütçesi kararı, istatistik danışmanlığı, denetlenmiş kampanya raporu ya da yatırım tavsiyesi değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta tarih, asama, kanal. Planın sabit paydası ilk aşamanın (1-ziyaret) satır sayısına eşit olmalıdır.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "say",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "asama"
+        ],
+        "output_column": "kisi"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "kisi",
+        "denominator": {
+          "constant": "8"
+        },
+        "result_column": "donusum_orani",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.say.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Huni",
+        "number_columns": [
+          "kisi",
+          "donusum_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "huni-donusum.xlsx"
+    }
+  }
+}

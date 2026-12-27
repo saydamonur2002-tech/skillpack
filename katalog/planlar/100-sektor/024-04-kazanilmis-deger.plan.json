@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "024-04-kazanilmis-deger",
+  "version": "0.1.0",
+  "description": "Sektör 24, inşaat: kazanılmış değer analizi (EVM). Aylık kümülatif PV, EV, AC değerlerini CSV'den okur, earned-value-metrics ile sabit BAC 2400000 için CV, SV, CPI, SPI, EAC = BAC / CPI ve VAC hesaplar (tutarlar 2, indeksler 4 basamak, half_up) ve tek sayfalık XLSX'e yazar. EV = 0 olan dönemde EAC ve VAC boş hücre olduğundan bu iki sütun XLSX'te metin bırakılır. Veriler uydurma örnektir: metrajlar, birim fiyatlar, iş süreleri, PV/EV/AC değerleri, donatı çap ve boyları, çelik yoğunluğu ve tarihler gerçek değer değildir; resmi birim fiyat tablosundan değer kopyalanmamıştır.",
+  "inputs": {
+    "evm_csv": {
+      "description": "UTF-8 CSV; başlıkta donem, pv, ev, ac (kümülatif, aynı para birimi, nokta ondalık ayracı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.evm_csv"
+      }
+    },
+    {
+      "id": "evm",
+      "skill": {
+        "name": "earned-value-metrics",
+        "version": "0.1.0",
+        "archive_sha256": "7287fcef51195db71eee3e9b49718e2c610530e267f83a54b63e2b0f6378cddb"
+      },
+      "params": {
+        "pv_column": "pv",
+        "ev_column": "ev",
+        "ac_column": "ac",
+        "bac": {
+          "constant": "2400000"
+        },
+        "amount_decimals": 2,
+        "index_decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kazanılmış değer",
+        "number_columns": [
+          "pv",
+          "ev",
+          "ac",
+          "cv",
+          "sv",
+          "cpi",
+          "spi"
+        ]
+      },
+      "bind": {
+        "table": "steps.evm.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.evm.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kazanilmis-deger.xlsx"
+    }
+  }
+}

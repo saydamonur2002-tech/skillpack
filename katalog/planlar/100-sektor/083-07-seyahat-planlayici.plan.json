@@ -1,0 +1,82 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "083-07-seyahat-planlayici",
+  "version": "0.1.0",
+  "description": "Seyahat planlayıcı: çok duraklı bir rotanın ardışık ayaklarını (kalkış ve varış noktalarının yaklaşık, uydurma ondalık derece enlem/boylamı) CSV'den okur, her ayağın büyük daire uzaklığını haversine ile R = 6371.0088 km küre üzerinde 1 kesir basamağıyla (half_up) hesaplar ve tek sayfalık XLSX'e yazar. Küresel yaklaşımdır; rota, uçuş ya da seyahat belgesi değildir.",
+  "inputs": {
+    "ayak_csv": {
+      "description": "UTF-8 CSV; başlıkta ayak, kalkis, e1, b1, varis, e2, b2; enlem/boylam ondalık derece (kuzey ve doğu artı), nokta ayraç.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.ayak_csv"
+      }
+    },
+    {
+      "id": "uzaklik",
+      "skill": {
+        "name": "great-circle-distance",
+        "version": "0.1.0",
+        "archive_sha256": "4b7e435d7f7d70fdb583f66c4c0be5b89ec1e1b1a1799c44dbb6a3b2be1fbcd4"
+      },
+      "params": {
+        "lat1_column": "e1",
+        "lon1_column": "b1",
+        "lat2_column": "e2",
+        "lon2_column": "b2",
+        "radius": "6371.0088",
+        "output_column": "km",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Rota",
+        "number_columns": [
+          "e1",
+          "b1",
+          "e2",
+          "b2",
+          "km"
+        ]
+      },
+      "bind": {
+        "table": "steps.uzaklik.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.uzaklik.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "seyahat-rota.xlsx"
+    }
+  }
+}

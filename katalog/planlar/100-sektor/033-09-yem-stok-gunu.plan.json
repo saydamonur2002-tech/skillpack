@@ -1,0 +1,96 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "033-09-yem-stok-gunu",
+  "version": "0.1.0",
+  "description": "Sektör 33, süt hayvancılığı: yem stoklarını (stok_kg) ve günlük tüketimi (gunluk_tuketim_kg, kg/gün) CSV'den okur, stok günü = stok_kg / gunluk_tuketim_kg (1 basamak, half_up) hesaplar, 7 gün alt eşiğine (dahil) göre low/ok işaretler ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: inek kodları, verimler, ölçümler, skorlar, stoklar, eşikler ve tarihler gerçek değer değildir; ICAR, ırk standardı ya da resmi süt kalite yönetmeliği tablosundan alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta yem, stok_kg (kg), gunluk_tuketim_kg (kg/gün, sıfırdan büyük).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "stok_gunu",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "stok_kg",
+        "denominator": {
+          "column": "gunluk_tuketim_kg"
+        },
+        "result_column": "stok_gunu",
+        "decimals": 1,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "stok_gunu",
+        "lower": "7",
+        "output_column": "stok_durumu"
+      },
+      "bind": {
+        "table": "steps.stok_gunu.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yem stok",
+        "number_columns": [
+          "stok_kg",
+          "gunluk_tuketim_kg",
+          "stok_gunu"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yem-stok-gunu.xlsx"
+    }
+  }
+}

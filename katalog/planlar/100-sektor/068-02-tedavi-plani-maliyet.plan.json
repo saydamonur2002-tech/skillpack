@@ -1,0 +1,134 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "068-02-tedavi-plani-maliyet",
+  "version": "0.1.0",
+  "description": "Sektör 68, diş kliniği: tedavi planı kalemleri CSV'si (hasta, islem_kodu, adet) ile işlem ücret tablosu CSV'sini islem_kodu üzerinden iç birleşimle birleştirir (ücret tablosunda eşi olmayan kalem düşer), tutar = adet × birim_ucret (2 basamak, half_up) hesaplar, hasta başına toplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; hasta kodları, işlem kodları, adetler ve işlem ücretleri uydurma değerdir, TDB asgari ücret tarifesinden, SUT'tan ya da mevzuattan alınmamıştır. Çıktı tıbbi tanı, tedavi planı, klinik karar, fiyat teklifi ya da kredi teklifi değildir.",
+  "inputs": {
+    "plan_csv": {
+      "description": "UTF-8 CSV; başlıkta hasta, islem_kodu, adet.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "ucret_csv": {
+      "description": "UTF-8 CSV; başlıkta islem_kodu, birim_ucret (TL, uydurma).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_plan",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.plan_csv"
+      }
+    },
+    {
+      "id": "oku_ucret",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.ucret_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "islem_kodu"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_plan.result.table",
+        "right": "steps.oku_ucret.result.table"
+      }
+    },
+    {
+      "id": "carp",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "adet",
+        "right": {
+          "column": "birim_ucret"
+        },
+        "result_column": "tutar",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "hasta"
+        ],
+        "sum_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.carp.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Tedavi maliyeti",
+        "number_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "tedavi-plani-maliyet.xlsx"
+    }
+  }
+}

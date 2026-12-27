@@ -1,0 +1,112 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "020-02-su-kalitesi",
+  "version": "0.1.0",
+  "description": "Sektör 20, su: numune ölçümleri CSV'sini (pH, bulanıklık NTU, nitrat mg/L) okur, ağırlıklı aritmetik su kalitesi indeksini (Horton/Brown tanımı) 2 basamakla hesaplar, yazılan indeksi beş sınıf bandına yerleştirir ve tek sayfalık XLSX'e yazar. Su verileri uydurma örnektir: standart değerler (pH 9, bulanıklık 4, nitrat 40), idealler, ağırlıklar (2, 1, 1) ve sınıf bantları (25/50/75/100) gerçek değer ya da mevzuat limiti değildir.",
+  "inputs": {
+    "numune_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta numune, ph, bulaniklik_ntu, nitrat_mg_l (nokta ondalık, boş hücre yok).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.numune_csv"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "water-quality-index",
+        "version": "0.1.0",
+        "archive_sha256": "d6ea53ca6f06a3e8abfec6549f600395e2c9c779a301ec2718cd43eb1397ae8f"
+      },
+      "params": {
+        "parameters": [
+          {
+            "column": "ph",
+            "standard": "9",
+            "ideal": "7",
+            "weight": "2"
+          },
+          {
+            "column": "bulaniklik_ntu",
+            "standard": "4",
+            "ideal": "0",
+            "weight": "1"
+          },
+          {
+            "column": "nitrat_mg_l",
+            "standard": "40",
+            "ideal": "0",
+            "weight": "1"
+          }
+        ],
+        "output_column": "wqi",
+        "decimals": 2,
+        "classes": {
+          "column": "sinif",
+          "upper_bounds": [
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "labels": [
+            "Çok iyi",
+            "İyi",
+            "Orta",
+            "Kötü",
+            "İçilemez"
+          ]
+        }
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Su kalitesi",
+        "number_columns": [
+          "ph",
+          "bulaniklik_ntu",
+          "nitrat_mg_l",
+          "wqi"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "su-kalitesi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "019-08-gaz-hacim-duzeltme",
+  "version": "0.1.0",
+  "description": "Sektör 19, doğalgaz: sayaç okumalarını (sayac, hacim_m3, basinc_mbar gösterge, sicaklik_c, z_orani) CSV'den okur, atmosfer basıncı 1000 mbar ile mutlak basınca çevirip 15 °C / 1.01325 bar standart koşullara düzeltilmiş hacmi (Sm³, 3 basamak) ve düzeltme katsayısını (6 basamak) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; ısıl değerler, katsayılar, tarife kademeleri ve eşikler gerçek değer değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta sayac, hacim_m3, basinc_mbar (gösterge, mbar), sicaklik_c (°C), z_orani (Z/Zn).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "duzelt",
+      "skill": {
+        "name": "gas-volume-correction",
+        "version": "0.1.0",
+        "archive_sha256": "d4df5afbc377b722fd7399a496b3f15af0509ce0d403eb41c6c09f3ddaa561de"
+      },
+      "params": {
+        "volume_column": "hacim_m3",
+        "pressure_column": "basinc_mbar",
+        "temperature_column": "sicaklik_c",
+        "compressibility_column": "z_orani",
+        "pressure_unit": "mbar_gauge",
+        "atmospheric_pressure_mbar": "1000",
+        "standard_temperature": 15,
+        "volume_decimals": 3,
+        "factor_decimals": 6
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Hacim duzeltme",
+        "number_columns": [
+          "hacim_m3",
+          "basinc_mbar",
+          "sicaklik_c",
+          "z_orani",
+          "corrected_volume",
+          "correction_factor"
+        ]
+      },
+      "bind": {
+        "table": "steps.duzelt.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.duzelt.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gaz-hacim-duzeltme.xlsx"
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "056-07-kredi-skorlama",
+  "version": "0.1.0",
+  "description": "Sektör 56, bankacılık: müşteri yanıtlarını (musteri, ozellik, deger_kodu) ve puan tablosunu (ozellik, deger_kodu, puan; eksi puanlı özellikler dahil) CSV'den okur; ozellik ve deger_kodu çok anahtarıyla iç birleşimle birleştirir (table-join); müşteri bazında puanları kesin toplar (table-group-sum; müşteriler ilk görülme sırasıyla, toplam eksi olabilir); bantlamadan tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; başvuru, müşteri, kredi, hesap ve kart kodları, tutarlar, faiz ve komisyon oranları, gelirler, skor kartı puanları, tarihler ve IBAN'lar gerçek değer değildir. Özellikler (gecikme geçmişi, borç/gelir bandı, hesap yaşı, son dönem sorgu sayısı), değer kodları, borç/gelir eşikleri ve puanlar uydurmadır; BDDK/TCMB düzenlemelerinden ya da gerçek bir skorlama modelinden alınmamıştır. Hiçbir çıktı kredi kararı, kredi notu, yatırım ya da hukuki görüş değildir.",
+  "inputs": {
+    "basvuru_csv": {
+      "description": "UTF-8 CSV; başlıkta musteri, ozellik, deger_kodu (müşteri başına özellik yanıtları).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "puan_csv": {
+      "description": "UTF-8 CSV; başlıkta ozellik, deger_kodu, puan (uydurma puan tablosu; puan eksi olabilir).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_basvuru",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.basvuru_csv"
+      }
+    },
+    {
+      "id": "oku_puan",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.puan_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "ozellik",
+          "deger_kodu"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_basvuru.result.table",
+        "right": "steps.oku_puan.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "musteri"
+        ],
+        "sum_columns": [
+          "puan"
+        ]
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kredi skoru",
+        "number_columns": [
+          "puan"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kredi-skorlama.xlsx"
+    }
+  }
+}

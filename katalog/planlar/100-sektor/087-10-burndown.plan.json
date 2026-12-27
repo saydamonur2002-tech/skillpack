@@ -1,0 +1,109 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "087-10-burndown",
+  "version": "0.1.0",
+  "description": "Burndown (kapanan puan birikimi): görev kapanış tablosunu (gorev, kapanis, puan) CSV'den okur, kapanış tarihini ISO 8601 haftasına (GGGG-Www) çevirir, hafta başına kapanan puanı toplar (haftalar ilk görülme sırasıyla), birikimli kapanan puanı ekler ve XLSX'e yazar. Uydurma örnek veridir; çıktı hukuki lisans görüşü, SLA sözleşmesi, fatura, performans değerlendirmesi ya da ticari karar değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta gorev, kapanis (YYYY-MM-DD), puan; satırlar kapanış haftası sırasıyla gelir.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "donem",
+      "skill": {
+        "name": "date-to-period",
+        "version": "0.1.0",
+        "archive_sha256": "f90792b2e6ecbc693d73b4f2552d50ff03411e8a998ea640599857ad88a3b869"
+      },
+      "params": {
+        "date_column": "kapanis",
+        "period": "iso_week",
+        "output_column": "hafta"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "hafta"
+        ],
+        "sum_columns": [
+          "puan"
+        ]
+      },
+      "bind": {
+        "table": "steps.donem.result.table"
+      }
+    },
+    {
+      "id": "birik",
+      "skill": {
+        "name": "table-running-total",
+        "version": "0.1.0",
+        "archive_sha256": "11fce33b721ace90fd84ac7be10556ed91b95ac8ee03715c5ac0783ce8911c53"
+      },
+      "params": {
+        "value_column": "puan",
+        "output_column": "kumulatif_puan"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Burndown",
+        "number_columns": [
+          "puan",
+          "kumulatif_puan"
+        ]
+      },
+      "bind": {
+        "table": "steps.birik.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.birik.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "burndown.xlsx"
+    }
+  }
+}

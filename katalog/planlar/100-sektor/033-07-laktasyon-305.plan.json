@@ -1,0 +1,82 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "033-07-laktasyon-305",
+  "version": "0.1.0",
+  "description": "Sektör 33, süt hayvancılığı: kontrol günü kayıtlarını (inek, laktasyon, dim, sut_kg; kg/gün) CSV'den okur, inek ve laktasyon başına kontrol aralığı yöntemiyle L = 305 günlük toplam süt verimini (kg, 1 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Uzatma katsayısı ve ırk düzeltmesi yoktur. Veriler uydurma örnektir: inek kodları, verimler, ölçümler, skorlar, stoklar, eşikler ve tarihler gerçek değer değildir; ICAR, ırk standardı ya da resmi süt kalite yönetmeliği tablosundan alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta inek, laktasyon, dim (doğumdan sonraki gün, tam sayı ≥ 1), sut_kg (kg/gün). Her laktasyonda DIM tablo sırasında kesin artan.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "laktasyon",
+      "skill": {
+        "name": "lactation-305d",
+        "version": "0.1.0",
+        "archive_sha256": "23062932d2b2f17b39f6dd24a66fd46faf41abc05658dde52adbfec49f598450"
+      },
+      "params": {
+        "dim_column": "dim",
+        "yield_column": "sut_kg",
+        "group_columns": [
+          "inek",
+          "laktasyon"
+        ],
+        "lactation_length": "305",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Laktasyon 305",
+        "number_columns": [
+          "total_yield",
+          "test_count",
+          "first_dim",
+          "last_dim"
+        ]
+      },
+      "bind": {
+        "table": "steps.laktasyon.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.laktasyon.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "laktasyon-305.xlsx"
+    }
+  }
+}

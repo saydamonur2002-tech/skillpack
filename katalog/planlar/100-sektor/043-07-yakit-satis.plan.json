@@ -1,0 +1,96 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "043-07-yakit-satis",
+  "version": "0.1.0",
+  "description": "Sektör 43, akaryakıt: yakıt satış satırlarını (tarih, istasyon, ürün, litre, tutar) CSV'den okur, tarihi aylık döneme (YYYY-MM) çevirir, ay ve ürün bazında litre ve tutarı kesin toplar (ilk görülme sırası) ve tek sayfalık XLSX'e yazar. Eksi satır iade düzeltmesidir. Veriler uydurma örnektir: kodlar, tarihler, litreler ve fiyatlar gerçek değer değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta tarih (YYYY-MM-DD), istasyon, urun, litre, tutar; litre ve tutar nokta ayraçlı ondalık.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "donem",
+      "skill": {
+        "name": "date-to-period",
+        "version": "0.1.0",
+        "archive_sha256": "f90792b2e6ecbc693d73b4f2552d50ff03411e8a998ea640599857ad88a3b869"
+      },
+      "params": {
+        "date_column": "tarih",
+        "period": "month",
+        "output_column": "ay"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "ay",
+          "urun"
+        ],
+        "sum_columns": [
+          "litre",
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.donem.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Satis",
+        "number_columns": [
+          "litre",
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yakit-satis.xlsx"
+    }
+  }
+}

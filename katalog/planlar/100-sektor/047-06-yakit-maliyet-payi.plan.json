@@ -1,0 +1,122 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "047-06-yakit-maliyet-payi",
+  "version": "0.1.0",
+  "description": "Sektör 47, taşımacılık: sefer CSV'sini (sefer, arac, yakit_lt, toplam_maliyet) okur, yakıt maliyetini yakit_lt × 41.35 (uydurma TL/litre sabiti) olarak 2 basamağa half_up yuvarlar, araç bazında yakıt litresini, yakıt maliyetini ve toplam maliyeti kesin toplar, yakıt payını yakit_maliyet / toplam_maliyet olarak 4 basamağa half_up yuvarlar ve tek sayfalık XLSX'e yazar. Bütün veriler uydurma örnektir: araç, sefer, sürücü ve nokta kodları, koordinatlar, kilometreler, yakıt litreleri, litre ve km fiyatları, gelir ve maliyetler, tarihler ve sürüş süreleri gerçek değer değildir; gerçek plaka ya da kişi adı yoktur.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta sefer, arac, yakit_lt, toplam_maliyet (seferin yakıt dahil toplam maliyeti, TL, uydurma).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "yakit",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "yakit_lt",
+        "right": {
+          "constant": "41.35"
+        },
+        "result_column": "yakit_maliyet",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "arac"
+        ],
+        "sum_columns": [
+          "yakit_lt",
+          "yakit_maliyet",
+          "toplam_maliyet"
+        ]
+      },
+      "bind": {
+        "table": "steps.yakit.result.table"
+      }
+    },
+    {
+      "id": "pay",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "yakit_maliyet",
+        "denominator": {
+          "column": "toplam_maliyet"
+        },
+        "result_column": "yakit_payi",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yakit payi",
+        "number_columns": [
+          "yakit_lt",
+          "yakit_maliyet",
+          "toplam_maliyet",
+          "yakit_payi"
+        ]
+      },
+      "bind": {
+        "table": "steps.pay.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.pay.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yakit-maliyet-payi.xlsx"
+    }
+  }
+}

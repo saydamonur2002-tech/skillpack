@@ -1,0 +1,89 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "017-02-dizi-boyutlandirma",
+  "version": "0.1.0",
+  "description": "Sektör 17, güneş enerjisi: modül STC gerilimleri, sıcaklık katsayıları, hücre sıcaklığı aralığı ve inverter gerilim sınırlarını CSV'den okur, her dizi satırı için soğuk hücrede Voc_max, sıcak hücrede Vmp_min (V, 2 basamak, half_up) ile en çok ve en az seri modül sayısını hesaplar ve tek sayfalık XLSX'e yazar. Uygun seri sayısı olmayan satırda n_max ve n_min boş kalır, bu yüzden bu iki sütun metin yazılır. Panel ve inverter değerleri örnektir.",
+  "inputs": {
+    "dizi_csv": {
+      "description": "UTF-8 CSV; başlıkta dizi, panel, inverter, voc, vmp (STC, V), bvoc, bvmp (%/°C), tmin, tmax (hücre sıcaklığı, °C), vinv (inverter azami DC giriş gerilimi, V), vmppt (MPPT alt gerilimi, V).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.dizi_csv"
+      }
+    },
+    {
+      "id": "boyutla",
+      "skill": {
+        "name": "pv-string-sizing",
+        "version": "0.1.0",
+        "archive_sha256": "ac14031b49917858ec710c6c652888dab279d826bf342a39c8dbb0c8fa4db558"
+      },
+      "params": {
+        "voc_column": "voc",
+        "vmp_column": "vmp",
+        "beta_voc_column": "bvoc",
+        "beta_vmp_column": "bvmp",
+        "t_min_column": "tmin",
+        "t_max_column": "tmax",
+        "inverter_max_voltage_column": "vinv",
+        "mppt_min_voltage_column": "vmppt",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Dizi boyutlandirma",
+        "number_columns": [
+          "voc",
+          "vmp",
+          "bvoc",
+          "bvmp",
+          "tmin",
+          "tmax",
+          "vinv",
+          "vmppt",
+          "voc_max",
+          "vmp_min"
+        ]
+      },
+      "bind": {
+        "table": "steps.boyutla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.boyutla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "dizi-boyutlandirma.xlsx"
+    }
+  }
+}

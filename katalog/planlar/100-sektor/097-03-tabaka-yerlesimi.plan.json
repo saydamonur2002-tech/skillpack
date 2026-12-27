@@ -1,0 +1,98 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "097-03-tabaka-yerlesimi",
+  "version": "0.1.0",
+  "description": "Sektör 4, matbaa: iş satırlarını (is, tabaka_en, tabaka_boy, is_en, is_boy; mm) CSV'den okur, kesim payı 2, iş arası boşluk 4, tutucu payı 10, diğer kenar payı 6 mm ile tek yönlü ızgara yerleşimde tabakaya sığan adedi düz ve 90° döndürülmüş yönde sayar, çok adet veren yönü (eşitlikte düz) ve net kullanım oranını (4 kesir, half_up) yazar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; hiçbir çıktı resmî fiyat teklifi, renk yönetimi (ICC profili) sonucu, prova onayı, sipariş taahhüdü ya da tedarikçi belgesi değildir.",
+  "inputs": {
+    "is_csv": {
+      "description": "UTF-8 CSV; başlıkta is, tabaka_en, tabaka_boy, is_en, is_boy (mm).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.is_csv"
+      }
+    },
+    {
+      "id": "yerlestir",
+      "skill": {
+        "name": "imposition-layout",
+        "version": "0.1.0",
+        "archive_sha256": "b058ada68b8f274cadd379bfe794d62aa5e42bce05b7f0571ffc0cbaeba22240"
+      },
+      "params": {
+        "sheet_width_column": "tabaka_en",
+        "sheet_height_column": "tabaka_boy",
+        "job_width_column": "is_en",
+        "job_height_column": "is_boy",
+        "bleed": "2",
+        "gutter": "4",
+        "gripper": "10",
+        "margin": "6",
+        "labels": {
+          "straight": "duz",
+          "rotated": "donuk"
+        },
+        "output_columns": {
+          "columns": "sutun",
+          "rows": "sira",
+          "count": "adet",
+          "orientation": "yon",
+          "utilization": "kullanim"
+        },
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yerleşim",
+        "number_columns": [
+          "tabaka_en",
+          "tabaka_boy",
+          "is_en",
+          "is_boy",
+          "sutun",
+          "sira",
+          "adet",
+          "kullanim"
+        ]
+      },
+      "bind": {
+        "table": "steps.yerlestir.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.yerlestir.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "tabaka-yerlesimi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "022-08-karbon-ayak-izi",
+  "version": "0.1.0",
+  "description": "Sektör 22, karbon ayak izi: tesis faaliyet kayıtlarını (tesis, kapsam, kaynak, miktar) CSV'den okur; kaynak anahtarına göre gaz başına faktörlerle (kg gaz/faaliyet birimi) CO2, CH4, N2O emisyonunu ve GWP ile co2e_kg'ı (3 basamak half_up, CO2e yuvarlanmamış gaz değerlerinden) hesaplar; tesis+kapsam başına dört emisyon sütununu toplar ve tek sayfalık XLSX'e yazar. Faaliyet birimi faktörün birimiyle uyumludur (m3, litre, kg, kWh). Emisyon faktörleri ve GWP değerleri (CO2 1, CH4 31, N2O 285) uydurma örnektir; IPCC/DEFRA/EPA/AB tablolarından kopyalanmamıştır, gerçek değer değildir.",
+  "inputs": {
+    "faaliyet_csv": {
+      "description": "UTF-8 CSV; başlıkta tesis, kapsam, kaynak, miktar; kaynak dogalgaz_m3, dizel_l, lpg_kg ya da elektrik_kwh (harf duyarlı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.faaliyet_csv"
+      }
+    },
+    {
+      "id": "emisyon",
+      "skill": {
+        "name": "emission-factor-apply",
+        "version": "0.1.0",
+        "archive_sha256": "75ac89104b92d6ca4689af146824a9184fb75bd43423eb4b04d06a5fa077b41f"
+      },
+      "params": {
+        "activity_column": "miktar",
+        "key_column": "kaynak",
+        "gases": [
+          "CO2",
+          "CH4",
+          "N2O"
+        ],
+        "factors": {
+          "dogalgaz_m3": {
+            "CO2": "1.93",
+            "CH4": "0.00017",
+            "N2O": "0.0000035"
+          },
+          "dizel_l": {
+            "CO2": "2.61",
+            "CH4": "0.00011",
+            "N2O": "0.000135"
+          },
+          "lpg_kg": {
+            "CO2": "2.95",
+            "CH4": "0.0002",
+            "N2O": "0.00001"
+          },
+          "elektrik_kwh": {
+            "CO2": "0.44",
+            "CH4": "0",
+            "N2O": "0"
+          }
+        },
+        "gwp": {
+          "CO2": "1",
+          "CH4": "31",
+          "N2O": "285"
+        },
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "tesis",
+          "kapsam"
+        ],
+        "sum_columns": [
+          "CO2_kg",
+          "CH4_kg",
+          "N2O_kg",
+          "co2e_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.emisyon.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Karbon ayak izi",
+        "number_columns": [
+          "CO2_kg",
+          "CH4_kg",
+          "N2O_kg",
+          "co2e_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "karbon-ayak-izi.xlsx"
+    }
+  }
+}

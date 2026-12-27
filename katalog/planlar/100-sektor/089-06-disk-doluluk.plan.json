@@ -1,0 +1,81 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "089-06-disk-doluluk",
+  "version": "0.1.0",
+  "description": "BT hizmetleri, uydurma örnek: sunucu başına günlük disk kullanım ölçümlerini (gün numarası x, kullanılan GB y) CSV'den okur, her sunucu için en küçük kareler doğrusunu kurar; her satıra uydurulmuş değer, kalıntı, günlük artış eğimi, kesişim ve R² ekler ve XLSX'e yazar. Yeni günler için ileri tahmin vermez. Kapasite planlama onayı değildir.",
+  "inputs": {
+    "disk_csv": {
+      "description": "UTF-8 CSV; başlıkta sunucu, tarih, gun, kullanim_gb; gun ve kullanim_gb nokta ayraçlı ondalık metin.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.disk_csv"
+      }
+    },
+    {
+      "id": "egilim",
+      "skill": {
+        "name": "linear-regression-baseline",
+        "version": "0.1.0",
+        "archive_sha256": "5fd2c312354d393d98b806a9db98308a4be52c561adece392f3f3dc931bf7280"
+      },
+      "params": {
+        "x_column": "gun",
+        "y_column": "kullanim_gb",
+        "group_column": "sunucu",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Disk egilimi",
+        "number_columns": [
+          "gun",
+          "kullanim_gb",
+          "y_hat",
+          "residual",
+          "slope",
+          "intercept",
+          "r_squared"
+        ]
+      },
+      "bind": {
+        "table": "steps.egilim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.egilim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "disk-doluluk.xlsx"
+    }
+  }
+}

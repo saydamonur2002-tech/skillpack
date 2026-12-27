@@ -1,0 +1,119 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "061-08-kiralama-satin-alma",
+  "version": "0.1.0",
+  "description": "Sektör 61, finansal kiralama: bir ekipmanın kiralama ve satın alma seçeneklerinin yıllık nakit akışlarını (dönem 0 başlangıç; eksi çıkış, artı giriş) tek CSV'den okur; her seçenek için ayrı npv-irr-calc adımıyla uydurma yıllık 0.12 iskonto oranında net bugünkü değer, iç verim oranı (yalnız tek işaret değişiminde; aksi halde boş) ve basit geri ödeme süresini (4 basamak, half_up) hesaplar ve her seçeneği kendi tek sayfalık XLSX'ine yazar. İki sonucu birleştirecek beceri listede olmadığından iki hesap adımı ve iki çalışma kitabı vardır. Çıktı yalnız sayıdır, karar vermez. Bütün veriler uydurma örnektir: sözleşme, kiracı, ekipman, poliçe kodları, tutarlar, oranlar, tarihler ve vadeler gerçek değildir; oranlar mevzuattan, IFRS 16/TFRS 16 metninden ya da BDDK verilerinden alınmamıştır. Hiçbir çıktı muhasebe, denetim, vergi ya da hukuki görüş değildir.",
+  "inputs": {
+    "nakit_csv": {
+      "description": "UTF-8 CSV; başlıkta donem, kiralama_tl, satin_alma_tl, aciklama. donem 0'dan başlar ve 1'er artar; tutarlar dönem sonu (dönem 0 başlangıç), eksi çıkış, artı giriş.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.nakit_csv"
+      }
+    },
+    {
+      "id": "analiz_kiralama",
+      "skill": {
+        "name": "npv-irr-calc",
+        "version": "0.1.0",
+        "archive_sha256": "fed62d3e8e47c1f74b531ee4aaf7849420f23c162dbac10491b9968a19770bbc"
+      },
+      "params": {
+        "period_column": "donem",
+        "cash_flow_column": "kiralama_tl",
+        "rate": "0.12",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "analiz_satin_alma",
+      "skill": {
+        "name": "npv-irr-calc",
+        "version": "0.1.0",
+        "archive_sha256": "fed62d3e8e47c1f74b531ee4aaf7849420f23c162dbac10491b9968a19770bbc"
+      },
+      "params": {
+        "period_column": "donem",
+        "cash_flow_column": "satin_alma_tl",
+        "rate": "0.12",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz_kiralama",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kiralama",
+        "number_columns": [
+          "npv"
+        ]
+      },
+      "bind": {
+        "table": "steps.analiz_kiralama.result.table"
+      }
+    },
+    {
+      "id": "yaz_satin_alma",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Satin alma",
+        "number_columns": [
+          "npv",
+          "irr"
+        ]
+      },
+      "bind": {
+        "table": "steps.analiz_satin_alma.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo_kiralama": {
+      "from": "steps.analiz_kiralama.result.table",
+      "encoding": "json"
+    },
+    "tablo_satin_alma": {
+      "from": "steps.analiz_satin_alma.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi_kiralama": {
+      "from": "steps.yaz_kiralama.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kiralama.xlsx"
+    },
+    "calisma_kitabi_satin_alma": {
+      "from": "steps.yaz_satin_alma.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "satin-alma.xlsx"
+    }
+  }
+}

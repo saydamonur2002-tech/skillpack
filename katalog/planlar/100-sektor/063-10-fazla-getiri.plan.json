@@ -1,0 +1,115 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "063-10-fazla-getiri",
+  "version": "0.1.0",
+  "description": "Sektör 63, yatırım ve portföy: portföyün dönemlik getirilerini ve karşılaştırma ölçütünün dönemlik getirilerini (kesir) iki ayrı CSV'den okur, donem sütunuyla iç birleşimle birleştirir (iki tarafta eşi olmayan dönemler düşer), fazla getiri = portfoy_getiri − olcut_getiri farkını kesin (yuvarlamasız) hesaplar ve tek sayfalık XLSX'e yazar. Bütün veriler uydurma örnektir: tahvil, dönem ve portföy kodları, fiyatlar, getiriler, kupon oranları ve tutarlar gerçek değildir; gerçek bir fon, hisse, tahvil ya da kurumla ilgisi yoktur. Hiçbir çıktı yatırım tavsiyesi, alım-satım emri ya da SPK lisanslı yatırım danışmanlığı değildir; yalnız verilen varsayımlarla aritmetik yapılır.",
+  "inputs": {
+    "portfoy_csv": {
+      "description": "UTF-8 CSV, ayraç virgül; başlıkta donem, portfoy_getiri (kesir).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "olcut_csv": {
+      "description": "UTF-8 CSV, ayraç virgül; başlıkta donem, olcut_getiri (kesir).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_portfoy",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.portfoy_csv"
+      }
+    },
+    {
+      "id": "oku_olcut",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.olcut_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "donem"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_portfoy.result.table",
+        "right": "steps.oku_olcut.result.table"
+      }
+    },
+    {
+      "id": "fark",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "portfoy_getiri",
+        "subtrahend": {
+          "column": "olcut_getiri"
+        },
+        "result_column": "fazla_getiri"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Fazla getiri",
+        "number_columns": [
+          "portfoy_getiri",
+          "olcut_getiri",
+          "fazla_getiri"
+        ]
+      },
+      "bind": {
+        "table": "steps.fark.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.fark.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "fazla-getiri.xlsx"
+    }
+  }
+}

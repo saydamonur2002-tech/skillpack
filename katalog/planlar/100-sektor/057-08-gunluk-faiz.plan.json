@@ -1,0 +1,84 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "057-08-gunluk-faiz",
+  "version": "0.1.0",
+  "description": "Sektör 57, mevduat: mevduat hesaplarını (hesap, anapara, yillik_oran kesir olarak, baslangic, bitis YYYY-AA-GG) CSV'den okur; istekte sabit ACT/365F kuralıyla gün sayısını (başlangıç hariç, bitiş dahil), yıl kesrini (gün / 365, 10 kesir, half_up) ve basit faiz tahakkukunu (anapara × oran × gün / 365, 2 kesir, half_up) hesaplar (day-count-accrual); tek sayfalık XLSX'e yazar, yil_kesri metin hücresi kalır. Stopaj ve bileşik faiz hesaplanmaz. Veriler uydurma örnektir; müşteri, hesap, banka ve mevduat kodları, tutarlar, faiz oranları, enflasyon değerleri, bütçe kalemleri, sigorta eşiği ve tarihler gerçek değer değildir; oranlar ve eşikler BDDK/TCMB/TMSF düzenlemelerinden ya da vergi mevzuatından alınmamıştır. Hiçbir çıktı yatırım, vergi ya da hukuki görüş değildir.",
+  "inputs": {
+    "mevduat_csv": {
+      "description": "UTF-8 CSV; başlıkta hesap, anapara, yillik_oran (kesir, ör. 0.45), baslangic, bitis (YYYY-AA-GG).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.mevduat_csv"
+      }
+    },
+    {
+      "id": "tahakkuk",
+      "skill": {
+        "name": "day-count-accrual",
+        "version": "0.1.0",
+        "archive_sha256": "0c297aa0a3a472bc6e92428741a81e967179141279a0074b20e3196681fe8ef6"
+      },
+      "params": {
+        "id_column": "hesap",
+        "amount_column": "anapara",
+        "rate_column": "yillik_oran",
+        "start_column": "baslangic",
+        "end_column": "bitis",
+        "convention": "ACT/365F",
+        "days_column": "gun",
+        "year_fraction_column": "yil_kesri",
+        "accrual_column": "faiz",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Faiz tahakkuku",
+        "number_columns": [
+          "anapara",
+          "yillik_oran",
+          "gun",
+          "faiz"
+        ]
+      },
+      "bind": {
+        "table": "steps.tahakkuk.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.tahakkuk.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gunluk-faiz.xlsx"
+    }
+  }
+}

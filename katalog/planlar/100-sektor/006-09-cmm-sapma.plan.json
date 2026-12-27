@@ -1,0 +1,187 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "006-09-cmm-sapma",
+  "version": "0.1.0",
+  "description": "Sektör 6, kalite: CMM ölçüm sonuçları CSV'si (parca_no, olcu_no, olculen) ile ölçü listesi CSV'sini (olcu_no, tanim, nominal, alt_tol, ust_tol) olcu_no üzerinden iç birleşimle birleştirir, sapma = olculen − nominal hesaplar; satıra göre değişen tolerans sınırlarını sabit 0 eşiğiyle karşılaştırmak için ust_fark = sapma − ust_tol (> 0 → high) ve alt_fark = sapma − alt_tol (< 0 → low) fark sütunlarını çıkarıp işaretler ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "olcum_csv": {
+      "description": "UTF-8 CSV; başlıkta parca_no, olcu_no, olculen (mm).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "nominal_csv": {
+      "description": "UTF-8 CSV; başlıkta olcu_no, tanim, nominal, alt_tol, ust_tol (mm; toleranslar nominale göre işaretli sapma).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_olcum",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.olcum_csv"
+      }
+    },
+    {
+      "id": "oku_nominal",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.nominal_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "olcu_no"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_olcum.result.table",
+        "right": "steps.oku_nominal.result.table"
+      }
+    },
+    {
+      "id": "sapma",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "olculen",
+        "subtrahend": {
+          "column": "nominal"
+        },
+        "result_column": "sapma"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "ust_fark",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "sapma",
+        "subtrahend": {
+          "column": "ust_tol"
+        },
+        "result_column": "ust_fark"
+      },
+      "bind": {
+        "table": "steps.sapma.result.table"
+      }
+    },
+    {
+      "id": "ust_isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "ust_fark",
+        "upper": "0",
+        "output_column": "ust_durum"
+      },
+      "bind": {
+        "table": "steps.ust_fark.result.table"
+      }
+    },
+    {
+      "id": "alt_fark",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "sapma",
+        "subtrahend": {
+          "column": "alt_tol"
+        },
+        "result_column": "alt_fark"
+      },
+      "bind": {
+        "table": "steps.ust_isaret.result.table"
+      }
+    },
+    {
+      "id": "alt_isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "alt_fark",
+        "lower": "0",
+        "output_column": "alt_durum"
+      },
+      "bind": {
+        "table": "steps.alt_fark.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Sapma",
+        "number_columns": [
+          "olculen",
+          "nominal",
+          "alt_tol",
+          "ust_tol",
+          "sapma",
+          "ust_fark",
+          "alt_fark"
+        ]
+      },
+      "bind": {
+        "table": "steps.alt_isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.alt_isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "cmm-sapma.xlsx"
+    }
+  }
+}

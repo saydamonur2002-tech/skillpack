@@ -1,0 +1,104 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "059-04-ihbar-bandi",
+  "version": "0.1.0",
+  "description": "Sektör 59, ücret ve bordro: çalışanların işe giriş ve çıkış tarihini CSV'den okur, date-diff-days ile hizmet gününü (çıkış − giriş) bulur, table-bucketize ile günleri uydurma ihbar süresi bantlarına ayırır ve tek sayfalık XLSX'e yazar. Uydurma bantlar (gün): 180'den az 2_hafta, 180–539 4_hafta, 540–1079 6_hafta, 1080 ve üstü 8_hafta; alt sınır dahil, üst sınır hariç. Bantlar yasal ihbar süresi değildir. Bütün oran, tavan, dilim, damga oranı, kıdem tavanı, asgari gün, ihbar bandı ve haftalık sınır değerleri uydurma örnek değerdir; İş Kanunu, SGK ya da Gelir Vergisi mevzuatından alınmamıştır. Çalışan, sicil, departman kodları, ücretler ve tarihler uydurmadır. Hiçbir çıktı hukuki, vergi ya da SGK görüşü değildir.",
+  "inputs": {
+    "calisan_csv": {
+      "description": "UTF-8 CSV; başlıkta sicil, giris, cikis (YYYY-MM-DD).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.calisan_csv"
+      }
+    },
+    {
+      "id": "gun",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "giris"
+        },
+        "end": {
+          "column": "cikis"
+        },
+        "output_column": "hizmet_gunu"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "bant",
+      "skill": {
+        "name": "table-bucketize",
+        "version": "0.1.0",
+        "archive_sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600"
+      },
+      "params": {
+        "column": "hizmet_gunu",
+        "breaks": [
+          "180",
+          "540",
+          "1080"
+        ],
+        "labels": [
+          "2_hafta",
+          "4_hafta",
+          "6_hafta",
+          "8_hafta"
+        ],
+        "output_column": "ihbar_bandi"
+      },
+      "bind": {
+        "table": "steps.gun.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "İhbar",
+        "number_columns": [
+          "hizmet_gunu"
+        ]
+      },
+      "bind": {
+        "table": "steps.bant.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.bant.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ihbar-bandi.xlsx"
+    }
+  }
+}

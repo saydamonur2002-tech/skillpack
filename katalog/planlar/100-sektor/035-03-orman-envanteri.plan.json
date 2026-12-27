@@ -1,0 +1,93 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "035-03-orman-envanteri",
+  "version": "0.1.0",
+  "description": "Sektör 35, ormancılık: örnek alan ağaç kayıtlarını (göğüs çapı cm, örnek alan büyüklüğü ha) CSV'den okur, her ağacın hektara düşen göğüs yüzeyi katkısını g / A = π/40000 × d² / A (m²/ha, 4 basamak, half_up) hesaplar, örnek alan bazında toplayarak hektar başına göğüs yüzeyini bulur ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: bölme ve örnek alan kodları, ağaç/tomruk numaraları, çaplar, boylar, açılar, mesafeler, katsayılar ve odun/kömür ağırlıkları gerçek değer değildir; hiçbir resmî tablodan değer alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta ornek_alan, agac, gogus_cap_cm, alan_ha (alan hektar; 400 m² = 0.04).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "gy",
+      "skill": {
+        "name": "basal-area",
+        "version": "0.1.0",
+        "archive_sha256": "64e199920b32fbb937357d2a2076e4bf222b2a467fe79909e85815f0ab995e82"
+      },
+      "params": {
+        "diameter_column": "gogus_cap_cm",
+        "plot_area_column": "alan_ha",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "ornek_alan"
+        ],
+        "sum_columns": [
+          "basal_area_m2_ha"
+        ]
+      },
+      "bind": {
+        "table": "steps.gy.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Göğüs yüzeyi",
+        "number_columns": [
+          "basal_area_m2_ha"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "orman-envanteri.xlsx"
+    }
+  }
+}

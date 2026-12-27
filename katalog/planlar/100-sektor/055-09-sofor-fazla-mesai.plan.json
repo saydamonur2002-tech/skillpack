@@ -1,0 +1,116 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "055-09-sofor-fazla-mesai",
+  "version": "0.1.0",
+  "description": "Sektör 55, toplu taşıma: şoför vardiya kayıtlarını (vardiya süresi ondalık saat) CSV'den okur, şoför ve ISO hafta bazında haftalık toplam saati alır (table-group-sum), her haftayı 42 saatlik haftalık sınırla normal saat ve fazla mesai saatine ayırır (overtime-hours, kesin, yuvarlamasız), şoför bazında saat, normal ve fazla mesai toplamlarını alır (table-group-sum) ve tek sayfalık XLSX'e yazar. Haftalık sınır 42 saat bu istekte verilen uydurma örnek değerdir, iş mevzuatından alınmamıştır; fazla mesai katsayısı uygulanmaz (overtime-hours katsayı almaz, zincirde çarpma adımı yoktur). Veriler uydurma örnektir: hat, durak, araç, şoför, vardiya kodları, sayılar, saatler, tarihler ve koordinatlar gerçek değer değildir; gerçek işletme, durak ya da kişiyle ilgisi yoktur. Hiçbir çıktı işletme, iş hukuku ya da ücret görüşü değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta sofor, hafta (ISO hafta), vardiya, saat (vardiya süresi, ondalık saat; saat:dakika değil).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "haftalik",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "sofor",
+          "hafta"
+        ],
+        "sum_columns": [
+          "saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "ayir",
+      "skill": {
+        "name": "overtime-hours",
+        "version": "0.1.0",
+        "archive_sha256": "b226710384df35cb0664c69f986a7056105e0dd78266a4e3ff2388f015be62f8"
+      },
+      "params": {
+        "hours_column": "saat",
+        "weekly_limit": "42"
+      },
+      "bind": {
+        "table": "steps.haftalik.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "sofor"
+        ],
+        "sum_columns": [
+          "saat",
+          "normal_hours",
+          "overtime_hours"
+        ]
+      },
+      "bind": {
+        "table": "steps.ayir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Fazla mesai",
+        "number_columns": [
+          "saat",
+          "normal_hours",
+          "overtime_hours"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "sofor-fazla-mesai.xlsx"
+    }
+  }
+}

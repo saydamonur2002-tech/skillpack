@@ -1,0 +1,88 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "009-02-gerilim-bolucu",
+  "version": "0.1.0",
+  "description": "Sektör 9, elektronik: gerilim bölücü listesini (devre, giriş gerilimi V, R1 ve R2 kΩ) CSV'den okur, her satırda yüksüz çıkış gerilimini Vout = Vin·R2/(R1+R2) (3 basamak, half_up) ve bölücü akımını I = Vin/(R1+R2) (kΩ ile mA, 4 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "bolucu_csv": {
+      "description": "UTF-8 CSV; başlıkta devre, vin_v, r1_kohm, r2_kohm (R1 üst, R2 alt direnç; ikisi de kΩ).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.bolucu_csv"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "voltage-divider",
+        "version": "0.1.0",
+        "archive_sha256": "c42d350683a079e8e5f331cef22a424922cf2f19386478b2c093e7cd24a381d5"
+      },
+      "params": {
+        "vin": {
+          "column": "vin_v"
+        },
+        "r1": {
+          "column": "r1_kohm"
+        },
+        "r2": {
+          "column": "r2_kohm"
+        },
+        "vout_column": "vout_v",
+        "current_column": "i_ma",
+        "vout_decimals": 3,
+        "current_decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Gerilim bolucu",
+        "number_columns": [
+          "vin_v",
+          "r1_kohm",
+          "r2_kohm",
+          "vout_v",
+          "i_ma"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gerilim-bolucu.xlsx"
+    }
+  }
+}

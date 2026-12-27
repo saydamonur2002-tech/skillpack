@@ -1,0 +1,120 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "001-10-tek-makine-edd",
+  "version": "0.1.0",
+  "description": "Tek makine iş sıralama: işleri (işlem süresi ve teslim zamanı saat) CSV'den okur, EDD kuralıyla teslim zamanına göre artan, eşit teslimde SPT ile işlem süresine göre artan sıralar, sıfır anından başlayarak başlangıç, bitiş, gecikme ve geç kalma sürelerini hesaplar, geç kalması 0'ı aşan işi high, diğerlerini ok işaretler ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta is_no, musteri, sure_saat, teslim_saat (saat, ondalık metin).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "teslim_saat",
+            "order": "asc",
+            "type": "decimal"
+          },
+          {
+            "column": "sure_saat",
+            "order": "asc",
+            "type": "decimal"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "cizelgele",
+      "skill": {
+        "name": "single-machine-schedule",
+        "version": "0.1.0",
+        "archive_sha256": "aa78adb4419cb44b3358920d85ab7ef5b6bd9066e41fb521a0cb7cce2c5483a1"
+      },
+      "params": {
+        "processing_column": "sure_saat",
+        "due_column": "teslim_saat",
+        "start": "0"
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "tardiness",
+        "upper": "0",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.cizelgele.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "EDD sira",
+        "number_columns": [
+          "sure_saat",
+          "teslim_saat",
+          "start_time",
+          "completion_time",
+          "lateness",
+          "tardiness"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "tek-makine-edd.xlsx"
+    }
+  }
+}

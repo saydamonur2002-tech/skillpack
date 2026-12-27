@@ -1,0 +1,96 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "037-02-cimlenme-testi",
+  "version": "0.1.0",
+  "description": "Sektör 37, tohum ve fidecilik: çimlenme testi kayıtlarını CSV'den okur, her parti için çimlenme oranı = çimlenen / toplam tohum (4 basamak, half_up) hesaplar, 0.85 alt eşiğine göre (eşik dahil) low/ok işaretler ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir (kısa kodlar; gerçek çeşit, parti ya da katalog değeri değildir).",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta parti, cimlenen, toplam_tohum (adet).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "cimlenen",
+        "denominator": {
+          "column": "toplam_tohum"
+        },
+        "result_column": "cimlenme_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "cimlenme_orani",
+        "lower": "0.85",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Çimlenme",
+        "number_columns": [
+          "cimlenen",
+          "toplam_tohum",
+          "cimlenme_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "cimlenme-testi.xlsx"
+    }
+  }
+}

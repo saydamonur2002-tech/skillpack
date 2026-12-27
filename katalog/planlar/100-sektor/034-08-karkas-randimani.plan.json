@@ -1,0 +1,102 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "034-08-karkas-randimani",
+  "version": "0.1.0",
+  "description": "Sektör 34, kanatlı yetiştiriciliği: kesim kayıtlarını (parti, adet, canli_kg, karkas_kg) CSV'den okur, parti başına adet, canlı ağırlık ve karkas ağırlığını kesin toplar, randiman = karkas_kg / canli_kg (4 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: kümes ve parti kodları, hayvan sayıları, ağırlıklar, sıcaklık ve nem değerleri, katsayılar, hedefler ve eşikler gerçek değer değildir; ırk performans kataloğundan, hedef eğriden ya da üretici kılavuzundan alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta parti, adet, canli_kg, karkas_kg (kesim kaydı başına).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "parti"
+        ],
+        "sum_columns": [
+          "adet",
+          "canli_kg",
+          "karkas_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "randiman",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "karkas_kg",
+        "denominator": {
+          "column": "canli_kg"
+        },
+        "result_column": "randiman",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Randiman",
+        "number_columns": [
+          "adet",
+          "canli_kg",
+          "karkas_kg",
+          "randiman"
+        ]
+      },
+      "bind": {
+        "table": "steps.randiman.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.randiman.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "karkas-randimani.xlsx"
+    }
+  }
+}

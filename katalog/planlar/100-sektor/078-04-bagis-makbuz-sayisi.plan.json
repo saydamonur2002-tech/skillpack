@@ -1,0 +1,75 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "078-04-bagis-makbuz-sayisi",
+  "version": "0.1.0",
+  "description": "Sektör 78, vakıf ve dernek: bağış CSV'sini (bagis_no, bagisci, tarih, tutar; her satır bir makbuzlanacak bağış) okur, table-group-count ile bağışçı başına bağış satırı (makbuz) sayısını ilk görülme sırasıyla sayar (diğer sütunlar düşer) ve tek sayfalık XLSX'e yazar. Çıktı yalnız bir sayım listesidir; resmî bağış makbuzu ya da vergi belgesi değildir. Veriler uydurma örnektir: bağışçı, bağış, kampanya, etkinlik ve kayıt kodları, tarihler ve tutarlar gerçek değer değildir; gerçek bir vakıf, dernek ya da kişinin verisinden alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta bagis_no, bagisci, tarih (YYYY-MM-DD), tutar.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "say",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "bagisci"
+        ],
+        "output_column": "makbuz_sayisi"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Makbuz sayısı",
+        "number_columns": [
+          "makbuz_sayisi"
+        ]
+      },
+      "bind": {
+        "table": "steps.say.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.say.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "bagis-makbuz-sayisi.xlsx"
+    }
+  }
+}

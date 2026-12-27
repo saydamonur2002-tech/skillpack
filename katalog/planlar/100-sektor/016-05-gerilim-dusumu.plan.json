@@ -1,0 +1,113 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "016-05-gerilim-dusumu",
+  "version": "0.1.0",
+  "description": "Sektör 16, elektrik tesisatı: hat listesini (sistem 1ph/3ph, akım A, tek yön uzunluk m, kesit mm², iletkenlik κ m/(Ω·mm²), cosφ, nominal gerilim V) CSV'den okur, her hat için ΔU = k·I·L·cosφ/(κ·S) (k = 2 tek faz, √3 üç faz) basit formülüyle gerilim düşümünü volt ve nominal gerilime oranla yüzde olarak (2 basamak, half_up) hesaplar, yüzdeyi üst eşik 3 ile ok/high işaretler ve tek sayfalık XLSX'e yazar. Basitleştirme: hat reaktansı (X·sinφ terimi) ve şebeke (kaynak) empedansı yok sayılır, iletken sıcaklığı κ ile sabit alınır; sonuç reaktansın etkili olduğu büyük kesitlerde gerçek düşümden küçük çıkabilir. 3 sınırı örnek değerdir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta hat, sistem, iletken, akim_a, uzunluk_m, kesit_mm2, kappa, cosfi, un_v.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "dusum",
+      "skill": {
+        "name": "voltage-drop-calc",
+        "version": "0.1.0",
+        "archive_sha256": "c0f3cf9bcc959a6efde118c1bb699c0ade66da73168a7c98c85fb6de8c5eccd5"
+      },
+      "params": {
+        "current_column": "akim_a",
+        "length_column": "uzunluk_m",
+        "section_column": "kesit_mm2",
+        "conductivity": {
+          "column": "kappa"
+        },
+        "power_factor": {
+          "column": "cosfi"
+        },
+        "system": {
+          "column": "sistem"
+        },
+        "nominal_voltage": {
+          "column": "un_v"
+        },
+        "drop_v_column": "dusum_v",
+        "drop_percent_column": "dusum_yuzde",
+        "v_decimals": 2,
+        "percent_decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "dusum_yuzde",
+        "upper": "3",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.dusum.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Gerilim dusumu",
+        "number_columns": [
+          "akim_a",
+          "uzunluk_m",
+          "kesit_mm2",
+          "kappa",
+          "cosfi",
+          "un_v",
+          "dusum_v",
+          "dusum_yuzde"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gerilim-dusumu.xlsx"
+    }
+  }
+}

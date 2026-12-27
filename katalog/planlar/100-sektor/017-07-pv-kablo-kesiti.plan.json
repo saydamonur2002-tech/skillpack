@@ -1,0 +1,96 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "017-07-pv-kablo-kesiti",
+  "version": "0.1.0",
+  "description": "Sektör 17, güneş enerjisi: PV doğru akım hatlarının (dizi kabloları, DC ana hat, akü hattı) akım, tek yön uzunluk, kesit ve iletkenlik değerlerini CSV'den okur, her hatta gerilim düşümünü ΔU = 2·I·L / (κ·S) ile volt ve hat nominal gerilimine oranla yüzde olarak hesaplar (2 basamak, half_up) ve tek sayfalık XLSX'e yazar. voltage-drop-calc alternatif akım becerisidir; DC hat için sistem sabit '1ph' (k = 2: gidiş + dönüş iletkeni) ve güç faktörü sabit '1' (cosφ = 1) verilerek kullanılır; reaktans terimi zaten yok sayıldığından DC'de formül R = L/(κ·S) ile Ohm yasasına iner. Kesit seçimi ve izin verilen düşüm sınırı zincirin işi değildir; aynı hat iki kesitle yazılıp karşılaştırılabilir.",
+  "inputs": {
+    "hat_csv": {
+      "description": "UTF-8 CSV; başlıkta hat, iletken, I_A (hat akımı, A), L_m (tek yön uzunluk, m), S_mm2 (kesit, mm²), kappa (iletkenlik, m/(Ω·mm²); bakır 56, alüminyum 35 örnek değerdir), Un_V (hattın DC nominal gerilimi, V; dizi için MPP gerilimi).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.hat_csv"
+      }
+    },
+    {
+      "id": "dusum",
+      "skill": {
+        "name": "voltage-drop-calc",
+        "version": "0.1.0",
+        "archive_sha256": "c0f3cf9bcc959a6efde118c1bb699c0ade66da73168a7c98c85fb6de8c5eccd5"
+      },
+      "params": {
+        "current_column": "I_A",
+        "length_column": "L_m",
+        "section_column": "S_mm2",
+        "conductivity": {
+          "column": "kappa"
+        },
+        "power_factor": {
+          "constant": "1"
+        },
+        "system": {
+          "constant": "1ph"
+        },
+        "nominal_voltage": {
+          "column": "Un_V"
+        },
+        "drop_v_column": "dU_V",
+        "drop_percent_column": "dU_yuzde",
+        "v_decimals": 2,
+        "percent_decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Gerilim düşümü",
+        "number_columns": [
+          "I_A",
+          "L_m",
+          "S_mm2",
+          "kappa",
+          "Un_V",
+          "dU_V",
+          "dU_yuzde"
+        ]
+      },
+      "bind": {
+        "table": "steps.dusum.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.dusum.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "pv-kablo-kesiti.xlsx"
+    }
+  }
+}

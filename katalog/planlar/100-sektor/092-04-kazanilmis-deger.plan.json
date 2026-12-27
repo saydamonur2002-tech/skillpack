@@ -1,0 +1,84 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "092-04-kazanilmis-deger",
+  "version": "0.1.0",
+  "description": "Danışmanlık, kazanılmış değer: iş paketi CSV'sini (paket, bac, pv, ev, ac; aynı durum tarihine kadar kümülatif, uydurma) okur, her satır için CV, SV, CPI, SPI, EAC = BAC / CPI ve VAC hesaplar (tutarlar 2, indeksler 4 basamak half_up; sıfır paydada hücre boş) ve tek sayfalık XLSX'e yazar. Uydurma örnek veri; çıktı resmî maliyet raporu değildir.",
+  "inputs": {
+    "paket_csv": {
+      "description": "UTF-8 CSV; başlıkta paket, bac, pv, ev, ac (birimsiz ondalık, kümülatif; bac > 0, diğerleri ≥ 0).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.paket_csv"
+      }
+    },
+    {
+      "id": "kazanilmis_deger",
+      "skill": {
+        "name": "earned-value-metrics",
+        "version": "0.1.0",
+        "archive_sha256": "7287fcef51195db71eee3e9b49718e2c610530e267f83a54b63e2b0f6378cddb"
+      },
+      "params": {
+        "pv_column": "pv",
+        "ev_column": "ev",
+        "ac_column": "ac",
+        "bac": {
+          "column": "bac"
+        },
+        "amount_decimals": 2,
+        "index_decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kazanilmis deger",
+        "number_columns": [
+          "bac",
+          "pv",
+          "ev",
+          "ac",
+          "cv",
+          "sv"
+        ]
+      },
+      "bind": {
+        "table": "steps.kazanilmis_deger.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kazanilmis_deger.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kazanilmis-deger.xlsx"
+    }
+  }
+}

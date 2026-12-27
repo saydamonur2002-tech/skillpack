@@ -1,0 +1,122 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "003-02-besin-etiketi",
+  "version": "0.1.0",
+  "description": "Sektör 3, gıda: reçete CSV'si (urun, bilesen, miktar_g) ile bileşenlerin 100 g'daki besin değerleri CSV'sini bilesen sütunuyla iç birleşimle birleştirir, her ürünün 100 g'daki besin değerlerini miktarla ağırlıklı ortalama olarak hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "recete_csv": {
+      "description": "UTF-8 CSV; başlıkta urun, bilesen, miktar_g.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "besin_csv": {
+      "description": "UTF-8 CSV; başlıkta bilesen, enerji_kcal, yag_g, karbonhidrat_g, protein_g, tuz_g (100 g başına).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_recete",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.recete_csv"
+      }
+    },
+    {
+      "id": "oku_besin",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.besin_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "bilesen"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_recete.result.table",
+        "right": "steps.oku_besin.result.table"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "nutrition-label-calc",
+        "version": "0.1.0",
+        "archive_sha256": "05e26f252008bc897b403f9c98da32d8b3ffaac970b14e9c2e72fb1b2068c612"
+      },
+      "params": {
+        "product_column": "urun",
+        "amount_column": "miktar_g",
+        "nutrient_columns": [
+          "enerji_kcal",
+          "yag_g",
+          "karbonhidrat_g",
+          "protein_g",
+          "tuz_g"
+        ]
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Besin",
+        "number_columns": [
+          "miktar_g",
+          "enerji_kcal",
+          "yag_g",
+          "karbonhidrat_g",
+          "protein_g",
+          "tuz_g"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "besin-etiketi.xlsx"
+    }
+  }
+}

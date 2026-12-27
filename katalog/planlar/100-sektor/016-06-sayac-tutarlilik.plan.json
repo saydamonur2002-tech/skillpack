@@ -1,0 +1,134 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "016-06-sayac-tutarlilik",
+  "version": "0.1.0",
+  "description": "Sektör 16, enerji: aynı dönemin sayaç tüketimlerini iki kaynaktan (otomatik sayaç okuma sistemi OSOS ve saha okuması) ayrı CSV'lerden okur, sayac_no üzerinden iç birleşimle birleştirir (yalnız bir kaynakta bulunan sayaç düşer), oran = saha_kwh / osos_kwh (4 basamak, half_up) hesaplar, 0.98–1.02 aralığı dışını low/high işaretler ve tek sayfalık XLSX'e yazar. Eşikler örnek değerdir, bir yönetmelik sınırı değildir.",
+  "inputs": {
+    "osos_csv": {
+      "description": "UTF-8 CSV; başlıkta sayac_no, bolge, osos_kwh (OSOS'tan dönem tüketimi, kWh, sıfırdan farklı).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "saha_csv": {
+      "description": "UTF-8 CSV; başlıkta sayac_no, saha_kwh (saha okumasından aynı dönem tüketimi, kWh).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_osos",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.osos_csv"
+      }
+    },
+    {
+      "id": "oku_saha",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.saha_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "sayac_no"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_osos.result.table",
+        "right": "steps.oku_saha.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "saha_kwh",
+        "denominator": {
+          "column": "osos_kwh"
+        },
+        "result_column": "oran",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "oran",
+        "lower": "0.98",
+        "upper": "1.02",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Sayac tutarlilik",
+        "number_columns": [
+          "osos_kwh",
+          "saha_kwh",
+          "oran"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "sayac-tutarlilik.xlsx"
+    }
+  }
+}

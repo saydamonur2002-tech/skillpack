@@ -1,0 +1,134 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "083-08-tur-doluluk",
+  "version": "0.1.0",
+  "description": "Tur doluluk oranı: uydurma rezervasyon kayıtlarını (her satır bir koltuk) CSV'den okur, tur başına sayar (table-group-count), tur kapasite CSV'siyle tur sütunu üzerinden iç birleşimle birleştirir (table-join), doluluk = rezervasyon_sayisi / kapasite oranını 4 basamak half_up hesaplar (table-column-divide) ve tek sayfalık XLSX'e yazar. Hiç rezervasyonu olmayan tur ve kapasite tablosunda olmayan tur sonuçta görünmez.",
+  "inputs": {
+    "rezervasyon_csv": {
+      "description": "UTF-8 CSV; başlıkta rezervasyon, tur, tarih; her satır bir koltuk rezervasyonu.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "kapasite_csv": {
+      "description": "UTF-8 CSV; başlıkta tur, kapasite; kapasite sıfırdan büyük ondalık metin.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_rez",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.rezervasyon_csv"
+      }
+    },
+    {
+      "id": "say",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "tur"
+        ],
+        "output_column": "rezervasyon_sayisi"
+      },
+      "bind": {
+        "table": "steps.oku_rez.result.table"
+      }
+    },
+    {
+      "id": "oku_kap",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kapasite_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "tur"
+        ]
+      },
+      "bind": {
+        "left": "steps.say.result.table",
+        "right": "steps.oku_kap.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "rezervasyon_sayisi",
+        "denominator": {
+          "column": "kapasite"
+        },
+        "result_column": "doluluk",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Doluluk",
+        "number_columns": [
+          "rezervasyon_sayisi",
+          "kapasite",
+          "doluluk"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "tur-doluluk.xlsx"
+    }
+  }
+}

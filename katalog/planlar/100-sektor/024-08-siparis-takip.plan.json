@@ -1,0 +1,114 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "024-08-siparis-takip",
+  "version": "0.1.0",
+  "description": "Sektör 24, inşaat: malzeme sipariş takibi. Sipariş listesini (siparis_no, malzeme, tedarikci, siparis_tarihi, teslim_tarihi) CSV'den okur; teslim_suresi_gun = teslim_tarihi − siparis_tarihi takvim günü olarak hesaplanır, 14 günlük sözleşme teslim süresi (uydurma) üst eşik alınarak aşanlar high, diğerleri ok işaretlenir, satırlar teslim süresine göre azalan sıralanır (eşitler girdi sırasını korur) ve tek sayfalık XLSX'e yazılır. Veriler uydurma örnektir; ölçüler, oranlar ve tarihler gerçek değer değildir, resmi birim fiyat tablosundan alınmamıştır.",
+  "inputs": {
+    "siparis_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta siparis_no, malzeme, tedarikci, siparis_tarihi, teslim_tarihi (YYYY-MM-DD; yalnız teslim edilmiş siparişler, boş tarih yok).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.siparis_csv"
+      }
+    },
+    {
+      "id": "sure",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "siparis_tarihi"
+        },
+        "end": {
+          "column": "teslim_tarihi"
+        },
+        "output_column": "teslim_suresi_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "teslim_suresi_gun",
+        "upper": "14",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.sure.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "teslim_suresi_gun",
+            "order": "desc",
+            "type": "decimal"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Sipariş takip",
+        "number_columns": [
+          "teslim_suresi_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sirala.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "siparis-takip.xlsx"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "066-05-birim-donusumu",
+  "version": "0.1.0",
+  "description": "Laboratuvar: kütle derişimi sonuçlarını (birimi satırdaki birim sütununda: mg/dL, mg/L ya da g/L) CSV'den okur, istekte verilen birim tablosuyla (taban mg/L; 1 mg/dL = 10 mg/L, 1 g/L = 1000 mg/L, tanım gereği kesin) g/L'ye çevirir (2 basamak, half_up) ve XLSX'e yazar. Molar dönüşüm (mg/dL → mmol/L) yapılmaz. Laboratuvar verileri uydurma örnektir; numuneler, test kodları ve değerler uydurma değerdir, kılavuzdan, kit prospektüsünden ya da mevzuattan alınmamıştır. Hiçbir çıktı tıbbi tanı, klinik karar, sonuç onayı, akreditasyon denetimi ya da tedavi önerisi değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta numune, test, deger (ondalık metin), birim (mg/dL, mg/L ya da g/L).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "cevir",
+      "skill": {
+        "name": "unit-convert",
+        "version": "0.1.0",
+        "archive_sha256": "59a0bbb595728477bfda4149d5cfe8babc87dc5351dbc7b840408423a414fb7b"
+      },
+      "params": {
+        "value_column": "deger",
+        "source_unit": {
+          "column": "birim"
+        },
+        "target_unit": "g/L",
+        "units": {
+          "mg/L": "1",
+          "mg/dL": "10",
+          "g/L": "1000"
+        },
+        "output_column": "deger_g_l",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Birim",
+        "number_columns": [
+          "deger",
+          "deger_g_l"
+        ]
+      },
+      "bind": {
+        "table": "steps.cevir.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.cevir.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "birim-donusumu.xlsx"
+    }
+  }
+}

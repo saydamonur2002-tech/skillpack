@@ -1,0 +1,148 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "096-06-ilk-temas-cozum",
+  "version": "0.1.0",
+  "description": "Sektör 96, çağrı merkezi: çağrı kayıtlarını CSV'den okur, temsilci başına toplam çağrıyı ve ilk temasta çözülen çağrıyı ayrı dallarda sayar (ikinci dal ilk_temas_cozum = evet satırlarını süzer), iki sayımı temsilci üzerinden iç birleşimle birleştirir, ilk temasta çözüm oranı = cozulen / toplam (4 basamak, half_up) hesaplar ve XLSX'e yazar. Hiç ilk temasta çözümü olmayan temsilci birleşimde düşer. Veriler uydurma örnektir (temsilci, takım, çağrı, kuyruk, süre ve puan değerleri gerçek değildir); çıktı resmî personel planı, iş sözleşmesi, performans değerlendirmesi ya da hizmet seviyesi taahhüdü değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta cagri, tarih, temsilci, kuyruk, ilk_temas_cozum; ilk_temas_cozum 'evet' ya da 'hayir'.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "say_tum",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "temsilci"
+        ],
+        "output_column": "toplam"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "suz",
+      "skill": {
+        "name": "table-filter-rows",
+        "version": "0.1.0",
+        "archive_sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e"
+      },
+      "params": {
+        "column": "ilk_temas_cozum",
+        "operator": "eq",
+        "type": "text",
+        "value": "evet"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "say_cozulen",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "temsilci"
+        ],
+        "output_column": "cozulen"
+      },
+      "bind": {
+        "table": "steps.suz.result.table"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "temsilci"
+        ]
+      },
+      "bind": {
+        "left": "steps.say_tum.result.table",
+        "right": "steps.say_cozulen.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "cozulen",
+        "denominator": {
+          "column": "toplam"
+        },
+        "result_column": "fcr_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "İlk temas çözüm",
+        "number_columns": [
+          "toplam",
+          "cozulen",
+          "fcr_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ilk-temas-cozum.xlsx"
+    }
+  }
+}

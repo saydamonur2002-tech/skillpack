@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "031-09-kirec-ihtiyaci",
+  "version": "0.1.0",
+  "description": "Sektör 31, bitkisel üretim: parsel toprak pH tablosunu (parsel, uretici, mevcut_ph, hedef_ph, tampon_kg_da) CSV'den okur, kireç ihtiyacını ihtiyaç = max(0, hedef − mevcut) × tampon / etkinlik ile (etkinlik oranı 0.8, 1 basamak, half_up; sonuç kg kireç malzemesi/da) hesaplar ve tek sayfalık XLSX'e yazar. pH, hedef pH, tampon katsayısı ve etkinlik uydurma örnektir; laboratuvar ya da resmi tavsiye değeri değildir. Veriler uydurma örnektir (koordinatlar, parseller, analiz değerleri, sınıf sınırları, kayıtlar gerçek değil; resmi tablodan alınmadı); çiftçi adı yerine üretici kodu kullanılır.",
+  "inputs": {
+    "ph_csv": {
+      "description": "UTF-8 CSV; başlıkta parsel, uretici, mevcut_ph, hedef_ph, tampon_kg_da (pH birimi başına kg CaCO₃ eşdeğeri/da).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.ph_csv"
+      }
+    },
+    {
+      "id": "kirec",
+      "skill": {
+        "name": "lime-requirement",
+        "version": "0.1.0",
+        "archive_sha256": "a232e13a2a7f6ca16483c584540de2997eb4030e6fda560628b745425abbee08"
+      },
+      "params": {
+        "current_ph_column": "mevcut_ph",
+        "target_ph_column": "hedef_ph",
+        "buffer_column": "tampon_kg_da",
+        "efficiency": "0.8",
+        "output_column": "kirec_kg_da",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kirec ihtiyaci",
+        "number_columns": [
+          "mevcut_ph",
+          "hedef_ph",
+          "tampon_kg_da",
+          "kirec_kg_da"
+        ]
+      },
+      "bind": {
+        "table": "steps.kirec.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kirec.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kirec-ihtiyaci.xlsx"
+    }
+  }
+}

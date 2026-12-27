@@ -1,0 +1,109 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "048-09-filo-co2",
+  "version": "0.1.0",
+  "description": "Sektör 48, filo: araç yakıt alım kayıtlarını (litre) CSV'den okur, yakıt türüne göre uydurma yuvarlak CO2 katsayısını uygular (dizel 2.5, benzin 2.0, lpg 1.5 kg CO2/litre; resmi ya da gerçek katsayı değildir), satır başına CO2_kg'yi 2 basamak half_up yazar, araç türü bazında litre ve CO2_kg toplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; araç, lastik kodları, km, litre, gün, tutar, oran ve katsayılar gerçek değer değildir.",
+  "inputs": {
+    "yakit_csv": {
+      "description": "UTF-8 CSV; başlıkta arac, arac_turu, yakit (dizel, benzin ya da lpg; harf duyarlı), litre.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.yakit_csv"
+      }
+    },
+    {
+      "id": "emisyon",
+      "skill": {
+        "name": "emission-factor-apply",
+        "version": "0.1.0",
+        "archive_sha256": "75ac89104b92d6ca4689af146824a9184fb75bd43423eb4b04d06a5fa077b41f"
+      },
+      "params": {
+        "activity_column": "litre",
+        "key_column": "yakit",
+        "gases": [
+          "CO2"
+        ],
+        "factors": {
+          "dizel": {
+            "CO2": "2.5"
+          },
+          "benzin": {
+            "CO2": "2.0"
+          },
+          "lpg": {
+            "CO2": "1.5"
+          }
+        },
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "arac_turu"
+        ],
+        "sum_columns": [
+          "litre",
+          "CO2_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.emisyon.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Filo CO2",
+        "number_columns": [
+          "litre",
+          "CO2_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "filo-co2.xlsx"
+    }
+  }
+}

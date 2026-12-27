@@ -1,0 +1,89 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "064-10-komisyon-tarifesi",
+  "version": "0.1.0",
+  "description": "Döviz bürosu: işlem tutarlarını (TL) CSV'den okur, tiered-rate-apply ile uydurma dilimli komisyon tarifesi uygular (0–10000 TL dilimi binde 12, 10000–50000 TL dilimi binde 8, 50000 TL üstü binde 4; her dilime düşen tutar yalnız o dilimin oranıyla, sınır alttaki dilime ait; 2 basamak, half_up) ve tek sayfalık XLSX'e yazar. Tarife uydurma değerdir, mevzuattan alınmamıştır. Veriler uydurma örnektir; çıktı kur kotasyonu, alım-satım işlemi, yasal bildirim ya da vergi hesabı değildir.",
+  "inputs": {
+    "islem_csv": {
+      "description": "UTF-8 CSV; başlıkta islem, doviz, tutar_tl (nokta ayraçlı ondalık, ≥ 0).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.islem_csv"
+      }
+    },
+    {
+      "id": "komisyon",
+      "skill": {
+        "name": "tiered-rate-apply",
+        "version": "0.1.0",
+        "archive_sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb"
+      },
+      "params": {
+        "quantity_column": "tutar_tl",
+        "tiers": [
+          {
+            "up_to": "10000",
+            "price": "0.012"
+          },
+          {
+            "up_to": "50000",
+            "price": "0.008"
+          },
+          {
+            "up_to": null,
+            "price": "0.004"
+          }
+        ],
+        "output_column": "komisyon",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Komisyon",
+        "number_columns": [
+          "tutar_tl",
+          "komisyon"
+        ]
+      },
+      "bind": {
+        "table": "steps.komisyon.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.komisyon.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "komisyon-tarifesi.xlsx"
+    }
+  }
+}

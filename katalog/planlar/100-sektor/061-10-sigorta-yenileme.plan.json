@@ -1,0 +1,93 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "061-10-sigorta-yenileme",
+  "version": "0.1.0",
+  "description": "Sektör 61, finansal kiralama: kiralanan ekipmanların sigorta poliçelerini (police, sozlesme, ekipman, baslangic) CSV'den okur, date-add-days ile başlangıca sabit 365 gün ekleyerek yenileme sütununu yazar, table-sort-rows ile yenileme tarihine göre artan sıralar (YYYY-MM-DD metin sırası tarih sırasıdır; aynı tarihli poliçeler girdi sırasını korur) ve tek sayfalık XLSX'e yazar. Bütün veriler uydurma örnektir: sözleşme, kiracı, ekipman, poliçe kodları, tutarlar, oranlar, tarihler ve vadeler gerçek değildir; oranlar mevzuattan, IFRS 16/TFRS 16 metninden ya da BDDK verilerinden alınmamıştır. Hiçbir çıktı muhasebe, denetim, vergi ya da hukuki görüş değildir. 365 gün eklemek takvim yılı yenilemesiyle (aynı ay ve gün, bir yıl sonra) aynı değildir: araya 29 Şubat giren dönemlerde sonuç bir gün önceye düşer; bu çıktı poliçe koşullarındaki gerçek yenileme tarihi değildir.",
+  "inputs": {
+    "police_csv": {
+      "description": "UTF-8 CSV; başlıkta police, sozlesme, ekipman, baslangic; baslangic YYYY-MM-DD.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.police_csv"
+      }
+    },
+    {
+      "id": "yenileme",
+      "skill": {
+        "name": "date-add-days",
+        "version": "0.1.0",
+        "archive_sha256": "e9aee083e35e8e49d0d4916529e7c3b22e6513ddc3a39d923d5d2b8a336b384c"
+      },
+      "params": {
+        "date_column": "baslangic",
+        "days": {
+          "constant": "365"
+        },
+        "output_column": "yenileme"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "yenileme",
+            "order": "asc",
+            "type": "text"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.yenileme.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yenileme takvimi"
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sirala.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "sigorta-yenileme.xlsx"
+    }
+  }
+}

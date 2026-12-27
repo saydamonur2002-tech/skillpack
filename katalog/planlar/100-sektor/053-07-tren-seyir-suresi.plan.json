@@ -1,0 +1,81 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "053-07-tren-seyir-suresi",
+  "version": "0.1.0",
+  "description": "Sektör 53, demiryolu: GTFS stop_times benzeri tren durak zamanlarını CSV'den okur, gtfs-trip-duration ile sefer başına ilk kalkış, son varış, dakika cinsinden seyir süresi (1 kesir basamağı, half_up) ve durak sayısını hesaplar ve tek sayfalık XLSX'e yazar. Zamanlar hizmet gününe göredir; gece yarısını geçen seferde 24 ve üstü saat geçerlidir. Veriler uydurma örnektir: vagon, tren, sefer, hat, istasyon, durak ve bakım kodları, UIC numaraları, ağırlıklar, dingil sayıları, hat sınıfı sınırları, kilometreler, enerji değerleri, tarihler ve saatler gerçek değer değildir; hat sınıfı sınırları EN 15528'den alınmamıştır; gerçek işletme ya da istasyon adı ve kişi adı yoktur.",
+  "inputs": {
+    "durak_zaman_csv": {
+      "description": "UTF-8 CSV; başlıkta trip_id, stop_sequence, stop_id, arrival_time, departure_time (H:MM:SS ya da HH:MM:SS, hizmet gününe göre; ara durakta boş olabilir).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.durak_zaman_csv"
+      }
+    },
+    {
+      "id": "sure",
+      "skill": {
+        "name": "gtfs-trip-duration",
+        "version": "0.1.0",
+        "archive_sha256": "5b0527c9fb00efaa412054c9a03cbf3e337c90c3184c5c1b4525939200bb325f"
+      },
+      "params": {
+        "trip_column": "trip_id",
+        "sequence_column": "stop_sequence",
+        "arrival_column": "arrival_time",
+        "departure_column": "departure_time",
+        "first_departure_column": "ilk_kalkis",
+        "last_arrival_column": "son_varis",
+        "duration_column": "sure_dk",
+        "stops_column": "durak_sayisi",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Seyir süresi",
+        "number_columns": [
+          "sure_dk",
+          "durak_sayisi"
+        ]
+      },
+      "bind": {
+        "table": "steps.sure.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sure.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "tren-seyir-suresi.xlsx"
+    }
+  }
+}

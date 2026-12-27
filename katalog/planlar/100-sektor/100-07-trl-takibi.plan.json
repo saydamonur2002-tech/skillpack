@@ -1,0 +1,131 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "100-07-trl-takibi",
+  "version": "0.1.0",
+  "description": "Sektör 100, Ar-Ge: uydurma proje teknoloji hazırlık seviyesi (TRL) tablosunu ve hedef TRL tablosunu CSV'den okur, proje sütunuyla iç birleşimle birleştirir (hedefi olmayan proje düşer), fark = trl − hedef_trl hesaplar, farkı 0 alt eşiğine göre low/ok işaretler (hedefin gerisi low, hedefe eşit ya da üstü ok) ve tek sayfalık XLSX'e yazar. Resmî rapor ya da teşvik başvurusu değildir. Bütün veriler uydurma örnektir; gerçek kişi, kurum, proje ya da patent değildir.",
+  "inputs": {
+    "trl_csv": {
+      "description": "UTF-8 CSV; başlıkta proje, alan, trl (1–9 tam sayı).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "hedef_csv": {
+      "description": "UTF-8 CSV; başlıkta proje, hedef_trl (1–9 tam sayı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_trl",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.trl_csv"
+      }
+    },
+    {
+      "id": "oku_hedef",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.hedef_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "proje"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_trl.result.table",
+        "right": "steps.oku_hedef.result.table"
+      }
+    },
+    {
+      "id": "fark",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "trl",
+        "subtrahend": {
+          "column": "hedef_trl"
+        },
+        "result_column": "fark"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "fark",
+        "lower": "0",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.fark.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "TRL",
+        "number_columns": [
+          "trl",
+          "hedef_trl",
+          "fark"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "trl-takibi.xlsx"
+    }
+  }
+}

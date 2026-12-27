@@ -1,0 +1,88 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "087-04-lisans-uyum",
+  "version": "0.1.0",
+  "description": "Yazılım: bileşen lisans ifadelerini (bilesen, ifade) CSV'den okur, SPDX lisans ifadesi sözdizimine göre ayrıştırır, verilen izinli lisans ve istisna listesine göre izinli/izinsiz/gecersiz etiketler, normalize ifadeyi ekler ve tek sayfalık XLSX'e yazar. Veriler ve liste uydurmadır; çıktı hukuki lisans görüşü ya da ticari karar değildir, yalnız listeye göre sözdizimsel denetimdir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta bilesen, ifade; ifade SPDX lisans ifadesi.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "denetle",
+      "skill": {
+        "name": "spdx-license-check",
+        "version": "0.1.0",
+        "archive_sha256": "a571bf1b0215f1aa30caa24f3353a40c3f400f62083b89de8432fc28e5ebfafa"
+      },
+      "params": {
+        "expression_column": "ifade",
+        "allowed_licenses": [
+          "MIT",
+          "Apache-2.0",
+          "BSD-3-Clause",
+          "ISC",
+          "MPL-2.0",
+          "GPL-2.0-only",
+          "LicenseRef-ic-arac"
+        ],
+        "allowed_exceptions": [
+          "Classpath-exception-2.0"
+        ],
+        "labels": {
+          "allowed": "izinli",
+          "denied": "izinsiz",
+          "invalid": "gecersiz"
+        },
+        "output_column": "durum",
+        "normalized_column": "normal"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Lisans"
+      },
+      "bind": {
+        "table": "steps.denetle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denetle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "lisans-uyum.xlsx"
+    }
+  }
+}

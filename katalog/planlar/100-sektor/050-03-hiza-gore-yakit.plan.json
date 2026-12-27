@@ -1,0 +1,86 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "050-03-hiza-gore-yakit",
+  "version": "0.1.0",
+  "description": "Sektör 50, denizcilik: seyir bacağı CSV'sini (gemi, bacak, ref_tuketim_tpg ton/gün, ref_hiz_kn, hiz_kn, mesafe_nm) okur, her satırda günlük yakıt tüketimini kübik kuralla (ref_tüketim × (hız / ref_hız)^3, üs 3 istekte), seyir gününü (mesafe / (hız × 24)) ve sefer tüketimini (kesin günlük × kesin gün) hesaplar, 2 basamağa half_up yuvarlar ve tek sayfalık XLSX'e yazar. Kübik kural yaklaşıktır; hava, akıntı, draft, kirlilik ve yardımcı makine tüketimi modellenmez. Üs 3 genel yaklaşımdır; referans tüketim ve hızlar uydurma katsayılardır. Veriler uydurma örnektir; gemi kodları, tarihler, saatler, tonajlar, hızlar, tüketimler, mesafeler, koordinatlar, ücretler, katsayılar ve sınırlar gerçek değer değildir.",
+  "inputs": {
+    "bacak_csv": {
+      "description": "UTF-8 CSV; başlıkta gemi, bacak, ref_tuketim_tpg (ton/gün), ref_hiz_kn, hiz_kn (knot), mesafe_nm (deniz mili).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.bacak_csv"
+      }
+    },
+    {
+      "id": "yakit",
+      "skill": {
+        "name": "ship-fuel-speed",
+        "version": "0.1.0",
+        "archive_sha256": "75fe0c4cc4b94a73297020a6d418a5d3e4476caf8e495511453ad305cc6b0c70"
+      },
+      "params": {
+        "ref_consumption_column": "ref_tuketim_tpg",
+        "ref_speed_column": "ref_hiz_kn",
+        "speed_column": "hiz_kn",
+        "distance_column": "mesafe_nm",
+        "exponent": 3,
+        "daily_column": "gunluk_tuketim_t",
+        "days_column": "seyir_gun",
+        "voyage_column": "sefer_tuketim_t",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yakit",
+        "number_columns": [
+          "ref_tuketim_tpg",
+          "ref_hiz_kn",
+          "hiz_kn",
+          "mesafe_nm",
+          "gunluk_tuketim_t",
+          "seyir_gun",
+          "sefer_tuketim_t"
+        ]
+      },
+      "bind": {
+        "table": "steps.yakit.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.yakit.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "hiza-gore-yakit.xlsx"
+    }
+  }
+}

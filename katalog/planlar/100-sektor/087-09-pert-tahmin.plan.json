@@ -1,0 +1,83 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "087-09-pert-tahmin",
+  "version": "0.1.0",
+  "description": "Görev tahmini: görev tablosunu (gorev, iyimser_gun, olasi_gun, kotumser_gun) CSV'den okur, her görev için PERT üç nokta beklenen süresini te = (o + 4m + p)/6, standart sapmasını σ = (p − o)/6 ve varyansını σ² (kesin değerden) 2 basamak half_up ile ekler ve XLSX'e yazar. Uydurma örnek veridir; çıktı hukuki lisans görüşü, SLA sözleşmesi, fatura, performans değerlendirmesi ya da ticari karar değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta gorev, iyimser_gun, olasi_gun, kotumser_gun; o ≤ m ≤ p, gün.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "tahmin",
+      "skill": {
+        "name": "pert-estimate",
+        "version": "0.1.0",
+        "archive_sha256": "33284674bfb30466555f57920f7ab8ed6bd50996c3e264ae37aa52fe2160e261"
+      },
+      "params": {
+        "optimistic_column": "iyimser_gun",
+        "most_likely_column": "olasi_gun",
+        "pessimistic_column": "kotumser_gun",
+        "expected_column": "beklenen_gun",
+        "stdev_column": "sapma_gun",
+        "variance_column": "varyans",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "PERT",
+        "number_columns": [
+          "iyimser_gun",
+          "olasi_gun",
+          "kotumser_gun",
+          "beklenen_gun",
+          "sapma_gun",
+          "varyans"
+        ]
+      },
+      "bind": {
+        "table": "steps.tahmin.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.tahmin.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "pert-tahmin.xlsx"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "032-07-etkili-yagis",
+  "version": "0.1.0",
+  "description": "Sektör 32, sulama: on iki aylık toplam yağışı (mm) CSV'den okur, USDA SCS basitleştirilmiş aylık formülüyle (P ≤ 250: P·(125 − 0.2·P)/125; P > 250: 125 + 0.1·P) etkili yağışı 1 basamak half_up hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: aylık yağış değerleri ve aylar gerçek değer değildir; FAO-56 Kc tablosu, toprak tablosu ya da birlik tarifesinden değer kopyalanmadı; çiftçi adı yerine kod kullanıldı.",
+  "inputs": {
+    "yagis_csv": {
+      "description": "UTF-8 CSV; başlıkta ay (YYYY-AA), yagis_mm (aylık toplam yağış, mm; yağış yoksa 0).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.yagis_csv"
+      }
+    },
+    {
+      "id": "etkili",
+      "skill": {
+        "name": "effective-rainfall",
+        "version": "0.1.0",
+        "archive_sha256": "a4184992e96f8854971552092a8910ba4b041d3c125f1860708b5cec01e28cf9"
+      },
+      "params": {
+        "rainfall_column": "yagis_mm",
+        "output_column": "etkili_yagis_mm",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Etkili yagis",
+        "number_columns": [
+          "yagis_mm",
+          "etkili_yagis_mm"
+        ]
+      },
+      "bind": {
+        "table": "steps.etkili.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.etkili.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "etkili-yagis.xlsx"
+    }
+  }
+}

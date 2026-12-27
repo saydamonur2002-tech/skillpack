@@ -1,0 +1,108 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "005-07-depolama-uyumu",
+  "version": "0.1.0",
+  "description": "Sektör 5, kimya: depolama uyumluluk denetimi. Bölge–madde stok listesini ve madde–tehlike sınıfı ana verisini iki CSV'den okur, madde sütunuyla iç birleşimle birleştirir, her bölgedeki madde çiftlerini 49 CFR §177.848(d) ayrıştırma tablosuyla karşılaştırıp X (birlikte depolanamaz) ve O (ayrı tutulmalı) çiftlerini listeler ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "stok_csv": {
+      "description": "UTF-8 CSV; başlıkta bolge, madde, miktar_kg.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "sinif_csv": {
+      "description": "UTF-8 CSV; başlıkta madde, sinif, un_no; sinif sözleşmedeki 19 koddan biri (ör. 3, 5.1, 8L, 8S, 6.1A, none).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_stok",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.stok_csv"
+      }
+    },
+    {
+      "id": "oku_sinif",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sinif_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "madde"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_stok.result.table",
+        "right": "steps.oku_sinif.result.table"
+      }
+    },
+    {
+      "id": "denetle",
+      "skill": {
+        "name": "storage-compatibility-check",
+        "version": "0.1.0",
+        "archive_sha256": "a34ad77eec593ce5bfbb05f84110c672553391ed009a4225bea7a0b2f0e7b858"
+      },
+      "params": {
+        "zone_column": "bolge",
+        "item_column": "madde",
+        "class_column": "sinif"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Depolama uyumu"
+      },
+      "bind": {
+        "table": "steps.denetle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denetle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "depolama-uyumu.xlsx"
+    }
+  }
+}

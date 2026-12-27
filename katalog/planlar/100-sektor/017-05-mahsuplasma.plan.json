@@ -1,0 +1,83 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "017-05-mahsuplasma",
+  "version": "0.1.0",
+  "description": "Sektör 17, güneş enerjisi: aylık üretim ve tüketim sayaç değerlerini CSV'den okur, her ayı kendi içinde mahsuplaştırarak öz tüketimi, şebekeye verilen ve şebekeden alınan enerjiyi, net tüketimi, alış fiyatı 2.65 ile ödenecek ve satış fiyatı 1.85 ile alacak tutarlarını (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Aylar arası devir ya da yıllık kapanış yapılmaz. Fiyatlar örnek değerdir, gerçek bir tarife değildir.",
+  "inputs": {
+    "sayac_csv": {
+      "description": "UTF-8 CSV; başlıkta donem, uretim_kwh (dönem üretimi, kWh), tuketim_kwh (dönem tüketimi, kWh).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sayac_csv"
+      }
+    },
+    {
+      "id": "mahsup",
+      "skill": {
+        "name": "net-metering-settlement",
+        "version": "0.1.0",
+        "archive_sha256": "56c3f425c6bb8fe6c43bb3d52dc2ca26c2236f4507426902a7dd42ee270e9c5b"
+      },
+      "params": {
+        "production_column": "uretim_kwh",
+        "consumption_column": "tuketim_kwh",
+        "import_price": "2.65",
+        "export_price": "1.85",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Mahsuplasma",
+        "number_columns": [
+          "uretim_kwh",
+          "tuketim_kwh",
+          "self_consumption",
+          "grid_export",
+          "grid_import",
+          "net_consumption",
+          "import_cost",
+          "export_credit"
+        ]
+      },
+      "bind": {
+        "table": "steps.mahsup.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.mahsup.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "mahsuplasma.xlsx"
+    }
+  }
+}

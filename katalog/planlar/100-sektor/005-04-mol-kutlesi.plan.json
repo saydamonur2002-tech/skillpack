@@ -1,0 +1,74 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "005-04-mol-kutlesi",
+  "version": "0.1.0",
+  "description": "Sektör 5, kimya: madde listesini (kod, ad, formul) CSV'den okur, formül metninden IUPAC 2021 kısaltılmış atom ağırlıklarıyla mol kütlesini (g/mol) 2 kesir basamağına half_up hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "formul_csv": {
+      "description": "UTF-8 CSV; başlıkta kod, ad, formul; formülde gruplar (), [] ve hidrat ayracı · ya da . kullanılabilir.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.formul_csv"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "molar-mass-from-formula",
+        "version": "0.1.0",
+        "archive_sha256": "a3dbefa204760a2c12b2b99be0b18af035cdf374eff0648b7a520fd3141701a6"
+      },
+      "params": {
+        "formula_column": "formul",
+        "output_column": "mol_kutlesi",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Mol kutlesi",
+        "number_columns": [
+          "mol_kutlesi"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "mol-kutlesi.xlsx"
+    }
+  }
+}

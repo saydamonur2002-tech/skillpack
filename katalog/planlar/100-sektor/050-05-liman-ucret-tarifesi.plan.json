@@ -1,0 +1,89 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "050-05-liman-ucret-tarifesi",
+  "version": "0.1.0",
+  "description": "Sektör 50, denizcilik: liman çağrısı CSV'sini (gemi, cagri, gt) okur, istekte verilen üç kademeli marjinal blok liman ücreti tarifesini gemi GT'sine her satırda ayrı uygular (0–5000 GT birim başına 0.40, 5000–20000 GT 0.30, 20000 üstü 0.225; alt sınır hariç, üst sınır dahil; her kademeye düşen GT yalnız o kademenin fiyatıyla) ve tutarı tek seferde 2 basamağa half_up yuvarlayıp tek sayfalık XLSX'e yazar. Kademe sınırları ve birim fiyatlar uydurma değerlerdir, gerçek bir liman tarifesi değildir; para birimi belirtilmez. Sabit ücret, vergi, pilotaj ve römorkaj kapsam dışıdır. Veriler uydurma örnektir; gemi kodları, tarihler, saatler, tonajlar, hızlar, tüketimler, mesafeler, koordinatlar, ücretler, katsayılar ve sınırlar gerçek değer değildir.",
+  "inputs": {
+    "cagri_csv": {
+      "description": "UTF-8 CSV; başlıkta gemi, cagri, gt (gros ton).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.cagri_csv"
+      }
+    },
+    {
+      "id": "ucret",
+      "skill": {
+        "name": "tiered-rate-apply",
+        "version": "0.1.0",
+        "archive_sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb"
+      },
+      "params": {
+        "quantity_column": "gt",
+        "tiers": [
+          {
+            "up_to": "5000",
+            "price": "0.40"
+          },
+          {
+            "up_to": "20000",
+            "price": "0.30"
+          },
+          {
+            "up_to": null,
+            "price": "0.225"
+          }
+        ],
+        "output_column": "liman_ucreti",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Liman ucreti",
+        "number_columns": [
+          "gt",
+          "liman_ucreti"
+        ]
+      },
+      "bind": {
+        "table": "steps.ucret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.ucret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "liman-ucret-tarifesi.xlsx"
+    }
+  }
+}

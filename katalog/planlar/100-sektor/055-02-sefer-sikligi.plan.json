@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "055-02-sefer-sikligi",
+  "version": "0.1.0",
+  "description": "Sektör 55, toplu taşıma: hat listesini (hat, tur_dk, hedef_aralik_dk) CSV'den okur; tur süresi = araç sayısı × aralık bağıntısını araç sayısı için çözer (headway-calc, mode fleet): gerekli araç = tavan(tur süresi / hedef aralık), gerçek aralık = tur süresi / gerekli araç (dakika, 2 kesir half_up, her zaman hedef aralıktan küçük ya da eşit); tek sayfalık XLSX'e yazar. Yedek araç, bakım payı, saate göre değişen talep ve hat kapasitesi hesaba katılmaz. Veriler uydurma örnektir; hat, sefer, durak, araç kodları, yolcu sayıları, kapasiteler, süreler, saatler ve tarihler gerçek değer değildir. Hiçbir çıktı işletme, iş hukuku ya da ücret görüşü değildir.",
+  "inputs": {
+    "hat_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta hat, tur_dk (dakika, > 0, ondalık nokta; gidiş + dönüş + uç bekleme toplamı), hedef_aralik_dk (dakika, > 0, ondalık nokta).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.hat_csv"
+      }
+    },
+    {
+      "id": "arac",
+      "skill": {
+        "name": "headway-calc",
+        "version": "0.1.0",
+        "archive_sha256": "187ff1498219c2230299719962e7de1c3b7fe6d2c795c90662f21c1c50303ad8"
+      },
+      "params": {
+        "mode": "fleet",
+        "cycle_column": "tur_dk",
+        "target_headway_column": "hedef_aralik_dk",
+        "fleet_column": "gerekli_arac",
+        "actual_headway_column": "gercek_aralik_dk",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Sefer sıklığı",
+        "number_columns": [
+          "tur_dk",
+          "hedef_aralik_dk",
+          "gerekli_arac",
+          "gercek_aralik_dk"
+        ]
+      },
+      "bind": {
+        "table": "steps.arac.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.arac.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "sefer-sikligi.xlsx"
+    }
+  }
+}

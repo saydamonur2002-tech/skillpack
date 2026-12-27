@@ -1,0 +1,75 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "031-06-parsel-alani",
+  "version": "0.1.0",
+  "description": "Sektör 31, bitkisel üretim: parsel köşe koordinatlarını (parsel, x, y; yerel düzlem, metre; bir satır bir köşe, köşe sırası satır sırası) CSV'den okur, her parselin alanını Gauss ayakkabı bağı formülüyle m² olarak hesaplar (2 basamak, half_up) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir (koordinatlar, parseller, analiz değerleri, sınıf sınırları, kayıtlar gerçek değil; resmi tablodan alınmadı); çiftçi adı yerine üretici kodu kullanılır.",
+  "inputs": {
+    "koordinat_csv": {
+      "description": "UTF-8 CSV; başlıkta parsel, x, y (metre, nokta ondalık ayraç); köşeler parsel içinde çevre sırasıyla.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.koordinat_csv"
+      }
+    },
+    {
+      "id": "alan",
+      "skill": {
+        "name": "polygon-area",
+        "version": "0.1.0",
+        "archive_sha256": "b29d5a13ed4c0f8347d814706061278dce0de053b1592606154751b73cf696ba"
+      },
+      "params": {
+        "polygon_column": "parsel",
+        "x_column": "x",
+        "y_column": "y",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Parsel alani",
+        "number_columns": [
+          "area"
+        ]
+      },
+      "bind": {
+        "table": "steps.alan.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.alan.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "parsel-alani.xlsx"
+    }
+  }
+}

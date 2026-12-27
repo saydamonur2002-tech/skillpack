@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "010-09-seri-seyreltme",
+  "version": "0.1.0",
+  "description": "Sektör 10, ilaç/laboratuvar: seri seyreltme adımlarını (stok derişimi C1, hedef derişim C2, hedef son hacim V2) CSV'den okur, C1V1 = C2V2 ile her adımda alınacak stok hacmini ve eklenecek seyreltici hacmini hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta seri, adim, c1, c2, v2_ml (c1 ve c2 aynı derişim biriminde, µg/mL; c1 önceki adımın çözeltisidir).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "seyrelt",
+      "skill": {
+        "name": "dilution-calc",
+        "version": "0.1.0",
+        "archive_sha256": "ca09ce3973d397a980194fadb4f4d6cd5dcba34fe52d1ba1d2b5114d4a0f97b5"
+      },
+      "params": {
+        "stock_concentration_column": "c1",
+        "target_concentration_column": "c2",
+        "final_volume_column": "v2_ml",
+        "stock_volume_column": "v1_ml",
+        "diluent_volume_column": "seyreltici_ml"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Seri seyreltme",
+        "number_columns": [
+          "c1",
+          "c2",
+          "v2_ml",
+          "v1_ml",
+          "seyreltici_ml"
+        ]
+      },
+      "bind": {
+        "table": "steps.seyrelt.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.seyrelt.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "seri-seyreltme.xlsx"
+    }
+  }
+}

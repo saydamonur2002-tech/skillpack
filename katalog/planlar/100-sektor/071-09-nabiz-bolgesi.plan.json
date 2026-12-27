@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "071-09-nabiz-bolgesi",
+  "version": "0.1.0",
+  "description": "Spor salonu, kalp hızı bölgesi: üyelerin yaş (10–100) ve dinlenik nabız (30–120 bpm) kayıtlarını CSV'den okur, heart-rate-zones ile Karvonen yöntemiyle (en yüksek nabız 220 − yaş, hedef = dinlenik + yedek nabız × yüzde / 100) tek bir hedef bölgenin alt ve üst sınırını tam sayı bpm (half_up) olarak ekler ve XLSX'e yazar. Bölge yüzdeleri %60–%70 uydurma değerdir, kılavuzdan alınmamıştır; tek bölge hesaplanır, bölge adı ya da yoğunluk önerisi üretilmez. Üye kodları, yaşlar ve nabızlar uydurmadır. Veriler uydurma örnektir; çıktı tıbbi değerlendirme, egzersiz reçetesi, antrenman programı, diyet ya da sağlık tavsiyesi değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta uye, yas, dinlenik_nabiz; ikisi de tam sayı metni (yaş 10–100, nabız 30–120, nabız < 220 − yaş).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "bolge",
+      "skill": {
+        "name": "heart-rate-zones",
+        "version": "0.1.0",
+        "archive_sha256": "095a158e9b20011cfbd8d75e89e9a139b170817a81d9cf2d2038b067491b4de5"
+      },
+      "params": {
+        "age_column": "yas",
+        "resting_hr_column": "dinlenik_nabiz",
+        "lower_percent": 60,
+        "upper_percent": 70,
+        "lower_column": "hedef_alt_bpm",
+        "upper_column": "hedef_ust_bpm"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Nabiz bolgesi",
+        "number_columns": [
+          "yas",
+          "dinlenik_nabiz",
+          "hedef_alt_bpm",
+          "hedef_ust_bpm"
+        ]
+      },
+      "bind": {
+        "table": "steps.bolge.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.bolge.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "nabiz-bolgesi.xlsx"
+    }
+  }
+}

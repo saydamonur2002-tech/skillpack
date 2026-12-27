@@ -1,0 +1,120 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "049-04-dalga-toplama",
+  "version": "0.1.0",
+  "description": "Sektör 49, depo: sipariş satırlarını (dalga, siparis, sku, adet) ve ürün lokasyon tablosunu (sku, lokasyon) iki CSV'den okur, sku sütununda iç birleşimle birleştirir (lokasyonu olmayan satır düşer), dalga ve lokasyon koduna göre artan metin sıralamasıyla (kod noktası; eşitlerde girdi sırası korunur) toplama listesini dizer ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; ürün (SKU), lokasyon, raf, toplayıcı, sipariş, dalga, palet, irsaliye ve tedarikçi kodları, adetler, hacimler, süreler, saatler ve tarihler gerçek değer değildir; gerçek bir deponun verisi değildir.",
+  "inputs": {
+    "siparis_csv": {
+      "description": "UTF-8 CSV; başlıkta dalga, siparis, sku, adet.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "lokasyon_csv": {
+      "description": "UTF-8 CSV; başlıkta sku, lokasyon (her SKU bir kez; lokasyon kodları sabit genişlikli, sıfır dolgulu).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_siparis",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.siparis_csv"
+      }
+    },
+    {
+      "id": "oku_lokasyon",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.lokasyon_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "sku"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_siparis.result.table",
+        "right": "steps.oku_lokasyon.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "dalga",
+            "order": "asc",
+            "type": "text"
+          },
+          {
+            "column": "lokasyon",
+            "order": "asc",
+            "type": "text"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Dalga listesi",
+        "number_columns": [
+          "adet"
+        ]
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sirala.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "dalga-toplama.xlsx"
+    }
+  }
+}

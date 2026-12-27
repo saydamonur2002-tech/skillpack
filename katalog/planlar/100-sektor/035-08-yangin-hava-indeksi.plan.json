@@ -1,0 +1,92 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "035-08-yangin-hava-indeksi",
+  "version": "0.1.0",
+  "description": "Sektör 35, ormancılık: tek istasyonun gün sıralı öğlen hava tablosunu (sıcaklık °C, bağıl nem %, rüzgâr km/sa, 24 saatlik yağış mm, Le, Lf) CSV'den okur, fire-weather-index ile başlangıç kodları ffmc0 86.5, dmc0 8, dc0 22'den başlayarak her gün FFMC, DMC, DC, ISI, BUI ve FWI'yi (1 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; kodlar ve değerler gerçek ölçüm ya da resmî tablo değeri değildir. Le ve Lf FWI gün uzunluğu tablosundan alınmamıştır; başlangıç kodları da uydurmadır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta istasyon, tarih, sicaklik, nem, ruzgar, yagis, Le, Lf; satırlar tek istasyonun ardışık günleri, gün sırasıyla.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "indeks",
+      "skill": {
+        "name": "fire-weather-index",
+        "version": "0.1.0",
+        "archive_sha256": "c7cf57531532336faeffb529f8f490b40e385f941540ecbdb490578c25c21360"
+      },
+      "params": {
+        "temperature_column": "sicaklik",
+        "rh_column": "nem",
+        "wind_column": "ruzgar",
+        "rain_column": "yagis",
+        "dmc_day_length_column": "Le",
+        "dc_day_length_column": "Lf",
+        "ffmc0": "86.5",
+        "dmc0": "8",
+        "dc0": "22",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "FWI",
+        "number_columns": [
+          "sicaklik",
+          "nem",
+          "ruzgar",
+          "yagis",
+          "Le",
+          "Lf",
+          "ffmc",
+          "dmc",
+          "dc",
+          "isi",
+          "bui",
+          "fwi"
+        ]
+      },
+      "bind": {
+        "table": "steps.indeks.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.indeks.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yangin-hava-indeksi.xlsx"
+    }
+  }
+}

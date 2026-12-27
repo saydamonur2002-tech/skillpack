@@ -1,0 +1,79 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "085-05-ortam-sicaklik-sapma",
+  "version": "0.1.0",
+  "description": "Sektör 85, müze ve kültür: vitrin ve depo sıcaklık kayıtlarını CSV'den okur (vitrin, zaman YYYY-MM-DD HH:MM, sicaklik_c), vitrin başına 18.0–22.0 °C uydurma örnek bandın dışına çıkma olayı sayısını ve bant dışında geçen toplam dakikayı hesaplar (temperature-excursion-duration; eşitlik bant içidir, her ölçüm bir sonraki ölçüme kadar geçerlidir, son ölçüm 0 dakika katar) ve tek sayfalık XLSX'e yazar. Eşikler koruma standardı değildir. Veriler uydurma örnektir (kısa kodlar gerçek müze, eser, kurum ya da kişi değildir); çıktı resmî envanter, sigorta değerlemesi, koruma raporu, fatura ya da ticari karar değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta vitrin, zaman (YYYY-MM-DD HH:MM), sicaklik_c; her vitrinin satırları zamanca kesin artan.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "sapma",
+      "skill": {
+        "name": "temperature-excursion-duration",
+        "version": "0.1.0",
+        "archive_sha256": "a3eec24371f767250f4454412f1fc49e98731256363ce23b705f652128e4c0eb"
+      },
+      "params": {
+        "group_column": "vitrin",
+        "time_column": "zaman",
+        "value_column": "sicaklik_c",
+        "lower": "18.0",
+        "upper": "22.0",
+        "count_column": "sapma_sayisi",
+        "minutes_column": "sapma_dk"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Ortam sicaklik",
+        "number_columns": [
+          "sapma_sayisi",
+          "sapma_dk"
+        ]
+      },
+      "bind": {
+        "table": "steps.sapma.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sapma.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ortam-sicaklik-sapma.xlsx"
+    }
+  }
+}

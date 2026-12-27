@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "056-01-kredi-odeme-plani",
+  "version": "0.1.0",
+  "description": "Sektör 56, bankacılık: kredi listesini (kredi, anapara, aylik_oran, vade) CSV'den okur; her kredi için eşit taksitli (annüite) ödeme planını kuruş (2 kesir, half_up) yuvarlamasıyla çıkarır (loan-amortization-schedule; aylik_oran dönem başına kesirdir, yüzde değil; son taksit kalan anaparayı kapatacak biçimde düzeltilir); kredi başına her dönem bir satır olan planı tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; müşteri ve kredi kodları, tutarlar, faiz ve komisyon oranları, gelirler ve kova kodları gerçek değer değildir; oran ve eşikler uydurma değerdir, BDDK/TCMB düzenlemelerinden alınmamıştır. Hiçbir çıktı kredi kararı, kredi notu, yatırım ya da hukuki görüş değildir.",
+  "inputs": {
+    "kredi_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta kredi (benzersiz kod), anapara (> 0, en çok 2 kesir), aylik_oran (dönem başına kesir, 0–1; 0 faizsiz), vade (1–600 tam sayı taksit).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kredi_csv"
+      }
+    },
+    {
+      "id": "plan",
+      "skill": {
+        "name": "loan-amortization-schedule",
+        "version": "0.1.0",
+        "archive_sha256": "39854c45cee295b94a900ea872a843b8679ee963e8e534c3d0eb82f5ef8a5459"
+      },
+      "params": {
+        "loan_id_column": "kredi",
+        "principal_column": "anapara",
+        "rate_column": "aylik_oran",
+        "periods_column": "vade",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Odeme plani",
+        "number_columns": [
+          "period",
+          "payment",
+          "interest",
+          "principal_paid",
+          "balance"
+        ]
+      },
+      "bind": {
+        "table": "steps.plan.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.plan.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kredi-odeme-plani.xlsx"
+    }
+  }
+}

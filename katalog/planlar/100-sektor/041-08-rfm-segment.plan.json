@@ -1,0 +1,93 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "041-08-rfm-segment",
+  "version": "0.1.0",
+  "description": "Sektör 41, e-ticaret: sipariş CSV'sini (siparis, musteri, tarih, tutar) okur, rfm-score ile müşteri başına yenilik (as_of 2026-12-15'e gün), sıklık (sipariş satırı sayısı) ve parasal değeri (tutar toplamı, 2 basamak, half_up) hesaplar; r_edges 30, 90 (gün, küçük yenilik yüksek puan), f_edges 2, 4, m_edges 500, 1500 eşikleriyle (eşiğe eşit değer eşiği geçmiş sayılır) 1–3 puan ve rfm kodu üretir, tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: sipariş, müşteri, ürün ve kargo kodları, tarihler, tutarlar, oranlar ve desiler gerçek değer değildir; gerçek bir pazar yerinin komisyon tablosundan ya da bir firmanın verisinden alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta siparis, musteri, tarih (YYYY-MM-DD), tutar.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "rfm",
+      "skill": {
+        "name": "rfm-score",
+        "version": "0.1.0",
+        "archive_sha256": "0ee4f93b918786a6813ed46fe0bbb146d6eabc946707a0a949bd338ad2bb7b31"
+      },
+      "params": {
+        "customer_column": "musteri",
+        "date_column": "tarih",
+        "amount_column": "tutar",
+        "as_of": "2026-12-15",
+        "r_edges": [
+          "30",
+          "90"
+        ],
+        "f_edges": [
+          "2",
+          "4"
+        ],
+        "m_edges": [
+          "500",
+          "1500"
+        ],
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "RFM",
+        "number_columns": [
+          "recency_days",
+          "frequency",
+          "monetary",
+          "r_score",
+          "f_score",
+          "m_score"
+        ]
+      },
+      "bind": {
+        "table": "steps.rfm.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.rfm.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "rfm-segment.xlsx"
+    }
+  }
+}

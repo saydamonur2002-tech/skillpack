@@ -1,0 +1,94 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "054-05-antrepo-kalis",
+  "version": "0.1.0",
+  "description": "Sektör 54, gümrük: antrepo stok kayıtlarını (antrepo, stok, giris_tarihi, bitis_tarihi, bitis_turu; çıkmış eşyada bitiş çıkış tarihi, çıkmamış eşyada rapor tarihi) CSV'den okur; kalış gününü takvim günü farkı (bitiş − giriş) olarak hesaplar, 90 gün üst eşiğine göre high/ok işaretler (eşik dahil) ve tek sayfalık XLSX'e yazar. 90 gün eşiği istekte verilen uydurma değerdir, Gümrük Tarife Cetveli'nden ya da mevzuattan (antrepo süreleri) alınmamıştır. Veriler uydurma örnektir; beyanname, kalem, firma, ürün, antrepo ve stok kodları, GTİP kodları, tutarlar, oranlar ve tarihler gerçek değer değildir. Hiçbir çıktı gümrük kıymeti tespiti, tarife sınıflandırma kararı ya da vergi görüşü değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta antrepo, stok, giris_tarihi, bitis_tarihi, bitis_turu; tarihler YYYY-MM-DD; bitis_turu cikis ya da rapor.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "gun",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "giris_tarihi"
+        },
+        "end": {
+          "column": "bitis_tarihi"
+        },
+        "output_column": "kalis_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "kalis_gun",
+        "upper": "90",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.gun.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Antrepo kalış",
+        "number_columns": [
+          "kalis_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "antrepo-kalis.xlsx"
+    }
+  }
+}

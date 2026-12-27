@@ -1,0 +1,74 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "100-04-faktoriyel-plan",
+  "version": "0.1.0",
+  "description": "Sektör 100, Ar-Ge: uzun biçimli faktör-seviye CSV'sini okur, bütün seviye birleşimlerini standart (Yates) sırada, ilk faktör en hızlı değişecek biçimde sıralayan tam faktöriyel deney planını üretir ve tek sayfalık XLSX'e yazar. Ana etki ve etkileşim hesaplanmaz; plan onaylı deney protokolü ya da istatistik danışmanlığı değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta faktor, seviye, birim; her satır bir (faktör, seviye) çifti; birim sütunu kullanılmaz.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "plan",
+      "skill": {
+        "name": "factorial-design",
+        "version": "0.1.0",
+        "archive_sha256": "dd8c03f6b76d7bf2ad644b243b02f8c5a4ec1999208d884d00a372d7004b573c"
+      },
+      "params": {
+        "factor_column": "faktor",
+        "level_column": "seviye",
+        "run_column": "deney"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Deney plani",
+        "number_columns": [
+          "deney"
+        ]
+      },
+      "bind": {
+        "table": "steps.plan.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.plan.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "deney-plani.xlsx"
+    }
+  }
+}

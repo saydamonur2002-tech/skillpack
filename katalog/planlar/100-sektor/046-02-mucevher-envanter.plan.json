@@ -1,0 +1,79 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "046-02-mucevher-envanter",
+  "version": "0.1.0",
+  "description": "Sektör 46, kuyumculuk: mücevher envanteri satırlarını (urun_kodu, grup, adet, brut_g) CSV'den okur, ürün grubu bazında adet ve brüt gramı kesin toplar (yuvarlamasız; kesir basamağı gruptaki en çok kesir basamağı) ve tek sayfalık XLSX'e yazar. Kuyumculuk verileri uydurma örnektir: ürün, parti, müşteri ve tedarikçi kodları, gramlar, milyemler, has gram fiyatları ve tutarlar gerçek değer değildir; gerçek piyasa fiyatı ya da kur yoktur.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta urun_kodu, grup, adet, brut_g (gram).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "grup"
+        ],
+        "sum_columns": [
+          "adet",
+          "brut_g"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Envanter",
+        "number_columns": [
+          "adet",
+          "brut_g"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "mucevher-envanter.xlsx"
+    }
+  }
+}

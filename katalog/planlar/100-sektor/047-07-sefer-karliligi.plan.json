@@ -1,0 +1,135 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "047-07-sefer-karliligi",
+  "version": "0.1.0",
+  "description": "Sektör 47, taşımacılık: sefer gelir CSV'si (sefer, arac, gelir) ile sefer maliyet CSV'sini (sefer, maliyet; her sefere tek satır) sefer sütunuyla iç birleşimle birleştirir (maliyeti olmayan ya da geliri olmayan sefer düşer), araç bazında gelir ve maliyeti kesin toplar, kâr = gelir − maliyet olarak yuvarlamasız çıkarır (zarar eksi yazılır) ve tek sayfalık XLSX'e yazar. Bütün veriler uydurma örnektir: araç, sefer, sürücü ve nokta kodları, koordinatlar, kilometreler, yakıt litreleri, litre ve km fiyatları, gelir ve maliyetler, tarihler ve sürüş süreleri gerçek değer değildir; gerçek plaka ya da kişi adı yoktur.",
+  "inputs": {
+    "gelir_csv": {
+      "description": "UTF-8 CSV; başlıkta sefer, arac, gelir (TL, uydurma).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "maliyet_csv": {
+      "description": "UTF-8 CSV; başlıkta sefer, maliyet (TL, uydurma); her sefer en çok bir satır, arac sütunu yok.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_gelir",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.gelir_csv"
+      }
+    },
+    {
+      "id": "oku_maliyet",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.maliyet_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "sefer"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_gelir.result.table",
+        "right": "steps.oku_maliyet.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "arac"
+        ],
+        "sum_columns": [
+          "gelir",
+          "maliyet"
+        ]
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "kar",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "gelir",
+        "subtrahend": {
+          "column": "maliyet"
+        },
+        "result_column": "kar"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Sefer karliligi",
+        "number_columns": [
+          "gelir",
+          "maliyet",
+          "kar"
+        ]
+      },
+      "bind": {
+        "table": "steps.kar.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kar.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "sefer-karliligi.xlsx"
+    }
+  }
+}

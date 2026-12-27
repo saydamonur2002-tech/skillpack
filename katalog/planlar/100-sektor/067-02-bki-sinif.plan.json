@@ -1,0 +1,78 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "067-02-bki-sinif",
+  "version": "0.1.0",
+  "description": "Sektör 67, diyetisyenlik: danışan CSV'sinden (kilo kg, boy cm) beden kütle indeksini (BKİ = kilo / (boy/100)², 1 kesir, half_up) ve kesin BKİ'ye göre yetişkin WHO sınıf etiketini hesaplar ve tek sayfalık XLSX'e yazar. Sınıf etiketi yalnız sayısal sınıflamadır, kilo değişimini iyi ya da kötü diye değerlendirmez. Kapsam: tıbbi tanı, diyet reçetesi, kilo verme ya da kalori kısıtlama hedefi ya da tedavi önerisi değildir; hedef ya da 'olması gereken' değer üretilmez. Danışan, besin, menü ve öğün kodları ile bütün değerler uydurma örnektir.",
+  "inputs": {
+    "danisan_csv": {
+      "description": "UTF-8 CSV; başlıkta danisan, kilo (kg), boy (cm); yalnız yetişkin satırlar.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.danisan_csv"
+      }
+    },
+    {
+      "id": "bki",
+      "skill": {
+        "name": "bmi-class",
+        "version": "0.1.0",
+        "archive_sha256": "d409826ac3f63a3a75862ef9d2d9b3b49cdaca9123295675c799254c58cf4a71"
+      },
+      "params": {
+        "weight_column": "kilo",
+        "height_column": "boy",
+        "bmi_column": "bki",
+        "class_column": "sinif",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "BKİ ve sınıf",
+        "number_columns": [
+          "kilo",
+          "boy",
+          "bki"
+        ]
+      },
+      "bind": {
+        "table": "steps.bki.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.bki.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "bki-sinif.xlsx"
+    }
+  }
+}

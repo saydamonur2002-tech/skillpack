@@ -1,0 +1,104 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "030-10-sertifika-gecerlilik",
+  "version": "0.1.0",
+  "description": "Sektör 30, muayene ve denetim: ekipman sertifikalarının bitiş tarihlerini CSV'den okur, sabit referans tarih 2026-12-01'den bitiş tarihine kalan takvim gününü hesaplar (süresi geçmişse negatif), kalan günü 0/30/90 sınırlarıyla aralıklara ayırır (negatif → suresi_gecmis; alt sınır dahil) ve XLSX'e yazar. Veriler uydurma örnektir; tarihler, ekipman, denetçi ve müşteri kodları, katsayılar, sınır değerleri ve ücret kademeleri gerçek değer değildir, hiçbir standart ya da yönetmelik tablosundan alınmamıştır; kişi adı yerine kod kullanılır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta sertifika_no, ekipman, bitis_tarihi; tarih YYYY-MM-DD.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "kalan",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "constant": "2026-12-01"
+        },
+        "end": {
+          "column": "bitis_tarihi"
+        },
+        "output_column": "kalan_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "durum",
+      "skill": {
+        "name": "table-bucketize",
+        "version": "0.1.0",
+        "archive_sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600"
+      },
+      "params": {
+        "column": "kalan_gun",
+        "breaks": [
+          "0",
+          "30",
+          "90"
+        ],
+        "labels": [
+          "suresi_gecmis",
+          "0-29",
+          "30-89",
+          "90+"
+        ],
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.kalan.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Sertifika",
+        "number_columns": [
+          "kalan_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.durum.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.durum.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "sertifika-gecerlilik.xlsx"
+    }
+  }
+}

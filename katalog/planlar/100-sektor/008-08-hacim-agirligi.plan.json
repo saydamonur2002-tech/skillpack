@@ -1,0 +1,103 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "008-08-hacim-agirligi",
+  "version": "0.1.0",
+  "description": "Sektör 8, mobilya ve ahşap: sevkiyat koli listesini (sevkiyat, koli_kodu, boy_cm, en_cm, yukseklik_cm, adet, agirlik_kg) CSV'den okur, her satırın hacimsel ağırlığını adet × boy × en × yükseklik / 5000 ve faturalanan ağırlığını max(hacimsel, adet × gerçek) olarak kg cinsinden (2 basamak, half_up) hesaplar, sevkiyat başına hacimsel ve faturalanan ağırlıkları toplar (satır bazında faturalanan ağırlıkların toplamı) ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "sevk_csv": {
+      "description": "UTF-8 CSV; başlıkta sevkiyat, koli_kodu, boy_cm, en_cm, yukseklik_cm, adet, agirlik_kg (koli başına tartılan kg).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sevk_csv"
+      }
+    },
+    {
+      "id": "hacim",
+      "skill": {
+        "name": "volumetric-weight",
+        "version": "0.1.0",
+        "archive_sha256": "72b8aa353d0f071e303994ed5ef9403618de4f06688b9d3c4d7d18ce62e91d75"
+      },
+      "params": {
+        "length_column": "boy_cm",
+        "width_column": "en_cm",
+        "height_column": "yukseklik_cm",
+        "quantity": {
+          "column": "adet"
+        },
+        "divisor": {
+          "constant": "5000"
+        },
+        "actual_weight_column": "agirlik_kg",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "sevkiyat"
+        ],
+        "sum_columns": [
+          "volumetric_kg",
+          "chargeable_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.hacim.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Sevkiyat ağırlığı",
+        "number_columns": [
+          "volumetric_kg",
+          "chargeable_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "hacim-agirligi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "092-06-teklif-kazanma",
+  "version": "0.1.0",
+  "description": "Danışmanlık: teklif CSV'sini okur, hizmet hattı başına toplam teklif sayısını ve (sonuc = kazanildi süzülmüş daldan) kazanılan teklif sayısını sayar, iki sayımı hat üzerinden iç birleşimle birleştirir, kazanma oranı = kazanılan / toplam (4 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Hiç kazanılmamış hat iç birleşimde düşer. Veriler uydurma örnektir; çıktı fatura, muhasebe kaydı, proje onayı, sözleşme ya da resmî maliyet raporu değildir.",
+  "inputs": {
+    "teklif_csv": {
+      "description": "UTF-8 CSV; başlıkta teklif_no, hat, danisman, sonuc; sonuc 'kazanildi' ya da 'kaybedildi'.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.teklif_csv"
+      }
+    },
+    {
+      "id": "say_tum",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "hat"
+        ],
+        "output_column": "toplam"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "suz",
+      "skill": {
+        "name": "table-filter-rows",
+        "version": "0.1.0",
+        "archive_sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e"
+      },
+      "params": {
+        "column": "sonuc",
+        "operator": "eq",
+        "type": "text",
+        "value": "kazanildi"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "say_kazanilan",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "hat"
+        ],
+        "output_column": "kazanilan"
+      },
+      "bind": {
+        "table": "steps.suz.result.table"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "hat"
+        ]
+      },
+      "bind": {
+        "left": "steps.say_tum.result.table",
+        "right": "steps.say_kazanilan.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "kazanilan",
+        "denominator": {
+          "column": "toplam"
+        },
+        "result_column": "kazanma_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Teklif",
+        "number_columns": [
+          "toplam",
+          "kazanilan",
+          "kazanma_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "teklif-kazanma.xlsx"
+    }
+  }
+}

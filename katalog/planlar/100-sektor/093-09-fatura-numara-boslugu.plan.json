@@ -1,0 +1,107 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "093-09-fatura-numara-boslugu",
+  "version": "0.1.0",
+  "description": "Sektör 93, mali müşavirlik: fatura kayıtlarını (seri, fatura_no, cari) CSV'den okur, seri (text) ve fatura_no (decimal, sayıca) sütunlarına göre artan sıralar (table-sort-rows; sonuç için gerekli değil, katalog zincirini korumak için), seri başına ardışık numaralar arasındaki boşlukları ve mükerrer numaraları listeler (sequence-gap-detect; katalogdaki transfer-detect yanlış eşleşmedir ve yerine bu beceri kullanılır) ve tek sayfalık XLSX'e yazar. Bir boşluğun ya da mükerrerin nedeni yorumlanmaz; e-fatura denetimi değildir. Veriler uydurma örnektir; mükellef, kayıt, firma, fatura, hesap ve banka hareketi kodları, tutarlar, gün sayıları, oranlar, dilimler ve tarihler gerçek değer değildir ve gerçek bir kişiye, şirkete ya da bankaya ait değildir. Hiçbir çıktı vergi danışmanlığı, beyanname, resmî defter kaydı, e-fatura denetimi, bordro, mali müşavir raporu ya da vergi idaresine bildirim değildir.",
+  "inputs": {
+    "fatura_csv": {
+      "description": "UTF-8 CSV; başlıkta seri, fatura_no, cari; fatura_no baştaki sıfırsız pozitif tamsayı metni (en çok 18 hane).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.fatura_csv"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "seri",
+            "order": "asc",
+            "type": "text"
+          },
+          {
+            "column": "fatura_no",
+            "order": "asc",
+            "type": "decimal"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "bosluk",
+      "skill": {
+        "name": "sequence-gap-detect",
+        "version": "0.1.0",
+        "archive_sha256": "0dd6e8df956c2c327cbcdc53f5c88f7db4f6ef1a4199cab4816fd1bac55eb62f"
+      },
+      "params": {
+        "series_column": "seri",
+        "number_column": "fatura_no",
+        "series_output_column": "seri",
+        "kind_output_column": "tur",
+        "first_output_column": "ilk",
+        "last_output_column": "son",
+        "count_output_column": "adet",
+        "gap_label": "boşluk",
+        "duplicate_label": "mükerrer"
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Numara boşluğu",
+        "number_columns": [
+          "ilk",
+          "son",
+          "adet"
+        ]
+      },
+      "bind": {
+        "table": "steps.bosluk.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.bosluk.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "fatura-numara-boslugu.xlsx"
+    }
+  }
+}

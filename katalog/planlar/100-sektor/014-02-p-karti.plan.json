@@ -1,0 +1,79 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "014-02-p-karti",
+  "version": "0.1.0",
+  "description": "Kalite, SPC: günlük muayene edilen adet ve hatalı adet kayıtlarını CSV'den okur, her gün için hatalı oranı p, bütün tablodan p̄ ve değişken örneklem büyüklüğüne göre satır başına p kartı kontrol limitlerini (UCL/LCL, 0–1 aralığına kırpılmış, 4 kesir basamağı) hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta gun, muayene, hatali (tam sayı adetler; 0 ≤ hatali ≤ muayene, muayene ≥ 1).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "limit",
+      "skill": {
+        "name": "spc-p-chart-limits",
+        "version": "0.1.0",
+        "archive_sha256": "f32972277d604d20875ffac794a515bc10270dbf617b60cb340a30a8705945dc"
+      },
+      "params": {
+        "inspected_column": "muayene",
+        "defective_column": "hatali",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "p karti",
+        "number_columns": [
+          "muayene",
+          "hatali",
+          "p",
+          "p_cl",
+          "p_ucl",
+          "p_lcl"
+        ]
+      },
+      "bind": {
+        "table": "steps.limit.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.limit.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "p-karti.xlsx"
+    }
+  }
+}

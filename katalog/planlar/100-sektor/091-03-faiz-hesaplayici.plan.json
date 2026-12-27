@@ -1,0 +1,79 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "091-03-faiz-hesaplayici",
+  "version": "0.1.0",
+  "description": "Hukuk bürosu: faiz kalemlerini (kalem, müvekkil kodu, anapara, gün) CSV'den okur, yıllık 0.30 oranla (uydurma örnek oran; resmî oran değildir), gün tabanı 360, 2 basamak half_up basit faizi ve toplamı hesaplayıp tek sayfalık XLSX'e yazar. Oran çağrı başına tek sabittir; farklı oranlar ayrı koşu ister. Resmî faiz hesabı ya da hukuki görüş değildir; sonucu yetkili kişi denetlemelidir.",
+  "inputs": {
+    "faiz_csv": {
+      "description": "UTF-8 CSV; başlıkta kalem, muvekkil, anapara (en çok 2 kesir basamaklı, ≥ 0), gun (tam sayı değerli, ≥ 0).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.faiz_csv"
+      }
+    },
+    {
+      "id": "faiz",
+      "skill": {
+        "name": "late-interest-simple",
+        "version": "0.1.0",
+        "archive_sha256": "071d2119e7540d3e5e199f402eedd51ecfc20062a966298c131374e010bc5763"
+      },
+      "params": {
+        "principal_column": "anapara",
+        "days_column": "gun",
+        "annual_rate": "0.30",
+        "day_basis": 360,
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Faiz",
+        "number_columns": [
+          "anapara",
+          "gun",
+          "interest",
+          "total"
+        ]
+      },
+      "bind": {
+        "table": "steps.faiz.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.faiz.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "faiz-hesabi.xlsx"
+    }
+  }
+}

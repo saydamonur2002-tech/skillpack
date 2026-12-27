@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "095-03-ab-testi",
+  "version": "0.1.0",
+  "description": "Sektör 95, reklam ve pazarlama: grup başına ziyaret ve dönüşüm sayılarını CSV'den okur, kontrol ve deney-a gruplarının dönüşüm oranlarını, iki oran z istatistiğini ve farkın Wald güven aralığını hesaplar (3 basamak, half_up), |z| değerini uydurma kritik değer 2.2 ile karşılaştırıp anlamli / anlamli_degil yazar ve tek sayfalık XLSX'e yazar. p değeri hesaplanmaz. Veriler uydurma örnektir: kampanya, kanal, gösterim, tıklama, harcama, gelir, dönüşüm, segment ve bütçe değerleri gerçek değildir. Hiçbir çıktı reklam bütçesi kararı, istatistik danışmanlığı, denetlenmiş kampanya raporu ya da yatırım tavsiyesi değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta grup, ziyaret, donusum, kampanya; grup adları benzersiz; kontrol ve deney-a grupları bulunmalıdır.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "test",
+      "skill": {
+        "name": "ab-test-proportions",
+        "version": "0.1.0",
+        "archive_sha256": "86dc5bed9ac9fce2829c6269c858721027c1136693c23db8c115f90853bce500"
+      },
+      "params": {
+        "group_column": "grup",
+        "trials_column": "ziyaret",
+        "conversions_column": "donusum",
+        "control_group": "kontrol",
+        "treatment_group": "deney-a",
+        "critical_value": "2.2",
+        "decimals": 3,
+        "significant_label": "anlamli",
+        "not_significant_label": "anlamli_degil"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "AB testi",
+        "number_columns": [
+          "p_control",
+          "p_treatment",
+          "difference",
+          "z",
+          "ci_lower",
+          "ci_upper"
+        ]
+      },
+      "bind": {
+        "table": "steps.test.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.test.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ab-testi.xlsx"
+    }
+  }
+}

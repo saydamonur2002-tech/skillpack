@@ -1,0 +1,79 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "040-03-emniyet-stoku",
+  "version": "0.1.0",
+  "description": "Sektör 40, stok yönetimi: ürün başına günlük talep standart sapması (σ), gün cinsinden tedarik süresi (L) ve servis düzeyi z değeri CSV'sini okur, emniyet stokunu SS = z·σ·√L ile (50 basamaklı karekök, kesin z·σ, yalnız son adımda half_up, 2 kesir basamağı) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: depo, ürün ve lot kodları, tarihler, miktarlar, maliyetler, talep ve z değerleri gerçek değer değildir; gerçek bir firmanın verisinden ya da resmî bir tablodan alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta urun, sigma_gunluk, tedarik_gun, z (σ günlük, L gün; z doğrudan verilir).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "safety-stock-service-level",
+        "version": "0.1.0",
+        "archive_sha256": "20057e511aa00d1570ba36671154afdeae6e4c332c34d3f09a4987d81ba7d33c"
+      },
+      "params": {
+        "std_column": "sigma_gunluk",
+        "lead_time_column": "tedarik_gun",
+        "z_column": "z",
+        "output_column": "emniyet_stoku",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Emniyet stoku",
+        "number_columns": [
+          "sigma_gunluk",
+          "tedarik_gun",
+          "z",
+          "emniyet_stoku"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "emniyet-stoku.xlsx"
+    }
+  }
+}

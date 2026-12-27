@@ -1,0 +1,89 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "023-10-havalandirma",
+  "version": "0.1.0",
+  "description": "Sektör 23, madencilik: yeraltı çalışma bölgelerinin aynı anda çalışan dizel ekipman gücünü (kW) ve en çok kişi sayısını CSV'den okur, kW başına 0.05 m³/s ve kişi başı 0.125 m³/s sabit oranlarla dizel bileşenini, personel bileşenini ve gereken temiz hava debisini (m³/s, 2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. combine için sum seçildi: dizel egzozunun seyreltilmesi ve personelin solunum ihtiyacı aynı hava akımından ayrı ayrı karşılanması gereken iki ihtiyaçtır; toplam, büyüğü almaktan hiçbir zaman küçük olmadığı için güvenli taraftadır (max yalnız biri baskın olduğunda yeterli olurdu). Veriler uydurma örnektir; gerçek değer değildir. Hava debisi oranları, güçler ve kişi sayıları gerçek mevzuat ya da maden değeri değildir.",
+  "inputs": {
+    "bolge_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta bolge, tanim, dizel_kw, kisi (dizel_kw ≥ 0 ondalık, kisi ≥ 0 tam sayı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.bolge_csv"
+      }
+    },
+    {
+      "id": "debi",
+      "skill": {
+        "name": "mine-ventilation-requirement",
+        "version": "0.1.0",
+        "archive_sha256": "514c28627f6e3878084fbf3554c47b1fa1979325e34ea77524875c08bc97c11d"
+      },
+      "params": {
+        "diesel_power": {
+          "column": "dizel_kw"
+        },
+        "air_per_kw": {
+          "constant": "0.05"
+        },
+        "personnel": {
+          "column": "kisi"
+        },
+        "air_per_person": {
+          "constant": "0.125"
+        },
+        "combine": "sum",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Havalandırma",
+        "number_columns": [
+          "dizel_kw",
+          "kisi",
+          "diesel_airflow",
+          "personnel_airflow",
+          "required_airflow"
+        ]
+      },
+      "bind": {
+        "table": "steps.debi.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.debi.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "havalandirma.xlsx"
+    }
+  }
+}

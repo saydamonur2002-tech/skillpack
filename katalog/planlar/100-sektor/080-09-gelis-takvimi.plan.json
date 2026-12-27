@@ -1,0 +1,100 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "080-09-gelis-takvimi",
+  "version": "0.1.0",
+  "description": "Sektör 80, konaklama: rezervasyon gelişlerini CSV'den okur, gelis_tarihi 2026-12-20 ve sonrası olanları tarih türüyle süzer, gelis_tarihi ve gelis_saati metin sırasıyla (YYYY-MM-DD ve SS:DD sıfır dolgulu olduğundan kronolojik) artan sıralar ve XLSX'e yazar. Veriler uydurmadır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta rezervasyon, misafir, oda, gelis_tarihi (YYYY-MM-DD), gelis_saati (SS:DD, sıfır dolgulu), gece.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "suz",
+      "skill": {
+        "name": "table-filter-rows",
+        "version": "0.1.0",
+        "archive_sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e"
+      },
+      "params": {
+        "column": "gelis_tarihi",
+        "operator": "ge",
+        "type": "date",
+        "value": "2026-12-20"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "gelis_tarihi",
+            "order": "asc",
+            "type": "text"
+          },
+          {
+            "column": "gelis_saati",
+            "order": "asc",
+            "type": "text"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.suz.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Gelis takvimi",
+        "number_columns": [
+          "gece"
+        ]
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sirala.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gelis-takvimi.xlsx"
+    }
+  }
+}

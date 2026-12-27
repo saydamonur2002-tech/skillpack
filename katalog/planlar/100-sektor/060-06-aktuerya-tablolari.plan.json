@@ -1,0 +1,86 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "060-06-aktuerya-tablolari",
+  "version": "0.1.0",
+  "description": "Sektör 6, sigorta: yaşa göre sıralı uydurma mortalite tablosunu (yas, qx; ardışık yaşlar, son satırda q = 1) CSV'den okur, uydurma yıllık %3 faiz ve 100000 başlangıç nüfusuyla her yaş için hayatta kalan (lx), ölen (dx), ömür boyu peşin anüite (a_pesin, ä) ve ömür boyu sigorta (A_omur, A) bugünkü değerlerini kesin kesirle hesaplar (lx, dx 2; ä, A 6 kesir basamağı, half_up) ve tek sayfalık XLSX'e yazar. Bütün veriler, oranlar ve tablolar uydurma örnektir; mevzuattan, Teknik Karşılıklar Yönetmeliği'nden, TRAMER'den ya da yayımlanmış mortalite tablolarından alınmamıştır. Çıktı aktüer görüşü, rezerv yeterlilik raporu ya da hukuki görüş değildir.",
+  "inputs": {
+    "mortalite_csv": {
+      "description": "UTF-8 CSV; başlıkta yas, qx. Yaşlar 1'er artar, son satırda qx = 1. Uydurma tablo.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.mortalite_csv"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "life-annuity-pv",
+        "version": "0.1.0",
+        "archive_sha256": "b69fd4c0f82c8c653b3bae6c9ecba886adbd1242d6dad5da428fb7d1ad0b191c"
+      },
+      "params": {
+        "age_column": "yas",
+        "qx_column": "qx",
+        "interest_rate": "0.03",
+        "radix": "100000",
+        "lx_column": "lx",
+        "dx_column": "dx",
+        "annuity_due_column": "a_pesin",
+        "insurance_column": "A_omur",
+        "decimals": 2,
+        "factor_decimals": 6
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Aktuerya",
+        "number_columns": [
+          "yas",
+          "qx",
+          "lx",
+          "dx",
+          "a_pesin",
+          "A_omur"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "aktuerya-tablolari.xlsx"
+    }
+  }
+}

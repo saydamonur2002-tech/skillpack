@@ -1,0 +1,74 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "065-06-yeniden-yatis",
+  "version": "0.1.0",
+  "description": "Sektör 65, sağlık: yatış kayıtlarını (yatis, hasta, servis, giris, cikis) CSV'den okur, her yatışı aynı hastanın bir önceki yatışının taburcu tarihine göre 30 günlük pencerede (0 ve 30 dahil) yeniden yatış olarak işaretler, gün farkını ekler ve tek sayfalık XLSX'e yazar. Yalnız takvim günü kullanılır; saat ve dakika yoktur. Tüm nedenli genel kavramdır; planlı/plansız ayrımı, transfer ve dışlama kuralları yoktur, resmî bir kalite ölçüsü değildir. Veriler uydurma örnektir (hasta, hekim, hemşire, servis, oda ve tarih değerleri gerçek değildir); çıktı klinik karar, tanı, kodlama denetimi, geri ödeme ya da kalite raporu değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta yatis, hasta, servis, giris, cikis; tarihler YYYY-MM-DD.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "yeniden",
+      "skill": {
+        "name": "readmission-30d",
+        "version": "0.1.0",
+        "archive_sha256": "aac3610d7cda6ba68bd0a616c67a470c9486dc658388af75fb4a2afbb1884861"
+      },
+      "params": {
+        "patient_column": "hasta",
+        "admit_column": "giris",
+        "discharge_column": "cikis",
+        "window_days": 30,
+        "readmit_column": "yeniden_30g",
+        "days_since_column": "gun_farki"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yeniden yatis"
+      },
+      "bind": {
+        "table": "steps.yeniden.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.yeniden.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yeniden-yatis.xlsx"
+    }
+  }
+}

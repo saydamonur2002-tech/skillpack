@@ -1,0 +1,96 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "023-09-guvenlik-olay",
+  "version": "0.1.0",
+  "description": "Sektör 23, madencilik: maden güvenliği olay kaydını CSV'den okur, olay türüne göre olay sayısını çıkarır ve sayıyı dönemin çalışılan saatine (sabit 0.32 milyon adam-saat) bölerek milyon adam-saat başına olay sıklığını (2 basamak, half_up) hesaplar, tek sayfalık XLSX'e yazar. Bölen table-column-divide'ın sabit payda seçeneğiyle verilir; ayrı bir sütun ya da ek adım gerekmez. Veriler uydurma örnektir; gerçek değer değildir. Olay sayıları, tarihler ve çalışılan saat gerçek değer değildir.",
+  "inputs": {
+    "olay_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta olay_no, tarih, olay_turu, bolge; her satır bir olay.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.olay_csv"
+      }
+    },
+    {
+      "id": "say",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "olay_turu"
+        ],
+        "output_column": "olay_sayisi"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "olay_sayisi",
+        "denominator": {
+          "constant": "0.32"
+        },
+        "result_column": "olay_sikligi",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.say.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Olay sıklığı",
+        "number_columns": [
+          "olay_sayisi",
+          "olay_sikligi"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "guvenlik-olay.xlsx"
+    }
+  }
+}

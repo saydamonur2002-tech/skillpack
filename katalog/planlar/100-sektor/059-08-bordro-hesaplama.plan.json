@@ -1,0 +1,115 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "059-08-bordro-hesaplama",
+  "version": "0.1.0",
+  "description": "Bordro hesaplama: aylık brüt ücret CSV'sini okur, brütten nete hesaplar (emeklilik_kesintisi %12, tavan 90000; sendika_aidati %1,5, tavansız; kümülatif matraha üç dilim: 80000'e kadar %12, 200000'e kadar %22, üstü %30; damga %0,6 brüt üzerinden; 2 basamak half_up, her kalem ayrı yuvarlanır) ve XLSX'e yazar. Örnek veridir: sicil ve departman kodları, tarihler ve bütün sınır, bant, eşik, oran, tavan ve dilimler uydurmadır; İş Kanunu, SGK ya da Gelir Vergisi mevzuatından alınmamıştır. Çıktı hukuki, vergi ya da SGK görüşü değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta sicil, ay, brut, onceki_matrah (ondalık metin, 0.01 katı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "bordro",
+      "skill": {
+        "name": "payroll-gross-to-net",
+        "version": "0.1.0",
+        "archive_sha256": "e3cabc8044bef7a1dc0abd88b76eef5ad801460d9ed65d83d2310998bb54fa49"
+      },
+      "params": {
+        "id_column": "sicil",
+        "gross_column": "brut",
+        "prior_base_column": "onceki_matrah",
+        "deductions": [
+          {
+            "name": "emeklilik_kesintisi",
+            "rate": "0.12",
+            "ceiling": "90000"
+          },
+          {
+            "name": "sendika_aidati",
+            "rate": "0.015",
+            "ceiling": null
+          }
+        ],
+        "brackets": [
+          {
+            "upto": "80000",
+            "rate": "0.12"
+          },
+          {
+            "upto": "200000",
+            "rate": "0.22"
+          },
+          {
+            "upto": null,
+            "rate": "0.30"
+          }
+        ],
+        "stamp_rate": "0.006",
+        "base_column": "gv_matrahi",
+        "cum_base_column": "kumulatif_matrah",
+        "income_tax_column": "gelir_vergisi",
+        "stamp_column": "damga_vergisi",
+        "net_column": "net",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Bordro",
+        "number_columns": [
+          "brut",
+          "onceki_matrah",
+          "emeklilik_kesintisi",
+          "sendika_aidati",
+          "gv_matrahi",
+          "kumulatif_matrah",
+          "gelir_vergisi",
+          "damga_vergisi",
+          "net"
+        ]
+      },
+      "bind": {
+        "table": "steps.bordro.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.bordro.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "bordro.xlsx"
+    }
+  }
+}

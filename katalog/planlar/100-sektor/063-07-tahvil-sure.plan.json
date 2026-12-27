@@ -1,0 +1,88 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "063-07-tahvil-sure",
+  "version": "0.1.0",
+  "description": "Sektör 63, yatırım ve portföy: kupon tarihinde değerlenen tahvillerin nominal, yıllık kupon oranı, yıllık nominal getiri ve kalan kupon dönemi sayısını CSV'den okur, bond-duration ile yılda 2 kupon varsayımıyla fiyatı (2 kesir basamağı), Macaulay süresini ve düzeltilmiş süreyi (yıl, 4 kesir basamağı, half_up; düzeltilmiş süre kesin Macaulay'dan) hesaplar ve tek sayfalık XLSX'e yazar. Bütün veriler uydurma örnektir: tahvil, dönem ve portföy kodları, fiyatlar, getiriler, kupon oranları ve tutarlar gerçek değildir; gerçek bir fon, hisse, tahvil ya da kurumla ilgisi yoktur. Hiçbir çıktı yatırım tavsiyesi, alım-satım emri ya da SPK lisanslı yatırım danışmanlığı değildir; yalnız verilen varsayımlarla aritmetik yapılır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, ayraç virgül; başlıkta kod, nominal, kupon, getiri, donem. kupon ve getiri yıllık oran kesir olarak, donem kalan kupon dönemi sayısı (yılda 2 kupon).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "sure",
+      "skill": {
+        "name": "bond-duration",
+        "version": "0.1.0",
+        "archive_sha256": "eed9f7f05630cb6b64700c94623c7dc7ec4a35220b6950f271e6153e27ab0d60"
+      },
+      "params": {
+        "id_column": "kod",
+        "face_column": "nominal",
+        "coupon_rate_column": "kupon",
+        "yield_column": "getiri",
+        "periods_column": "donem",
+        "frequency": 2,
+        "price_column": "fiyat",
+        "macaulay_column": "macaulay",
+        "modified_column": "duzeltilmis",
+        "decimals": 2,
+        "factor_decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Tahvil sure",
+        "number_columns": [
+          "nominal",
+          "kupon",
+          "getiri",
+          "donem",
+          "fiyat",
+          "macaulay",
+          "duzeltilmis"
+        ]
+      },
+      "bind": {
+        "table": "steps.sure.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sure.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "tahvil-sure.xlsx"
+    }
+  }
+}

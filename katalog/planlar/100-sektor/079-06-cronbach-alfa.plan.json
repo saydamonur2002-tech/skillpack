@@ -1,0 +1,81 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "079-06-cronbach-alfa",
+  "version": "0.1.0",
+  "description": "Sektör 79, anket: katılımcı başına dört Likert maddesi (m1–m4) taşıyan CSV'yi okur, maddelerin Cronbach alfa iç tutarlılık katsayısını 3 kesir basamağıyla (half_up) hesaplar ve tek satırlık sonucu tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; sonuç bilimsel ya da resmî bir sonuç değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta kod, m1, m2, m3, m4 (madde puanları, ondalık metin).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "alfa",
+      "skill": {
+        "name": "cronbach-alpha",
+        "version": "0.1.0",
+        "archive_sha256": "93399b007a49bde7528226c9cb43b4726ce70cbc8f80f18201ab8924cab28450"
+      },
+      "params": {
+        "item_columns": [
+          "m1",
+          "m2",
+          "m3",
+          "m4"
+        ],
+        "decimals": 3,
+        "output_column": "alfa"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Cronbach alfa",
+        "number_columns": [
+          "items",
+          "respondents",
+          "alfa"
+        ]
+      },
+      "bind": {
+        "table": "steps.alfa.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.alfa.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "cronbach-alfa.xlsx"
+    }
+  }
+}

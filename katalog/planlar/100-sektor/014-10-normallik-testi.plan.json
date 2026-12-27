@@ -1,0 +1,79 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "014-10-normallik-testi",
+  "version": "0.1.0",
+  "description": "Sektör 14, kalite: dolum makinesinden alınan numunelerin net ağırlıklarını (numune, agirlik_g) CSV'den okur, Anderson-Darling normallik testiyle (ortalama ve standart sapma örneklemden) n, ortalama, standart sapma, A², düzeltilmiş A*² ve yaklaşık p-değerini hesaplar, alpha 0.05 ile normal yes/no kararını yazar (4 basamak) ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta numune, agirlik_g; en az 8 numune.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "normallik",
+      "skill": {
+        "name": "normality-test",
+        "version": "0.1.0",
+        "archive_sha256": "93d94d8614ae14b02867657b2137baa9011679e3303de8fd834f71ae78f2cb39"
+      },
+      "params": {
+        "value_column": "agirlik_g",
+        "alpha": "0.05",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Normallik",
+        "number_columns": [
+          "n",
+          "mean",
+          "stdev",
+          "a2",
+          "a2_star",
+          "p_value"
+        ]
+      },
+      "bind": {
+        "table": "steps.normallik.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.normallik.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "normallik-testi.xlsx"
+    }
+  }
+}

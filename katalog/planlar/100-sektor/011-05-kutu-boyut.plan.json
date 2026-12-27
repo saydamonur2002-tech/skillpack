@@ -1,0 +1,84 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "011-05-kutu-boyut",
+  "version": "0.1.0",
+  "description": "Sektör 11, lojistik ve ambalaj: farklı FEFCO 0201 (RSC) kutu ölçülerini (iç uzunluk, genişlik, yükseklik) CSV'den okur, çift oluklu karton için sabit kalınlık payları ve yapıştırma kanadıyla her kutunun açınım uzunluğunu, açınım genişliğini ve tek kutu karton alanını (m², 4 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "kutu_csv": {
+      "description": "UTF-8 CSV; başlıkta kutu_kodu, ic_uzunluk_mm, ic_genislik_mm, ic_yukseklik_mm; uzunluk ≥ genişlik.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kutu_csv"
+      }
+    },
+    {
+      "id": "acinim",
+      "skill": {
+        "name": "carton-blank-size",
+        "version": "0.1.0",
+        "archive_sha256": "6970f78edb95829db92d16d1e30496174c015e67d81361343ba1785c10f7fe97"
+      },
+      "params": {
+        "length_column": "ic_uzunluk_mm",
+        "width_column": "ic_genislik_mm",
+        "height_column": "ic_yukseklik_mm",
+        "glue_flap": "32",
+        "length_allowance": "4",
+        "width_allowance": "4",
+        "height_allowance": "8",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kutu acinim",
+        "number_columns": [
+          "ic_uzunluk_mm",
+          "ic_genislik_mm",
+          "ic_yukseklik_mm",
+          "blank_length",
+          "blank_width",
+          "area_m2"
+        ]
+      },
+      "bind": {
+        "table": "steps.acinim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.acinim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kutu-acinim.xlsx"
+    }
+  }
+}

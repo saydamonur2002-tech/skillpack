@@ -1,0 +1,140 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "049-05-hiz-slotlama",
+  "version": "0.1.0",
+  "description": "Sektör 49, depo: ürünlerin yıllık toplama adedini CSV'den okur, adede göre azalan sayısal sıralar (eşitlerde girdi sırası korunur), kümülatif adedi alır, her satırdaki toplam_adet sütununa bölerek kümülatif payı 4 basamak half_up hesaplar, payı 0.80 ve 0.95 sınırlarıyla A/B/C hız sınıfına ayırır (alt sınır dahil: pay < 0.80 → A, 0.80 ≤ pay < 0.95 → B, pay ≥ 0.95 → C) ve tek sayfalık XLSX'e yazar. Toplam adet plana sabit yazılmaz; veride toplam_adet sütunu olarak verilir, böylece plan her veri setinde değişmeden kullanılır. Veriler uydurma örnektir; ürün (SKU), lokasyon, raf, toplayıcı, sipariş, dalga, palet, irsaliye ve tedarikçi kodları, adetler, hacimler, süreler, saatler ve tarihler gerçek değer değildir; gerçek bir deponun verisi değildir.",
+  "inputs": {
+    "urun_csv": {
+      "description": "UTF-8 CSV; başlıkta sku, yillik_adet, toplam_adet; toplam_adet bütün ürünlerin yıllık toplama adedi toplamıdır, her satırda aynı ve sıfırdan büyük değerdir (zincir bu toplamı denetlemez).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.urun_csv"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "yillik_adet",
+            "order": "desc",
+            "type": "decimal"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "kumulatif",
+      "skill": {
+        "name": "table-running-total",
+        "version": "0.1.0",
+        "archive_sha256": "11fce33b721ace90fd84ac7be10556ed91b95ac8ee03715c5ac0783ce8911c53"
+      },
+      "params": {
+        "value_column": "yillik_adet",
+        "output_column": "kumulatif_adet"
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    },
+    {
+      "id": "pay",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "kumulatif_adet",
+        "denominator": {
+          "column": "toplam_adet"
+        },
+        "result_column": "kumulatif_pay",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.kumulatif.result.table"
+      }
+    },
+    {
+      "id": "sinif",
+      "skill": {
+        "name": "table-bucketize",
+        "version": "0.1.0",
+        "archive_sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600"
+      },
+      "params": {
+        "column": "kumulatif_pay",
+        "breaks": [
+          "0.80",
+          "0.95"
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ],
+        "output_column": "hiz_sinifi"
+      },
+      "bind": {
+        "table": "steps.pay.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Slotlama",
+        "number_columns": [
+          "yillik_adet",
+          "toplam_adet",
+          "kumulatif_adet",
+          "kumulatif_pay"
+        ]
+      },
+      "bind": {
+        "table": "steps.sinif.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sinif.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "hiz-slotlama.xlsx"
+    }
+  }
+}

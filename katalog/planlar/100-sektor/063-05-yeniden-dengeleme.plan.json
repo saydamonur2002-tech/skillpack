@@ -1,0 +1,82 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "063-05-yeniden-dengeleme",
+  "version": "0.1.0",
+  "description": "Sektör 63, portföy yönetimi: varlıkların mevcut değerini ve hedef ağırlığını (toplamı tam 1) CSV'den okur; 1250 birim yeni para eklendiğinde toplam değer, her varlığın hedef değeri, işlem tutarı = hedef − mevcut ve yönü (al/sat/tut) 2 basamak half_up hesaplar ve tek sayfalık XLSX'e yazar. Tutarlar para birimi cinsindendir, adet değildir; komisyon, vergi, lot ve tolerans bandı yoktur; beceri emir vermez, hiçbir sisteme bağlanmaz. Bütün varlık, tutar, değer ve getiri değerleri uydurma örnektir; gerçek fon, hisse, tahvil ya da kurum verisi değildir. Çıktı yatırım tavsiyesi, alım-satım emri ya da lisanslı yatırım danışmanlığı değildir; yalnız verilen değerlerden aritmetik hesaptır.",
+  "inputs": {
+    "portfoy_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta varlik, sinif, deger, hedef_agirlik (kesir, toplamı tam 1).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.portfoy_csv"
+      }
+    },
+    {
+      "id": "dengele",
+      "skill": {
+        "name": "rebalance-trades",
+        "version": "0.1.0",
+        "archive_sha256": "62d72a951a6a642363e486329c15cb7beb1936ab7509b7c17095087007e3aa79"
+      },
+      "params": {
+        "asset_column": "varlik",
+        "value_column": "deger",
+        "weight_column": "hedef_agirlik",
+        "contribution": "1250",
+        "target_value_column": "hedef_deger",
+        "trade_column": "islem_tutari",
+        "side_column": "yon",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Dengeleme",
+        "number_columns": [
+          "deger",
+          "hedef_agirlik",
+          "hedef_deger",
+          "islem_tutari"
+        ]
+      },
+      "bind": {
+        "table": "steps.dengele.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.dengele.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yeniden-dengeleme.xlsx"
+    }
+  }
+}

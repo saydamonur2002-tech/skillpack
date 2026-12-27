@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "058-10-benford-ilk-hane",
+  "version": "0.1.0",
+  "description": "Sektör 58, muhasebe: fatura tutarlarını (fatura, tutar) CSV'den okur, sıfır dışı tutarların ilk anlamlı hane (1–9) dağılımını logaritmik ilk hane beklentisi log10(1 + 1/d) ile yan yana 9 satırlık tabloda verir (benford-first-digit; 4 kesir basamağı, half_up; sıfır tutarlar sayılmaz, ayrıca sayılır) ve tek sayfalık XLSX'e yazar. Uygunluk testi, eşik ya da karar yoktur; tablo bir hile tespiti ya da denetim görüşü değildir. Veriler uydurma örnektir; şirket, hesap, fiş, fatura, cari ve kalem kodları, tutarlar, KDV oranları, tolerans eşikleri ve tarihler gerçek değer değildir; hesap kodları Tek Düzen Hesap Planı'ndan alınmamış kısa kodlardır; oranlar ve eşikler vergi ya da muhasebe mevzuatından alınmamıştır. Hiçbir çıktı denetim görüşü, hile tespiti, vergi ya da hukuki görüş değildir.",
+  "inputs": {
+    "tutar_csv": {
+      "description": "UTF-8 CSV; başlıkta fatura, tutar; tutar işaretli ondalık metin (iadede eksi, sıfır olabilir).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.tutar_csv"
+      }
+    },
+    {
+      "id": "benford",
+      "skill": {
+        "name": "benford-first-digit",
+        "version": "0.1.0",
+        "archive_sha256": "9c013355ea4995709ffa33c85d7b42f23d7855683d16604b42d560c93953f9c9"
+      },
+      "params": {
+        "amount_column": "tutar",
+        "digit_column": "hane",
+        "observed_count_column": "adet",
+        "observed_share_column": "gozlenen",
+        "expected_share_column": "beklenen",
+        "difference_column": "fark",
+        "count_total_column": "sayilan",
+        "zero_count_column": "sifir",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Benford ilk hane",
+        "number_columns": [
+          "adet",
+          "gozlenen",
+          "beklenen",
+          "fark",
+          "sayilan",
+          "sifir"
+        ]
+      },
+      "bind": {
+        "table": "steps.benford.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.benford.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "benford-ilk-hane.xlsx"
+    }
+  }
+}

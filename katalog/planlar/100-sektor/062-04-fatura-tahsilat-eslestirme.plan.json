@@ -1,0 +1,106 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "062-04-fatura-tahsilat-eslestirme",
+  "version": "0.1.0",
+  "description": "Sektör 62, tahsilat: fatura-tahsilat eşleştirme. Banka tahsilatlarını (tahsilat_no, tarih, tutar, aciklama) ve açık faturaları (fatura_no, musteri, vade, tutar) iki ayrı CSV'den okur, bank-reconciliation-match ile tahsilatları banka, faturaları defter tarafı olarak tutarın kesin eşitliği ve en çok 5 gün farkla (gün farkı = fatura vadesi − tahsilat tarihi) açgözlü ve birebir eşleştirir; eşleşen çiftleri, bankada açık tahsilatları ve defterde açık faturaları tek tabloda listeler ve tek sayfalık XLSX'e yazar. Açıklama metni eşleştirmede kullanılmaz; kısmi ödeme ve toplu tahsilat bölme yoktur. Veriler uydurma örnektir: müşteri, fatura, tutar, tarih, oran ve tahsilat değerleri gerçek değildir; kısa kodlar kullanılmıştır. Çıktı hukuki, icra ya da muhasebe görüşü değildir.",
+  "inputs": {
+    "tahsilat_csv": {
+      "description": "UTF-8 CSV (banka tarafı); başlıkta tahsilat_no (benzersiz), tarih (YYYY-MM-DD), tutar (giriş artı), aciklama (eşleştirmede kullanılmaz).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "fatura_csv": {
+      "description": "UTF-8 CSV (defter tarafı); başlıkta fatura_no (benzersiz), musteri, vade (YYYY-MM-DD), tutar (beklenen tahsilat, artı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_tahsilat",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.tahsilat_csv"
+      }
+    },
+    {
+      "id": "oku_fatura",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.fatura_csv"
+      }
+    },
+    {
+      "id": "esle",
+      "skill": {
+        "name": "bank-reconciliation-match",
+        "version": "0.1.0",
+        "archive_sha256": "bf35ce7c2440cca758cee2e291c5c4c88c2283bce216fe69dd9a0e78adefcaac"
+      },
+      "params": {
+        "bank_id_column": "tahsilat_no",
+        "bank_date_column": "tarih",
+        "bank_amount_column": "tutar",
+        "book_id_column": "fatura_no",
+        "book_date_column": "vade",
+        "book_amount_column": "tutar",
+        "max_day_gap": 5,
+        "out_status_column": "durum",
+        "out_bank_id_column": "tahsilat_no",
+        "out_book_id_column": "fatura_no",
+        "out_bank_date_column": "tahsilat_tarihi",
+        "out_book_date_column": "fatura_vade",
+        "out_amount_column": "tutar",
+        "out_day_gap_column": "gun_farki"
+      },
+      "bind": {
+        "bank": "steps.oku_tahsilat.result.table",
+        "book": "steps.oku_fatura.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Eslestirme",
+        "number_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.esle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.esle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "fatura-tahsilat-eslestirme.xlsx"
+    }
+  }
+}

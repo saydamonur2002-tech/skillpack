@@ -1,0 +1,112 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "047-05-teslim-gecikmesi",
+  "version": "0.1.0",
+  "description": "Sektör 4, taşımacılık: gönderi CSV'sini (gonderi, musteri, taahhut_tarihi, teslim_tarihi) okur, her gönderide gecikme_gun = teslim − taahhüt takvim günü farkını bulur, sabit eşikle işaretler (lower 0, upper 0: eksi gün low = erken, 0 ok = zamanında, artı gün high = gecikmeli), işaret bazında gönderi sayar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; kodlar, ölçüler, ağırlıklar, tarihler ve fiyatlar gerçek değer değildir.",
+  "inputs": {
+    "gonderi_csv": {
+      "description": "UTF-8 CSV; başlıkta gonderi, musteri, taahhut_tarihi, teslim_tarihi (YYYY-MM-DD).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.gonderi_csv"
+      }
+    },
+    {
+      "id": "fark",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "taahhut_tarihi"
+        },
+        "end": {
+          "column": "teslim_tarihi"
+        },
+        "output_column": "gecikme_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "gecikme_gun",
+        "lower": "0",
+        "upper": "0",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.fark.result.table"
+      }
+    },
+    {
+      "id": "say",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "durum"
+        ],
+        "output_column": "adet"
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Teslim",
+        "number_columns": [
+          "adet"
+        ]
+      },
+      "bind": {
+        "table": "steps.say.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.say.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "teslim-gecikmesi.xlsx"
+    }
+  }
+}

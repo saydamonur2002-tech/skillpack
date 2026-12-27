@@ -1,0 +1,79 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "071-06-bir-tekrar-maksimum",
+  "version": "0.1.0",
+  "description": "Spor salonu, tahmini bir tekrar maksimumu: üyelerin kaldırdığı ağırlık (kg) ve tekrar kayıtlarını CSV'den okur, one-rep-max ile her satıra Epley (r ≥ 2 için w × (30 + r) / 30) ve Brzycki (w × 36 / (37 − r)) tahminlerini 1 kesir basamağıyla (half_up) ekler; tekrar 1'de iki tahmin de ağırlığın kendisidir, tekrar 1–10 dışı girdi geçersizdir. Sonucu XLSX'e yazar. Üye kodları, ağırlıklar ve tekrarlar uydurmadır. Veriler uydurma örnektir; çıktı tıbbi değerlendirme, egzersiz reçetesi, antrenman programı, diyet ya da sağlık tavsiyesi değildir. Çalışma ağırlığı, yüzde tablosu ya da set/tekrar önerisi üretilmez.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta uye, egzersiz, agirlik_kg, tekrar; ağırlık kg ondalık metin (> 0), tekrar 1–10 tam sayı.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "tahmin",
+      "skill": {
+        "name": "one-rep-max",
+        "version": "0.1.0",
+        "archive_sha256": "bf68173c0f7a73206a0a9970a1613ba8f93e825c736e7a5e9c279fbc52127a7a"
+      },
+      "params": {
+        "weight_column": "agirlik_kg",
+        "reps_column": "tekrar",
+        "epley_column": "epley_1rm",
+        "brzycki_column": "brzycki_1rm",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Bir tekrar maksimum",
+        "number_columns": [
+          "agirlik_kg",
+          "tekrar",
+          "epley_1rm",
+          "brzycki_1rm"
+        ]
+      },
+      "bind": {
+        "table": "steps.tahmin.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.tahmin.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "bir-tekrar-maksimum.xlsx"
+    }
+  }
+}

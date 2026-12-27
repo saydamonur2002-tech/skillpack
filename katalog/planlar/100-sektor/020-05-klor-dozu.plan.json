@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "020-05-klor-dozu",
+  "version": "0.1.0",
+  "description": "Sektör 20, su: dezenfeksiyon noktaları CSV'sini (debi m³/h, uygulanacak doz mg/L) okur, saf klor ihtiyacını (kg/gün) ve sıvı ürün besleme debisini (L/saat) 2 basamakla hesaplar ve tek sayfalık XLSX'e yazar. Klor talebi, kalıntı ve CT kapsam dışıdır. Su verileri uydurma örnektir: dozlar, debiler, ürün etkin madde oranı (%11.5) ve yoğunluğu (1.19 kg/L) gerçek bir ürün ya da tesis değeri değildir.",
+  "inputs": {
+    "doz_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta nokta, debi_m3h (m³/saat), doz_mg_l (mg/L, nokta ondalık).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.doz_csv"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "chlorine-dose-calc",
+        "version": "0.1.0",
+        "archive_sha256": "ff0e61f3c3c44adf250d3a9ad122f7ead9fbfd79a8fbf38d490e279906d48477"
+      },
+      "params": {
+        "flow_column": "debi_m3h",
+        "flow_unit": "m3/h",
+        "dose_column": "doz_mg_l",
+        "product_percent": "11.5",
+        "product_density": "1.19",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Klor dozu",
+        "number_columns": [
+          "debi_m3h",
+          "doz_mg_l",
+          "chlorine_kg_per_day",
+          "product_l_per_h"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "klor-dozu.xlsx"
+    }
+  }
+}

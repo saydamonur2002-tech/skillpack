@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "027-03-kira-carpani",
+  "version": "0.1.0",
+  "description": "Sektör 27, gayrimenkul: daire CSV'sinden (daire, fiyat_tl, yillik_kira_tl) kira çarpanı = fiyat_tl / yillik_kira_tl (yıl cinsinden geri dönüş süresi; 2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Gayrimenkul verileri uydurma örnektir; fiyat, metrekare, kira, faiz oranı, vade, harç ve komisyon oranları gerçek değer değildir, banka, resmi harç ya da tapu tablosundan kopyalanmamıştır.",
+  "inputs": {
+    "daire_csv": {
+      "description": "UTF-8 CSV; başlıkta daire, fiyat_tl, yillik_kira_tl (ondalık, nokta ayraç; yıllık kira sıfır olamaz).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.daire_csv"
+      }
+    },
+    {
+      "id": "carpan",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "fiyat_tl",
+        "denominator": {
+          "column": "yillik_kira_tl"
+        },
+        "result_column": "kira_carpani",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kira çarpanı",
+        "number_columns": [
+          "fiyat_tl",
+          "yillik_kira_tl",
+          "kira_carpani"
+        ]
+      },
+      "bind": {
+        "table": "steps.carpan.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.carpan.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kira-carpani.xlsx"
+    }
+  }
+}

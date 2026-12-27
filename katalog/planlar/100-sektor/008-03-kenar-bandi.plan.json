@@ -1,0 +1,92 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "008-03-kenar-bandi",
+  "version": "0.1.0",
+  "description": "Sektör 8, mobilya: parça listesini (parca, boy_mm, en_mm, adet, boy_kenar, en_kenar) CSV'den okur, bantlanacak boy ve en kenarı sayıları ve kenar başına 25 mm ek payla her satırın kenar bandı metrajını metre olarak (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "parca_csv": {
+      "description": "UTF-8 CSV; başlıkta parca, boy_mm, en_mm, adet, boy_kenar, en_kenar (kenar sayıları 0, 1 ya da 2).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.parca_csv"
+      }
+    },
+    {
+      "id": "bant",
+      "skill": {
+        "name": "edge-banding-length",
+        "version": "0.1.0",
+        "archive_sha256": "03fc23ee2f05a5b520fe17f199e2f8b0c0368ad747a5f04411061bfe960c988b"
+      },
+      "params": {
+        "length_column": "boy_mm",
+        "width_column": "en_mm",
+        "quantity": {
+          "column": "adet"
+        },
+        "length_edges": {
+          "column": "boy_kenar"
+        },
+        "width_edges": {
+          "column": "en_kenar"
+        },
+        "allowance_mm": {
+          "constant": "25"
+        },
+        "output_column": "bant_m",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kenar bandi",
+        "number_columns": [
+          "boy_mm",
+          "en_mm",
+          "adet",
+          "boy_kenar",
+          "en_kenar",
+          "bant_m"
+        ]
+      },
+      "bind": {
+        "table": "steps.bant.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.bant.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kenar-bandi.xlsx"
+    }
+  }
+}

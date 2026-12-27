@@ -1,0 +1,98 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "069-09-sivi-dengesi",
+  "version": "0.1.0",
+  "description": "Sektör 69, hasta bakımı: sıvı izlem kayıtlarını CSV'den okur (her satırda aynı zaman diliminde alınan ve çıkarılan ml), hasta başına alınan ve çıkarılan miktarları kesin toplar (table-group-sum), sıvı dengesini alınan − çıkarılan olarak hesaplar (table-column-subtract, yuvarlamasız) ve tek sayfalık XLSX'e yazar. Sıvı miktarları uydurma değerdir, kılavuzdan alınmamıştır; denge için eşik ya da yorum yoktur. Veriler uydurma örnektir; hasta, personel ve ilaç kodları gerçek kişi, kurum ya da ürün değildir. Hiçbir çıktı tıbbi tanı, bakım planı, ilaç dozu önerisi ya da klinik karar değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta hasta, zaman, alinan_ml, cikarilan_ml (ml, ondalık metin).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "hasta"
+        ],
+        "sum_columns": [
+          "alinan_ml",
+          "cikarilan_ml"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "denge",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "alinan_ml",
+        "subtrahend": {
+          "column": "cikarilan_ml"
+        },
+        "result_column": "denge_ml"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Sivi dengesi",
+        "number_columns": [
+          "alinan_ml",
+          "cikarilan_ml",
+          "denge_ml"
+        ]
+      },
+      "bind": {
+        "table": "steps.denge.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denge.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "sivi-dengesi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,1062 @@
+{
+ "sozlesme": "skillpack-arayuz/0.1",
+ "aciklama": "M ve G serisi paketler bu katalogun function profili dışında; arayüz türü öneridir. M021–M049 ve G001–G012 arşivleri bu depoya yüklenmedi.",
+ "paket_sayisi": 61,
+ "paketler": [
+  {
+   "ad": "G001",
+   "baslik": "Fixed-timestep game loop scheduler (MainLoop.js animate)",
+   "kategori": {
+    "no": 8,
+    "ad": "Yazılım Geliştirme"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "yazilim",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "G002",
+   "baslik": "Top-down tile city generator (roads, sidewalks, buildings, parks, points of interest)",
+   "kategori": {
+    "no": 6,
+    "ad": "Görsel Tasarım"
+   },
+   "arayuz": {
+    "ui_kind": "uygulama",
+    "ui_template": "tuval"
+   },
+   "queue": "tasarim",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "G003",
+   "baslik": "2D vehicle kinematics (kinematic bicycle model: accelerate, brake, steer)",
+   "kategori": {
+    "no": 8,
+    "ad": "Yazılım Geliştirme"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "yazilim",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "G004",
+   "baslik": "2D collision detection and push-out vector (SAT.js: circles, boxes, convex polygons)",
+   "kategori": {
+    "no": 8,
+    "ad": "Yazılım Geliştirme"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "yazilim",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "G005",
+   "baslik": "A* path finding on a tile grid (python-pathfinding)",
+   "kategori": {
+    "no": 8,
+    "ad": "Yazılım Geliştirme"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "yazilim",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "G006",
+   "baslik": "NPC steering behaviours: seek, flee, arrive, pursuit (Yuka)",
+   "kategori": {
+    "no": 8,
+    "ad": "Yazılım Geliştirme"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "yazilim",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "G007",
+   "baslik": "Wanted level (0-5 stars) and police response rules",
+   "kategori": {
+    "no": 8,
+    "ad": "Yazılım Geliştirme"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "yazilim",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "G008",
+   "baslik": "Mission chain validation and mission state machine (goto, deliver, escape, collect)",
+   "kategori": {
+    "no": 8,
+    "ad": "Yazılım Geliştirme"
+   },
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "form"
+   },
+   "queue": "yazilim",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "G009",
+   "baslik": "Game economy: wallet, shop catalog and inventory ledger",
+   "kategori": {
+    "no": 8,
+    "ad": "Yazılım Geliştirme"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "yazilim",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "G010",
+   "baslik": "Save and load game state (versioned JSON envelope with FNV-1a checksum)",
+   "kategori": {
+    "no": 8,
+    "ad": "Yazılım Geliştirme"
+   },
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "form"
+   },
+   "queue": "yazilim",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "G011",
+   "baslik": "Procedural sound effects with ZzFX (horn, crash, siren, pickup, cash, mission, wasted, engine)",
+   "kategori": {
+    "no": 7,
+    "ad": "Ses ve Video"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "tasarim",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "G012",
+   "baslik": "Self-contained HTML5 canvas game builder (top-down city driving game)",
+   "kategori": {
+    "no": 6,
+    "ad": "Görsel Tasarım"
+   },
+   "arayuz": {
+    "ui_kind": "uygulama",
+    "ui_template": "tuval"
+   },
+   "queue": "tasarim",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M001",
+   "baslik": "Consistent-end cubic spline and derivatives",
+   "kategori": {
+    "no": 5,
+    "ad": "Matematik ve Hesaplama"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "matematik",
+   "yonlendirme": [],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M002",
+   "baslik": "Fornberg arbitrary-grid finite-difference weights",
+   "kategori": {
+    "no": 5,
+    "ad": "Matematik ve Hesaplama"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "matematik",
+   "yonlendirme": [],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M003",
+   "baslik": "WGS84 Vincenty inverse geodesic",
+   "kategori": {
+    "no": 16,
+    "ad": "Coğrafya ve Ulaşım"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik"
+   ],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M004",
+   "baslik": "Spherical great-circle distance and bearings",
+   "kategori": {
+    "no": 16,
+    "ad": "Coğrafya ve Ulaşım"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik"
+   ],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M005",
+   "baslik": "Mercator rhumb-line distance and constant bearing",
+   "kategori": {
+    "no": 16,
+    "ad": "Coğrafya ve Ulaşım"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik"
+   ],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M006",
+   "baslik": "Robust biweight location, midvariance and scale",
+   "kategori": {
+    "no": 5,
+    "ad": "Matematik ve Hesaplama"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "matematik",
+   "yonlendirme": [],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M007",
+   "baslik": "Median absolute deviation and Gaussian scale",
+   "kategori": {
+    "no": 5,
+    "ad": "Matematik ve Hesaplama"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "matematik",
+   "yonlendirme": [],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M008",
+   "baslik": "One-level orthonormal Haar analysis and reconstruction",
+   "kategori": {
+    "no": 5,
+    "ad": "Matematik ve Hesaplama"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "matematik",
+   "yonlendirme": [],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M009",
+   "baslik": "Masked image center of mass",
+   "kategori": {
+    "no": 13,
+    "ad": "Mühendislik ve Bilim"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "matematik",
+    "tasarim",
+    "veri"
+   ],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M010",
+   "baslik": "Weighted graph combinatorial and normalized Laplacians",
+   "kategori": {
+    "no": 5,
+    "ad": "Matematik ve Hesaplama"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "matematik",
+   "yonlendirme": [],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M011",
+   "baslik": "Bracketed polynomial roots with safeguarded Brent interpolation",
+   "kategori": {
+    "no": 5,
+    "ad": "Matematik ve Hesaplama"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "matematik",
+   "yonlendirme": [],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M012",
+   "baslik": "QUADPACK 21-point Gauss–Kronrod panel and error diagnostics",
+   "kategori": {
+    "no": 5,
+    "ad": "Matematik ve Hesaplama"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "matematik",
+   "yonlendirme": [],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M013",
+   "baslik": "Fehlberg 7(8) fixed-step affine linear ODE propagation",
+   "kategori": {
+    "no": 5,
+    "ad": "Matematik ve Hesaplama"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "matematik",
+   "yonlendirme": [],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M014",
+   "baslik": "Cephes regularized incomplete gamma lower and upper tails",
+   "kategori": {
+    "no": 5,
+    "ad": "Matematik ve Hesaplama"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "matematik",
+   "yonlendirme": [],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M015",
+   "baslik": "Cephes regularized incomplete beta with symmetry and dual fractions",
+   "kategori": {
+    "no": 5,
+    "ad": "Matematik ve Hesaplama"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "matematik",
+   "yonlendirme": [],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M016",
+   "baslik": "Unblocked partial-pivot LU factorization and dense linear solve",
+   "kategori": {
+    "no": 5,
+    "ad": "Matematik ve Hesaplama"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "matematik",
+   "yonlendirme": [],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M017",
+   "baslik": "Linear-time partial-pivot tridiagonal system solve",
+   "kategori": {
+    "no": 5,
+    "ad": "Matematik ve Hesaplama"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "matematik",
+   "yonlendirme": [],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M018",
+   "baslik": "Proleptic Gregorian date to two-part Julian date and MJD",
+   "kategori": {
+    "no": 13,
+    "ad": "Mühendislik ve Bilim"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "matematik",
+    "tasarim",
+    "veri"
+   ],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M019",
+   "baslik": "IAU 2000 Earth rotation angle from split UT1 Julian date",
+   "kategori": {
+    "no": 13,
+    "ad": "Mühendislik ve Bilim"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "matematik",
+    "tasarim",
+    "veri"
+   ],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M020",
+   "baslik": "IAU 2006 frame-bias and precession matrix from TT",
+   "kategori": {
+    "no": 13,
+    "ad": "Mühendislik ve Bilim"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "matematik",
+    "tasarim",
+    "veri"
+   ],
+   "arsiv": "paketler/sayisal-2026-11-11/",
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M021",
+   "baslik": "Polyline simplification with radial pre-filter and Ramer-Douglas-Peucker",
+   "kategori": {
+    "no": 16,
+    "ad": "Coğrafya ve Ulaşım"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik"
+   ],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M022",
+   "baslik": "Base58 and Base58Check encoding and decoding (Bitcoin alphabet)",
+   "kategori": {
+    "no": 9,
+    "ad": "Veri Yönetimi"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "veri",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M023",
+   "baslik": "Jaro and Jaro-Winkler string similarity with optional long-string tolerance",
+   "kategori": {
+    "no": 9,
+    "ad": "Veri Yönetimi"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "veri",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M024",
+   "baslik": "Encoded polyline algorithm format encode and decode",
+   "kategori": {
+    "no": 16,
+    "ad": "Coğrafya ve Ulaşım"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik"
+   ],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M025",
+   "baslik": "Geohash encode, decode with bounding box, and eight neighbours",
+   "kategori": {
+    "no": 16,
+    "ad": "Coğrafya ve Ulaşım"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik"
+   ],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M026",
+   "baslik": "Point-in-polygon, bounding box and centre of a polygon",
+   "kategori": {
+    "no": 16,
+    "ad": "Coğrafya ve Ulaşım"
+   },
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "harita"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik"
+   ],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M027",
+   "baslik": "Spherical area of GeoJSON polygons (m², hectares, km²)",
+   "kategori": {
+    "no": 16,
+    "ad": "Coğrafya ve Ulaşım"
+   },
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "harita"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik"
+   ],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M028",
+   "baslik": "Destination point, bearing, midpoint and cross-track distance on a sphere",
+   "kategori": {
+    "no": 16,
+    "ad": "Coğrafya ve Ulaşım"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik"
+   ],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M029",
+   "baslik": "Slippy-map tile math: lon/lat to z/x/y, tile bounds, quadkeys, parent and children",
+   "kategori": {
+    "no": 16,
+    "ad": "Coğrafya ve Ulaşım"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik"
+   ],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M030",
+   "baslik": "Offline road routing (A*/Dijkstra) with distance, time and street list",
+   "kategori": {
+    "no": 16,
+    "ad": "Coğrafya ve Ulaşım"
+   },
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "harita"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik"
+   ],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M031",
+   "baslik": "Travel-time/distance matrix and isochrone (reachable roads within N minutes)",
+   "kategori": {
+    "no": 16,
+    "ad": "Coğrafya ve Ulaşım"
+   },
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "harita"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik"
+   ],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M032",
+   "baslik": "Offline place search (geocode) and reverse geocode on a local places file",
+   "kategori": {
+    "no": 16,
+    "ad": "Coğrafya ve Ulaşım"
+   },
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "harita"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik"
+   ],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M033",
+   "baslik": "Nearby places: nearest-N and within-radius search by category",
+   "kategori": {
+    "no": 16,
+    "ad": "Coğrafya ve Ulaşım"
+   },
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "harita"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik"
+   ],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M034",
+   "baslik": "Static map renderer: GeoJSON to SVG (with optional offline road basemap)",
+   "kategori": {
+    "no": 16,
+    "ad": "Coğrafya ve Ulaşım"
+   },
+   "arayuz": {
+    "ui_kind": "uygulama",
+    "ui_template": "harita"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik"
+   ],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M035",
+   "baslik": "Unit conversion over a pint-generated table (length, mass, time, area, volume, speed, pressure, energy, power, temperature, data, angle, frequency, force, density)",
+   "kategori": {
+    "no": 5,
+    "ad": "Matematik ve Hesaplama"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "matematik",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M036",
+   "baslik": "Date and time differences, time-zone conversion and calendar arithmetic (IANA tzdata)",
+   "kategori": {
+    "no": 10,
+    "ad": "Kişisel Organizasyon"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "ofis",
+    "sistem"
+   ],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M037",
+   "baslik": "Loan, annuity and cash-flow calculations (numpy-financial port) with amortization table",
+   "kategori": {
+    "no": 11,
+    "ad": "Ekonomi ve İşletme"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik",
+    "ofis"
+   ],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M038",
+   "baslik": "Descriptive statistics, t-based confidence interval, one-sample t-test, Pearson and Spearman correlation",
+   "kategori": {
+    "no": 5,
+    "ad": "Matematik ve Hesaplama"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "matematik",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M039",
+   "baslik": "Small dense matrix operations: determinant, inverse, linear solve, product, transpose, trace, rank and condition number",
+   "kategori": {
+    "no": 5,
+    "ad": "Matematik ve Hesaplama"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "matematik",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M040",
+   "baslik": "CRC checksums (41 predefined 8/16/24/32/64-bit algorithms plus custom parameters, crcmod port)",
+   "kategori": {
+    "no": 9,
+    "ad": "Veri Yönetimi"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "veri",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M041",
+   "baslik": "IBAN validation (ISO 13616 mod-97, per-country length and BBAN structure, Turkish bank lookup)",
+   "kategori": {
+    "no": 11,
+    "ad": "Ekonomi ve İşletme"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik",
+    "ofis"
+   ],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M042",
+   "baslik": "Luhn check and payment-card brand detection by IIN range (no number is stored or returned)",
+   "kategori": {
+    "no": 11,
+    "ad": "Ekonomi ve İşletme"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "veri",
+    "matematik",
+    "ofis"
+   ],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M043",
+   "baslik": "JSON Schema validation (drafts 2020-12, 2019-09, 7, 6, 4) with JSON-pointer error list, offline",
+   "kategori": {
+    "no": 9,
+    "ad": "Veri Yönetimi"
+   },
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "form"
+   },
+   "queue": "veri",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M044",
+   "baslik": "Python code checks with the standard-library ast (unused imports/variables, bare except, mutable defaults, literal \"is\", None/True comparisons, f-strings, duplicate keys, complexity)",
+   "kategori": {
+    "no": 8,
+    "ad": "Yazılım Geliştirme"
+   },
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "form"
+   },
+   "queue": "yazilim",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M045",
+   "baslik": "CSV cleaning and profiling (encoding, delimiter and header detection, trimming, empty/duplicate rows, Turkish number and date formats)",
+   "kategori": {
+    "no": 9,
+    "ad": "Veri Yönetimi"
+   },
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "form"
+   },
+   "queue": "veri",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M046",
+   "baslik": "Excel .xlsx reader (sheets, ranges, typed cells, dates in 1900/1904 systems, cached formula results)",
+   "kategori": {
+    "no": 1,
+    "ad": "Ofis ve Belge İşleri"
+   },
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "form"
+   },
+   "queue": "ofis",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M047",
+   "baslik": "PDF text and metadata extraction with pypdf (page selection, layout mode, Turkish-aware search)",
+   "kategori": {
+    "no": 1,
+    "ad": "Ofis ve Belge İşleri"
+   },
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "form"
+   },
+   "queue": "ofis",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M048",
+   "baslik": "Natural-language date parsing for Turkish and English (absolute dates, relative expressions, weekdays, times) against an explicit reference time",
+   "kategori": {
+    "no": 10,
+    "ad": "Kişisel Organizasyon"
+   },
+   "arayuz": {
+    "ui_kind": "widget",
+    "ui_template": "widget"
+   },
+   "queue": "diger",
+   "yonlendirme": [
+    "ofis",
+    "sistem"
+   ],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  },
+  {
+   "ad": "M049",
+   "baslik": "Text comparison with difflib (unified diff, ndiff, line opcodes, word-level changes, similarity ratio, close matches)",
+   "kategori": {
+    "no": 9,
+    "ad": "Veri Yönetimi"
+   },
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "form"
+   },
+   "queue": "veri",
+   "yonlendirme": [],
+   "arsiv": null,
+   "not": "Girdi/çıktı alanları paketin kendi manifest.json dosyasındadır."
+  }
+ ]
+}

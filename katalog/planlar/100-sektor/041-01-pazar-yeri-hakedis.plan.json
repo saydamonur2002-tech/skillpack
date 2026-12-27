@@ -1,0 +1,102 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "041-01-pazar-yeri-hakedis",
+  "version": "0.1.0",
+  "description": "Sektör 41, e-ticaret: pazar yeri sipariş satırlarını CSV'den okur, her siparişte komisyon = tutar × oran / 100 (2 basamak, half_up) ve net hakediş = tutar − komisyon − sabit hizmet bedeli hesaplar, mağaza bazında tutar, komisyon, hizmet bedeli ve neti toplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: sipariş, müşteri, ürün ve kargo kodları, tarihler, tutarlar, oranlar ve desiler gerçek değer değildir; hiçbir pazar yerinin ya da firmanın tablosu veya verisi kullanılmamıştır.",
+  "inputs": {
+    "siparis_csv": {
+      "description": "UTF-8 CSV; başlıkta siparis, magaza, tutar, komisyon_orani (yüzde), hizmet_bedeli.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.siparis_csv"
+      }
+    },
+    {
+      "id": "hakedis",
+      "skill": {
+        "name": "marketplace-fee-net",
+        "version": "0.1.0",
+        "archive_sha256": "dc587fac770feb580db0bbe186b17baa979aba3aa702e9e8679d02c3ee35dffc"
+      },
+      "params": {
+        "amount_column": "tutar",
+        "rate_column": "komisyon_orani",
+        "fee_column": "hizmet_bedeli",
+        "commission_column": "komisyon",
+        "net_column": "net",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "magaza"
+        ],
+        "sum_columns": [
+          "tutar",
+          "komisyon",
+          "hizmet_bedeli",
+          "net"
+        ]
+      },
+      "bind": {
+        "table": "steps.hakedis.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Hakedis",
+        "number_columns": [
+          "tutar",
+          "komisyon",
+          "hizmet_bedeli",
+          "net"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "pazar-yeri-hakedis.xlsx"
+    }
+  }
+}

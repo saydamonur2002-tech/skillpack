@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "015-03-kazan-verimi",
+  "version": "0.1.0",
+  "description": "Sektör 15, enerji: kazan baca gazı ölçümlerini (baca gazı sıcaklığı, yakma havası sıcaklığı, kuru baca gazında O2 %, diğer kayıplar %) CSV'den okur, Siegert tipi formülle baca gazı kaybını qA = (tA − tL)·(A1/(21 − O2) + B) ve dolaylı verimi η = 100 − qA − diğer kayıplar (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. A1 = 0.66 ve B = 0.009 yalnız hesap kuralını sınamak için seçilmiş ÖRNEK katsayılardır; belirli bir yakıtın doğrulanmış katsayısı değildir, gerçek kullanımda yakıta uygun katsayı verilmelidir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, ayraç virgül; başlıkta kazan, t_baca, t_hava (°C), o2 (hacimce % kuru gaz, 0 ≤ O2 < 21), diger_kayip (% yakıt enerjisi).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "verim",
+      "skill": {
+        "name": "boiler-efficiency-indirect",
+        "version": "0.1.0",
+        "archive_sha256": "bf001bf155b8df2d750cd431fe8aa907531d15d0c9ee4b6cb440e82ff7624cdc"
+      },
+      "params": {
+        "flue_temp_column": "t_baca",
+        "air_temp_column": "t_hava",
+        "o2_column": "o2",
+        "a1": "0.66",
+        "b": "0.009",
+        "other_losses": {
+          "column": "diger_kayip"
+        },
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kazan verimi",
+        "number_columns": [
+          "t_baca",
+          "t_hava",
+          "o2",
+          "diger_kayip",
+          "flue_gas_loss",
+          "efficiency"
+        ]
+      },
+      "bind": {
+        "table": "steps.verim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.verim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kazan-verimi.xlsx"
+    }
+  }
+}

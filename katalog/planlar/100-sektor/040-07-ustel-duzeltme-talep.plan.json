@@ -1,0 +1,78 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "040-07-ustel-duzeltme-talep",
+  "version": "0.1.0",
+  "description": "Sektör 40, stok ve depo yönetimi: aylık talep serisini CSV'den okur, her ürün için ayrı seri olarak (group_column urun, satırlar ay sırasında) basit üstel düzeltme uygular (alfa 0.3, başlangıç S_1 = ilk ayın talebi, 1 basamak half_up), düzeltilmiş değeri ve bir adım ileri tahmini (F_t = S_{t-1}; her ürünün ilk ayında boş) yeni sütun olarak ekler ve tek sayfalık XLSX'e yazar. Tahmin sütunu ilk satırlarda boş metin taşıdığı için XLSX'te metin hücresidir. Stok verileri uydurma örnektir: depo, ürün, lot ve tedarikçi kodları, tarihler, miktarlar, maliyetler, talep ve z değerleri gerçek değer değildir; gerçek bir firmanın verisi ya da resmî bir tablo kullanılmadı.",
+  "inputs": {
+    "talep_csv": {
+      "description": "UTF-8 CSV; başlıkta ay (YYYY-MM), urun, talep; satırlar ay sırasında, ürünler iç içe.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.talep_csv"
+      }
+    },
+    {
+      "id": "duzelt",
+      "skill": {
+        "name": "exponential-smoothing",
+        "version": "0.1.0",
+        "archive_sha256": "964e2ac4f29965b2d464424a1e16d3f69f9cbbe0fa24b248243c1f85697fa883"
+      },
+      "params": {
+        "value_column": "talep",
+        "alpha": "0.3",
+        "output_column": "duzeltilmis",
+        "forecast_column": "tahmin",
+        "group_column": "urun",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Talep tahmini",
+        "number_columns": [
+          "talep",
+          "duzeltilmis"
+        ]
+      },
+      "bind": {
+        "table": "steps.duzelt.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.duzelt.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "talep-tahmini.xlsx"
+    }
+  }
+}

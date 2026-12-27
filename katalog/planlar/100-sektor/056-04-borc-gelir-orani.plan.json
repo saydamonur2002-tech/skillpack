@@ -1,0 +1,116 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "056-04-borc-gelir-orani",
+  "version": "0.1.0",
+  "description": "Sektör 56, bankacılık: müşteri kayıtlarını (musteri, kayit_turu, aylik_taksit, aylik_gelir) CSV'den okur; her borç satırı taksiti, her müşterinin tek gelir satırı geliri taşır, diğer sütun 0.00'dır; müşteri bazında ikisini kesin toplar (table-group-sum; kayit_turu düşer), toplam taksiti toplam gelire böler (table-column-divide, 4 kesir half_up), oranı uydurma 0.5 üst eşiğine göre işaretler (table-threshold-flag; eşit ok, üstü high); tek sayfalık XLSX'e yazar. 0.5 eşiği BDDK/TCMB düzenlemesinden alınmamıştır. Veriler uydurma örnektir; müşteri ve kredi kodları, tutarlar, faiz ve komisyon oranları, gelirler ve kova kodları gerçek değer değildir; oran ve eşikler uydurma değerdir, BDDK/TCMB düzenlemelerinden alınmamıştır. Hiçbir çıktı kredi kararı, kredi notu, yatırım ya da hukuki görüş değildir.",
+  "inputs": {
+    "borc_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta musteri, kayit_turu (gelir ya da borç türü), aylik_taksit, aylik_gelir (2 kesirli ondalık; borç satırında aylik_gelir 0.00, gelir satırında aylik_taksit 0.00; her müşteride gelir toplamı > 0).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.borc_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "musteri"
+        ],
+        "sum_columns": [
+          "aylik_taksit",
+          "aylik_gelir"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "aylik_taksit",
+        "denominator": {
+          "column": "aylik_gelir"
+        },
+        "result_column": "borc_gelir_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "borc_gelir_orani",
+        "upper": "0.5",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Borc gelir",
+        "number_columns": [
+          "aylik_taksit",
+          "aylik_gelir",
+          "borc_gelir_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "borc-gelir-orani.xlsx"
+    }
+  }
+}

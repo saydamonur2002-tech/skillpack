@@ -1,0 +1,92 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "011-07-murekkep-sarfiyat",
+  "version": "0.1.0",
+  "description": "Sektör 11, ambalaj baskısı: iş emri başına baskı alanı (m²), geçiş (kat) sayısı, yaş film kalınlığı (µm), hacimce katı madde yüzdesi ve aktarım verimini CSV'den okur, teorik yayılımı (m²/L) ve mürekkep/lak sarfiyatını litre olarak 3 basamakla hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "is_emri_csv": {
+      "description": "UTF-8 CSV; başlıkta is_emri, murekkep, baski_alani_m2, gecis, yas_film_um, kati_yuzde, verim_yuzde. Film kalınlığı yaş filmdir.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.is_emri_csv"
+      }
+    },
+    {
+      "id": "sarfiyat",
+      "skill": {
+        "name": "coating-consumption",
+        "version": "0.1.0",
+        "archive_sha256": "d0e963834ea1e052de089eba6c58f00ad368f9c2c69c870abad9aa90803dad78"
+      },
+      "params": {
+        "area_column": "baski_alani_m2",
+        "coats": {
+          "column": "gecis"
+        },
+        "film_thickness": {
+          "column": "yas_film_um"
+        },
+        "film_basis": "wet",
+        "solids_percent": {
+          "column": "kati_yuzde"
+        },
+        "efficiency": {
+          "column": "verim_yuzde"
+        },
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Murekkep",
+        "number_columns": [
+          "baski_alani_m2",
+          "gecis",
+          "yas_film_um",
+          "kati_yuzde",
+          "verim_yuzde",
+          "spread_rate_m2_per_l",
+          "coating_l"
+        ]
+      },
+      "bind": {
+        "table": "steps.sarfiyat.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sarfiyat.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "murekkep-sarfiyat.xlsx"
+    }
+  }
+}

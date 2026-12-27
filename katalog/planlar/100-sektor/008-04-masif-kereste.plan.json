@@ -1,0 +1,158 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "008-04-masif-kereste",
+  "version": "0.1.0",
+  "description": "Sektör 8, mobilya: masif parça listesini (agac_turu, parca, boy_m, en_mm, kalinlik_mm, adet) CSV'den okur, kesit = en × kalınlık (mm²), parça hacmi = kesit × boy (mm² × m = cm³), satır hacmi = parça hacmi × adet hesaplar, ağaç türü başına toplar, toplamı 0.000001 ile çarpıp m³'e çevirir (4 basamak, half_up) ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "kereste_csv": {
+      "description": "UTF-8 CSV; başlıkta agac_turu, parca, boy_m, en_mm, kalinlik_mm, adet (boy metre, en ve kalınlık mm).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kereste_csv"
+      }
+    },
+    {
+      "id": "kesit",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "en_mm",
+        "right": {
+          "column": "kalinlik_mm"
+        },
+        "result_column": "kesit_mm2",
+        "decimals": 0,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "parca_hacim",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "kesit_mm2",
+        "right": {
+          "column": "boy_m"
+        },
+        "result_column": "parca_hacim_cm3",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.kesit.result.table"
+      }
+    },
+    {
+      "id": "satir_hacim",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "parca_hacim_cm3",
+        "right": {
+          "column": "adet"
+        },
+        "result_column": "toplam_hacim_cm3",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.parca_hacim.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "agac_turu"
+        ],
+        "sum_columns": [
+          "toplam_hacim_cm3"
+        ]
+      },
+      "bind": {
+        "table": "steps.satir_hacim.result.table"
+      }
+    },
+    {
+      "id": "m3",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "toplam_hacim_cm3",
+        "right": {
+          "constant": "0.000001"
+        },
+        "result_column": "hacim_m3",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kereste m3",
+        "number_columns": [
+          "toplam_hacim_cm3",
+          "hacim_m3"
+        ]
+      },
+      "bind": {
+        "table": "steps.m3.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.m3.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "masif-kereste.xlsx"
+    }
+  }
+}

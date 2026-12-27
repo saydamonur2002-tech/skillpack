@@ -1,0 +1,123 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "051-09-navlun-teklif",
+  "version": "0.1.0",
+  "description": "Sektör 51, hava kargo: gönderi listesini CSV'den okur, koli ölçüleri (cm), adet ve 6000 cm³/kg bölenle hacimsel ağırlığı ve koli başı tartılan ağırlıkla ücretlendirilebilir ağırlığı (büyük olan; 2 basamak, half_up) hesaplar, ücretlendirilebilir ağırlığa marjinal blok navlun tarifesini (0–45 kg 3.20, 45–100 kg 2.80, 100–300 kg 2.40, 300 kg üstü 2.10 birim/kg; 2 basamak) uygular ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: konşimento (AWB) numaraları, havayolu önekleri, uçuş, havalimanı ve gönderi kodları, ağırlıklar, ölçüler, ücretler, tarihler ve koordinatlar gerçek değer değildir.",
+  "inputs": {
+    "gonderi_csv": {
+      "description": "UTF-8 CSV; başlıkta awb, boy, en, yukseklik (cm), adet, koli_kg (bir kolinin tartılan ağırlığı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.gonderi_csv"
+      }
+    },
+    {
+      "id": "hacim",
+      "skill": {
+        "name": "volumetric-weight",
+        "version": "0.1.0",
+        "archive_sha256": "72b8aa353d0f071e303994ed5ef9403618de4f06688b9d3c4d7d18ce62e91d75"
+      },
+      "params": {
+        "length_column": "boy",
+        "width_column": "en",
+        "height_column": "yukseklik",
+        "quantity": {
+          "column": "adet"
+        },
+        "divisor": {
+          "constant": "6000"
+        },
+        "actual_weight_column": "koli_kg",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "navlun",
+      "skill": {
+        "name": "tiered-rate-apply",
+        "version": "0.1.0",
+        "archive_sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb"
+      },
+      "params": {
+        "quantity_column": "chargeable_kg",
+        "tiers": [
+          {
+            "up_to": "45",
+            "price": "3.20"
+          },
+          {
+            "up_to": "100",
+            "price": "2.80"
+          },
+          {
+            "up_to": "300",
+            "price": "2.40"
+          },
+          {
+            "up_to": null,
+            "price": "2.10"
+          }
+        ],
+        "output_column": "navlun",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.hacim.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Navlun teklifi",
+        "number_columns": [
+          "boy",
+          "en",
+          "yukseklik",
+          "adet",
+          "koli_kg",
+          "volumetric_kg",
+          "chargeable_kg",
+          "navlun"
+        ]
+      },
+      "bind": {
+        "table": "steps.navlun.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.navlun.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "navlun-teklif.xlsx"
+    }
+  }
+}

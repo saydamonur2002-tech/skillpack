@@ -1,0 +1,84 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "066-07-kan-gazi",
+  "version": "0.1.0",
+  "description": "Kan gazı yorumu: numune başına pH, pCO2 (mmHg), HCO3 (mmol/L) ve başlangıç (akut/kronik) sütunlu CSV'yi okur, acid-base-interpret ile sözleşmedeki sabit karar tablosundan birincil asit-baz sınıfını ve yaygın kompanzasyon kuralının beklediği aralığı (±2, 1 basamak, half_up) ile ölçülen değerin bu aralığa göre yerini ekler ve XLSX'e yazar. Normal aralıklar ve kompanzasyon katsayıları becerinin sözleşmesindeki sabitlerdir, doğrulanmamıştır. Kritik sınırlar, normal aralıklar, eşikler ve bütün veriler uydurma örnektir; kılavuzdan, kit prospektüsünden ya da mevzuattan alınmamıştır. Çıktı tıbbi tanı, klinik karar, sonuç onayı, akreditasyon denetimi ya da tedavi önerisi değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta numune, ph, pco2, hco3, baslangic; baslangic solunumsal satırlarda 'akut' ya da 'kronik', diğerlerinde '-'.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "yorumla",
+      "skill": {
+        "name": "acid-base-interpret",
+        "version": "0.1.0",
+        "archive_sha256": "111bd7a383578813c6ab1024d041e663672593046c04f4f997ec4a1c5bcb6abf"
+      },
+      "params": {
+        "ph_column": "ph",
+        "pco2_column": "pco2",
+        "hco3_column": "hco3",
+        "chronicity_column": "baslangic",
+        "acute_label": "akut",
+        "chronic_label": "kronik",
+        "class_column": "sinif",
+        "expected_low_column": "beklenen_alt",
+        "expected_high_column": "beklenen_ust",
+        "compensation_column": "kompanzasyon",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kan gazı",
+        "number_columns": [
+          "ph",
+          "pco2",
+          "hco3"
+        ]
+      },
+      "bind": {
+        "table": "steps.yorumla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.yorumla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kan-gazi.xlsx"
+    }
+  }
+}

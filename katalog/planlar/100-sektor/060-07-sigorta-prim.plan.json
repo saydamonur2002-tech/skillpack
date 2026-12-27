@@ -1,0 +1,117 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "060-07-sigorta-prim",
+  "version": "0.1.0",
+  "description": "Sektör 6, sigorta: sigortalı listesini (police, sinif, bedel) ve uydurma tarife oranı tablosunu (sinif, aciklama, oran) CSV'den okur, sinif sütunuyla iç birleşimle birleştirir (tarifesi olmayan poliçe düşer), prim = bedel × oran hesaplar (2 kesir basamağı, half_up) ve tek sayfalık XLSX'e yazar. Gider, vergi, indirim ve hasarsızlık kademesi yoktur. Bütün veriler, oranlar ve tablolar uydurma örnektir; mevzuattan, Teknik Karşılıklar Yönetmeliği'nden, TRAMER'den ya da yayımlanmış mortalite tablolarından alınmamıştır. Çıktı aktüer görüşü, rezerv yeterlilik raporu ya da hukuki görüş değildir.",
+  "inputs": {
+    "sigortali_csv": {
+      "description": "UTF-8 CSV; başlıkta police, sinif, bedel (sigorta bedeli, ondalık metin).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "tarife_csv": {
+      "description": "UTF-8 CSV; başlıkta sinif, aciklama, oran (bedele uygulanan uydurma prim oranı, ondalık kesir). sinif benzersiz.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_sigortali",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sigortali_csv"
+      }
+    },
+    {
+      "id": "oku_tarife",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.tarife_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "sinif"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_sigortali.result.table",
+        "right": "steps.oku_tarife.result.table"
+      }
+    },
+    {
+      "id": "prim",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "bedel",
+        "right": {
+          "column": "oran"
+        },
+        "result_column": "prim",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Prim",
+        "number_columns": [
+          "bedel",
+          "oran",
+          "prim"
+        ]
+      },
+      "bind": {
+        "table": "steps.prim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.prim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "sigorta-prim.xlsx"
+    }
+  }
+}

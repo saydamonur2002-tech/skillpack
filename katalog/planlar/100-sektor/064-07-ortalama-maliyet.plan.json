@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "064-07-ortalama-maliyet",
+  "version": "0.1.0",
+  "description": "Döviz bürosu: iki döviz kalemi için zaman sırasıyla alış (al) ve satış (sat) hareketlerini CSV'den okur, moving-average-cost ile kalem başına hareketli ağırlıklı ortalama birim maliyeti, kalan miktarı ve satış satırlarında gerçekleşen kârı (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Kurlar uydurma değerdir. Veriler uydurma örnektir; çıktı kur kotasyonu, alım-satım işlemi, yasal bildirim ya da vergi hesabı değildir.",
+  "inputs": {
+    "hareket_csv": {
+      "description": "UTF-8 CSV; başlıkta islem, kalem, tur (al ya da sat), miktar, fiyat (birim kur, TL); satır sırası zaman sırası.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.hareket_csv"
+      }
+    },
+    {
+      "id": "maliyet",
+      "skill": {
+        "name": "moving-average-cost",
+        "version": "0.1.0",
+        "archive_sha256": "dd812bab2a145d6249669fde8b3cf05966da6b429adcadea0a9dbd345589f2b8"
+      },
+      "params": {
+        "item_column": "kalem",
+        "side_column": "tur",
+        "in_label": "al",
+        "out_label": "sat",
+        "quantity_column": "miktar",
+        "price_column": "fiyat",
+        "avg_cost_column": "ort_maliyet",
+        "balance_qty_column": "kalan",
+        "realized_pnl_column": "kar",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Ortalama maliyet",
+        "number_columns": [
+          "miktar",
+          "fiyat",
+          "ort_maliyet",
+          "kalan",
+          "kar"
+        ]
+      },
+      "bind": {
+        "table": "steps.maliyet.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.maliyet.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ortalama-maliyet.xlsx"
+    }
+  }
+}

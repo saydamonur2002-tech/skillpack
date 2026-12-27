@@ -1,0 +1,71 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "065-05-icd10-bicim",
+  "version": "0.1.0",
+  "description": "Sektör 65, sağlık: tanı kodu CSV'sini okur, her kodun ICD-10 yazım biçimine uyup uymadığını ve ilk üç karakterinin sözleşmedeki bölüm aralıklarından birine düşüp düşmediğini denetler (gecerli true/false, bolum aralık etiketi) ve tek sayfalık XLSX'e yazar. Yalnız biçim ve aralık denetlenir; kodun gerçek listede bulunup bulunmadığı denetlenmez, kodlar yalnız biçim örneğidir. Veriler uydurma örnektir (hasta, servis, oda ve tarih değerleri gerçek değildir); eşik ve kapasite değerleri uydurmadır, mevzuattan ya da klinik kılavuzdan alınmamıştır. Çıktı klinik karar, tanı, kodlama denetimi, geri ödeme ya da kalite raporu değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta kayit, tani_kodu (boş hücre olabilir).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "denetle",
+      "skill": {
+        "name": "icd10-validate",
+        "version": "0.1.0",
+        "archive_sha256": "ac0636bbb182de7296e476ae83cc7ef9700410e2784479dc8f863195471bc860"
+      },
+      "params": {
+        "code_column": "tani_kodu",
+        "valid_column": "gecerli",
+        "chapter_column": "bolum"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "ICD-10 bicim"
+      },
+      "bind": {
+        "table": "steps.denetle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denetle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "icd10-bicim.xlsx"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "035-02-agac-hacmi",
+  "version": "0.1.0",
+  "description": "Sektör 35, ormancılık: ağaç ölçüm kayıtlarını (göğüs çapı cm, boy m) CSV'den okur, her ağacın hacmini V = a × d^b × h^c genel hacim denklemiyle uydurma katsayılar a = 0.00006, b = 1.9, c = 0.95 ile (m³, 4 basamak, half_up) hesaplar, bölme bazında toplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: bölme ve örnek alan kodları, ağaç/tomruk numaraları, çaplar, boylar, açılar, mesafeler, katsayılar ve odun/kömür ağırlıkları gerçek değer değildir; hiçbir resmî tablodan değer alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta agac, bolme, gogus_cap_cm, boy_m.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "hacim",
+      "skill": {
+        "name": "tree-volume-table",
+        "version": "0.1.0",
+        "archive_sha256": "95dee34df045d5cd4de8d14bc8fa38fc41e700b94226ba6742263161903dcca2"
+      },
+      "params": {
+        "diameter_column": "gogus_cap_cm",
+        "height_column": "boy_m",
+        "a": "0.00006",
+        "b": "1.9",
+        "c": "0.95",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "bolme"
+        ],
+        "sum_columns": [
+          "volume_m3"
+        ]
+      },
+      "bind": {
+        "table": "steps.hacim.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Ağaç hacmi",
+        "number_columns": [
+          "volume_m3"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "agac-hacmi.xlsx"
+    }
+  }
+}

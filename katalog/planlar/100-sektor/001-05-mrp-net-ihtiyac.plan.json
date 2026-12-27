@@ -1,0 +1,142 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "001-05-mrp-net-ihtiyac",
+  "version": "0.1.0",
+  "description": "Sektör 1, imalat: ürün ağacı CSV'sinden SANDALYE'yi dönem başına sabit 50 adetlik ana üretim çizelgesiyle bütün alt seviyelere patlatır (brüt ihtiyaç), bileşen–dönem stok CSV'si (açık sipariş, eldeki, emniyet, parti) ile component üzerinden iç birleşimle birleştirir, MRP net ihtiyaç, planlı sipariş ve dönem sonu stokunu hesaplar ve tek sayfalık XLSX'e yazar. Brüt ihtiyaç her dönem aynı patlatma miktarıdır; ara montaj stoku alt bileşen ihtiyacını düşürmez (seviye seviye netleştirme yok).",
+  "inputs": {
+    "urun_agaci_csv": {
+      "description": "UTF-8 CSV; başlıkta ust, alt, miktar (bir birim ust için alt miktarı).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "stok_csv": {
+      "description": "UTF-8 CSV; başlıkta component, donem, acik_siparis, eldeki, emniyet, parti; bir satır bir bileşenin bir dönemi, dönemler bileşen içinde artan.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_agac",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.urun_agaci_csv"
+      }
+    },
+    {
+      "id": "oku_stok",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.stok_csv"
+      }
+    },
+    {
+      "id": "patlat",
+      "skill": {
+        "name": "bom-explode",
+        "version": "0.1.0",
+        "archive_sha256": "fa2f3948cf85193caeba0d43d5a9ffdc463224285b97dcf875006d5cfb94550d"
+      },
+      "params": {
+        "parent_column": "ust",
+        "child_column": "alt",
+        "quantity_column": "miktar",
+        "item": "SANDALYE",
+        "quantity": "50"
+      },
+      "bind": {
+        "table": "steps.oku_agac.result.table"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "component"
+        ]
+      },
+      "bind": {
+        "left": "steps.patlat.result.table",
+        "right": "steps.oku_stok.result.table"
+      }
+    },
+    {
+      "id": "mrp",
+      "skill": {
+        "name": "mrp-net-requirement",
+        "version": "0.1.0",
+        "archive_sha256": "2c22417a4996aa22b6ad9a5d6f2ba7f730245916326603ca15aaa71d1190382b"
+      },
+      "params": {
+        "item_column": "component",
+        "period_column": "donem",
+        "gross_column": "total_quantity",
+        "receipts_column": "acik_siparis",
+        "on_hand_column": "eldeki",
+        "safety_stock_column": "emniyet",
+        "lot_size_column": "parti"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "MRP",
+        "number_columns": [
+          "level",
+          "total_quantity",
+          "donem",
+          "acik_siparis",
+          "eldeki",
+          "emniyet",
+          "parti",
+          "net_requirement",
+          "planned_order",
+          "ending_on_hand"
+        ]
+      },
+      "bind": {
+        "table": "steps.mrp.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.mrp.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "mrp-net-ihtiyac.xlsx"
+    }
+  }
+}

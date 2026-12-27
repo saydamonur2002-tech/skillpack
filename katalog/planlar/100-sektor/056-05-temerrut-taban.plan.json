@@ -1,0 +1,81 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "056-05-temerrut-taban",
+  "version": "0.1.0",
+  "description": "Sektör 56, bankacılık: geçmiş dönem kovalarını (kova, segment, gecikmeli_taksit, temerrut_yuzde) CSV'den okur; segment başına gecikmeli taksit sayısına (x) karşı temerrüt yüzdesinin (y) en küçük kareler doğrusal taban çizgisini, satır tahmini ŷ, kalıntı, eğim, kesişim ve R² ile çıkarır (linear-regression-baseline, group_column segment, 3 kesir half_up, kesin kesir); tek sayfalık XLSX'e yazar. Bu yalnız betimleyici bir taban çizgisidir: temerrüt olasılık modeli, skor kartı ya da kredi kararı değildir; yeni kredi için tahmin üretmez. Veriler uydurma örnektir; müşteri ve kredi kodları, tutarlar, faiz ve komisyon oranları, gelirler ve kova kodları gerçek değer değildir; oran ve eşikler uydurma değerdir, BDDK/TCMB düzenlemelerinden alınmamıştır. Hiçbir çıktı kredi kararı, kredi notu, yatırım ya da hukuki görüş değildir.",
+  "inputs": {
+    "donem_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta kova (kod), segment, gecikmeli_taksit (ondalık, x), temerrut_yuzde (ondalık yüzde, y); segment başına en az 2 satır ve en az iki farklı x.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.donem_csv"
+      }
+    },
+    {
+      "id": "taban",
+      "skill": {
+        "name": "linear-regression-baseline",
+        "version": "0.1.0",
+        "archive_sha256": "5fd2c312354d393d98b806a9db98308a4be52c561adece392f3f3dc931bf7280"
+      },
+      "params": {
+        "x_column": "gecikmeli_taksit",
+        "y_column": "temerrut_yuzde",
+        "group_column": "segment",
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Temerrut taban",
+        "number_columns": [
+          "gecikmeli_taksit",
+          "temerrut_yuzde",
+          "y_hat",
+          "residual",
+          "slope",
+          "intercept",
+          "r_squared"
+        ]
+      },
+      "bind": {
+        "table": "steps.taban.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.taban.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "temerrut-taban.xlsx"
+    }
+  }
+}

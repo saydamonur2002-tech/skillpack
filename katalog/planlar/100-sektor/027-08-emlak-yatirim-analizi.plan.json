@@ -1,0 +1,141 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "027-08-emlak-yatirim-analizi",
+  "version": "0.1.0",
+  "description": "Sektör 27, emlak: iki gayrimenkul yatırımının yıllık nakit akışlarını ayrı CSV'lerden okur, her biri için yıllık 0.12 iskonto oranıyla net bugünkü değer, iç verim oranı (tek işaret değişiminde; aksi halde boş) ve basit geri ödeme süresini 4 basamak half_up hesaplar ve her yatırımı kendi tek sayfalık XLSX'ine yazar (iki tek satırlık sonucu birleştirecek beceri olmadığından iki çalışma kitabı). Nakit akışları, iskonto oranı ve vadeler uydurma örnektir; gerçek kira, fiyat ya da faiz değeri değildir.",
+  "inputs": {
+    "yatirim_a_csv": {
+      "description": "UTF-8 CSV; başlıkta yil (0, 1, 2, … sırayla), nakit_akisi_tl (eksi çıkış, artı giriş), aciklama.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "yatirim_b_csv": {
+      "description": "UTF-8 CSV; başlıkta yil (0, 1, 2, … sırayla), nakit_akisi_tl (eksi çıkış, artı giriş), aciklama.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_a",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.yatirim_a_csv"
+      }
+    },
+    {
+      "id": "oku_b",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.yatirim_b_csv"
+      }
+    },
+    {
+      "id": "analiz_a",
+      "skill": {
+        "name": "npv-irr-calc",
+        "version": "0.1.0",
+        "archive_sha256": "fed62d3e8e47c1f74b531ee4aaf7849420f23c162dbac10491b9968a19770bbc"
+      },
+      "params": {
+        "period_column": "yil",
+        "cash_flow_column": "nakit_akisi_tl",
+        "rate": "0.12",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku_a.result.table"
+      }
+    },
+    {
+      "id": "analiz_b",
+      "skill": {
+        "name": "npv-irr-calc",
+        "version": "0.1.0",
+        "archive_sha256": "fed62d3e8e47c1f74b531ee4aaf7849420f23c162dbac10491b9968a19770bbc"
+      },
+      "params": {
+        "period_column": "yil",
+        "cash_flow_column": "nakit_akisi_tl",
+        "rate": "0.12",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku_b.result.table"
+      }
+    },
+    {
+      "id": "yaz_a",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yatirim A",
+        "number_columns": [
+          "npv",
+          "irr",
+          "payback_period"
+        ]
+      },
+      "bind": {
+        "table": "steps.analiz_a.result.table"
+      }
+    },
+    {
+      "id": "yaz_b",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yatirim B",
+        "number_columns": [
+          "npv",
+          "payback_period"
+        ]
+      },
+      "bind": {
+        "table": "steps.analiz_b.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo_a": {
+      "from": "steps.analiz_a.result.table",
+      "encoding": "json"
+    },
+    "tablo_b": {
+      "from": "steps.analiz_b.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi_a": {
+      "from": "steps.yaz_a.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yatirim-a.xlsx"
+    },
+    "calisma_kitabi_b": {
+      "from": "steps.yaz_b.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yatirim-b.xlsx"
+    }
+  }
+}

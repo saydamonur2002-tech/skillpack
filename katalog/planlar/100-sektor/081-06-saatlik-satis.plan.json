@@ -1,0 +1,123 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "081-06-saatlik-satis",
+  "version": "0.1.0",
+  "description": "Sektör 81, restoran: sipariş CSV'sini okur, sipariş zamanını günün beş satış dilimine (SABAH 07:00–11:00, OGLE 11:00–15:00, IKINDI 15:00–18:00, AKSAM 18:00–23:00, GECE 23:00–07:00, gece yarısını aşar) çevirir, dilim günü ve dilim başına satış tutarı ile kalem sayısını toplar ve tek sayfalık XLSX'e yazar. Veriler uydurmadır; çıktı resmî fatura, vergi belgesi, bordro ya da ticari karar değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta siparis, zaman, tutar, kalem; zaman 'YYYY-MM-DD HH:MM' ya da 'YYYY-MM-DD HH:MM:SS'.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "dilim",
+      "skill": {
+        "name": "timestamp-to-shift",
+        "version": "0.1.0",
+        "archive_sha256": "76297902c298f3caf6c321846b344234783fa1e2e4af95947f905de829372539"
+      },
+      "params": {
+        "time_column": "zaman",
+        "shifts": [
+          {
+            "code": "SABAH",
+            "start": "07:00",
+            "end": "11:00"
+          },
+          {
+            "code": "OGLE",
+            "start": "11:00",
+            "end": "15:00"
+          },
+          {
+            "code": "IKINDI",
+            "start": "15:00",
+            "end": "18:00"
+          },
+          {
+            "code": "AKSAM",
+            "start": "18:00",
+            "end": "23:00"
+          },
+          {
+            "code": "GECE",
+            "start": "23:00",
+            "end": "07:00"
+          }
+        ],
+        "shift_column": "dilim",
+        "shift_day_column": "dilim_gunu"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "dilim_gunu",
+          "dilim"
+        ],
+        "sum_columns": [
+          "tutar",
+          "kalem"
+        ]
+      },
+      "bind": {
+        "table": "steps.dilim.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Satis yogunlugu",
+        "number_columns": [
+          "tutar",
+          "kalem"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "satis-yogunlugu.xlsx"
+    }
+  }
+}

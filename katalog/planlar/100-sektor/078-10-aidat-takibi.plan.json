@@ -1,0 +1,116 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "078-10-aidat-takibi",
+  "version": "0.1.0",
+  "description": "Vakıf ve dernekler, aidat takibi: üye aidat tahakkuk tablosu ile ödeme tablosunu CSV'den okur, uye ve donem anahtarlarıyla iç birleşimle birleştirir (ödeme satırı olmayan tahakkuk düşer), kalan = tahakkuk − odenen hesaplar (eksi kalan fazla ödemedir) ve tek sayfalık XLSX'e yazar. Aidat tutarları uydurmadır; çıktı resmî belge değildir.",
+  "inputs": {
+    "tahakkuk_csv": {
+      "description": "UTF-8 CSV; başlıkta uye, donem (YYYY-MM), tahakkuk (ondalık metin).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "odeme_csv": {
+      "description": "UTF-8 CSV; başlıkta uye, donem (YYYY-MM), odenen (ondalık metin); üye ve dönem başına en çok bir satır.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_tahakkuk",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.tahakkuk_csv"
+      }
+    },
+    {
+      "id": "oku_odeme",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.odeme_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "uye",
+          "donem"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_tahakkuk.result.table",
+        "right": "steps.oku_odeme.result.table"
+      }
+    },
+    {
+      "id": "kalan",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "tahakkuk",
+        "subtrahend": {
+          "column": "odenen"
+        },
+        "result_column": "kalan"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Aidat",
+        "number_columns": [
+          "tahakkuk",
+          "odenen",
+          "kalan"
+        ]
+      },
+      "bind": {
+        "table": "steps.kalan.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kalan.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "aidat-takibi.xlsx"
+    }
+  }
+}

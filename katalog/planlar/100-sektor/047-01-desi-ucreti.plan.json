@@ -1,0 +1,123 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "047-01-desi-ucreti",
+  "version": "0.1.0",
+  "description": "Sektör 4, taşımacılık: gönderi CSV'sini (gonderi, boy_cm, en_cm, yuk_cm, adet, kg) okur, her satırda hacim (desi) ağırlığını adet × boy × en × yükseklik / 3000 olarak bulur ve koli başı gerçek ağırlık × adetle karşılaştırıp büyüğünü ücretlendirilecek ağırlık (chargeable_kg, 2 basamak half_up) yapar; bu ağırlığa blok (kademeli) tarife uygular: 0–5 kg 20, 5–20 kg 15, 20–50 kg 11, 50 kg üstü 8 birim/kg (üst sınır dahil), 2 basamak; sonucu tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; kodlar, ölçüler, ağırlıklar, tarihler ve fiyatlar gerçek değer değildir. Bölen ve tarife uydurmadır.",
+  "inputs": {
+    "gonderi_csv": {
+      "description": "UTF-8 CSV; başlıkta gonderi, boy_cm, en_cm, yuk_cm, adet, kg (koli başı gerçek ağırlık).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.gonderi_csv"
+      }
+    },
+    {
+      "id": "desi",
+      "skill": {
+        "name": "volumetric-weight",
+        "version": "0.1.0",
+        "archive_sha256": "72b8aa353d0f071e303994ed5ef9403618de4f06688b9d3c4d7d18ce62e91d75"
+      },
+      "params": {
+        "length_column": "boy_cm",
+        "width_column": "en_cm",
+        "height_column": "yuk_cm",
+        "quantity": {
+          "column": "adet"
+        },
+        "divisor": {
+          "constant": "3000"
+        },
+        "actual_weight_column": "kg",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "tarife",
+      "skill": {
+        "name": "tiered-rate-apply",
+        "version": "0.1.0",
+        "archive_sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb"
+      },
+      "params": {
+        "quantity_column": "chargeable_kg",
+        "tiers": [
+          {
+            "up_to": "5",
+            "price": "20"
+          },
+          {
+            "up_to": "20",
+            "price": "15"
+          },
+          {
+            "up_to": "50",
+            "price": "11"
+          },
+          {
+            "up_to": null,
+            "price": "8"
+          }
+        ],
+        "output_column": "ucret",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.desi.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Desi ucreti",
+        "number_columns": [
+          "boy_cm",
+          "en_cm",
+          "yuk_cm",
+          "adet",
+          "kg",
+          "volumetric_kg",
+          "chargeable_kg",
+          "ucret"
+        ]
+      },
+      "bind": {
+        "table": "steps.tarife.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.tarife.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "desi-ucreti.xlsx"
+    }
+  }
+}

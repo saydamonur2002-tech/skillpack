@@ -1,0 +1,123 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "056-10-asgari-odeme",
+  "version": "0.1.0",
+  "description": "Sektör 56, bankacılık: kart dönem kayıtlarını (kart, limit, donem_borcu) CSV'den okur; limit kademesine göre asgari ödeme oranını bulur (tiered-rate-apply, miktar limit; kademeli tutar basamak fonksiyonu verecek biçimde kurulur: 0.00000001 genişlikli üç dar dilim 15000000 ve 10000000 fiyatla 0.15, +0.10, +0.10 ekler, ara dilimler 0 fiyatlı; üst sınır dahil olduğundan limit ≤ 30000 → 0.15, ≤ 80000 → 0.25, üstü → 0.35; 2 kesir, half_up); dönem borcunu oranla çarpar (table-column-multiply, 2 kesir, half_up); tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; başvuru, müşteri, kredi, hesap ve kart kodları, tutarlar, faiz ve komisyon oranları, gelirler, skor kartı puanları, tarihler ve IBAN'lar gerçek değer değildir. Limit kademeleri (30000, 80000) ve asgari ödeme oranları (%15, %25, %35) uydurmadır; BDDK/TCMB düzenlemelerinden alınmamıştır. Hiçbir çıktı kredi kararı, kredi notu, yatırım ya da hukuki görüş değildir.",
+  "inputs": {
+    "kart_csv": {
+      "description": "UTF-8 CSV; başlıkta kart, limit, donem_borcu (limit > 0, en çok 8 kesir basamaklı; limit 0 ise oran 0.00 çıkar).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kart_csv"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "tiered-rate-apply",
+        "version": "0.1.0",
+        "archive_sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb"
+      },
+      "params": {
+        "quantity_column": "limit",
+        "tiers": [
+          {
+            "up_to": "0.00000001",
+            "price": "15000000"
+          },
+          {
+            "up_to": "30000",
+            "price": "0"
+          },
+          {
+            "up_to": "30000.00000001",
+            "price": "10000000"
+          },
+          {
+            "up_to": "80000",
+            "price": "0"
+          },
+          {
+            "up_to": "80000.00000001",
+            "price": "10000000"
+          },
+          {
+            "up_to": null,
+            "price": "0"
+          }
+        ],
+        "output_column": "asgari_oran",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "asgari",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "donem_borcu",
+        "right": {
+          "column": "asgari_oran"
+        },
+        "result_column": "asgari_odeme",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Asgari odeme",
+        "number_columns": [
+          "limit",
+          "donem_borcu",
+          "asgari_oran",
+          "asgari_odeme"
+        ]
+      },
+      "bind": {
+        "table": "steps.asgari.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.asgari.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "asgari-odeme.xlsx"
+    }
+  }
+}

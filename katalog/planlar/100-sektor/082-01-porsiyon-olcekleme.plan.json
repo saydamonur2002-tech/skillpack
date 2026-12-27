@@ -1,0 +1,93 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "082-01-porsiyon-olcekleme",
+  "version": "0.1.0",
+  "description": "Sektör 82, catering: 8 kişilik uydurma mercimek çorbası reçetesini (bilesen, miktar_g) CSV'den okur, miktarları 30 kişiye doğru orantıyla ölçekler (k = 30 / 8 = 3.75), ölçekli miktarı tam grama (0 kesir basamağı, half_up) yuvarlar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir (reçete, porsiyon, miktar, fiyat, tutar ve müşteri kodları gerçek değildir); çıktı resmî gıda etiketi, alerjen beyanı, fatura ya da ticari karar değildir.",
+  "inputs": {
+    "recete_csv": {
+      "description": "UTF-8 CSV; başlıkta bilesen, miktar_g (8 kişilik taban reçete, gram).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.recete_csv"
+      }
+    },
+    {
+      "id": "olcekle",
+      "skill": {
+        "name": "recipe-scale",
+        "version": "0.1.0",
+        "archive_sha256": "642fe827eda9aae6f834cf395f75715820e2fb79851feecdefa990ebb3148a59"
+      },
+      "params": {
+        "quantity_column": "miktar_g",
+        "base_batch": "8",
+        "target_batch": "30",
+        "output_column": "olcekli_g"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yuvarla",
+      "skill": {
+        "name": "table-column-round",
+        "version": "0.1.0",
+        "archive_sha256": "26d81be5e97a8f0accde7f1e933f43acca7978d19978f92228c0b84ce09a4b49"
+      },
+      "params": {
+        "columns": [
+          "olcekli_g"
+        ],
+        "decimals": 0
+      },
+      "bind": {
+        "table": "steps.olcekle.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Porsiyon",
+        "number_columns": [
+          "miktar_g",
+          "olcekli_g"
+        ]
+      },
+      "bind": {
+        "table": "steps.yuvarla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.yuvarla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "porsiyon-olcekleme.xlsx"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "043-09-kalibrasyon-belgesi",
+  "version": "0.1.0",
+  "description": "Sektör 43, akaryakıt: pompa ve tank kalibrasyon belgelerini CSV'den okur, belge tarihinden rapor tarihi 2026-12-17'ye takvim günü farkını hesaplar, gün sayısını kovalara ayırır (gun < 335 gecerli; 335 ≤ gun < 365 yakinda_dolacak; gun ≥ 365 suresi_dolmus; 1 yıllık geçerlilik varsayımı, alt sınır dahil) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: kodlar, tarihler, litreler ve fiyatlar gerçek değer değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta belge_no, ekipman, belge_tarihi (YYYY-MM-DD).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "gun",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "belge_tarihi"
+        },
+        "end": {
+          "constant": "2026-12-17"
+        },
+        "output_column": "gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "kova",
+      "skill": {
+        "name": "table-bucketize",
+        "version": "0.1.0",
+        "archive_sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600"
+      },
+      "params": {
+        "column": "gun",
+        "breaks": [
+          "335",
+          "365"
+        ],
+        "labels": [
+          "gecerli",
+          "yakinda_dolacak",
+          "suresi_dolmus"
+        ],
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.gun.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kalibrasyon",
+        "number_columns": [
+          "gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.kova.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kova.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kalibrasyon-belgesi.xlsx"
+    }
+  }
+}

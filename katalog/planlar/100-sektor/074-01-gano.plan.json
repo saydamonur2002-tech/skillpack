@@ -1,0 +1,120 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "074-01-gano",
+  "version": "0.1.0",
+  "description": "Sektör 74, üniversite: öğrencinin aldığı derslerin CSV'sini (ogrenci, ders, harf_notu, akts, katsayi) okur, her satırda ağırlıklı puan = katsayi × akts (2 basamak, half_up) hesaplar, öğrenci başına AKTS ve ağırlıklı puanı toplar, AKTS ağırlıklı genel ortalamayı (GANO) = ağırlıklı toplam / AKTS toplamı (2 basamak, half_up) bölerek bulur ve tek sayfalık XLSX'e yazar. ders ve harf_notu sütunları toplamada düşer. Harf notu katsayıları (AA 4.00, BA 3.50, BB 3.00, CC 2.00, FF 0.00) uydurma değerdir, bir yönetmelikten alınmamıştır. Veriler uydurma örnektir; öğrenci, ders ve bölüm kodları ile değerler gerçek değildir. Hiçbir çıktı resmî transkript, not belgesi, mezuniyet kararı, burs kararı ya da mali tahakkuk değildir.",
+  "inputs": {
+    "dersler_csv": {
+      "description": "UTF-8 CSV; başlıkta ogrenci, ders, harf_notu, akts, katsayi; akts ve katsayi nokta ayraçlı ondalık metin, AKTS sıfırdan büyük.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.dersler_csv"
+      }
+    },
+    {
+      "id": "carp",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "katsayi",
+        "right": {
+          "column": "akts"
+        },
+        "result_column": "agirlikli",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "ogrenci"
+        ],
+        "sum_columns": [
+          "akts",
+          "agirlikli"
+        ]
+      },
+      "bind": {
+        "table": "steps.carp.result.table"
+      }
+    },
+    {
+      "id": "bol",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "agirlikli",
+        "denominator": {
+          "column": "akts"
+        },
+        "result_column": "gano",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "GANO",
+        "number_columns": [
+          "akts",
+          "agirlikli",
+          "gano"
+        ]
+      },
+      "bind": {
+        "table": "steps.bol.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.bol.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gano.xlsx"
+    }
+  }
+}

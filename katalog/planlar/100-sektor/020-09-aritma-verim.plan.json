@@ -1,0 +1,115 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "020-09-aritma-verim",
+  "version": "0.1.0",
+  "description": "Sektör 20, su: arıtma girişi ve çıkışı günlük bulanıklık ölçümlerini (tarih, giris_ntu, cikis_ntu) CSV'den okur, giderilen = giris − cikis, giderim verimi = giderilen / giris oranı (0–1, 4 basamak, half_up; yüzdeye çevirme adımı yok) hesaplar, 0.9 alt eşiğine göre low/ok işaretler ve tek sayfalık XLSX'e yazar. Su verileri uydurma örnektir; limit, eşik ve ölçüm değerleri gerçek mevzuat ya da standart değeri değildir.",
+  "inputs": {
+    "aritma_csv": {
+      "description": "UTF-8 CSV; başlıkta tarih, giris_ntu (sıfırdan büyük), cikis_ntu.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.aritma_csv"
+      }
+    },
+    {
+      "id": "giderilen",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "giris_ntu",
+        "subtrahend": {
+          "column": "cikis_ntu"
+        },
+        "result_column": "giderilen_ntu"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "verim",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "giderilen_ntu",
+        "denominator": {
+          "column": "giris_ntu"
+        },
+        "result_column": "verim",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.giderilen.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "verim",
+        "lower": "0.9",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.verim.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Giderim verimi",
+        "number_columns": [
+          "giris_ntu",
+          "cikis_ntu",
+          "giderilen_ntu",
+          "verim"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "aritma-verim.xlsx"
+    }
+  }
+}

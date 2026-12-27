@@ -1,0 +1,84 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "070-02-kilo-doz",
+  "version": "0.1.0",
+  "description": "Veteriner, kiloya göre doz hesabı: hayvan kayıtlarını CSV'den okur, her satırda tek doz = kilo × mg/kg ve günlük doz = kesin tek doz × günlük kez hesaplar (1 kesir basamağı, half_up), kesin tek dozu tek doz üst sınırıyla karşılaştırıp ok/over işaretler ve XLSX'e yazar. mg/kg dozları, günlük kez ve üst sınırlar uydurmadır; kılavuzdan, prospektüsten ya da mevzuattan alınmamıştır. Bu bir hesap makinesi çıktısıdır. Veriler uydurma örnektir; çıktı veteriner tanısı, tedavi, doz önerisi, diyet reçetesi ya da klinik karar değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta hayvan, tur, ilac, kilo, mg_kg, gunluk_kez, ust_sinir_mg (kg, mg/kg, günde kez, mg).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "doz",
+      "skill": {
+        "name": "weight-based-dose",
+        "version": "0.1.0",
+        "archive_sha256": "0025c079d16bf84c6a8fc08408d9790152fd7d6b01ddaa7810bc8f75deda971a"
+      },
+      "params": {
+        "weight_column": "kilo",
+        "dose_per_kg_column": "mg_kg",
+        "doses_per_day_column": "gunluk_kez",
+        "max_single_column": "ust_sinir_mg",
+        "single_dose_column": "tek_doz_mg",
+        "daily_dose_column": "gunluk_doz_mg",
+        "flag_column": "isaret",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Doz",
+        "number_columns": [
+          "kilo",
+          "mg_kg",
+          "gunluk_kez",
+          "ust_sinir_mg",
+          "tek_doz_mg",
+          "gunluk_doz_mg"
+        ]
+      },
+      "bind": {
+        "table": "steps.doz.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.doz.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kilo-doz.xlsx"
+    }
+  }
+}

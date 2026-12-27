@@ -1,6 +1,6 @@
 {
   "name": "skillpack-masaustu",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -15,6 +15,7 @@
     "test:yerel": "cargo test --locked --manifest-path src-tauri/Cargo.toml",
     "test:uctan": "node test/uctan/uctan.mjs",
     "rapor": "node uretim/esleme-raporu.ts",
+    "paket": "node uretim/paket-kok.mjs && tauri build",
     "tauri": "tauri"
   },
   "dependencies": {

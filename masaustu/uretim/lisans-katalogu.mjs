@@ -4,6 +4,7 @@
  *   lisanslar/katalog.json          sürümle birlikte depoda tutulur
  *   lisanslar/metinler/             lisans metinleri (pakete girer, depoya girmez)
  *   public/lisans-katalogu.json     arayüzün okuduğu kopya
+ * Paketle gelen Python, Node ve merkezin npm bağımlılıkları `calisma` altındadır; metinleri kendi dizinlerinde durur.
  * İzin verilen lisanslar dışında tek paket bile varsa hata verir.
  */
 import { execFileSync } from 'node:child_process';
@@ -12,7 +13,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const KOK = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const IZINLI = new Set(['MIT', 'MIT-0', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', '0BSD', 'Apache-2.0', 'Apache-2.0 WITH LLVM-exception', 'Unlicense', 'OFL-1.1', 'Zlib', 'CC0-1.0', 'Unicode-3.0', 'MPL-2.0', 'BSL-1.0', 'CDLA-Permissive-2.0', 'CC-BY-4.0']);
+const IZINLI = new Set(['MIT', 'MIT-0', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', '0BSD', 'Apache-2.0', 'Apache-2.0 WITH LLVM-exception', 'Unlicense', 'OFL-1.1', 'Zlib', 'CC0-1.0', 'Unicode-3.0', 'MPL-2.0', 'BSL-1.0', 'CDLA-Permissive-2.0', 'CC-BY-4.0', 'PSF-2.0']);
 /** SPDX ifadesi: OR'da bir seçenek, AND'de hepsi izinli olmalı. */
 export function izinliMi(ifade) {
   const s = ifade.replace(/\//g, ' OR ').trim();
@@ -35,6 +36,18 @@ function npm() {
     return { ad, surum: p.version, lisans: String(p.license ?? pj.license ?? 'BELİRTİLMEMİŞ'), dogrudan: dogrudan.has(ad) && y === `node_modules/${ad}`, butunluk: p.integrity, dizin: join(KOK, y) };
   });
 }
+/** Paketin çalışma ortamı: sabit sürümler paket/ altında ve merkezin kilit dosyasında. */
+const PYTHON_LISANS = { attrs: 'MIT', jsonschema: 'MIT', 'jsonschema-specifications': 'MIT', referencing: 'MIT', rfc8785: 'Apache-2.0', 'rpds-py': 'MIT', 'typing-extensions': 'PSF-2.0', xlsxwriter: 'BSD-2-Clause', pypdf: 'BSD-3-Clause' };
+function calisma() {
+  const s = JSON.parse(readFileSync(join(KOK, 'paket/surumler.json')));
+  const pip = JSON.parse(readFileSync(join(KOK, 'paket/python-paketleri.json')));
+  const kilit = JSON.parse(readFileSync(join(KOK, '../aplikasyon/package-lock.json')));
+  return [
+    { ad: 'CPython', surum: s.python.surum, lisans: s.python.lisans, dogrudan: true }, { ad: 'Node.js', surum: s.node.surum, lisans: s.node.lisans, dogrudan: true },
+    ...Object.entries(pip).map(([ad, surum]) => ({ ad, surum, lisans: PYTHON_LISANS[ad] ?? 'BELİRTİLMEMİŞ', dogrudan: true })),
+    ...Object.entries(kilit.packages).filter(([y]) => y).map(([y, p]) => ({ ad: y.split('node_modules/').pop(), surum: p.version, lisans: p.license, dogrudan: y.split('/').pop() in kilit.packages[''].dependencies })),
+  ];
+}
 function cargo() {
   const m = JSON.parse(execFileSync('cargo', ['metadata', '--format-version', '1', '--locked', '--filter-platform', 'x86_64-unknown-linux-gnu', '--manifest-path', join(KOK, 'src-tauri/Cargo.toml')], { maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }));
   const dugum = new Map(m.resolve.nodes.map((n) => [n.id, n]));
@@ -48,8 +61,8 @@ function cargo() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const sirala = (l) => l.sort((a, b) => (a.ad < b.ad ? -1 : a.ad > b.ad ? 1 : a.surum < b.surum ? -1 : 1));
-  const k = { npm: sirala(npm()), cargo: sirala(cargo()) };
-  const uygunsuz = [...k.npm, ...k.cargo].filter((p) => !izinliMi(p.lisans));
+  const k = { npm: sirala(npm()), cargo: sirala(cargo()), calisma: sirala(calisma()) };
+  const uygunsuz = [...k.npm, ...k.cargo, ...k.calisma].filter((p) => !izinliMi(p.lisans));
   if (uygunsuz.length) { console.error('İzinli olmayan lisans:', uygunsuz.map((p) => `${p.ad}@${p.surum} ${p.lisans}`)); process.exit(1); }
   const hedef = join(KOK, 'lisanslar/metinler');
   rmSync(hedef, { recursive: true, force: true });
@@ -61,8 +74,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (m.length) writeFileSync(join(hedef, `${tur}-${p.ad.replace(/[@/]/g, '_')}-${p.surum}.txt`), Buffer.concat(m.flatMap(([ad, b]) => [Buffer.from(`==== ${ad} ====\n`), b, Buffer.from('\n')])));
   }
   const temiz = ({ dizin, ...p }) => p;
-  const c = { bicim: 'skillpack-lisans-katalogu/0.1', izinli: [...IZINLI].sort(), npm: k.npm.map(temiz), cargo: k.cargo.map(temiz), lisans_metni_pakette_olmayan: eksik.sort() };
+  const c = { bicim: 'skillpack-lisans-katalogu/0.1', izinli: [...IZINLI].sort(), npm: k.npm.map(temiz), cargo: k.cargo.map(temiz), calisma: k.calisma, lisans_metni_pakette_olmayan: eksik.sort() };
   writeFileSync(join(KOK, 'lisanslar/katalog.json'), `${JSON.stringify(c, null, 1)}\n`);
-  writeFileSync(join(KOK, 'public/lisans-katalogu.json'), JSON.stringify({ npm: c.npm.map(({ ad, surum, lisans, dogrudan }) => ({ ad, surum, lisans, dogrudan })), cargo: c.cargo.map(({ ad, surum, lisans, dogrudan }) => ({ ad, surum, lisans, dogrudan })) }));
-  console.log(`npm ${k.npm.length}, cargo ${k.cargo.length} paket; lisans metni pakette olmayan ${eksik.length}`);
+  writeFileSync(join(KOK, 'public/lisans-katalogu.json'), JSON.stringify({ npm: c.npm.map(({ ad, surum, lisans, dogrudan }) => ({ ad, surum, lisans, dogrudan })), cargo: c.cargo.map(({ ad, surum, lisans, dogrudan }) => ({ ad, surum, lisans, dogrudan })), calisma: c.calisma }));
+  console.log(`npm ${k.npm.length}, cargo ${k.cargo.length}, çalışma ortamı ${k.calisma.length} paket; lisans metni pakette olmayan ${eksik.length}`);
 }

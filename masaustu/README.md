@@ -26,23 +26,39 @@ Arayüz yalnız yedi komut gönderebilir: `baslat`, `durdur`, `devam`, `iptal`, 
 
 Aynı tanım her zaman aynı planı verir; alan sırası sonucu etkilemez. Sonuç özeti: `raporlar/esleme-raporu.json`.
 
-## Kurulum ve derleme
+## Kurulum
 
-Gerekenler: Node.js 22.18+, Rust, `libwebkit2gtk-4.1-dev`, `libgtk-3-dev`; çalıştırmak için Runner'ın Python ortamı.
-
-```bash
-cd aplikasyon && npm ci && cd ../masaustu && npm ci
-```
+Ubuntu 24.04 (amd64) veya uyumlu, systemd kullanan bir dağıtım:
 
 ```bash
-npm run tauri build
+sudo apt install ./skillpack-masaustu_0.2.0_amd64.deb
 ```
 
-Çıktı: `src-tauri/target/release/skillpack-masaustu` ve `src-tauri/target/release/bundle/deb/`.
+Paket her şeyi içerir: arayüz, merkez, katalog, Runner, Python ve Node. Ayar gerekmez; uygulama menüsünden **Skillpack Masaustu** açılır. Kaldırmak için `sudo apt remove skillpack-masaustu`.
 
-### Bağlantı ayarı
+### Neden bir sistem servisi var?
 
-Paket, merkezi ve Runner'ı içermez; var olan depolara bağlanır. `~/.config/org.skillpack.masaustu/baglanti.json`:
+Runner, beceriyi yalıtan kafesi (ad alanı ve cgroup) kurmak için kök yetkisi ister. Pencereyi kökle açmak yerine bu yetki tek bir küçük parçada tutulur:
+
+```
+pencere + merkez (sizin kullanıcınız) → /run/skillpack/runner.sock → Runner köprüsü (kök) → beceri (nobody, ağsız kafes)
+```
+
+`skillpack-runner.socket` yalnız istek gelince köprü başlatır. Köprü yol veya komut kabul etmez; yalnız paketteki katalogda bulunan ve özeti doğrulanan becerileri çalıştırır. Makinedeki her yerel kullanıcı bu becerileri çağırabilir. İzin seçimi ve onay merkezde denetlenir, servis bunları tekrar denetlemez.
+
+## Derleme
+
+Gerekenler: Node.js 22.18+, Rust, `libwebkit2gtk-4.1-dev`, `libgtk-3-dev`, `git`, `curl`.
+
+```bash
+npm ci && npm run paket
+```
+
+`uretim/paket-kok.mjs` Python, Node ve Runner'ı `paket/surumler.json` içindeki sabit sürüm ve özetlerle toplar. Çıktı: `src-tauri/target/release/bundle/deb/`.
+
+### Geliştirme deposuna bağlanmak
+
+`~/.config/org.skillpack.masaustu/baglanti.json` yazılırsa paketli parçalar yerine bu yollar kullanılır. Bu durumda servis devre dışıdır ve Runner kök yetkisini aplikasyondan bekler:
 
 ```json
 {
@@ -54,7 +70,7 @@ Paket, merkezi ve Runner'ı içermez; var olan depolara bağlanır. `~/.config/o
 }
 ```
 
-`ev` isteğe bağlıdır. Arayüz bu yolları gösterir ama değiştiremez; böylece web görünümü hangi programın çalışacağını seçemez. Aynı değerler `SKILLPACK_DEPO`, `SKILLPACK_RUNNER`, `SKILLPACK_PYTHON`, `SKILLPACK_NODE` ile de verilebilir.
+`ev` tek başına da yazılabilir; o zaman paketli kurulum kullanılmaya devam eder. Arayüz bu yolları gösterir ama değiştiremez. Aynı değerler `SKILLPACK_DEPO`, `SKILLPACK_RUNNER`, `SKILLPACK_PYTHON`, `SKILLPACK_NODE` ile de verilebilir.
 
 ## Güvenlik sınırları
 

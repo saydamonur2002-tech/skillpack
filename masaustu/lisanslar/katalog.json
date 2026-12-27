@@ -15,6 +15,7 @@
   "MIT-0",
   "MPL-2.0",
   "OFL-1.1",
+  "PSF-2.0",
   "Unicode-3.0",
   "Unlicense",
   "Zlib"
@@ -4053,6 +4054,110 @@
    "surum": "1.0.23",
    "lisans": "MIT",
    "dogrudan": false
+  }
+ ],
+ "calisma": [
+  {
+   "ad": "CPython",
+   "surum": "3.12.13",
+   "lisans": "PSF-2.0",
+   "dogrudan": true
+  },
+  {
+   "ad": "Node.js",
+   "surum": "22.24.0",
+   "lisans": "MIT",
+   "dogrudan": true
+  },
+  {
+   "ad": "ajv",
+   "surum": "8.17.1",
+   "lisans": "MIT",
+   "dogrudan": true
+  },
+  {
+   "ad": "attrs",
+   "surum": "26.1.0",
+   "lisans": "MIT",
+   "dogrudan": true
+  },
+  {
+   "ad": "fast-deep-equal",
+   "surum": "3.1.5",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "fast-uri",
+   "surum": "3.1.9",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": false
+  },
+  {
+   "ad": "json-schema-traverse",
+   "surum": "1.0.0",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "jsonschema",
+   "surum": "4.26.0",
+   "lisans": "MIT",
+   "dogrudan": true
+  },
+  {
+   "ad": "jsonschema-specifications",
+   "surum": "2025.9.1",
+   "lisans": "MIT",
+   "dogrudan": true
+  },
+  {
+   "ad": "pypdf",
+   "surum": "6.17.0",
+   "lisans": "BSD-3-Clause",
+   "dogrudan": true
+  },
+  {
+   "ad": "referencing",
+   "surum": "0.37.0",
+   "lisans": "MIT",
+   "dogrudan": true
+  },
+  {
+   "ad": "require-from-string",
+   "surum": "2.0.2",
+   "lisans": "MIT",
+   "dogrudan": false
+  },
+  {
+   "ad": "rfc8785",
+   "surum": "0.1.4",
+   "lisans": "Apache-2.0",
+   "dogrudan": true
+  },
+  {
+   "ad": "rpds-py",
+   "surum": "2026.9.1",
+   "lisans": "MIT",
+   "dogrudan": true
+  },
+  {
+   "ad": "typing-extensions",
+   "surum": "4.16.0",
+   "lisans": "PSF-2.0",
+   "dogrudan": true
+  },
+  {
+   "ad": "xlsxwriter",
+   "surum": "3.2.9",
+   "lisans": "BSD-2-Clause",
+   "dogrudan": true
+  },
+  {
+   "ad": "xstate",
+   "surum": "5.33.5",
+   "lisans": "MIT",
+   "dogrudan": true
   }
  ],
  "lisans_metni_pakette_olmayan": [

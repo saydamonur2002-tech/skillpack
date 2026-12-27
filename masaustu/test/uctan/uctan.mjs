@@ -2,6 +2,7 @@
 /**
  * Uçtan uca test: derlenmiş Tauri ikilisini WebKitWebDriver ile sürer; merkez, Runner ve beceriler gerçektir.
  *   SKILLPACK_RUNNER=<skillpack-factory>/chain SKILLPACK_PYTHON=<python> IKILI=<ikili> node test/uctan/uctan.mjs [senaryo ...]
+ *   PAKETLI=1 node test/uctan/uctan.mjs [senaryo ...]   kurulu .deb: ayar dosyası verilmez, Runner servisten gelir
  * Senaryolar birbirinden bağımsızdır ve aynı anda koşar (her biri ayrı Xvfb, HOME ve veri dizini).
  */
 import { spawn, spawnSync } from 'node:child_process';
@@ -15,13 +16,13 @@ import { baslat } from './surucu.mjs';
 const BURASI = dirname(fileURLToPath(import.meta.url));
 const MASA = resolve(BURASI, '../..');
 const DEPO = resolve(MASA, '..');
-const { SKILLPACK_RUNNER: RUNNER, SKILLPACK_PYTHON: PYTHON = '/usr/bin/python3', IKILI = join(MASA, 'src-tauri/target/release/skillpack-masaustu'), RESIM } = process.env;
+const { PAKETLI, SKILLPACK_RUNNER: RUNNER, SKILLPACK_PYTHON: PYTHON = '/usr/bin/python3', IKILI = PAKETLI ? '/usr/bin/skillpack-masaustu' : join(MASA, 'src-tauri/target/release/skillpack-masaustu'), RESIM } = process.env;
 const PARCA = 4;
 const ADLAR = ['cekirdek', 'gorsel', 'tarayici', 'klavye', 'cihaz', ...Array.from({ length: PARCA }, (_, i) => `toplu-${i}`)];
 
 const [, , ...istenen] = process.argv;
 if (istenen[0] !== '--tek') {
-  if (!RUNNER) { console.error('SKILLPACK_RUNNER gerekli'); process.exit(2); }
+  if (!RUNNER && !PAKETLI) { console.error('SKILLPACK_RUNNER gerekli'); process.exit(2); }
   const calistir = (ad, i) => new Promise((coz) => {
     const p = spawn('xvfb-run', ['-a', '-s', '-screen 0 1600x1000x24', 'dbus-run-session', process.execPath, fileURLToPath(import.meta.url), '--tek', ad, String(Number(process.env.PORT ?? 4600) + i)], { stdio: ['ignore', 'pipe', 'pipe'] });
     let c = ''; let h = '';
@@ -40,7 +41,7 @@ const [, senaryo, port] = istenen;
 const ev = mkdtempSync(join(tmpdir(), 'skillpack-e2e-'));
 const ayar = join(ev, 'c/org.skillpack.masaustu');
 mkdirSync(ayar, { recursive: true });
-writeFileSync(join(ayar, 'baglanti.json'), JSON.stringify({ depo: DEPO, runner: RUNNER, python: PYTHON, node: process.execPath, ...(senaryo === 'cihaz' ? { ev: { adres: `http://127.0.0.1:${Number(port) + 500}`, belirtec_dosyasi: join(ev, 'belirtec') } } : {}) }));
+writeFileSync(join(ayar, 'baglanti.json'), JSON.stringify({ ...(PAKETLI ? {} : { depo: DEPO, runner: RUNNER, python: PYTHON, node: process.execPath }), ...(senaryo === 'cihaz' ? { ev: { adres: `http://127.0.0.1:${Number(port) + 500}`, belirtec_dosyasi: join(ev, 'belirtec') } } : {}) }));
 writeFileSync(join(ev, 'belirtec'), 'deneme-belirteci\n', { mode: 0o600 });
 const ortam = { HOME: ev, XDG_CONFIG_HOME: join(ev, 'c'), XDG_DATA_HOME: join(ev, 'd'), XDG_CACHE_HOME: join(ev, 'o') };
 let d;

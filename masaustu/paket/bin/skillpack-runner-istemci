@@ -1,0 +1,35 @@
+#!/usr/lib/skillpack-masaustu/python/bin/python3.12 -IB
+"""Merkezin köprü süreci yerine geçer: stdin/stdout'u Runner servisinin soketine aktarır.
+
+Merkez köprüyü `<python> -B runner_kopru.py <runner> <katalog>` diye başlatır; paketli kurulumda bu
+parametreler kullanılmaz, çünkü servis yalnız paketin kendi Runner'ını ve kataloğunu çalıştırır.
+"""
+import os
+import socket
+import sys
+import threading
+
+soket = socket.socket(socket.AF_UNIX)
+try:
+    soket.connect("/run/skillpack/runner.sock")
+except OSError as hata:
+    sys.exit(f"Skillpack Runner servisine bağlanılamadı: {hata.strerror}")
+
+
+def gonder():
+    try:
+        while veri := os.read(0, 65536):
+            soket.sendall(veri)
+        soket.shutdown(socket.SHUT_WR)
+    except OSError:
+        pass
+
+
+threading.Thread(target=gonder, daemon=True).start()
+try:
+    while veri := soket.recv(65536):
+        while veri:
+            veri = veri[os.write(1, veri):]
+except OSError:
+    pass
+os._exit(0)

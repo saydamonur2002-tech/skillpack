@@ -2,7 +2,7 @@ name: skillpack
 
 on:
   push:
-    branches: [main]
+    branches: [main, claude/tek-paket]
   pull_request:
 
 permissions:
@@ -67,3 +67,47 @@ jobs:
       - name: Yerel katman testleri
         working-directory: masaustu
         run: npm run test:yerel
+
+  # Tek paket: derlenir, gerçek systemd'li temiz makineye kurulur ve kök olmayan kullanıcıyla denenir.
+  paket:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Derleme ve test araçları
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev webkit2gtk-driver xvfb dbus-x11 imagemagick
+      - name: Paketi derle
+        working-directory: masaustu
+        run: |
+          npm ci
+          npm run paket
+          mv "src-tauri/target/release/bundle/deb/"*.deb "$RUNNER_TEMP/skillpack-masaustu_amd64.deb"
+          git diff --exit-code -- paket lisanslar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skillpack-masaustu-deb
+          path: ${{ runner.temp }}/skillpack-masaustu_amd64.deb
+          compression-level: 0
+      - name: Kur
+        run: |
+          sudo apt-get install -y "$RUNNER_TEMP/skillpack-masaustu_amd64.deb"
+          systemctl is-active skillpack-runner.socket
+          systemctl is-enabled skillpack-runner.socket
+      - name: Kök olmayan kullanıcıyla uçtan uca
+        working-directory: masaustu
+        run: |
+          test "$(id -u)" -ne 0
+          PAKETLI=1 node test/uctan/uctan.mjs
+      - name: Servis günlüğü
+        if: failure()
+        run: |
+          sudo journalctl -u 'skillpack-runner*' --no-pager | tail -100
+          stat -fc %T /sys/fs/cgroup
+      - name: Kaldır
+        run: |
+          sudo apt-get remove -y skillpack-masaustu
+          test ! -e /run/skillpack/runner.sock
+          test ! -e /usr/lib/skillpack-masaustu

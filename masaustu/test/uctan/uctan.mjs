@@ -133,7 +133,7 @@ const SENARYO = {
 
     // Sektör aplikasyonu: kullanıcı CSV yapıştırır.
     await appAc('sektor-001-03');
-    const csv = readFileSync(join(RUNNER, 'fixture/001-03-durus.csv'), 'utf8');
+    const csv = readFileSync(join(BURASI, 'durus.csv'), 'utf8');
     const alan = '.app[data-app=sektor-001-03] textarea';
     const satir = csv.split('\n').slice(0, 6).join(' ');
     await d.yaz(alan, satir);

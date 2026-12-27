@@ -1,7 +1,75 @@
 {
  "kaynak": "00-kabul-otomasyonlar.json (automation-factory-acceptance/1)",
- "gorev_sayisi": 221,
+ "gorev_sayisi": 237,
  "gorevler": [
+  {
+   "task_id": "1.1",
+   "adimlar": [
+    "docx-text-replace"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "1.2",
+   "adimlar": [
+    "docx-paragraph-style"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "1.3",
+   "adimlar": [
+    "text-diff-lines"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "1.4",
+   "adimlar": [
+    "pdf-birlestir"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "1.5",
+   "adimlar": [
+    "docx-to-html"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "1.6",
+   "adimlar": [
+    "pdf-birlestir",
+    "pdf-sayfa-sec",
+    "pdf-sayfa-numarasi",
+    "pdf-metin-cikar"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "1.7",
+   "adimlar": [
+    "pdf-signature-prepare",
+    "pdf-private-key-sign",
+    "pdf-signature-verify"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "1.8",
+   "adimlar": [
+    "table-xlsx-write"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "1.9",
+   "adimlar": [
+    "spreadsheet-formula-evaluate"
+   ],
+   "durum": "passed"
+  },
   {
    "task_id": "1.10",
    "adimlar": [
@@ -14,6 +82,56 @@
    "task_id": "1.11",
    "adimlar": [
     "table-group-sum"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "1.12",
+   "adimlar": [
+    "slide-text-insert"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "1.13",
+   "adimlar": [
+    "table-svg-bar-chart"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "1.14",
+   "adimlar": [
+    "form-field-schema",
+    "form-response-validate"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "1.15",
+   "adimlar": [
+    "image-ocr"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "1.16",
+   "adimlar": [
+    "docx-template-fill"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "1.17",
+   "adimlar": [
+    "data-to-text"
+   ],
+   "durum": "passed"
+  },
+  {
+   "task_id": "1.18",
+   "adimlar": [
+    "citation-dedupe"
    ],
    "durum": "passed"
   },

@@ -28,10 +28,10 @@ Aynı tanım her zaman aynı planı verir; alan sırası sonucu etkilemez. Sonu�
 
 ## Kurulum
 
-Ubuntu 24.04 (amd64) veya uyumlu, systemd kullanan bir dağıtım:
+Ubuntu 22.04 veya 24.04 (amd64), ya da systemd ve glibc 2.35+ kullanan uyumlu bir dağıtım:
 
 ```bash
-sudo apt install ./skillpack-masaustu_0.2.0_amd64.deb
+sudo apt install ./skillpack-masaustu_0.2.1_amd64.deb
 ```
 
 Paket her şeyi içerir: arayüz, merkez, katalog, Runner, Python ve Node. Ayar gerekmez; uygulama menüsünden **Skillpack Masaustu** açılır. Kaldırmak için `sudo apt remove skillpack-masaustu`.
@@ -55,6 +55,8 @@ npm ci && npm run paket
 ```
 
 `uretim/paket-kok.mjs` Python, Node ve Runner'ı `paket/surumler.json` içindeki sabit sürüm ve özetlerle toplar. Çıktı: `src-tauri/target/release/bundle/deb/`.
+
+Paket, üzerinde derlendiği sistemin glibc sürümünü ister. Dağıtılacak paket bu yüzden desteklenen en eski sistemde (Ubuntu 22.04) derlenir; CI bunu denetler.
 
 ### Geliştirme deposuna bağlanmak
 

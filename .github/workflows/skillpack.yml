@@ -68,17 +68,17 @@ jobs:
         working-directory: masaustu
         run: npm run test:yerel
 
-  # Tek paket: derlenir, gerçek systemd'li temiz makineye kurulur ve kök olmayan kullanıcıyla denenir.
+  # Tek paket desteklenen en eski sistemde derlenir: ikili, derlendiği sistemin glibc sürümünü ister.
   paket:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Derleme ve test araçları
-        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev webkit2gtk-driver xvfb dbus-x11 imagemagick
+      - name: Derleme araçları
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev
       - name: Paketi derle
         working-directory: masaustu
         run: |
@@ -86,28 +86,54 @@ jobs:
           npm run paket
           mv "src-tauri/target/release/bundle/deb/"*.deb "$RUNNER_TEMP/skillpack-masaustu_amd64.deb"
           git diff --exit-code -- paket lisanslar
+      - name: glibc sınırı (en çok 2.35)
+        run: |
+          EN=$(objdump -T masaustu/src-tauri/target/release/skillpack-masaustu | grep -o 'GLIBC_[0-9.]*' | sort -Vu | tail -1)
+          echo "$EN"
+          test "$(printf '%s\nGLIBC_2.35\n' "$EN" | sort -V | tail -1)" = GLIBC_2.35
       - uses: actions/upload-artifact@v4
         with:
           name: skillpack-masaustu-deb
           path: ${{ runner.temp }}/skillpack-masaustu_amd64.deb
           compression-level: 0
+
+  # Gerçek systemd'li temiz makineye kurulur ve kök olmayan kullanıcıyla denenir.
+  paket-dene:
+    needs: paket
+    strategy:
+      fail-fast: false
+      matrix:
+        sistem: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.sistem }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        with:
+          name: skillpack-masaustu-deb
+          path: ${{ runner.temp }}
       - name: Kur
         run: |
+          sudo apt-get update
           sudo apt-get install -y "$RUNNER_TEMP/skillpack-masaustu_amd64.deb"
           systemctl is-active skillpack-runner.socket
           systemctl is-enabled skillpack-runner.socket
       - name: Tek beceriyle hızlı deneme
         run: node masaustu/test/uctan/kurulum.mjs
+      - name: Test araçları
+        run: sudo apt-get install -y webkit2gtk-driver xvfb dbus-x11 imagemagick
       - name: Kök olmayan kullanıcıyla uçtan uca
         working-directory: masaustu
         run: |
           test "$(id -u)" -ne 0
+          (cd ../aplikasyon && npm ci) && npm ci && npm run katalog
           PAKETLI=1 node test/uctan/uctan.mjs
       - name: Servis günlüğü
         if: failure()
-        run: |
-          sudo journalctl -u 'skillpack-runner*' --no-pager | tail -100
-          stat -fc %T /sys/fs/cgroup
+        run: sudo journalctl -u 'skillpack-runner*' --no-pager | tail -100
       - name: Kaldır
         run: |
           sudo apt-get remove -y skillpack-masaustu

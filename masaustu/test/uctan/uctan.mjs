@@ -150,8 +150,10 @@ const SENARYO = {
     await resim('gorevler');
 
     // Yeniden açılış: yerleşim gelir, girdi diske yazılmamış olur.
-    await d.kapat();
+    // Kullanıcının yolu: pencerenin kendi kapatma düğmesi.
+    d.js('document.querySelector(".baslik button.kapat").click()').catch(() => {});
     dogru('aplikasyon kapanınca merkez süreci kalmıyor', await d.kadar('merkez çıkışı', () => !spawnSync('pgrep', ['-f', `skillpack-app.mjs.*${ev}`]).stdout.toString().trim(), 10000).catch(() => false));
+    await d.kapat().catch(() => {});
     await ac();
     await d.kadar('sekmeler', () => d.js('return document.querySelectorAll(".flexlayout__tab_button").length>=4'));
     dogru('yerleşim yeniden açılışta korunuyor', true);

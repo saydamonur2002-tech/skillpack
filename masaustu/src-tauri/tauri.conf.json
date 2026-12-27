@@ -2,7 +2,7 @@
  "$schema": "https://schema.tauri.app/config/2",
  "productName": "Skillpack Masaustu",
  "mainBinaryName": "skillpack-masaustu",
- "version": "0.1.0",
+ "version": "0.2.1",
  "identifier": "org.skillpack.masaustu",
  "build": {
   "frontendDist": "../dist",
@@ -27,6 +27,18 @@
   "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.png"],
   "shortDescription": "Skillpack aplikasyonları için dinamik masaüstü arayüzü",
   "resources": { "../lisanslar/": "lisanslar/" },
-  "linux": { "deb": { "recommends": ["nodejs (>= 22)"], "section": "utils" } }
+  "linux": { "deb": {
+   "section": "utils",
+   "compression": { "type": "zstd", "level": 12 },
+   "depends": ["util-linux", "libc6 (>= 2.35)"],
+   "files": {
+    "/usr/lib/skillpack-masaustu": "../paket/kok",
+    "/usr/lib/systemd/system/skillpack-runner.socket": "../paket/systemd/skillpack-runner.socket",
+    "/usr/lib/systemd/system/skillpack-runner@.service": "../paket/systemd/skillpack-runner@.service"
+   },
+   "postInstallScript": "../paket/debian/postinst",
+   "preRemoveScript": "../paket/debian/prerm",
+   "postRemoveScript": "../paket/debian/postrm"
+  } }
  }
 }

@@ -5,3 +5,5 @@ public/lisans-katalogu.json
 lisanslar/metinler/
 src-tauri/target/
 src-tauri/gen/
+paket/kok/
+paket/.onbellek/

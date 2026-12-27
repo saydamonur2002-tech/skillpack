@@ -1,10 +1,15 @@
-//! Bağlantı ayarı. Çalıştırılabilir yollar yalnız kullanıcının ayar dosyasından veya ortamdan
+//! Bağlantı ayarı. Ayar dosyası yoksa paketin kendi merkezi, Runner servisi, Python'u ve Node'u
+//! kullanılır; dosya yalnız geliştirme deposuna bağlanmak içindir. Çalıştırılabilir yollar yalnız kullanıcının ayar dosyasından veya ortamdan
 //! gelir; arayüz (web görünümü) bu yolları okuyabilir ama değiştiremez.
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::path::{Path, PathBuf};
 
 use crate::hata::{hata, Hata, Sonuc};
+
+const PAKET: &str = "/usr/lib/skillpack-masaustu";
+const ISTEMCI: &str = "bin/skillpack-runner-istemci";
+const SOKET: &str = "/run/skillpack/runner.sock";
 
 #[derive(Debug, Clone, Default, Deserialize, Serialize)]
 #[serde(deny_unknown_fields, default)]
@@ -35,9 +40,19 @@ pub fn oku(dosya: &Path) -> Sonuc<Ayar> {
     let ortam = |ad: &str| std::env::var_os(ad).map(PathBuf::from);
     ayar.depo = ortam("SKILLPACK_DEPO").or(ayar.depo);
     ayar.runner = ortam("SKILLPACK_RUNNER").or(ayar.runner);
+    paketi_uygula(&mut ayar, Path::new(PAKET));
     ayar.python = ortam("SKILLPACK_PYTHON").or(ayar.python).or_else(|| ilk(&["/usr/bin/python3"]));
     ayar.node = ortam("SKILLPACK_NODE").or(ayar.node).or_else(|| ilk(&["/usr/bin/node", "/usr/local/bin/node"]));
     Ok(ayar)
+}
+
+/// Depo ve Runner hiç ayarlanmamışsa paketli kurulum kullanılır; parçalar iki kurulum arasında karışmaz.
+fn paketi_uygula(ayar: &mut Ayar, paket: &Path) {
+    if ayar.depo.is_some() || ayar.runner.is_some() || !paket.join(ISTEMCI).is_file() { return; }
+    ayar.depo = Some(paket.into());
+    ayar.runner = Some(paket.join("runner"));
+    ayar.python = Some(paket.join(ISTEMCI));
+    ayar.node = Some(paket.join("node/bin/node"));
 }
 
 fn ilk(adaylar: &[&str]) -> Option<PathBuf> {
@@ -78,6 +93,9 @@ pub fn dogrula(ayar: &Ayar) -> Result<Baglanti, Vec<Hata>> {
     if eksik.is_empty() && !b.depo.join("aplikasyon/node_modules/xstate").is_dir() {
         eksik.push(Hata { kod: "BAGIMLILIK_YOK", neden: "aplikasyon dizininde `npm ci` çalıştırılmamış".into() });
     }
+    if b.python.ends_with(ISTEMCI) && !Path::new(SOKET).exists() {
+        eksik.push(Hata { kod: "RUNNER_SERVISI_KAPALI", neden: "Runner servisi çalışmıyor. Uçbirimde açın: sudo systemctl enable --now skillpack-runner.socket".into() });
+    }
     if eksik.is_empty() { Ok(b) } else { Err(eksik) }
 }
 
@@ -101,6 +119,22 @@ mod test {
     fn var_olan_yorumlayici_dosyasi_bulunur() {
         let a = Ayar { python: Some(std::env::current_exe().unwrap()), ..Default::default() };
         assert!(dogrula(&a).unwrap_err().iter().all(|h| h.kod != "PYTHON_YOK"));
+    }
+
+    #[test]
+    fn paketli_kurulum_ayarsiz_calisir_ama_ayari_ezmez() {
+        let d = std::env::temp_dir().join(format!("skillpack-paket-{}", std::process::id()));
+        std::fs::create_dir_all(d.join("bin")).unwrap();
+        let mut a = Ayar::default();
+        paketi_uygula(&mut a, &d);
+        assert!(a.depo.is_none(), "eksik paket kullanılmaz");
+        std::fs::write(d.join(ISTEMCI), "").unwrap();
+        paketi_uygula(&mut a, &d);
+        assert_eq!((a.depo.as_deref(), a.python), (Some(d.as_path()), Some(d.join(ISTEMCI))));
+        let mut a = Ayar { depo: Some("/gelistirme".into()), ..Default::default() };
+        paketi_uygula(&mut a, &d);
+        assert!(a.depo == Some("/gelistirme".into()) && a.python.is_none() && a.runner.is_none());
+        std::fs::remove_dir_all(d).unwrap();
     }
 
     #[test]

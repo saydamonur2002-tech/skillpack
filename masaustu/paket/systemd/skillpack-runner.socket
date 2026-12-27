@@ -1,0 +1,13 @@
+[Unit]
+Description=Skillpack Runner girişi
+
+[Socket]
+ListenStream=/run/skillpack/runner.sock
+# Her yerel kullanıcı bağlanabilir; bağlanan yalnız katalogdaki, özeti doğrulanan becerileri çağırabilir.
+SocketMode=0666
+Accept=yes
+RemoveOnStop=yes
+MaxConnections=32
+
+[Install]
+WantedBy=sockets.target

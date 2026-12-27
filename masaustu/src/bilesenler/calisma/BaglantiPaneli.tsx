@@ -20,8 +20,9 @@ export default function BaglantiPaneli() {
   return (
     <div className="app-govde" data-panel="baglanti" data-hal={m.hal}>
       <div className="satir"><h2>Bağlantı ve izinler</h2><span className="durum">{m.hal === 'acik' ? <CircleCheck color="var(--iyi)" /> : <CircleAlert color="var(--uyari)" />}{HAL[m.hal]}</span></div>
-      {b && b.eksikler.length > 0 && <div className="not uyari"><TriangleAlert /><div>Aplikasyonları çalıştırmak için ayar dosyasını tamamlayın: <span className="secilir">{b.ayar_dosyasi}</span>
-        <ul>{b.eksikler.map((e) => <li key={e.kod}>{e.neden}</li>)}</ul><pre className="metin-cikti">{'{ "depo": "/…/skillpack", "runner": "/…/skillpack-factory/chain", "python": "/…/python", "node": "/…/node" }'}</pre></div></div>}
+      {b && b.eksikler.length > 0 && <div className="not uyari"><TriangleAlert /><div>Aplikasyonları çalıştırmak için kurulumu tamamlayın:
+        <ul>{b.eksikler.map((e) => <li key={e.kod} className="secilir">{e.neden}</li>)}</ul>
+        {b.eksikler.some((e) => e.kod === 'DEPO_YOK' || e.kod === 'RUNNER_YOK') && <>Geliştirme deposuna bağlanmak için ayar dosyası: <span className="secilir">{b.ayar_dosyasi}</span><pre className="metin-cikti">{'{ "depo": "/…/skillpack", "runner": "/…/skillpack-factory/chain", "python": "/…/python", "node": "/…/node" }'}</pre></>}</div></div>}
       {m.hata && !b?.eksikler.length && <div className="not hata"><CircleAlert /><div>{m.hata.neden}<div className="sessiz">{m.hata.kod}</div></div></div>}
       {b?.kayit_sha256 && ozet && b.kayit_sha256 !== ozet && <div className="not uyari"><TriangleAlert />Bağlı deponun aplikasyon kaydı bu arayüzün paketlediği katalogdan farklı. Ekranlar eski tanımı gösterebilir; arayüzü yeniden derleyin.</div>}
       <section className="bolum"><h3>Merkeze verilecek izinler</h3>

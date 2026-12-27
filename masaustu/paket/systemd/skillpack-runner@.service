@@ -1,0 +1,22 @@
+[Unit]
+Description=Skillpack Runner köprüsü
+CollectMode=inactive-or-failed
+
+[Service]
+# Kök yetkisi yalnız kafesi (ad alanı ve cgroup) kurmak içindir; beceri kodu kafeste nobody olarak koşar.
+ExecStart=/usr/lib/skillpack-masaustu/python/bin/python3.12 -I -B /usr/lib/skillpack-masaustu/aplikasyon/kopru/runner_kopru.py /usr/lib/skillpack-masaustu/runner /usr/lib/skillpack-masaustu/katalog
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+Environment=LANG=C.UTF-8
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_SETUID CAP_SETGID CAP_SETPCAP CAP_KILL CAP_CHOWN CAP_DAC_OVERRIDE CAP_FOWNE CAP_SYS_RESOURCE
+PrivateNetwork=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelModules=yes
+ProtectClock=yes
+LockPersonality=yes
+RestrictRealtime=yes
+MemoryMax=2G
+TasksMax=128

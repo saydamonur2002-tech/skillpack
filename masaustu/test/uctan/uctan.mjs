@@ -2,6 +2,7 @@
 /**
  * Uçtan uca test: derlenmiş Tauri ikilisini WebKitWebDriver ile sürer; merkez, Runner ve beceriler gerçektir.
  *   SKILLPACK_RUNNER=<skillpack-factory>/chain SKILLPACK_PYTHON=<python> IKILI=<ikili> node test/uctan/uctan.mjs [senaryo ...]
+ *   PAKETLI=1 node test/uctan/uctan.mjs [senaryo ...]   kurulu .deb: ayar dosyası verilmez, Runner servisten gelir
  * Senaryolar birbirinden bağımsızdır ve aynı anda koşar (her biri ayrı Xvfb, HOME ve veri dizini).
  */
 import { spawn, spawnSync } from 'node:child_process';
@@ -15,13 +16,16 @@ import { baslat } from './surucu.mjs';
 const BURASI = dirname(fileURLToPath(import.meta.url));
 const MASA = resolve(BURASI, '../..');
 const DEPO = resolve(MASA, '..');
-const { SKILLPACK_RUNNER: RUNNER, SKILLPACK_PYTHON: PYTHON = '/usr/bin/python3', IKILI = join(MASA, 'src-tauri/target/release/skillpack-masaustu'), RESIM } = process.env;
+const { PAKETLI, SKILLPACK_RUNNER: RUNNER, SKILLPACK_PYTHON: PYTHON = '/usr/bin/python3', IKILI = PAKETLI ? '/usr/bin/skillpack-masaustu' : join(MASA, 'src-tauri/target/release/skillpack-masaustu'), RESIM } = process.env;
 const PARCA = 4;
+// `image-ocr` becerisinin hazır ikilisi glibc 2.38 ister; daha eski sistemde (Ubuntu 22.04) başarısız olması beklenir.
+const GLIBC = Number(/2\.(\d+)/.exec(spawnSync('getconf', ['GNU_LIBC_VERSION'], { encoding: 'utf8' }).stdout)?.[1] ?? 0);
+const DESTEKSIZ = new Set(GLIBC < 38 ? ['gorev-1-15'] : []);
 const ADLAR = ['cekirdek', 'gorsel', 'tarayici', 'klavye', 'cihaz', ...Array.from({ length: PARCA }, (_, i) => `toplu-${i}`)];
 
 const [, , ...istenen] = process.argv;
 if (istenen[0] !== '--tek') {
-  if (!RUNNER) { console.error('SKILLPACK_RUNNER gerekli'); process.exit(2); }
+  if (!RUNNER && !PAKETLI) { console.error('SKILLPACK_RUNNER gerekli'); process.exit(2); }
   const calistir = (ad, i) => new Promise((coz) => {
     const p = spawn('xvfb-run', ['-a', '-s', '-screen 0 1600x1000x24', 'dbus-run-session', process.execPath, fileURLToPath(import.meta.url), '--tek', ad, String(Number(process.env.PORT ?? 4600) + i)], { stdio: ['ignore', 'pipe', 'pipe'] });
     let c = ''; let h = '';
@@ -40,7 +44,7 @@ const [, senaryo, port] = istenen;
 const ev = mkdtempSync(join(tmpdir(), 'skillpack-e2e-'));
 const ayar = join(ev, 'c/org.skillpack.masaustu');
 mkdirSync(ayar, { recursive: true });
-writeFileSync(join(ayar, 'baglanti.json'), JSON.stringify({ depo: DEPO, runner: RUNNER, python: PYTHON, node: process.execPath, ...(senaryo === 'cihaz' ? { ev: { adres: `http://127.0.0.1:${Number(port) + 500}`, belirtec_dosyasi: join(ev, 'belirtec') } } : {}) }));
+writeFileSync(join(ayar, 'baglanti.json'), JSON.stringify({ ...(PAKETLI ? {} : { depo: DEPO, runner: RUNNER, python: PYTHON, node: process.execPath }), ...(senaryo === 'cihaz' ? { ev: { adres: `http://127.0.0.1:${Number(port) + 500}`, belirtec_dosyasi: join(ev, 'belirtec') } } : {}) }));
 writeFileSync(join(ev, 'belirtec'), 'deneme-belirteci\n', { mode: 0o600 });
 const ortam = { HOME: ev, XDG_CONFIG_HOME: join(ev, 'c'), XDG_DATA_HOME: join(ev, 'd'), XDG_CACHE_HOME: join(ev, 'o') };
 let d;
@@ -132,7 +136,7 @@ const SENARYO = {
 
     // Sektör aplikasyonu: kullanıcı CSV yapıştırır.
     await appAc('sektor-001-03');
-    const csv = readFileSync(join(RUNNER, 'fixture/001-03-durus.csv'), 'utf8');
+    const csv = readFileSync(join(BURASI, 'durus.csv'), 'utf8');
     const alan = '.app[data-app=sektor-001-03] textarea';
     const satir = csv.split('\n').slice(0, 6).join(' ');
     await d.yaz(alan, satir);
@@ -177,6 +181,7 @@ const SENARYO = {
     const secici = { svg: '.cizim img', svg_yolu: '.cizim img', kareler: '.cizim canvas', goruntu: '.cizim canvas', resim: '.cizim img', ses: 'audio', dalga: 'svg .mark-line path', belge: '.belge-editoru.salt .ProseMirror', dosya: 'button', kutular: '.cizim svg rect' };
     for (const [g, id] of Object.entries(plan)) {
       if (!id) { dogru(`${g} için örnek aplikasyon`, false); continue; }
+      if (DESTEKSIZ.has(id)) { console.log(`BİLGİ ${g} görünümü denenmedi: ${id} bu sistemde desteklenmiyor`); continue; }
       await calis(id);
       const ok = await var_(id, `[data-gorunum=${g}] ${secici[g]}`);
       const yuklendi = !/img/.test(secici[g]) || await d.kadar('resim', () => d.js(`${APP}const i=A(arguments[0]).querySelector('.cizim img');return i.complete&&i.naturalWidth>0`, id), 5000).catch(() => false);
@@ -321,12 +326,13 @@ for (let i = 0; i < PARCA; i += 1) SENARYO[`toplu-${i}`] = async () => {
       const h = await d.js(`${APP}const a=A(arguments[0]);return {cizim:/Bu bölüm gösterilemedi|çizilemedi/.test(a.innerText),bos:a.querySelectorAll('[data-cikti]').length===0,tasma:a.querySelector('.app-govde').scrollWidth-a.querySelector('.app-govde').clientWidth,t:a.querySelector('.sonuc').innerText.slice(0,300)}`, id);
       sonuc[s] = (sonuc[s] ?? 0) + 1;
       const gizli = /gizli olarak işaretli|Gizli çıktı/.test(h.t);
-      if (s !== 'tamamlandi' || h.cizim || (h.bos && !gizli) || h.tasma > 2) sorun.push(`${id} ${s} ${JSON.stringify(h)}`);
+      if (DESTEKSIZ.has(id) && s === 'basarisiz') { console.log(`BİLGİ ${id} bu sistemde desteklenmiyor (glibc 2.${GLIBC} < 2.38)`); }
+      else if (s !== 'tamamlandi' || h.cizim || (h.bos && !gizli) || h.tasma > 2) sorun.push(`${id} ${s} ${JSON.stringify(h)}`);
     } catch (e) { sorun.push(`${id} ${e.message} durum=${await durum(id)} hata=${await d.js(`${APP}return A(arguments[0])?.querySelector('.sonuc').innerText.slice(0,200)`, id)}`); await d.tus('Esc'); }
     await d.js(`const s=document.querySelector('.flexlayout__tab_button--selected .flexlayout__tab_button_trailing');if(s&&document.querySelectorAll('.flexlayout__tab_button').length>1){s.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));s.click()}`);
   }
   console.log(`BİLGİ ${idler.length} görev: ${JSON.stringify(sonuc)}`);
-  dogru(`${idler.length} görevin hepsi arayüzden çalışıp sonucu çizdi`, sorun.length === 0, sorun);
+  dogru(`${idler.length} görevin ${DESTEKSIZ.size ? 'desteklenenleri' : 'hepsi'} arayüzden çalışıp sonucu çizdi`, sorun.length === 0, sorun);
 };
 
 try { await ac(); await SENARYO[senaryo](); } catch (e) { kaldi += 1; console.log(`HATA ${senaryo}: ${String(e.message).split('\n')[0]}`); await resim(`hata-${senaryo}`)?.catch(() => {}); }

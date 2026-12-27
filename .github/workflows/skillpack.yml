@@ -2,7 +2,7 @@ name: skillpack
 
 on:
   push:
-    branches: [main, claude/tek-paket]
+    branches: [main]
   pull_request:
 
 permissions:

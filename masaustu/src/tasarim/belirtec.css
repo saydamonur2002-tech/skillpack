@@ -1,0 +1,49 @@
+/* Tek renk, boyut ve yazı kaynağı. Ant Design, Monaco, Vega ve MapLibre temaları da
+   çalışma anında bu değişkenlerden kurulur (tasarim/tema.ts); başka yerde renk yazılmaz. */
+:root {
+  --zemin: #12151b;
+  --zemin-derin: #0d1015;
+  --yuzey: #191e27;
+  --yuzey-2: #212836;
+  --yuzey-3: #2b3548;
+  --cizgi: #303a4d;
+  --cizgi-ince: #1d2430;
+  --kontrol-cizgi: #6b7890;
+  --metin: #e8ecf3;
+  --metin-2: #b3bdcd;
+  --metin-3: #92a0b5;
+  --lacivert: #1c2f57;
+  --vurgu: #82acff;
+  --vurgu-koyu: #3563c4;
+  --vurgu-ustu: #ffffff;
+  --kapat: #f06a6a;
+  --kapat-zemin: #c93a3a;
+  --notr-simge: #a5b0c2;
+  --iyi: #5cc99a;
+  --uyari: #e8b657;
+  --hata: #f58a8a;
+  --seri: #82acff;
+  --seri-2: #e0a458;
+  --kagit: #ffffff;
+
+  --yazi: "Inter Variable", system-ui, sans-serif;
+  --yazi-sabit: "JetBrains Mono Variable", ui-monospace, monospace;
+  --yazi-kucuk: 12px;
+  --yazi-normal: 13px;
+  --yazi-buyuk: 16px;
+  --yazi-baslik: 20px;
+
+  --bosluk-1: 4px;
+  --bosluk-2: 8px;
+  --bosluk-3: 12px;
+  --bosluk-4: 16px;
+  --bosluk-5: 24px;
+  --kose: 6px;
+  --kose-kucuk: 4px;
+  --kontrol-boyu: 30px;
+  --simge: 16px;
+  --baslik-boyu: 40px;
+  --yuva-genislik: 60px;
+  --izgara: 32px;
+  --widget-genislik: 340px;
+}

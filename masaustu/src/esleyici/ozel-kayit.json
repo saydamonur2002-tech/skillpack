@@ -1,0 +1,8 @@
+{
+ "aciklama": "Özel çalışma alanı gerektiren aplikasyonlar. Yeni kayıt eklemek için: burada app_id -> bileşen kimliği yazılır, bileşen bilesen-kaydi.json ve bilesenler/kayit.tsx içine eklenir.",
+ "sablon": {
+  "gorev-8-1": { "sablon": "kod", "neden": "kaynak kod düzenleme belge değil kod editörü ister" },
+  "gorev-8-16": { "sablon": "kod", "neden": "otomasyon betiği kod editöründe düzenlenir" }
+ },
+ "widget": { "gorev-5-1": "hesap_makinesi" }
+}

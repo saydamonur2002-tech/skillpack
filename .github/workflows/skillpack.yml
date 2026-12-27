@@ -48,3 +48,22 @@ jobs:
         run: |
           python -m pip install -r M011/requirements-test.txt
           python -m pytest -q
+
+  masaustu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Tauri sistem kitaplıkları
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev
+      - name: Arayüz testleri
+        working-directory: masaustu
+        run: |
+          npm ci
+          npm test
+          npx vite build
+      - name: Yerel katman testleri
+        working-directory: masaustu
+        run: npm run test:yerel

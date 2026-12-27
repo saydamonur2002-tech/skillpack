@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-merkez-durdur"
+description = "Enables the merkez_durdur command without any pre-configured scope."
+commands.allow = ["merkez_durdur"]
+
+[[permission]]
+identifier = "deny-merkez-durdur"
+description = "Denies the merkez_durdur command without any pre-configured scope."
+commands.deny = ["merkez_durdur"]

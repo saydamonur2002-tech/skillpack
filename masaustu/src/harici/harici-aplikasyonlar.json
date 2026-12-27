@@ -1,0 +1,13 @@
+{
+ "bicim": "skillpack-harici/0.1",
+ "aciklama": "Açılabilecek harici aplikasyonların kapalı listesi. Yerel katmana derleme sırasında gömülür; arayüz çalışırken yeni ikili veya parametre ekleyemez.",
+ "aplikasyonlar": [
+  { "kimlik": "blender", "ad": "Blender", "aciklama": "3B modelleme, animasyon ve video", "lisans": "GPL-3.0-or-later", "ikili": ["blender"], "flatpak": "org.blender.Blender", "uzantilar": ["blend"], "gorevler": ["6.14", "6.15", "7.10", "13.11"] },
+  { "kimlik": "freecad", "ad": "FreeCAD", "aciklama": "Parametrik mekanik tasarım", "lisans": "LGPL-2.1-or-later", "ikili": ["freecad", "FreeCAD"], "flatpak": "org.freecad.FreeCAD", "uzantilar": ["FCStd", "step", "stp", "iges", "dxf", "obj", "stl"], "gorevler": ["6.7", "13.7", "13.8", "13.11"] },
+  { "kimlik": "gimp", "ad": "GIMP", "aciklama": "Fotoğraf ve görüntü düzenleme", "lisans": "GPL-3.0-or-later", "ikili": ["gimp"], "flatpak": "org.gimp.GIMP", "uzantilar": ["xcf", "png", "jpg", "jpeg", "webp", "tif", "tiff", "bmp"], "gorevler": ["6.1", "6.2", "6.3", "6.4", "6.5"] },
+  { "kimlik": "inkscape", "ad": "Inkscape", "aciklama": "Vektörel çizim", "lisans": "GPL-3.0-or-later", "ikili": ["inkscape"], "flatpak": "org.inkscape.Inkscape", "uzantilar": ["svg", "pdf", "eps", "dxf"], "gorevler": ["6.6", "6.8", "6.11", "6.12"] },
+  { "kimlik": "krita", "ad": "Krita", "aciklama": "Sayısal boyama", "lisans": "GPL-3.0-or-later", "ikili": ["krita"], "flatpak": "org.kde.krita", "uzantilar": ["kra", "png", "jpg", "jpeg", "psd"], "gorevler": ["6.1", "6.15"] },
+  { "kimlik": "libreoffice", "ad": "LibreOffice", "aciklama": "Belge, tablo ve sunum", "lisans": "MPL-2.0", "ikili": ["libreoffice", "soffice"], "flatpak": "org.libreoffice.LibreOffice", "uzantilar": ["odt", "ods", "odp", "docx", "xlsx", "pptx", "csv", "pdf"], "gorevler": ["1.1", "1.2", "1.8", "1.11", "1.12"] },
+  { "kimlik": "qgis", "ad": "QGIS", "aciklama": "Coğrafi bilgi sistemi", "lisans": "GPL-2.0-or-later", "ikili": ["qgis"], "flatpak": "org.qgis.qgis", "uzantilar": ["qgz", "qgs", "geojson", "gpkg", "shp", "tif", "tiff"], "gorevler": ["13.16", "16.2", "16.6", "16.7", "16.8"] }
+ ]
+}

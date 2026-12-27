@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-tarayici-ac"
+description = "Enables the tarayici_ac command without any pre-configured scope."
+commands.allow = ["tarayici_ac"]
+
+[[permission]]
+identifier = "deny-tarayici-ac"
+description = "Denies the tarayici_ac command without any pre-configured scope."
+commands.deny = ["tarayici_ac"]

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+public/katalog/
+public/lisans-katalogu.json
+lisanslar/metinler/
+src-tauri/target/
+src-tauri/gen/

@@ -1,0 +1,16 @@
+{
+ "bicim": "skillpack-bilesen-kaydi/0.1",
+ "aciklama": "Eşleyicinin kullanabildiği bileşenlerin kapalı listesi. Her bileşen ilk gösterildiğinde yüklenir.",
+ "girdi": {
+  "metin": ["antd"], "metin_alani": ["antd"], "sayi": ["antd"], "anahtar": ["antd"], "secim": ["antd"], "sabit": [], "tarih": ["antd"], "liste": ["antd"],
+  "sutun_secici": ["antd"], "sutun_secici_coklu": ["antd"], "ortak_tablo": [], "kayit_tablosu": [], "matris": [],
+  "dosya_metin": ["antd"], "dosya_base64": ["antd"], "dosya_hex": ["antd"], "dosya_listesi": ["antd"], "grup": ["antd"], "json": ["monaco-editor"], "kod": ["monaco-editor"], "belge": ["@tiptap/react", "@tiptap/starter-kit"]
+ },
+ "cikti": {
+  "deger": [], "ayrinti": ["antd"], "metin": ["antd"], "liste": [], "json": ["monaco-editor"], "kod": ["monaco-editor"], "belge": ["@tiptap/react", "@tiptap/starter-kit"],
+  "ortak_tablo": ["@tanstack/react-table"], "kayit_tablosu": ["@tanstack/react-table"], "matris": ["@tanstack/react-table"],
+  "grafik": ["vega", "vega-lite", "vega-interpreter"], "zaman_cizgisi": ["vega", "vega-lite", "vega-interpreter"], "dalga": ["vega", "vega-lite", "vega-interpreter"],
+  "harita": ["maplibre-gl"], "svg": [], "svg_yolu": [], "goruntu": [], "resim": [], "kareler": [], "kutular": [], "ses": [], "dosya": ["antd"], "dosyalar": ["antd"]
+ },
+ "ozel": { "hesap_makinesi": ["antd"] }
+}

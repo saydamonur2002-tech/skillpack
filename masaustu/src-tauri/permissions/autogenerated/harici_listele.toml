@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-harici-listele"
+description = "Enables the harici_listele command without any pre-configured scope."
+commands.allow = ["harici_listele"]
+
+[[permission]]
+identifier = "deny-harici-listele"
+description = "Denies the harici_listele command without any pre-configured scope."
+commands.deny = ["harici_listele"]

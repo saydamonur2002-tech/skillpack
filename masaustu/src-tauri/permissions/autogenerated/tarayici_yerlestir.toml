@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-tarayici-yerlestir"
+description = "Enables the tarayici_yerlestir command without any pre-configured scope."
+commands.allow = ["tarayici_yerlestir"]
+
+[[permission]]
+identifier = "deny-tarayici-yerlestir"
+description = "Denies the tarayici_yerlestir command without any pre-configured scope."
+commands.deny = ["tarayici_yerlestir"]

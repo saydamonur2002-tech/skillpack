@@ -1,0 +1,98 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "022-06-cbam-see",
+  "version": "0.1.0",
+  "description": "Sektör 22, karbon/CBAM: üretim süreçlerinin doğrudan ve dolaylı emisyonunu (tCO2e), üretim miktarını (t) ve iki öncülün (pik demir, ferromangan) kütle ve SEE değerlerini CSV'den okur, (AB) 2023/1773 Ek III'teki basit/karmaşık mal formülüyle özgül gömülü emisyonu (see_direct, see_indirect, see_total; tCO2e/t, 3 basamak half_up) hesaplar ve tek sayfalık XLSX'e yazar. Öncülü kullanmayan satırda kütle 0'dır (basit mal). Bütün emisyon, SEE ve üretim değerleri uydurma örnektir; gerçek tesis verisi ya da AB varsayılan değeri değildir, IPCC/DEFRA/EPA/AB tablolarından kopyalanmamıştır.",
+  "inputs": {
+    "uretim_csv": {
+      "description": "UTF-8 CSV; başlıkta urun, dogrudan_tco2e, dolayli_tco2e, uretim_t, pik_kutle_t, pik_see_d, pik_see_i, femn_kutle_t, femn_see_d, femn_see_i. Değerler uydurma örnektir.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.uretim_csv"
+      }
+    },
+    {
+      "id": "see",
+      "skill": {
+        "name": "cbam-embedded-emissions",
+        "version": "0.1.0",
+        "archive_sha256": "55c1506dabc53ff026a3d37cd8ccbc2aaf869697995c072715e9810399c45087"
+      },
+      "params": {
+        "direct_column": "dogrudan_tco2e",
+        "indirect_column": "dolayli_tco2e",
+        "production_column": "uretim_t",
+        "precursors": [
+          {
+            "mass_column": "pik_kutle_t",
+            "see_direct_column": "pik_see_d",
+            "see_indirect_column": "pik_see_i"
+          },
+          {
+            "mass_column": "femn_kutle_t",
+            "see_direct_column": "femn_see_d",
+            "see_indirect_column": "femn_see_i"
+          }
+        ],
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "CBAM SEE",
+        "number_columns": [
+          "dogrudan_tco2e",
+          "dolayli_tco2e",
+          "uretim_t",
+          "pik_kutle_t",
+          "pik_see_d",
+          "pik_see_i",
+          "femn_kutle_t",
+          "femn_see_d",
+          "femn_see_i",
+          "see_direct",
+          "see_indirect",
+          "see_total"
+        ]
+      },
+      "bind": {
+        "table": "steps.see.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.see.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "cbam-see.xlsx"
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "007-04-soguma-suresi",
+  "version": "0.1.0",
+  "description": "Sektör 7, plastik enjeksiyon: parça başına et kalınlığı (mm), ısıl yayınım (mm²/s) ve eriyik, kalıp, çıkarma sıcaklıklarını (°C) CSV'den okur, levha parçanın orta düzlem soğuma süresini t = s²/(π²·a)·ln((4/π)·(Tm − Tw)/(Te − Tw)) ile saniye olarak (1 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta parca, malzeme, et_mm, yayinim_mm2_s, eriyik_c, kalip_c, cikarma_c.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "cooling-time-estimate",
+        "version": "0.1.0",
+        "archive_sha256": "c899b25f9375b233f257bb05ab7c7d622c4add6b7029f1bc67674db2d8bc7a2a"
+      },
+      "params": {
+        "thickness": {
+          "column": "et_mm"
+        },
+        "diffusivity": {
+          "column": "yayinim_mm2_s"
+        },
+        "melt_temp": {
+          "column": "eriyik_c"
+        },
+        "mold_temp": {
+          "column": "kalip_c"
+        },
+        "eject_temp": {
+          "column": "cikarma_c"
+        },
+        "output_column": "soguma_s",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Soguma",
+        "number_columns": [
+          "et_mm",
+          "yayinim_mm2_s",
+          "eriyik_c",
+          "kalip_c",
+          "cikarma_c",
+          "soguma_s"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "soguma-suresi.xlsx"
+    }
+  }
+}

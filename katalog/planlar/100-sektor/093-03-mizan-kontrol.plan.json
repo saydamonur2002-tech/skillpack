@@ -1,0 +1,81 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "093-03-mizan-kontrol",
+  "version": "0.1.0",
+  "description": "Mali müşavirlik, uydurma örnek: hesap bazında mizan satırlarını (hesap, ad, borc, alacak) CSV'den okur, trial-balance-check ile her hesabın bakiyesini (borç − alacak, 2 basamak half_up) ve yönünü yazar, en sona toplam borç ile toplam alacağın 0.00 tolerans içinde eşit olup olmadığını gösteren TOPLAM satırını ekler ve tek sayfalık XLSX'e yazar. Bir koşu bir mizandır; resmî defter kaydı değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta hesap, ad, borc, alacak (≥ 0, nokta ayraçlı ondalık). Bir koşu tek mizan.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "denetle",
+      "skill": {
+        "name": "trial-balance-check",
+        "version": "0.1.0",
+        "archive_sha256": "baa38dd3730397fa3638e298e75ed74b6e9c79bd0ccb2df9a86393f9b3a5c916"
+      },
+      "params": {
+        "account_column": "hesap",
+        "debit_column": "borc",
+        "credit_column": "alacak",
+        "tolerance": "0.00",
+        "balance_column": "bakiye",
+        "side_column": "yon",
+        "total_label": "TOPLAM",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Mizan",
+        "number_columns": [
+          "borc",
+          "alacak",
+          "bakiye"
+        ]
+      },
+      "bind": {
+        "table": "steps.denetle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denetle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "mizan-kontrol.xlsx"
+    }
+  }
+}

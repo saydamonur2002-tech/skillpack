@@ -1,0 +1,82 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "035-07-karbon-stoku",
+  "version": "0.1.0",
+  "description": "Sektör 35, ormancılık: bölme satırlarını (gövde hacmi m3, odun yoğunluğu t/m3, BEF, kök/gövde oranı R, karbon oranı CF) CSV'den okur, forest-carbon-stock ile C = V × D × BEF × (1 + R) × CF (t C, 2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; kodlar ve değerler gerçek ölçüm ya da resmî tablo değeri değildir. D, BEF, R ve CF IPCC tablolarından alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta bolme, tur, hacim_m3, yogunluk, bef, kok_orani, karbon_orani.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "karbon",
+      "skill": {
+        "name": "forest-carbon-stock",
+        "version": "0.1.0",
+        "archive_sha256": "32034a2b988eecde00af78a6582461d35490c3a3b6b694f0a3831fc1ffc2a607"
+      },
+      "params": {
+        "volume_column": "hacim_m3",
+        "density_column": "yogunluk",
+        "bef_column": "bef",
+        "root_shoot_column": "kok_orani",
+        "carbon_fraction_column": "karbon_orani",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Karbon stoku",
+        "number_columns": [
+          "hacim_m3",
+          "yogunluk",
+          "bef",
+          "kok_orani",
+          "karbon_orani",
+          "carbon_t"
+        ]
+      },
+      "bind": {
+        "table": "steps.karbon.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.karbon.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "karbon-stoku.xlsx"
+    }
+  }
+}

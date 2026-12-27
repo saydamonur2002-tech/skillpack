@@ -1,0 +1,114 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "040-02-stok-takibi",
+  "version": "0.1.0",
+  "description": "Sektör 40, stok yönetimi: stok hareketlerini (giriş ve çıkış ayrı sütunlarda) CSV'den okur, ürün bazında giriş ve çıkışı kesin toplar, kalan = giriş − çıkış hesaplar, kalanı sabit 40 minimum eşiğiyle (eşik dahil) low/ok işaretler ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: depo, ürün ve lot kodları, tarihler, miktarlar, maliyetler, talep ve z değerleri gerçek değer değildir; gerçek bir firmanın verisinden ya da resmî bir tablodan alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta tarih, urun, hareket, giris, cikis; her satırda giris ya da cikis hareketin miktarıdır, öteki 0 yazılır (boş bırakılmaz).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "urun"
+        ],
+        "sum_columns": [
+          "giris",
+          "cikis"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "kalan",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "giris",
+        "subtrahend": {
+          "column": "cikis"
+        },
+        "result_column": "kalan"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "kalan",
+        "lower": "40",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.kalan.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Stok",
+        "number_columns": [
+          "giris",
+          "cikis",
+          "kalan"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "stok-takibi.xlsx"
+    }
+  }
+}

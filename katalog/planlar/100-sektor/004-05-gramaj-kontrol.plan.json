@@ -1,0 +1,96 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "004-05-gramaj-kontrol",
+  "version": "0.1.0",
+  "description": "Sektör 4, tekstil: 100 cm² daire kesiciyle alınan top numunelerinin tartımlarını CSV'den okur, gramaj = numune g / 0.01 m² (1 basamak, half_up) hesaplar, 180 g/m² ±%5 bandına (171–189, sınırlar dahil) göre low/ok/high işaretler ve tek sayfalık XLSX'e yazar. Bant plan sabitidir; başka artikel için eşikler değiştirilmelidir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta top_no, artikel, numune_g; numune_g 100 cm² daire numunenin gram tartımı.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "gramaj",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "numune_g",
+        "denominator": {
+          "constant": "0.01"
+        },
+        "result_column": "gsm",
+        "decimals": 1,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "gsm",
+        "lower": "171",
+        "upper": "189",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.gramaj.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Gramaj kontrolü",
+        "number_columns": [
+          "numune_g",
+          "gsm"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gramaj-kontrol.xlsx"
+    }
+  }
+}

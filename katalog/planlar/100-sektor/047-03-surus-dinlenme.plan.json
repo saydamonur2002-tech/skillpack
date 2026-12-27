@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "047-03-surus-dinlenme",
+  "version": "0.1.0",
+  "description": "Sektör 4, taşımacılık: sürücü etkinlik kayıtları CSV'sini (surucu, arac, tarih, etkinlik, dakika) okur, sürücü ve takvim günü başına günlük sürüş, kesintisiz sürüş molası (bölünmüş mola dahil), ISO haftası ve ardışık iki ISO haftası sürüş sınırlarını 561/2006 örnek değerleriyle (270, 45, 15, 30, 540, 600, 2, 3360, 5400 dakika) denetler ve tek sayfalık XLSX'e yazar. Bu bir yorum ya da hukuki değerlendirme aracı değildir; yalnız sözleşmedeki aritmetik kuralları uygular, günlük ve haftalık dinlenme denetlenmez, gün takvim günüyle yaklaşıklanır. Veriler uydurma örnektir; kodlar, ölçüler, ağırlıklar, tarihler ve fiyatlar gerçek değer değildir.",
+  "inputs": {
+    "etkinlik_csv": {
+      "description": "UTF-8 CSV; başlıkta surucu, arac, tarih (YYYY-MM-DD), etkinlik (drive, break, rest, other), dakika (1–1440 tam sayı); her sürücünün kayıtları kronolojik.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.etkinlik_csv"
+      }
+    },
+    {
+      "id": "denetle",
+      "skill": {
+        "name": "driving-time-compliance",
+        "version": "0.1.0",
+        "archive_sha256": "31f05a43c2a07d9525f70c95adb475624e4982de5ac1cc6b6f1fccc3d9e0ae37"
+      },
+      "params": {
+        "driver_column": "surucu",
+        "date_column": "tarih",
+        "activity_column": "etkinlik",
+        "minutes_column": "dakika",
+        "max_continuous": 270,
+        "break_full": 45,
+        "break_split_first": 15,
+        "break_split_second": 30,
+        "daily_max": 540,
+        "daily_ext": 600,
+        "ext_per_week": 2,
+        "weekly_max": 3360,
+        "fortnight_max": 5400
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Surus denetimi",
+        "number_columns": [
+          "drive_minutes",
+          "week_minutes"
+        ]
+      },
+      "bind": {
+        "table": "steps.denetle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denetle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "surus-dinlenme.xlsx"
+    }
+  }
+}

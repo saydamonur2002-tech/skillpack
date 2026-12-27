@@ -1,0 +1,108 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "086-01-kademeli-telif",
+  "version": "0.1.0",
+  "description": "Sektör 86, yayıncılık: dönemlik kitap satış tutarlarını CSV'den okur, kitap başına satış tutarını toplar (table-group-sum), toplama kademeli telif oranı uygular (tiered-rate-apply; 0–10000 %8, 10000–25000 %10, 25000 üstü %12; alt sınır hariç, üst sınır dahil; 2 basamak half_up) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir (kısa kodlar gerçek kitap, yazar, yayınevi, matbaa ya da kişi değildir); çıktı telif sözleşmesi, telif hesap bildirimi, fatura ya da ticari karar değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta kitap, donem, satis_tutari (ondalık metin, nokta ayraç).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "kitap"
+        ],
+        "sum_columns": [
+          "satis_tutari"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "telif",
+      "skill": {
+        "name": "tiered-rate-apply",
+        "version": "0.1.0",
+        "archive_sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb"
+      },
+      "params": {
+        "quantity_column": "satis_tutari",
+        "tiers": [
+          {
+            "up_to": "10000",
+            "price": "0.08"
+          },
+          {
+            "up_to": "25000",
+            "price": "0.1"
+          },
+          {
+            "up_to": null,
+            "price": "0.12"
+          }
+        ],
+        "output_column": "telif",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Telif",
+        "number_columns": [
+          "satis_tutari",
+          "telif"
+        ]
+      },
+      "bind": {
+        "table": "steps.telif.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.telif.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kademeli-telif.xlsx"
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "066-10-numune-red",
+  "version": "0.1.0",
+  "description": "Numune red oranı: numune kayıtlarını (numune, servis, durum kabul/red, red_nedeni) CSV'den okur, servis başına toplam numuneyi ve servis-durum çifti başına numuneyi sayar, iki sayımı servis üzerinden iç birleşimle birleştirir, oran = sayi / toplam (2 basamak, half_up) hesaplar ve XLSX'e yazar; red oranı durum 'red' satırındadır, reddi olmayan servis yalnız kabul satırıyla görünür. Red ölçütleri uygulanmaz, durum veride verilmiştir. Kritik sınırlar, normal aralıklar, eşikler ve bütün veriler uydurma örnektir; kılavuzdan, kit prospektüsünden ya da mevzuattan alınmamıştır. Çıktı tıbbi tanı, klinik karar, sonuç onayı, akreditasyon denetimi ya da tedavi önerisi değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta numune, servis, durum, red_nedeni; durum 'kabul' ya da 'red'.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "say_tum",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "servis"
+        ],
+        "output_column": "toplam"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "say_durum",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "servis",
+          "durum"
+        ],
+        "output_column": "sayi"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "servis"
+        ]
+      },
+      "bind": {
+        "left": "steps.say_durum.result.table",
+        "right": "steps.say_tum.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "sayi",
+        "denominator": {
+          "column": "toplam"
+        },
+        "result_column": "oran",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Numune red",
+        "number_columns": [
+          "sayi",
+          "toplam",
+          "oran"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "numune-red.xlsx"
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "050-01-demuraj-ucreti",
+  "version": "0.1.0",
+  "description": "Sektör 50, denizcilik: liman çağrısı CSV'sini (gemi, rihtim, gelis, kalkis; tarihler YYYY-MM-DD) okur, her çağrıda kullanılan günü takvim günü farkı olarak (kalkış − geliş; geliş günü ile kalkış günü birlikte sayılmaz, aynı gün 0) bulur, istekte sabit verilen 5 serbest günü düşer ve ücretli günlere üç kademeli blok demuraj tarifesini uygular (kümülatif ücretli gün 0–3 günlük 250, 3–7 günlük 400, 7 üstü günlük 600; sınırda üst kademe uygulanmaz), bedeli 2 basamağa half_up yuvarlar ve tek sayfalık XLSX'e yazar. Serbest gün, kademe sınırları ve günlük ücretler istekte verilen uydurma değerlerdir, gerçek bir tarife değildir; para birimi belirtilmez. Tatil hariç tutma, detention ve vergi kapsam dışıdır. Veriler uydurma örnektir; gemi kodları, tarihler, saatler, tonajlar, hızlar, tüketimler, mesafeler, koordinatlar, ücretler, katsayılar ve sınırlar gerçek değer değildir.",
+  "inputs": {
+    "cagri_csv": {
+      "description": "UTF-8 CSV; başlıkta gemi, rihtim, gelis, kalkis; tarihler YYYY-MM-DD.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.cagri_csv"
+      }
+    },
+    {
+      "id": "gun",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "gelis"
+        },
+        "end": {
+          "column": "kalkis"
+        },
+        "output_column": "kullanilan_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "demuraj",
+      "skill": {
+        "name": "demurrage-charge",
+        "version": "0.1.0",
+        "archive_sha256": "1ced930e3d63a22d3bb311ba0a8c793e708d470765bbc782efb071609bec3dba"
+      },
+      "params": {
+        "id_column": "gemi",
+        "days_column": "kullanilan_gun",
+        "free_days": "5",
+        "tiers": [
+          {
+            "up_to": "3",
+            "rate": "250"
+          },
+          {
+            "up_to": "7",
+            "rate": "400"
+          },
+          {
+            "up_to": null,
+            "rate": "600"
+          }
+        ],
+        "chargeable_column": "ucretli_gun",
+        "charge_column": "demuraj_bedeli",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.gun.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Demuraj",
+        "number_columns": [
+          "kullanilan_gun",
+          "ucretli_gun",
+          "demuraj_bedeli"
+        ]
+      },
+      "bind": {
+        "table": "steps.demuraj.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.demuraj.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "demuraj-ucreti.xlsx"
+    }
+  }
+}

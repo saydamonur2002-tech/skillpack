@@ -1,0 +1,99 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "032-04-akilli-sulama",
+  "version": "0.1.0",
+  "description": "Sektör 32, sulama: tek parselin gün sıralı tablosunu (tarih, parsel, etc_mm, yagis_mm, sulama_mm) CSV'den okur, kök bölgesi su dengesiyle (TAW 90 mm, p 0.5 → RAW 45 mm, başlangıç tükenmesi 20 mm, 1 basamak, half_up) tükenme, derine sızma, sulama bayrağı ve önerilen net sulamayı hesaplar, sonra depletion sütununu üst eşik 45 (RAW) ile işaretler (depletion > 45 → high, ≤ 45 → ok; esik_durumu) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: iklim değerleri, ET0, Kc, yağış, toprak su tutma (TAW), tükenme oranı, nem ölçümleri, parsel, istasyon ve üretici kodları ile tarihler gerçek değer değildir; FAO-56 Kc tablosu, toprak tablosu ya da birlik tarifesinden alınmadı; çiftçi adı yerine üretici kodu kullanılır.",
+  "inputs": {
+    "gunluk_csv": {
+      "description": "UTF-8 CSV; başlıkta tarih, parsel, etc_mm (mm/gün), yagis_mm, sulama_mm (o günün mm toplamı); satırlar gün sırasıyla, tek parsel.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.gunluk_csv"
+      }
+    },
+    {
+      "id": "denge",
+      "skill": {
+        "name": "soil-water-balance",
+        "version": "0.1.0",
+        "archive_sha256": "a02853b8895fab2b0c3584fd7bdd85461b7bb2d0b7759e4f8573c57d52c5bf0b"
+      },
+      "params": {
+        "etc_column": "etc_mm",
+        "rain_column": "yagis_mm",
+        "irrigation_column": "sulama_mm",
+        "taw": "90",
+        "depletion_fraction": "0.5",
+        "initial_depletion": "20",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaretle",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "depletion",
+        "upper": "45",
+        "output_column": "esik_durumu"
+      },
+      "bind": {
+        "table": "steps.denge.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Akilli sulama",
+        "number_columns": [
+          "etc_mm",
+          "yagis_mm",
+          "sulama_mm",
+          "depletion",
+          "deep_percolation",
+          "suggested_irrigation"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaretle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaretle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "akilli-sulama.xlsx"
+    }
+  }
+}

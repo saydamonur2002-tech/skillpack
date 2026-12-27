@@ -1,0 +1,118 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "022-07-elektrik-emisyon",
+  "version": "0.1.0",
+  "description": "Sektör 22, karbon: tesis elektrik tüketimlerini (kWh) bölge ve saat dilimiyle CSV'den, bölge/saat dilimi başına şebeke emisyon faktörlerini (kg CO2/kWh) ikinci CSV'den okur, iki tabloyu bolge ve saat_dilimi anahtarlarıyla iç birleşimle bağlar (faktörü olmayan tüketim satırı düşer), emisyon_kgco2 = tuketim_kwh × faktor_kgco2_kwh (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Şebeke emisyon faktörleri ve tüketimler uydurma örnektir; gerçek şebeke ya da resmi tablo değeri değildir, IPCC/DEFRA/EPA/AB tablolarından kopyalanmamıştır.",
+  "inputs": {
+    "tuketim_csv": {
+      "description": "UTF-8 CSV; başlıkta tesis, bolge, saat_dilimi, tuketim_kwh.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "faktor_csv": {
+      "description": "UTF-8 CSV; başlıkta bolge, saat_dilimi, faktor_kgco2_kwh (kg CO2/kWh, uydurma örnek değer); bolge+saat_dilimi çifti tekrar etmez.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_tuketim",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.tuketim_csv"
+      }
+    },
+    {
+      "id": "oku_faktor",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.faktor_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "bolge",
+          "saat_dilimi"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_tuketim.result.table",
+        "right": "steps.oku_faktor.result.table"
+      }
+    },
+    {
+      "id": "carp",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "tuketim_kwh",
+        "right": {
+          "column": "faktor_kgco2_kwh"
+        },
+        "result_column": "emisyon_kgco2",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Elektrik emisyon",
+        "number_columns": [
+          "tuketim_kwh",
+          "faktor_kgco2_kwh",
+          "emisyon_kgco2"
+        ]
+      },
+      "bind": {
+        "table": "steps.carp.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.carp.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "elektrik-emisyon.xlsx"
+    }
+  }
+}

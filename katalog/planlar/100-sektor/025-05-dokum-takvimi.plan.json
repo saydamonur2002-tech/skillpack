@@ -1,0 +1,96 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "025-05-dokum-takvimi",
+  "version": "0.1.0",
+  "description": "Sektör 25, hazır beton: döküm kayıtlarını (dokum_no, eleman, dokum_tarihi YYYY-MM-DD, kur_gun) CSV'den okur, döküm tarihine kür gününü ekleyerek kür bitiş tarihini bulur, satırları kür bitiş tarihine göre artan (metin; ISO tarih) kararlı sırayla dizer ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; karışım oranları, özgül ağırlıklar, hava içerikleri, dayanımlar, mesafeler, hızlar ve tarihler gerçek değer değildir, standart tablolarından (TS EN 206, ACI 211, ASTM) değer alınmadı.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta dokum_no, eleman, dokum_tarihi (YYYY-MM-DD), kur_gun (tam sayı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "kur",
+      "skill": {
+        "name": "date-add-days",
+        "version": "0.1.0",
+        "archive_sha256": "e9aee083e35e8e49d0d4916529e7c3b22e6513ddc3a39d923d5d2b8a336b384c"
+      },
+      "params": {
+        "date_column": "dokum_tarihi",
+        "days": {
+          "column": "kur_gun"
+        },
+        "output_column": "kur_bitis"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "kur_bitis",
+            "order": "asc",
+            "type": "text"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.kur.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Dokum takvimi",
+        "number_columns": [
+          "kur_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sirala.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "dokum-takvimi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "004-10-orme-kapasite",
+  "version": "0.1.0",
+  "description": "Sektör 4, tekstil ve hazır giyim: yuvarlak örme makinesi listesini CSV'den okur, her makine için devir, sistem sayısı, iğne sayısı, ilmek boyu (mm), Ne iplik numarası ve verimden saatlik kumaş üretimini kg/saat olarak hesaplar (2 basamak, half_up) ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta makine, devir, sistem, igne, ilmek_mm, iplik_ne, verim; iplik numarası Ne, verim yüzde.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "uretim",
+      "skill": {
+        "name": "knitting-production-rate",
+        "version": "0.1.0",
+        "archive_sha256": "68a6aada5f8f137f17525a9cbdd48c6d3a92858d029593a98751446c166da66b"
+      },
+      "params": {
+        "rpm_column": "devir",
+        "feeders_column": "sistem",
+        "needles_column": "igne",
+        "stitch_length_column": "ilmek_mm",
+        "count_column": "iplik_ne",
+        "efficiency_column": "verim",
+        "count_unit": "Ne",
+        "output_column": "kg_saat",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Orme kapasite",
+        "number_columns": [
+          "devir",
+          "sistem",
+          "igne",
+          "ilmek_mm",
+          "iplik_ne",
+          "verim",
+          "kg_saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.uretim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.uretim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "orme-kapasite.xlsx"
+    }
+  }
+}

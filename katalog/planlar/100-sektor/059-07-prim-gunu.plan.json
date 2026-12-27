@@ -1,0 +1,95 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "059-07-prim-gunu",
+  "version": "0.1.0",
+  "description": "Prim günü kontrolü: şantiye bazlı puantaj CSV'sini okur, çalışılan günleri sicil ve ay bazında toplar, aylık toplamı uydurma alt eşik 20 ve üst eşik 30 ile işaretler (20'den az low, 30'dan çok high, eşikler dahil ok) ve XLSX'e yazar. Eşikler SGK prim günü kuralı değildir. Örnek veridir: sicil ve departman kodları, tarihler ve bütün sınır, bant, eşik, oran, tavan ve dilimler uydurmadır; İş Kanunu, SGK ya da Gelir Vergisi mevzuatından alınmamıştır. Çıktı hukuki, vergi ya da SGK görüşü değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta sicil, ay (YYYY-MM), santiye, calisilan_gun (ondalık metin).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "sicil",
+          "ay"
+        ],
+        "sum_columns": [
+          "calisilan_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "calisilan_gun",
+        "lower": "20",
+        "upper": "30",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Prim günü",
+        "number_columns": [
+          "calisilan_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "prim-gunu.xlsx"
+    }
+  }
+}

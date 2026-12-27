@@ -1,0 +1,87 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "057-01-net-faiz-getirisi",
+  "version": "0.1.0",
+  "description": "Sektör 57, bankacılık: vadeli mevduatları (mevduat, musteri, anapara, yıllık oran kesir olarak, gün, stopaj oranı kesir olarak) CSV'den okur, basit faizle 365 gün tabanında brüt faizi, satırdaki stopaj oranıyla stopajı ve net faizi (2 basamak, kesin değerden half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: mevduat/hesap/müşteri/hareket kodları, tutarlar, faiz ve stopaj oranları ile tarihler gerçek değer değildir; oranlar BDDK, TCMB, TMSF kararlarından ya da vergi mevzuatından alınmamıştır. Çıktı yatırım, vergi ya da hukuki görüş değildir.",
+  "inputs": {
+    "mevduat_csv": {
+      "description": "UTF-8 CSV; başlıkta mevduat, musteri, anapara, oran, gun, stopaj_orani; oran ve stopaj_orani kesir (0.15 = %15); gün tam sayı.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.mevduat_csv"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "deposit-interest-net",
+        "version": "0.1.0",
+        "archive_sha256": "696f0e5a6840577435bde9d32a3bab1ec61130fff5850d19b869a744284cad91"
+      },
+      "params": {
+        "id_column": "mevduat",
+        "principal_column": "anapara",
+        "rate_column": "oran",
+        "days_column": "gun",
+        "day_basis": 365,
+        "withholding_column": "stopaj_orani",
+        "gross_column": "brut_faiz",
+        "tax_column": "stopaj",
+        "net_column": "net_faiz",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Net faiz",
+        "number_columns": [
+          "anapara",
+          "oran",
+          "gun",
+          "stopaj_orani",
+          "brut_faiz",
+          "stopaj",
+          "net_faiz"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "net-faiz-getirisi.xlsx"
+    }
+  }
+}

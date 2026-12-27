@@ -1,0 +1,79 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "088-04-erlang-b",
+  "version": "0.1.0",
+  "description": "Sektör 88, telekom: uydurma hücre trafiklerini (Erlang) ve hedef bloklama olasılıklarını CSV'den okur, Erlang B formülüyle bloklama olasılığı hedefi aşmayan en küçük kanal sayısını ve o kanaldaki bloklama olasılığını bulur ve tek sayfalık XLSX'e yazar. Çıktı şebeke planlama onayı ya da mühendislik onayı değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta hucre, trafik_erl, hedef_b.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "kanal",
+      "skill": {
+        "name": "erlang-b-channels",
+        "version": "0.1.0",
+        "archive_sha256": "948aa5a8f7fed7c64744117b369c3c2dd0d4621b185619b0a6d2efd3b055e1b3"
+      },
+      "params": {
+        "traffic_column": "trafik_erl",
+        "target_column": "hedef_b",
+        "decimals": 4,
+        "channels_column": "kanal",
+        "blocking_column": "bloklama"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Erlang B",
+        "number_columns": [
+          "trafik_erl",
+          "hedef_b",
+          "kanal",
+          "bloklama"
+        ]
+      },
+      "bind": {
+        "table": "steps.kanal.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kanal.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "erlang-b.xlsx"
+    }
+  }
+}

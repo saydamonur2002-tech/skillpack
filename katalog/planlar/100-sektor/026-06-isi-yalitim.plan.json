@@ -1,0 +1,79 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "026-06-isi-yalitim",
+  "version": "0.1.0",
+  "description": "Sektör 26, mimarlık: dış duvar katmanlarını (eleman, katman, kalınlık d m, ısıl iletkenlik λ W/(m·K)) CSV'den okur, yapı elemanı başına R_toplam = Rsi + Σ d/λ + Rse ve U = 1/R_toplam (kesin R'den) hesaplar, ikisini 3 basamağa half_up yuvarlar ve tek sayfalık XLSX'e yazar. Bütün elemanlar aynı yüzey dirençleriyle tek çağrıda hesaplanır (hepsi dış duvardır). Veriler uydurma örnektir; katman kalınlıkları, ısıl iletkenlikler ve yüzey dirençleri (Rsi 0.12, Rse 0.05) gerçek değer değildir ve imar yönetmeliği, yangın yönetmeliği, IBC/NFPA ya da resmi ücret tablosundan alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta eleman, katman, d_m (m), lambda_w_mk (W/(m·K)). Bir satır bir katmandır.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "u-value-calc",
+        "version": "0.1.0",
+        "archive_sha256": "5aea61b42b92b51842dce3cbbd5878e653313d80659d560281a03d1141183aaa"
+      },
+      "params": {
+        "group_column": "eleman",
+        "thickness_column": "d_m",
+        "conductivity_column": "lambda_w_mk",
+        "rsi": "0.12",
+        "rse": "0.05",
+        "carry_columns": [],
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "U değeri",
+        "number_columns": [
+          "r_total",
+          "u_value"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "isi-yalitim.xlsx"
+    }
+  }
+}

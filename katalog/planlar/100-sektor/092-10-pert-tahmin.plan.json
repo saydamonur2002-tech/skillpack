@@ -1,0 +1,83 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "092-10-pert-tahmin",
+  "version": "0.1.0",
+  "description": "Danışmanlık: görev başına uydurma iyimser, olası ve kötümser süreleri (gün) CSV'den okur, PERT beklenen süresini, standart sapmayı ve varyansı (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Çıktı süre taahhüdü değildir. Veriler uydurma örnektir; çıktı fatura, muhasebe kaydı, proje onayı, sözleşme ya da resmî maliyet raporu değildir.",
+  "inputs": {
+    "gorev_csv": {
+      "description": "UTF-8 CSV; başlıkta gorev, iyimser, olasi, kotumser (gün, nokta ayraçlı ondalık, iyimser ≤ olasi ≤ kotumser).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.gorev_csv"
+      }
+    },
+    {
+      "id": "tahmin",
+      "skill": {
+        "name": "pert-estimate",
+        "version": "0.1.0",
+        "archive_sha256": "33284674bfb30466555f57920f7ab8ed6bd50996c3e264ae37aa52fe2160e261"
+      },
+      "params": {
+        "optimistic_column": "iyimser",
+        "most_likely_column": "olasi",
+        "pessimistic_column": "kotumser",
+        "expected_column": "beklenen",
+        "stdev_column": "sapma",
+        "variance_column": "varyans",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "PERT",
+        "number_columns": [
+          "iyimser",
+          "olasi",
+          "kotumser",
+          "beklenen",
+          "sapma",
+          "varyans"
+        ]
+      },
+      "bind": {
+        "table": "steps.tahmin.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.tahmin.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "pert-tahmin.xlsx"
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "091-05-avukatlik-ucreti",
+  "version": "0.1.0",
+  "description": "Hukuk bürosu: dava değerlerini (dosya, müvekkil kodu, dava değeri) CSV'den okur ve uydurma artan dilimli, azalan oranlı tabloyu (0–60000 için 0.16, 60000–200000 için 0.12, 200000–600000 için 0.09, üstü 0.06; her dilime yalnız kendi oranı) uygulayıp avukatlık ücretini 2 basamak half_up hesaplar ve tek sayfalık XLSX'e yazar. Oran tablosu avukatlık asgari ücret tarifesi değildir. Hukuki görüş ya da resmî ücret hesabı değildir; sonucu yetkili kişi denetlemelidir.",
+  "inputs": {
+    "dava_csv": {
+      "description": "UTF-8 CSV; başlıkta dosya, muvekkil, dava_degeri (ondalık, ≥ 0).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.dava_csv"
+      }
+    },
+    {
+      "id": "ucret",
+      "skill": {
+        "name": "tiered-rate-apply",
+        "version": "0.1.0",
+        "archive_sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb"
+      },
+      "params": {
+        "quantity_column": "dava_degeri",
+        "tiers": [
+          {
+            "up_to": "60000",
+            "price": "0.16"
+          },
+          {
+            "up_to": "200000",
+            "price": "0.12"
+          },
+          {
+            "up_to": "600000",
+            "price": "0.09"
+          },
+          {
+            "up_to": null,
+            "price": "0.06"
+          }
+        ],
+        "output_column": "ucret",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Ücret",
+        "number_columns": [
+          "dava_degeri",
+          "ucret"
+        ]
+      },
+      "bind": {
+        "table": "steps.ucret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.ucret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "avukatlik-ucreti.xlsx"
+    }
+  }
+}

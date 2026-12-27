@@ -1,0 +1,89 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "009-05-pcb-empedans",
+  "version": "0.1.0",
+  "description": "Sektör 9, PCB: yüzey mikroşerit hat listesini (net, iz genişliği, dielektrik kalınlığı, bakır kalınlığı mm, εr) CSV'den okur, her satırın karakteristik empedansını IPC-2141 yaklaşık formülüyle Z0 = 87/√(εr+1.41)·ln(5.98·h/(0.8·w+t)) hesaplar (2 basamak, half_up) ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "hat_csv": {
+      "description": "UTF-8 CSV; başlıkta net, w_mm, h_mm, t_mm, er (geçerlilik: 0.1·h ≤ w ≤ 2·h, 1 ≤ εr ≤ 15).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.hat_csv"
+      }
+    },
+    {
+      "id": "empedans",
+      "skill": {
+        "name": "pcb-impedance",
+        "version": "0.1.0",
+        "archive_sha256": "c6bbab991c02ae239264285f8231eebda370e61375b28e7eb40fd6e7451c8b2f"
+      },
+      "params": {
+        "width": {
+          "column": "w_mm"
+        },
+        "height": {
+          "column": "h_mm"
+        },
+        "thickness": {
+          "column": "t_mm"
+        },
+        "er": {
+          "column": "er"
+        },
+        "output_column": "z0_ohm",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Empedans",
+        "number_columns": [
+          "w_mm",
+          "h_mm",
+          "t_mm",
+          "er",
+          "z0_ohm"
+        ]
+      },
+      "bind": {
+        "table": "steps.empedans.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.empedans.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "pcb-empedans.xlsx"
+    }
+  }
+}

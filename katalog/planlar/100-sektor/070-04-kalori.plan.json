@@ -1,0 +1,79 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "070-04-kalori",
+  "version": "0.1.0",
+  "description": "Evcil hayvan kalori hesabı: kedi ve köpek kayıtlarını CSV'den okur, her satırda RER = 70 × kilo^0.75 (kcal/gün) ve günlük enerji = kesin RER × satırın katsayısı hesaplar (1 kesir basamağı, half_up, kesin tam sayı yöntemiyle) ve XLSX'e yazar. Yaşam evresi katsayıları uydurmadır; kılavuzdan, ders kitabından ya da mevzuattan alınmamıştır. Veriler uydurma örnektir; çıktı veteriner tanısı, tedavi, doz önerisi, diyet reçetesi ya da klinik karar değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta hayvan, tur, evre, kilo, katsayi (kilo kg).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "kalori",
+      "skill": {
+        "name": "pet-rer-calc",
+        "version": "0.1.0",
+        "archive_sha256": "334e5bb044afb323784b3926c5e6bfe84314c8ea0b257ff6e8a0fd548fb01fe7"
+      },
+      "params": {
+        "weight_column": "kilo",
+        "factor_column": "katsayi",
+        "rer_column": "rer_kcal",
+        "energy_column": "gunluk_kcal",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kalori",
+        "number_columns": [
+          "kilo",
+          "katsayi",
+          "rer_kcal",
+          "gunluk_kcal"
+        ]
+      },
+      "bind": {
+        "table": "steps.kalori.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kalori.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kalori.xlsx"
+    }
+  }
+}

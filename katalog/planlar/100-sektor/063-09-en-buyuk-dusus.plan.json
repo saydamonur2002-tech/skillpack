@@ -1,0 +1,78 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "063-09-en-buyuk-dusus",
+  "version": "0.1.0",
+  "description": "Sektör 63, yatırım ve portföy: zaman sırasıyla verilmiş günlük birim pay değeri serisini CSV'den okur, max-drawdown ile her gün için koşan tepeyi ve tepeden düşüşü (kesir, 4 kesir basamağı, half_up) hesaplar ve tek sayfalık XLSX'e yazar; en büyük düşüş, dusus sütununun en küçük değeridir (ayrı özet satırı yoktur). Bütün veriler uydurma örnektir: tahvil, dönem ve portföy kodları, fiyatlar, getiriler, kupon oranları ve tutarlar gerçek değildir; gerçek bir fon, hisse, tahvil ya da kurumla ilgisi yoktur. Hiçbir çıktı yatırım tavsiyesi, alım-satım emri ya da SPK lisanslı yatırım danışmanlığı değildir; yalnız verilen varsayımlarla aritmetik yapılır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, ayraç virgül; başlıkta gun, deger. Satırlar zaman sırasıyla; deger > 0.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "dusus",
+      "skill": {
+        "name": "max-drawdown",
+        "version": "0.1.0",
+        "archive_sha256": "14c0aaea26e51f0e771be1630fd5d8f3d8732ba3df529d2f3abbdc4d2d998ff3"
+      },
+      "params": {
+        "label_column": "gun",
+        "value_column": "deger",
+        "running_peak_column": "tepe",
+        "drawdown_column": "dusus",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "En buyuk dusus",
+        "number_columns": [
+          "deger",
+          "tepe",
+          "dusus"
+        ]
+      },
+      "bind": {
+        "table": "steps.dusus.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.dusus.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "en-buyuk-dusus.xlsx"
+    }
+  }
+}

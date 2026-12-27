@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "016-09-kisa-devre",
+  "version": "0.1.0",
+  "description": "Sektör 16, enerji: dağıtım trafolarının anma gücü (kVA), sekonder faz arası gerilimi (V) ve kısa devre gerilimini (uk, %) CSV'den okur, trafo sekonder terminalindeki anma akımını In ve üç fazlı simetrik kısa devre akımını Ik (A ve kA, 2 basamak) hesaplar ve tek sayfalık XLSX'e yazar. Basitleştirme: şebeke sonsuz güçlü sayılır (üst şebeke empedansı yok), kablo/bara empedansı, R/X ayrımı (reaktans), motor katkısı ve IEC 60909 c ve KT katsayıları yok sayılır; sonuç yaklaşık başlangıç simetrik değeridir, koruma seçimi için tek başına kanıt değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta trafo, konum, s_kva (kVA), u_v (sekonder faz arası, V), uk (yüzde, 0 < uk ≤ 100).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "short-circuit-current",
+        "version": "0.1.0",
+        "archive_sha256": "f2ab8f0606d7a4e2424ee2ae40507e35baf05c3b4d79c29b0fc235dafd3626c1"
+      },
+      "params": {
+        "power_column": "s_kva",
+        "voltage_column": "u_v",
+        "uk_column": "uk",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kisa devre",
+        "number_columns": [
+          "s_kva",
+          "u_v",
+          "uk",
+          "in_a",
+          "ik_a",
+          "ik_ka"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kisa-devre.xlsx"
+    }
+  }
+}

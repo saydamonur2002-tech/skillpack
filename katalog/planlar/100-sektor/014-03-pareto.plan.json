@@ -1,0 +1,113 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "014-03-pareto",
+  "version": "0.1.0",
+  "description": "Kalite, Pareto analizi: günlük hata kayıtlarını CSV'den okur, hata türü başına adetleri toplar, toplamları büyükten küçüğe (eşitlikte ilk görülme sırası korunarak) sıralar, sıralı adetlerin birikimli toplamını ekler ve Pareto grafiği verisi olarak tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta tarih, hata_turu, adet (adet tam sayı, ≥ 0).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "hata_turu"
+        ],
+        "sum_columns": [
+          "adet"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "adet",
+            "order": "desc",
+            "type": "decimal"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "birikim",
+      "skill": {
+        "name": "table-running-total",
+        "version": "0.1.0",
+        "archive_sha256": "11fce33b721ace90fd84ac7be10556ed91b95ac8ee03715c5ac0783ce8911c53"
+      },
+      "params": {
+        "value_column": "adet",
+        "output_column": "kumulatif"
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Pareto",
+        "number_columns": [
+          "adet",
+          "kumulatif"
+        ]
+      },
+      "bind": {
+        "table": "steps.birikim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.birikim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "pareto.xlsx"
+    }
+  }
+}

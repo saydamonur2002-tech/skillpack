@@ -1,0 +1,78 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "008-07-profil-kesim",
+  "version": "0.1.0",
+  "description": "Sektör 8, mobilya ve ahşap: profil kesim listesini (parca, boy_mm, adet) CSV'den okur, 6000 mm stok boyu ve 4 mm testere payıyla First-Fit Decreasing kuralına göre çubuklara yerleştirir (sonuç optimum olmak zorunda değildir), her çubuğun kesim sırasını ve firesini tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "kesim_csv": {
+      "description": "UTF-8 CSV; başlıkta parca, boy_mm, adet; parça adları benzersiz, boy mm, adet tam sayı.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kesim_csv"
+      }
+    },
+    {
+      "id": "kes",
+      "skill": {
+        "name": "cutting-stock-1d",
+        "version": "0.1.0",
+        "archive_sha256": "4dae2737cf5989fd0aa89ac38be7ba3b817f78ab9191e2d4ecd1e597872b86c3"
+      },
+      "params": {
+        "name_column": "parca",
+        "length_column": "boy_mm",
+        "quantity_column": "adet",
+        "stock_length": "6000",
+        "kerf": "4"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kesim planı",
+        "number_columns": [
+          "bar",
+          "seq",
+          "length"
+        ]
+      },
+      "bind": {
+        "table": "steps.kes.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kes.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "profil-kesim.xlsx"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "003-07-lot-izleme",
+  "version": "0.1.0",
+  "description": "Sektör 3, gıda: lot bağlantılarını (girdi_lot → cikti_lot) CSV'den okur, YOG-100 lotunun kaynak ve türeyen bütün lotlarını en kısa derinlikle bulur ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta girdi_lot, cikti_lot.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "izle",
+      "skill": {
+        "name": "lot-genealogy-trace",
+        "version": "0.1.0",
+        "archive_sha256": "a4da992d02d2bd58932012d24206e4c53c8f00259d5a36d0f277147bdb2e67a8"
+      },
+      "params": {
+        "parent_column": "girdi_lot",
+        "child_column": "cikti_lot",
+        "lot": "YOG-100",
+        "direction": "both"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Lot izleme",
+        "number_columns": [
+          "depth"
+        ]
+      },
+      "bind": {
+        "table": "steps.izle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.izle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "lot-izleme.xlsx"
+    }
+  }
+}

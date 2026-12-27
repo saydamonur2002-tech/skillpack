@@ -1,0 +1,79 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "067-06-su-ihtiyaci",
+  "version": "0.1.0",
+  "description": "Sektör 67, diyetisyenlik: danışan kilolarını CSV'den okur, kiloyu sabit 35 ml/kg katsayısıyla çarparak günlük su ihtiyacı tahminini ml olarak hesaplar (0 basamak, half_up) ve tek sayfalık XLSX'e yazar. 35 ml/kg uydurma ya da yaygın örnek değerdir; besin bileşim tablosundan, rehberden ya da kılavuzdan alınmadı ve öneri değildir. Veriler uydurma örnektir: danışan kodları, tarihler ve değerler gerçek değildir. Çıktı tıbbi tanı, diyet reçetesi, kilo verme ya da kalori kısıtlama hedefi ya da tedavi önerisi değildir; hedef ya da 'olması gereken' değer üretilmez.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta danisan, kilo_kg (nokta ayraçlı ondalık).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "carp",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "kilo_kg",
+        "right": {
+          "constant": "35"
+        },
+        "result_column": "su_ml",
+        "decimals": 0,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Su ihtiyaci",
+        "number_columns": [
+          "kilo_kg",
+          "su_ml"
+        ]
+      },
+      "bind": {
+        "table": "steps.carp.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.carp.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "su-ihtiyaci.xlsx"
+    }
+  }
+}

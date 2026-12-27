@@ -1,0 +1,82 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "031-03-tank-karisimi",
+  "version": "0.1.0",
+  "description": "Sektör 31, bitkisel üretim: ilaçlanacak parselleri (alan_da, ürün dozu L/da, püskürtme hacmi L/da) CSV'den okur, spray-tank-mix ile 500 L tank için toplam su, tank sayısı, dolu tank başına ürün ve son tank ürünü miktarını (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Bir satır bir parsel için tek üründür; karışım uyumu, ölü hacim ve formülasyon dönüşümü yoktur. Veriler uydurma örnektir: parsel ve gübre/ilaç kodları, verimler, içerik oranları, hedef besin miktarları, dozlar, tank hacmi ve tarihler gerçek değer değildir; resmî gübre tavsiye tablosu, ilaç etiketi ya da laboratuvar yorum tablosundan alınmamıştır; çiftçi adı yerine parsel kodu kullanılmıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta parsel, ilac, alan_da, doz_l_da, hacim_l_da.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "karisim",
+      "skill": {
+        "name": "spray-tank-mix",
+        "version": "0.1.0",
+        "archive_sha256": "4f3c08788e962cc5f923b0e66f6be0c44cb403588bcdded42a6546ae6d380d9b"
+      },
+      "params": {
+        "area_column": "alan_da",
+        "rate_column": "doz_l_da",
+        "volume_column": "hacim_l_da",
+        "tank_volume": "500",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Tank karışımı",
+        "number_columns": [
+          "alan_da",
+          "doz_l_da",
+          "hacim_l_da",
+          "total_water",
+          "tank_count",
+          "product_per_full_tank",
+          "product_last_tank"
+        ]
+      },
+      "bind": {
+        "table": "steps.karisim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.karisim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "tank-karisimi.xlsx"
+    }
+  }
+}

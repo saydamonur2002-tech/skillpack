@@ -1,0 +1,86 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "060-05-hasar-rezerv",
+  "version": "0.1.0",
+  "description": "Sektör 60, sigorta: uzun biçimli kümülatif ödenen hasar gelişim üçgenini (kaza_yili, gelisim, kumulatif_odenen) CSV'den okur, chain-ladder ile hacim ağırlıklı gelişim faktörlerinden ve 1.03 uydurma kuyruk faktöründen her kaza yılının kümülatif faktörünü (6 basamak), nihai hasarını ve rezervini (2 basamak) hesaplar ve tek sayfalık XLSX'e yazar. Kuyruk faktörü uydurma örnektir. Bütün poliçe, prim, hasar, araç değeri ve oran değerleri uydurma örnektir; mevzuattan, Teknik Karşılıklar Yönetmeliği'nden, TRAMER'den ya da yayımlanmış tablolardan alınmamıştır. Çıktı aktüer görüşü, rezerv yeterlilik raporu ya da hukuki görüş değildir.",
+  "inputs": {
+    "ucgen_csv": {
+      "description": "UTF-8 CSV; başlıkta kaza_yili, gelisim (1–50 tam sayı), kumulatif_odenen (ondalık metin, kümülatif).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.ucgen_csv"
+      }
+    },
+    {
+      "id": "rezerv",
+      "skill": {
+        "name": "chain-ladder",
+        "version": "0.1.0",
+        "archive_sha256": "0063e17c8f1dfa8544b9bced13cc267bf8afd70d5bed8a1f376ed142541e1c9e"
+      },
+      "params": {
+        "origin_column": "kaza_yili",
+        "dev_column": "gelisim",
+        "value_column": "kumulatif_odenen",
+        "tail_factor": "1.03",
+        "latest_dev_column": "son_gelisim",
+        "latest_column": "son_tutar",
+        "cdf_column": "kum_faktor",
+        "ultimate_column": "nihai",
+        "reserve_column": "rezerv",
+        "decimals": 2,
+        "factor_decimals": 6
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Hasar rezervi",
+        "number_columns": [
+          "son_gelisim",
+          "son_tutar",
+          "kum_faktor",
+          "nihai",
+          "rezerv"
+        ]
+      },
+      "bind": {
+        "table": "steps.rezerv.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.rezerv.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "hasar-rezerv.xlsx"
+    }
+  }
+}

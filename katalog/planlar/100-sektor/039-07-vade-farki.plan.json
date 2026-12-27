@@ -1,0 +1,99 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "039-07-vade-farki",
+  "version": "0.1.0",
+  "description": "Sektör 39, toptan ticaret: fatura CSV'sini okur, vade tarihi ile ödeme tarihi arasındaki takvim günü farkını (ödeme − vade) gecikme_gun olarak ekler, yıllık 0.36 oran ve gerçek gün/365 tabanıyla basit gecikme faizini (2 basamak, half_up) ve toplam borcu hesaplar, XLSX'e yazar. Erken ödenmiş (negatif gün) fatura late-interest-simple için geçersizdir; zincir bu tür satırları ayıklamaz, girdi yalnız vadesinde ya da geç ödenmiş faturaları taşır. Toptan ticaret verileri uydurma örnektir: müşteri, ürün, fatura, sevkiyat ve bölge kodları, tarihler, tutarlar ve faiz oranı gerçek değer değildir; gerçek bir firmanın verisi ya da resmî oran tablosu kullanılmadı.",
+  "inputs": {
+    "fatura_csv": {
+      "description": "UTF-8 CSV; başlıkta fatura, musteri, vade_tarihi, odeme_tarihi (YYYY-MM-DD), tutar (en çok 2 kesir basamağı); ödeme tarihi vade tarihinden önce olamaz.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.fatura_csv"
+      }
+    },
+    {
+      "id": "gun",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "vade_tarihi"
+        },
+        "end": {
+          "column": "odeme_tarihi"
+        },
+        "output_column": "gecikme_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "faiz",
+      "skill": {
+        "name": "late-interest-simple",
+        "version": "0.1.0",
+        "archive_sha256": "071d2119e7540d3e5e199f402eedd51ecfc20062a966298c131374e010bc5763"
+      },
+      "params": {
+        "principal_column": "tutar",
+        "days_column": "gecikme_gun",
+        "annual_rate": "0.36",
+        "day_basis": 365,
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.gun.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Vade farki",
+        "number_columns": [
+          "tutar",
+          "gecikme_gun",
+          "interest",
+          "total"
+        ]
+      },
+      "bind": {
+        "table": "steps.faiz.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.faiz.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "vade-farki.xlsx"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "003-08-net-miktar",
+  "version": "0.1.0",
+  "description": "Sektör 3, gıda: 500 g nominal hazır ambalaj net ağırlık ölçümlerini CSV'den okur, parti başına 76/211/EEC TNE kurallarıyla denetler ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta parti, agirlik_g.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "denetle",
+      "skill": {
+        "name": "net-quantity-check",
+        "version": "0.1.0",
+        "archive_sha256": "cd1b1814d3b7e2beb09994be1350d8ec35b07bcfb064f7fbe5fe0678b1eb0adc"
+      },
+      "params": {
+        "group_column": "parti",
+        "weight_column": "agirlik_g",
+        "nominal": "500"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Net miktar",
+        "number_columns": [
+          "count",
+          "mean",
+          "tne",
+          "t1_count",
+          "t2_count"
+        ]
+      },
+      "bind": {
+        "table": "steps.denetle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denetle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "net-miktar.xlsx"
+    }
+  }
+}

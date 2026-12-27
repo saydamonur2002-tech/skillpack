@@ -1,0 +1,150 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "018-08-turbin-guc",
+  "version": "0.1.0",
+  "description": "Sektör 18, rüzgâr enerjisi: türbinin 10 dakikalık SCADA kayıtlarını (sıcaklık °C, basınç hPa, hız m/s) CSV'den okur, kuru hava yoğunluğunu ve 1.225 kg/m³ referansa göre yoğunluk düzeltmeli hızı hesaplar (4 basamak), düzeltilmiş hızı güç eğrisinden parçalı doğrusal aradeğerlemeyle güce (kW) ve 0.16666667 saatlik aralık enerjisine (kWh) çevirir (2 basamak) ve XLSX'e yazar. Güç eğrisi (3–25 m/s, 2000 kW) uydurma örnek değerdir; belirli bir türbinin üretici eğrisi değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta zaman, sicaklik_c, basinc_hpa (mutlak, hPa), hiz_ms (10 dakikalık ortalama, m/s).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "yogunluk",
+      "skill": {
+        "name": "air-density-correction",
+        "version": "0.1.0",
+        "archive_sha256": "a89febe0120853e6c79d032421d89f2e999f8721b14add51dedb47930e5576f1"
+      },
+      "params": {
+        "temperature_column": "sicaklik_c",
+        "pressure_column": "basinc_hpa",
+        "speed_column": "hiz_ms",
+        "reference_density": "1.225",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "guc",
+      "skill": {
+        "name": "power-curve-energy",
+        "version": "0.1.0",
+        "archive_sha256": "e06750509e394dc123752cd32bfd06f180ae2572bc7c5ddb33f8e286055c9ec4"
+      },
+      "params": {
+        "speed_column": "speed_normalized",
+        "curve": [
+          {
+            "speed": "3",
+            "power": "0"
+          },
+          {
+            "speed": "4",
+            "power": "75"
+          },
+          {
+            "speed": "5",
+            "power": "180"
+          },
+          {
+            "speed": "6",
+            "power": "320"
+          },
+          {
+            "speed": "7",
+            "power": "510"
+          },
+          {
+            "speed": "8",
+            "power": "760"
+          },
+          {
+            "speed": "9",
+            "power": "1060"
+          },
+          {
+            "speed": "10",
+            "power": "1390"
+          },
+          {
+            "speed": "11",
+            "power": "1700"
+          },
+          {
+            "speed": "12",
+            "power": "1920"
+          },
+          {
+            "speed": "13",
+            "power": "2000"
+          },
+          {
+            "speed": "25",
+            "power": "2000"
+          }
+        ],
+        "hours": {
+          "constant": "0.16666667"
+        },
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.yogunluk.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Türbin gücü",
+        "number_columns": [
+          "sicaklik_c",
+          "basinc_hpa",
+          "hiz_ms",
+          "air_density",
+          "speed_normalized",
+          "power_kw",
+          "energy_kwh"
+        ]
+      },
+      "bind": {
+        "table": "steps.guc.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.guc.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "turbin-guc.xlsx"
+    }
+  }
+}

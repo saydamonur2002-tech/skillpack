@@ -1,0 +1,91 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "064-08-islem-adedi",
+  "version": "0.1.0",
+  "description": "Döviz bürosu: işlem kayıtlarını CSV'den okur, işlem tarihini date-to-period ile aya (YYYY-MM) çevirir (beceride gün dönemi yok), ay bazında işlem adedini sayar (table-group-count) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; çıktı kur kotasyonu, alım-satım işlemi, yasal bildirim ya da vergi hesabı değildir.",
+  "inputs": {
+    "islem_csv": {
+      "description": "UTF-8 CSV; başlıkta islem, tarih (YYYY-MM-DD), doviz.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.islem_csv"
+      }
+    },
+    {
+      "id": "donem",
+      "skill": {
+        "name": "date-to-period",
+        "version": "0.1.0",
+        "archive_sha256": "f90792b2e6ecbc693d73b4f2552d50ff03411e8a998ea640599857ad88a3b869"
+      },
+      "params": {
+        "date_column": "tarih",
+        "period": "month",
+        "output_column": "ay"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "say",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "ay"
+        ],
+        "output_column": "islem_adedi"
+      },
+      "bind": {
+        "table": "steps.donem.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Islem adedi",
+        "number_columns": [
+          "islem_adedi"
+        ]
+      },
+      "bind": {
+        "table": "steps.say.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.say.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "islem-adedi.xlsx"
+    }
+  }
+}

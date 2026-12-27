@@ -1,0 +1,129 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "062-09-nakit-akisi",
+  "version": "0.1.0",
+  "description": "Sektör 62, alacak ve tahsilat: faturaların beklenen tahsilat tarihlerini ve tutarlarını (eksi tutar mahsup ya da iade) CSV'den okur, date-to-period ile beklenen tarihi aya (YYYY-MM) çevirir, table-group-sum ile ay bazında toplar (diğer sütunlar düşer), table-sort-rows ile ayı artan sıralar (text; YYYY-MM metin sırası takvim sırasıdır), table-running-total ile kümülatif tahsilatı ekler ve tek sayfalık XLSX'e yazar. Verisi olmayan ay için satır üretilmez; kümülatif toplam o ayı atlar. Bütün veriler uydurma örnektir: müşteri ve fatura kodları, tutarlar, tarihler, vadeler ve eşikler gerçek değildir. Gecikme faizi hesaplanmaz; zincirde faiz oranı yoktur ve hiçbir değer mevzuattan (ör. 3095 sayılı Kanun, ticari gecikme faizi) alınmamıştır. Hiçbir çıktı hukuki, icra ya da muhasebe görüşü değildir.",
+  "inputs": {
+    "tahsilat_csv": {
+      "description": "UTF-8 CSV; başlıkta fatura, musteri, beklenen_tarih (YYYY-MM-DD), tutar.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.tahsilat_csv"
+      }
+    },
+    {
+      "id": "donem",
+      "skill": {
+        "name": "date-to-period",
+        "version": "0.1.0",
+        "archive_sha256": "f90792b2e6ecbc693d73b4f2552d50ff03411e8a998ea640599857ad88a3b869"
+      },
+      "params": {
+        "date_column": "beklenen_tarih",
+        "period": "month",
+        "output_column": "ay"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "ay"
+        ],
+        "sum_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.donem.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "ay",
+            "order": "asc",
+            "type": "text"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "kumulatif",
+      "skill": {
+        "name": "table-running-total",
+        "version": "0.1.0",
+        "archive_sha256": "11fce33b721ace90fd84ac7be10556ed91b95ac8ee03715c5ac0783ce8911c53"
+      },
+      "params": {
+        "value_column": "tutar",
+        "output_column": "kumulatif"
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Nakit akisi",
+        "number_columns": [
+          "tutar",
+          "kumulatif"
+        ]
+      },
+      "bind": {
+        "table": "steps.kumulatif.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kumulatif.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "nakit-akisi.xlsx"
+    }
+  }
+}

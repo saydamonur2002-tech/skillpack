@@ -1,0 +1,100 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "049-01-lokasyon-doluluk",
+  "version": "0.1.0",
+  "description": "Sektör 49, depo: lokasyon listesini (lokasyon, bolge, kullanilan_m3, kapasite_m3) CSV'den okur, bölge bazında kullanılan ve toplam kapasite hacmini kesin toplar, doluluk oranı = kullanilan_m3 / kapasite_m3 (4 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; ürün (SKU), lokasyon, raf, toplayıcı, sipariş, dalga, palet, irsaliye ve tedarikçi kodları, adetler, hacimler, süreler, saatler ve tarihler gerçek değer değildir; gerçek bir deponun verisi değildir.",
+  "inputs": {
+    "lokasyon_csv": {
+      "description": "UTF-8 CSV; başlıkta lokasyon, bolge, kullanilan_m3, kapasite_m3 (nokta ondalıklı m3; kapasite sıfır olamaz).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.lokasyon_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "bolge"
+        ],
+        "sum_columns": [
+          "kullanilan_m3",
+          "kapasite_m3"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "kullanilan_m3",
+        "denominator": {
+          "column": "kapasite_m3"
+        },
+        "result_column": "doluluk_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Doluluk",
+        "number_columns": [
+          "kullanilan_m3",
+          "kapasite_m3",
+          "doluluk_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "lokasyon-doluluk.xlsx"
+    }
+  }
+}

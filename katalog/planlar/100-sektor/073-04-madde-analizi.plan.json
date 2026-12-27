@@ -1,0 +1,83 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "073-04-madde-analizi",
+  "version": "0.1.0",
+  "description": "Sektör 73, eğitim: puanlanmış (0/1) sınav cevaplarını CSV'den okur, m1–m5 maddeleri için madde güçlük indeksi (p) ve Kelley %27 üst-alt grup ayırt edicilik indeksini (D) 2 basamak half_up hesaplar, madde başına bir satırlık tabloyu XLSX'e yazar. İyi/zayıf madde eşiği üretilmez. Veriler uydurma örnektir; öğrenci, öğretmen, birim kodları ve değerler gerçek değildir. Hiçbir çıktı resmî not, karne, sınıf geçme kararı, rehberlik ya da ölçme değerlendirme kararı değildir.",
+  "inputs": {
+    "cevap_csv": {
+      "description": "UTF-8 CSV; başlıkta kod, m1, m2, m3, m4, m5; madde hücreleri tam '0' ya da '1'; bir satır bir öğrenci.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.cevap_csv"
+      }
+    },
+    {
+      "id": "analiz",
+      "skill": {
+        "name": "item-analysis",
+        "version": "0.1.0",
+        "archive_sha256": "ab6a386104e74cb6853cf0a0229f40774ec4e19b45c4071fc554802bcdca79d3"
+      },
+      "params": {
+        "item_columns": [
+          "m1",
+          "m2",
+          "m3",
+          "m4",
+          "m5"
+        ],
+        "decimals": 2,
+        "item_column": "madde",
+        "difficulty_column": "p",
+        "discrimination_column": "D"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Madde analizi",
+        "number_columns": [
+          "p",
+          "D"
+        ]
+      },
+      "bind": {
+        "table": "steps.analiz.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.analiz.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "madde-analizi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "090-09-ip-araligi-eslestirme",
+  "version": "0.1.0",
+  "description": "Sektör 90, siber güvenlik: varlık adres CSV'sini (varlik, adres; IPv4) okur, her adresi istekte verilen etiketli CIDR bloklarına (ofis, sunucu, misafir, yonetim, dmz) en uzun önek eşleşmesiyle eşler, eşleşen etiketi ve normalize bloğu ekler ve XLSX'e yazar. Adresler yalnız belgeleme ve özel aralıklardandır, veriler uydurmadır; çıktı ağ yapılandırma ya da güvenlik duvarı kuralı onayı değildir.",
+  "inputs": {
+    "adres_csv": {
+      "description": "UTF-8 CSV; başlıkta varlik, adres (noktalı ondalık IPv4, baştaki sıfırsız, önek yok).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.adres_csv"
+      }
+    },
+    {
+      "id": "esle",
+      "skill": {
+        "name": "ip-in-cidr",
+        "version": "0.1.0",
+        "archive_sha256": "a70f3fab50ec67a4d47f6aaf31ceae08785a6353da75a51a0734faea85567b7f"
+      },
+      "params": {
+        "address_column": "adres",
+        "blocks": [
+          {
+            "cidr": "10.40.0.0/16",
+            "label": "ofis"
+          },
+          {
+            "cidr": "10.40.12.0/24",
+            "label": "sunucu"
+          },
+          {
+            "cidr": "192.168.64.0/20",
+            "label": "misafir"
+          },
+          {
+            "cidr": "203.0.113.9/32",
+            "label": "yonetim"
+          },
+          {
+            "cidr": "198.51.100.77/27",
+            "label": "dmz"
+          }
+        ],
+        "no_match_label": "eşleşme yok",
+        "label_column": "ag_etiketi",
+        "match_column": "ag_blogu"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "IP eslestirme"
+      },
+      "bind": {
+        "table": "steps.esle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.esle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ip-araligi-eslestirme.xlsx"
+    }
+  }
+}

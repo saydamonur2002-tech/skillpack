@@ -1,0 +1,100 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "025-03-beton-pompa",
+  "version": "0.1.0",
+  "description": "Sektör 25, hazır beton: döküm kayıtlarını (dokum_no, pompa, santiye, hacim_m3, pompa_saat) CSV'den okur, pompa başına toplam hacim ve toplam pompa saatini toplar, pompa verimi = toplam hacim / toplam pompa saati (m³/saat, 2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; karışım oranları, özgül ağırlıklar, hava içerikleri, dayanımlar, mesafeler, hızlar ve tarihler gerçek değer değildir, standart tablolarından (TS EN 206, ACI 211, ASTM) değer alınmadı.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta dokum_no, pompa, santiye, hacim_m3, pompa_saat.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "pompa"
+        ],
+        "sum_columns": [
+          "hacim_m3",
+          "pompa_saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "verim",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "hacim_m3",
+        "denominator": {
+          "column": "pompa_saat"
+        },
+        "result_column": "verim_m3_saat",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Pompa",
+        "number_columns": [
+          "hacim_m3",
+          "pompa_saat",
+          "verim_m3_saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.verim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.verim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "beton-pompa.xlsx"
+    }
+  }
+}

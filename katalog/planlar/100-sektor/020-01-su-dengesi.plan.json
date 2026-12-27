@@ -1,0 +1,83 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "020-01-su-dengesi",
+  "version": "0.1.0",
+  "description": "Sektör 20, su: bölge × dönem su dengesi CSV'sini okur, her satırda IWA terimleriyle gelir getirmeyen su (G − F), yüzdesi, su kaybı (G − F − U) ve fiziki kaybı (su kaybı − görünür kayıp) m³ olarak 2 basamakla hesaplar ve tek sayfalık XLSX'e yazar. Su verileri uydurma örnektir; hacimler gerçek bir işletmeden alınmamıştır.",
+  "inputs": {
+    "denge_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta bolge, donem, giren_m3, faturali_m3, faturasiz_m3, gorunur_kayip_m3 (m³, nokta ondalık).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.denge_csv"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "water-balance-nrw",
+        "version": "0.1.0",
+        "archive_sha256": "74c166856b9be62d5a1013a92cd6be89a59f5db1f3074ece22c2999aa98cc6f7"
+      },
+      "params": {
+        "system_input_column": "giren_m3",
+        "billed_authorized_column": "faturali_m3",
+        "unbilled_authorized_column": "faturasiz_m3",
+        "apparent_losses_column": "gorunur_kayip_m3",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Su dengesi",
+        "number_columns": [
+          "giren_m3",
+          "faturali_m3",
+          "faturasiz_m3",
+          "gorunur_kayip_m3",
+          "nrw",
+          "nrw_percent",
+          "water_losses",
+          "real_losses"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "su-dengesi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "002-03-delfor-karsilama",
+  "version": "0.1.0",
+  "description": "Sektör 2, otomotiv: müşterinin UN/EDIFACT DELFOR teslimat çağrısını sevk yeri–parça–tarih–miktar tablosuna çevirir, sevk planı CSV'si ile ship_to, part, delivery_date üzerinden iç birleşimle birleştirir, fark = sevk_miktari − quantity hesaplar, farkı 0 eşiğine göre low (eksik sevk) / ok / high (fazla sevk) işaretler ve tek sayfalık XLSX'e yazar. İç birleşim nedeniyle sevk planında karşılığı olmayan çağrı satırı tabloda görünmez.",
+  "inputs": {
+    "delfor_mesaj": {
+      "description": "Ham UN/EDIFACT DELFOR mesaj metni (tek UNH); NAD+ST sevk yeri, LIN parça, QTY+113 miktar, DTM+2 (102) istenen teslim tarihi.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "sevk_csv": {
+      "description": "UTF-8 CSV; başlıkta ship_to, part, delivery_date (YYYY-MM-DD), sevk_miktari.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "coz",
+      "skill": {
+        "name": "edifact-delfor-parse",
+        "version": "0.1.0",
+        "archive_sha256": "b574987185d3e4a4db339b22b1ad19e64f87a2cbe3ba7ac78bb4ce8c01e01f56"
+      },
+      "params": {},
+      "bind": {
+        "message": "inputs.delfor_mesaj"
+      }
+    },
+    {
+      "id": "oku_sevk",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sevk_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "ship_to",
+          "part",
+          "delivery_date"
+        ]
+      },
+      "bind": {
+        "left": "steps.coz.result.table",
+        "right": "steps.oku_sevk.result.table"
+      }
+    },
+    {
+      "id": "fark",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "sevk_miktari",
+        "subtrahend": {
+          "column": "quantity"
+        },
+        "result_column": "fark"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "fark",
+        "lower": "0",
+        "upper": "0",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.fark.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "DELFOR karşılama",
+        "number_columns": [
+          "quantity",
+          "sevk_miktari",
+          "fark"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "delfor-karsilama.xlsx"
+    }
+  }
+}

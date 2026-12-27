@@ -1,0 +1,90 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "025-07-agrega-gradasyon",
+  "version": "0.1.0",
+  "description": "Sektör 25, hazır beton: agrega elek analizi satırlarını (numune, elek açıklığı mm, elek üstünde kalan kütle g; tava açıklığı 0) CSV'den okur, numune başına kalan, kümülatif kalan ve geçen yüzdeleri (1 basamak) ve verilen FM elek listesinden incelik modülünü (2 basamak) hesaplar ve tek sayfalık XLSX'e yazar. FM elek listesi (8, 4, 2, 1, 0.5, 0.25, 0.125 mm) örnek bir yarılanan seridir, standart seriden alınmamıştır. Veriler uydurma örnektir; karışım, dayanım, sıcaklık, mesafe, hız, kapasite, elek ve kütle değerleri gerçek değildir ve TS EN 206, ACI 211 ya da ASTM tablolarından alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta numune, elek_mm, kalan_g, not; tava satırının elek_mm değeri 0.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "gradasyon",
+      "skill": {
+        "name": "sieve-analysis-fm",
+        "version": "0.1.0",
+        "archive_sha256": "e459d50b4c718fe527dd5da1417cff4e4399b117731f771b2388b94d1b2988af"
+      },
+      "params": {
+        "specimen_column": "numune",
+        "sieve_column": "elek_mm",
+        "mass_column": "kalan_g",
+        "fm_sieves": [
+          "8",
+          "4",
+          "2",
+          "1",
+          "0.5",
+          "0.25",
+          "0.125"
+        ],
+        "percent_decimals": 1,
+        "fm_decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Gradasyon",
+        "number_columns": [
+          "elek_mm",
+          "kalan_g",
+          "retained_pct",
+          "cumulative_retained_pct",
+          "passing_pct",
+          "fineness_modulus"
+        ]
+      },
+      "bind": {
+        "table": "steps.gradasyon.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.gradasyon.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "agrega-gradasyon.xlsx"
+    }
+  }
+}

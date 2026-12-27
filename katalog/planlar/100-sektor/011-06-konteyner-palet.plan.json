@@ -1,0 +1,84 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "011-06-konteyner-palet",
+  "version": "0.1.0",
+  "description": "Sektör 11, ambalaj/lojistik: sevkiyat başına konteyner (ya da araç) iç taban ölçülerini ve palet taban ölçülerini CSV'den okur, boyuna/enine/karışık sıra adaylarının en büyüğüyle tabana sığan palet sayısını bulur, istif katıyla çarpar ve tek sayfalık XLSX'e yazar. Konteyner iç ölçüleri girdi sütunudur; beceride konteyner tablosu yoktur.",
+  "inputs": {
+    "konteyner_csv": {
+      "description": "UTF-8 CSV; başlıkta sevkiyat, konteyner, ic_uzunluk_mm, ic_genislik_mm, palet, palet_uzunluk_mm, palet_genislik_mm, istif (mm; istif tam sayı değerli kat sayısı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.konteyner_csv"
+      }
+    },
+    {
+      "id": "yerlestir",
+      "skill": {
+        "name": "container-load-count",
+        "version": "0.1.0",
+        "archive_sha256": "4d2a2c92458c314051bfbf36e52f6a2b954ede43d3d2c17c2569b66e6413715e"
+      },
+      "params": {
+        "container_length_column": "ic_uzunluk_mm",
+        "container_width_column": "ic_genislik_mm",
+        "pallet_length_column": "palet_uzunluk_mm",
+        "pallet_width_column": "palet_genislik_mm",
+        "stack_column": "istif"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Konteyner",
+        "number_columns": [
+          "ic_uzunluk_mm",
+          "ic_genislik_mm",
+          "palet_uzunluk_mm",
+          "palet_genislik_mm",
+          "istif",
+          "lengthwise_count",
+          "crosswise_count",
+          "floor_count",
+          "pallet_count"
+        ]
+      },
+      "bind": {
+        "table": "steps.yerlestir.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.yerlestir.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "konteyner-palet.xlsx"
+    }
+  }
+}

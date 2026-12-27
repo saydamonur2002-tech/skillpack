@@ -1,0 +1,97 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "080-02-gece-sayisi",
+  "version": "0.1.0",
+  "description": "Sektör 80, otelcilik: rezervasyon CSV'sini (rezervasyon, oda_tipi, giris, cikis; tarih YYYY-MM-DD) okur, her konaklamanın gece sayısını çıkış − giriş takvim günü farkı olarak bulur, oda tipine göre toplam geceyi toplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; çıktı resmî fatura, vergi beyanı ya da ticari karar değildir.",
+  "inputs": {
+    "konaklama_csv": {
+      "description": "UTF-8 CSV; başlıkta rezervasyon, oda_tipi, giris, cikis (YYYY-MM-DD).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.konaklama_csv"
+      }
+    },
+    {
+      "id": "gece",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "giris"
+        },
+        "end": {
+          "column": "cikis"
+        },
+        "output_column": "gece"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "oda_tipi"
+        ],
+        "sum_columns": [
+          "gece"
+        ]
+      },
+      "bind": {
+        "table": "steps.gece.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Gece sayisi",
+        "number_columns": [
+          "gece"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gece-sayisi.xlsx"
+    }
+  }
+}

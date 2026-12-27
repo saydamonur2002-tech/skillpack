@@ -1,0 +1,89 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "026-08-hizmet-bedeli",
+  "version": "0.1.0",
+  "description": "Sektör 26, mimarlık: projelerin yaklaşık yapı maliyetini (TL) CSV'den okur, mimarlık hizmet bedelini azalan oranlı kademelerle hesaplar (maliyetin 1 000 000 TL'ye kadarki kısmı × 0.07, 1 000 000–4 000 000 arası × 0.05, 4 000 000 üstü × 0.035; üst sınır alttaki kademeye dahil), tutarı 2 basamağa half_up yuvarlar ve tek sayfalık XLSX'e yazar. Her satır ayrı ücretlendirilir. Veriler uydurma örnektir; proje maliyetleri ve ücret kademeleri (0–1 000 000 TL %7, 1 000 000–4 000 000 TL %5, üstü %3.5) gerçek değer değildir ve imar yönetmeliği, yangın yönetmeliği, IBC/NFPA ya da resmi ücret tablosundan alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta proje, yapi_turu, maliyet_tl (TL, nokta ondalık ayraç, binlik ayraç yok).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "tiered-rate-apply",
+        "version": "0.1.0",
+        "archive_sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb"
+      },
+      "params": {
+        "quantity_column": "maliyet_tl",
+        "tiers": [
+          {
+            "up_to": "1000000",
+            "price": "0.07"
+          },
+          {
+            "up_to": "4000000",
+            "price": "0.05"
+          },
+          {
+            "up_to": null,
+            "price": "0.035"
+          }
+        ],
+        "output_column": "hizmet_bedeli_tl",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Hizmet bedeli",
+        "number_columns": [
+          "maliyet_tl",
+          "hizmet_bedeli_tl"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "hizmet-bedeli.xlsx"
+    }
+  }
+}

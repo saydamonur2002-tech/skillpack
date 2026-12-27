@@ -1,0 +1,76 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "078-05-etkinlik-kayit",
+  "version": "0.1.0",
+  "description": "Sektör 78, vakıf ve dernek: etkinlik kayıt CSV'sini (kayit_no, etkinlik, katilimci_turu, tarih) okur, table-group-count ile etkinlik ve katılımcı türü bazında kayıt sayısını ilk görülme sırasıyla sayar (diğer sütunlar düşer) ve tek sayfalık XLSX'e yazar. Çıktı iç sayım tablosudur, resmî belge değildir. Veriler uydurma örnektir: etkinlik ve kayıt kodları, katılımcı türleri ve tarihler gerçek değer değildir; gerçek bir vakıf, dernek ya da kişinin verisinden alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta kayit_no, etkinlik, katilimci_turu, tarih (YYYY-MM-DD).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "say",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "etkinlik",
+          "katilimci_turu"
+        ],
+        "output_column": "kayit_sayisi"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Etkinlik kayıt",
+        "number_columns": [
+          "kayit_sayisi"
+        ]
+      },
+      "bind": {
+        "table": "steps.say.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.say.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "etkinlik-kayit.xlsx"
+    }
+  }
+}

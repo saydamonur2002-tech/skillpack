@@ -1,0 +1,134 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "019-06-abone-anomali",
+  "version": "0.1.0",
+  "description": "Sektör 19, doğalgaz: abone aylık tüketim CSV'si (abone_no, donem, tuketim_sm3) ile abone referans CSV'sini (abone_no, tarife, referans_sm3) abone_no üzerinden iç birleşimle birleştirir, oran = tuketim_sm3 / referans_sm3 (2 basamak, half_up) hesaplar, 0.5 alt ve 1.5 üst eşiğe göre low/ok/high işaretler ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; ısıl değerler, katsayılar, tarife kademeleri ve eşikler gerçek değer değildir.",
+  "inputs": {
+    "tuketim_csv": {
+      "description": "UTF-8 CSV; başlıkta abone_no, donem, tuketim_sm3.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "abone_csv": {
+      "description": "UTF-8 CSV; başlıkta abone_no, tarife, referans_sm3 (aylık referans tüketim, Sm³).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_tuketim",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.tuketim_csv"
+      }
+    },
+    {
+      "id": "oku_abone",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.abone_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "abone_no"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_tuketim.result.table",
+        "right": "steps.oku_abone.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "tuketim_sm3",
+        "denominator": {
+          "column": "referans_sm3"
+        },
+        "result_column": "oran",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "oran",
+        "lower": "0.5",
+        "upper": "1.5",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Anomali",
+        "number_columns": [
+          "tuketim_sm3",
+          "referans_sm3",
+          "oran"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "abone-anomali.xlsx"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "096-01-erlang-c-personel",
+  "version": "0.1.0",
+  "description": "Sektör 96, çağrı merkezi: kuyruk ve yarım saatlik aralık başına gelen çağrı sayısı ile ortalama görüşme süresini (saniye) CSV'den okur, erlang-c-staffing ile her aralık için trafik A = cagri × ort_sure_sn / 1800 (Erlang), 'çağrıların %80'i en çok 20 saniyede cevaplansın' hedefini (target_service_level 0.80, target_answer_seconds 20) sağlayan en az temsilci sayısı N (Erlang C, en çok 30) ve o N'deki servis seviyesini (2 basamak, half_up) ekler ve tek sayfalık XLSX'e yazar. Kayıp payı (mola, eğitim, devamsızlık), terk eden arayan ve aralıklar arası taşma hesaba katılmaz. Veriler uydurma örnektir: kuyruk, temsilci, çağrı, süre, vardiya ve hacim değerleri gerçek değildir; kişi adı yerine kısa kodlar kullanılır. Çıktı resmî personel planı, iş sözleşmesi, performans değerlendirmesi ya da hizmet seviyesi taahhüdü değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta kuyruk, aralik, cagri, ort_sure_sn (aralıkta gelen çağrı sayısı ve ortalama görüşme süresi, saniye).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "personel",
+      "skill": {
+        "name": "erlang-c-staffing",
+        "version": "0.1.0",
+        "archive_sha256": "50700cd05712890b3c791c6ff49eea341fc49a222c61bf17fcfe92dfcb5b76c3"
+      },
+      "params": {
+        "calls_column": "cagri",
+        "aht_column": "ort_sure_sn",
+        "interval_seconds": 1800,
+        "target_service_level": "0.80",
+        "target_answer_seconds": "20",
+        "traffic_column": "trafik",
+        "agents_column": "temsilci_sayisi",
+        "service_level_column": "servis_seviyesi",
+        "max_agents": 30,
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Personel ihtiyacı",
+        "number_columns": [
+          "cagri",
+          "ort_sure_sn",
+          "trafik",
+          "temsilci_sayisi",
+          "servis_seviyesi"
+        ]
+      },
+      "bind": {
+        "table": "steps.personel.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.personel.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "erlang-c-personel.xlsx"
+    }
+  }
+}

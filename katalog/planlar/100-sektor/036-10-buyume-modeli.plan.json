@@ -1,0 +1,78 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "036-10-buyume-modeli",
+  "version": "0.1.0",
+  "description": "Sektör 36, su ürünleri: havuz ve kafes gruplarının başlangıç ve son ortalama ağırlığını (g) ve dönem gün sayısını CSV'den okur, her satır için spesifik büyüme oranı SGR = 100 × (ln Wf − ln Wi) / t (%/gün, 3 basamak, half_up; sözleşmedeki prec 50 işlem sırasıyla) hesaplar ve tek sayfalık XLSX'e yazar. Ağırlık kaybı eksi SGR verir. Veriler uydurma örnektir (havuz, kafes ve akvaryum kodları, sayılar, ağırlıklar, ölçümler ve maliyetler gerçek değer değildir); eşikler örnek eşiktir, tür kılavuzu, üretici ya da resmî tablo değeri değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta grup, wi_g, wf_g, gun (ağırlıklar aynı birimde, gram; gun tam sayı değerli, ≥ 1).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "sgr",
+      "skill": {
+        "name": "specific-growth-rate",
+        "version": "0.1.0",
+        "archive_sha256": "df7ab39f49d78145f1f84941e72f001ab4fbc0180001557c8b0ce8b4d5a1dd7c"
+      },
+      "params": {
+        "initial_weight_column": "wi_g",
+        "final_weight_column": "wf_g",
+        "days_column": "gun",
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Buyume",
+        "number_columns": [
+          "wi_g",
+          "wf_g",
+          "gun",
+          "sgr"
+        ]
+      },
+      "bind": {
+        "table": "steps.sgr.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sgr.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "buyume-modeli.xlsx"
+    }
+  }
+}

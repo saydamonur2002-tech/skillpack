@@ -1,0 +1,73 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "068-08-dis-numaralama",
+  "version": "0.1.0",
+  "description": "Sektör 68, diş kliniği: Universal (ADA) gösterimle yazılmış diş kayıtlarını (hasta, dis, islem) CSV'den okur, her dişin FDI, Universal (normalize, büyük harf) ve Palmer (boşluksuz ASCII, ör. UR8) karşılığını üç yeni sütun olarak ekler ve tek sayfalık XLSX'e yazar; bütün hücreler metin kalır. Gösterim dönüşümüdür; dişin varlığı ya da durumu yorumlanmaz. Tek bir geçersiz numara bütün girdiyi durdurur. Veriler uydurma örnektir: hasta, hekim, koltuk, tedavi, ücret, taksit ve tarih değerleri gerçek değildir; kişi ve hekimler yalnız kısa kodla yazılmıştır. Tedavi ücretleri, faiz oranı, koltuk kapasitesi ve eşikler uydurma değerdir; TDB asgari ücret tarifesinden, SUT'tan ya da mevzuattan alınmamıştır. Hiçbir çıktı tıbbi tanı, tedavi planı, klinik karar, fiyat teklifi ya da kredi teklifi değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta hasta, dis, islem; dis Universal gösterimde (1–32 ya da A–T, küçük harf kabul).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "cevir",
+      "skill": {
+        "name": "tooth-number-convert",
+        "version": "0.1.0",
+        "archive_sha256": "0033956a89402c83c78a1647f503e4443ecc4b72ed479d10abe37aff20e32ce4"
+      },
+      "params": {
+        "tooth_column": "dis",
+        "source_system": "universal",
+        "fdi_column": "fdi",
+        "universal_column": "universal",
+        "palmer_column": "palmer"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Diş numarası"
+      },
+      "bind": {
+        "table": "steps.cevir.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.cevir.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "dis-numaralama.xlsx"
+    }
+  }
+}

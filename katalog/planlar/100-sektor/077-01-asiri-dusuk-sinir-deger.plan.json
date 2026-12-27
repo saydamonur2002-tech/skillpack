@@ -1,0 +1,89 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "077-01-asiri-dusuk-sinir-deger",
+  "version": "0.1.0",
+  "description": "Sektör 77, kamu ihale: bir yapım işi ihalesinin tekliflerini CSV'den okur, uydurma yaklaşık maliyet (3200000) ve bellekten katsayılarla (a 0.40, b 1.20, N 1.00, K kuralı c1 0.60, c2 1.00, p 3.2, q 0.6, r 1.6) aşırı düşük teklif sınır değerini hesaplar, her teklife sınır değeri ve kesin sınır değerin altında olup olmadığını yazar, tek sayfalık XLSX'e yazar. Bütün idare, istekli, ihale, kalem, teklif, tutar ve tarih değerleri uydurma örnektir; katsayılar, eşikler ve süreler uydurma ya da bellekten alınmıştır, yürürlükteki mevzuatla karşılaştırılmamıştır. Çıktı resmî ihale kararı, hukuki görüş, teklif tavsiyesi ya da usulsüzlük tespiti değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta istekli, teklif (ondalık metin, nokta ayraç).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "sinir",
+      "skill": {
+        "name": "tender-threshold-value",
+        "version": "0.1.0",
+        "archive_sha256": "f3409346821fa84706606685d2e6542eccf4f834c3a52bf2f615595fa4009e63"
+      },
+      "params": {
+        "bid_column": "teklif",
+        "estimated_cost": "3200000",
+        "lower_ratio": "0.40",
+        "upper_ratio": "1.20",
+        "n_coefficient": "1.00",
+        "k_rule": {
+          "c_lower": "0.60",
+          "c_upper": "1.00",
+          "p": "3.2",
+          "q": "0.6",
+          "r": "1.6"
+        },
+        "decimals": 2,
+        "threshold_column": "sinir_deger",
+        "flag_column": "durum",
+        "low_label": "sinir_alti",
+        "other_label": "sinir_ustu"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Sinir deger",
+        "number_columns": [
+          "teklif",
+          "sinir_deger"
+        ]
+      },
+      "bind": {
+        "table": "steps.sinir.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sinir.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "asiri-dusuk-sinir-deger.xlsx"
+    }
+  }
+}

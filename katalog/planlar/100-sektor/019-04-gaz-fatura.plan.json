@@ -1,0 +1,89 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "019-04-gaz-fatura",
+  "version": "0.1.0",
+  "description": "Sektör 19, doğalgaz dağıtım: abone/dönem tüketimlerini (kWh) CSV'den okur, artan blok tarife uygular (0–1500 kWh 1.25 TL/kWh, 1500–4000 kWh 1.48 TL/kWh, 4000 kWh üstü 1.875 TL/kWh; alt sınır hariç, üst sınır dahil), kademeli enerji bedelini 2 basamak half_up hesaplar ve tek sayfalık XLSX'e yazar. Doğalgaz verileri uydurma örnektir; tarife kademeleri ve fiyatlar gerçek tarife değildir. Sabit bedel, vergi ve fon kapsam dışıdır.",
+  "inputs": {
+    "tuketim_csv": {
+      "description": "UTF-8 CSV; başlıkta abone, donem, tuketim_kwh (kWh).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.tuketim_csv"
+      }
+    },
+    {
+      "id": "bedel",
+      "skill": {
+        "name": "tiered-rate-apply",
+        "version": "0.1.0",
+        "archive_sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb"
+      },
+      "params": {
+        "quantity_column": "tuketim_kwh",
+        "tiers": [
+          {
+            "up_to": "1500",
+            "price": "1.25"
+          },
+          {
+            "up_to": "4000",
+            "price": "1.48"
+          },
+          {
+            "up_to": null,
+            "price": "1.875"
+          }
+        ],
+        "output_column": "enerji_bedeli_tl",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Fatura",
+        "number_columns": [
+          "tuketim_kwh",
+          "enerji_bedeli_tl"
+        ]
+      },
+      "bind": {
+        "table": "steps.bedel.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.bedel.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gaz-fatura.xlsx"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "014-09-belirsizlik-butcesi",
+  "version": "0.1.0",
+  "description": "Sektör 14, kalite/metroloji: 200 g terazi kalibrasyonunun belirsizlik bileşenlerini (bilesen, a_mg, dagilim, k_i, c) CSV'den okur, JCGM 100 (GUM) yoluyla her bileşenin standart belirsizliğini ve varyans payı olarak katkı yüzdesini, bütçenin u_c ve U = k·u_c (k = 2) değerlerini bütçe tablosu (per_component) olarak hesaplar (4 basamak, mg) ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta bilesen, a_mg, dagilim, k_i, c. dagilim normal/rectangular/triangular/u-shaped; k_i yalnız normal satırda dolu, diğerlerinde boş; c duyarlılık katsayısı.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "butce",
+      "skill": {
+        "name": "uncertainty-budget",
+        "version": "0.1.0",
+        "archive_sha256": "b7fad35b7ce25f01dcd0c1f9b72320116440cffd5d8731e4b45cc49095d0748e"
+      },
+      "params": {
+        "value_column": "a_mg",
+        "distribution_column": "dagilim",
+        "coverage_factor_column": "k_i",
+        "sensitivity_column": "c",
+        "coverage_factor": "2",
+        "per_component": true,
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Bütçe",
+        "number_columns": [
+          "a_mg",
+          "c",
+          "standard_u",
+          "contribution_pct",
+          "combined_u",
+          "expanded_u"
+        ]
+      },
+      "bind": {
+        "table": "steps.butce.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.butce.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "belirsizlik-butcesi.xlsx"
+    }
+  }
+}

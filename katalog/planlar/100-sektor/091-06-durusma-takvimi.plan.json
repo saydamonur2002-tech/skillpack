@@ -1,0 +1,75 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "091-06-durusma-takvimi",
+  "version": "0.1.0",
+  "description": "Hukuk bürosu duruşma takvimi (uydurma örnek veri): duruşma kayıtlarını (durusma, avukat, dosya, baslangic, bitis; zaman YYYY-MM-DD HH:MM) CSV'den okur, aynı avukata düşen duruşmaların [başlangıç, bitiş) aralıklarının çakışmasını denetler, çakışan her çifti çakışma başlangıcı, bitişi ve dakikasıyla tek sayfalık XLSX'e yazar. Uç uca değen duruşmalar ve farklı avukatların duruşmaları çakışma sayılmaz. Resmî takvim ya da hukuki görüş değildir.",
+  "inputs": {
+    "durusma_csv": {
+      "description": "UTF-8 CSV; başlıkta durusma, avukat, dosya, baslangic, bitis; baslangic ve bitis YYYY-MM-DD HH:MM, durusma kodları benzersiz.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.durusma_csv"
+      }
+    },
+    {
+      "id": "cakisma",
+      "skill": {
+        "name": "schedule-conflict-check",
+        "version": "0.1.0",
+        "archive_sha256": "5869e9459a832426e2528d3770570ec0661c4b140f7ad339dadb406b56d942cc"
+      },
+      "params": {
+        "resource_column": "avukat",
+        "job_column": "durusma",
+        "start_column": "baslangic",
+        "end_column": "bitis"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Durusma cakisma",
+        "number_columns": [
+          "overlap_minutes"
+        ]
+      },
+      "bind": {
+        "table": "steps.cakisma.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.cakisma.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "durusma-cakisma.xlsx"
+    }
+  }
+}

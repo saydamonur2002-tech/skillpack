@@ -1,0 +1,97 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "020-08-depo-bekleme",
+  "version": "0.1.0",
+  "description": "Sektör 20, su: depo hacmi ve çekiş debisini (depo, hacim_m3, cekis_m3_saat) CSV'den okur, bekleme süresi = hacim_m3 / cekis_m3_saat (saat, 2 basamak, half_up) hesaplar, 4 alt ve 48 üst eşiğe göre low/ok/high işaretler ve tek sayfalık XLSX'e yazar. Su verileri uydurma örnektir; limit, eşik ve ölçüm değerleri gerçek mevzuat ya da standart değeri değildir.",
+  "inputs": {
+    "depo_csv": {
+      "description": "UTF-8 CSV; başlıkta depo, hacim_m3, cekis_m3_saat (sıfırdan büyük).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.depo_csv"
+      }
+    },
+    {
+      "id": "bekleme",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "hacim_m3",
+        "denominator": {
+          "column": "cekis_m3_saat"
+        },
+        "result_column": "bekleme_saat",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "bekleme_saat",
+        "lower": "4",
+        "upper": "48",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.bekleme.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Depo bekleme",
+        "number_columns": [
+          "hacim_m3",
+          "cekis_m3_saat",
+          "bekleme_saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "depo-bekleme.xlsx"
+    }
+  }
+}

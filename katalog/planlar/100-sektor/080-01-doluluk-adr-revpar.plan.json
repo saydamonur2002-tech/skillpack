@@ -1,0 +1,142 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "080-01-doluluk-adr-revpar",
+  "version": "0.1.0",
+  "description": "Sektör 80, otelcilik: gün ve oda tipi bazında satış CSV'sini (tarih, oda_tipi, satilan_oda, oda_geliri) okur, güne göre satılan oda gecesini ve oda gelirini toplar; ADR = oda geliri / satılan oda, RevPAR = oda geliri / mevcut oda (sabit 20 oda), doluluk yüzdesi = satılan oda / (20 / 100) hesaplar (2 basamak, tam yarıda yukarı) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; çıktı resmî fatura, vergi beyanı ya da ticari karar değildir.",
+  "inputs": {
+    "satis_csv": {
+      "description": "UTF-8 CSV; başlıkta tarih, oda_tipi, satilan_oda, oda_geliri (uydurma 20 odalı otel).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.satis_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "tarih"
+        ],
+        "sum_columns": [
+          "satilan_oda",
+          "oda_geliri"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "adr",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "oda_geliri",
+        "denominator": {
+          "column": "satilan_oda"
+        },
+        "result_column": "adr",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "revpar",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "oda_geliri",
+        "denominator": {
+          "constant": "20"
+        },
+        "result_column": "revpar",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.adr.result.table"
+      }
+    },
+    {
+      "id": "doluluk",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "satilan_oda",
+        "denominator": {
+          "constant": "0.2"
+        },
+        "result_column": "doluluk_yuzde",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.revpar.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Doluluk ADR RevPAR",
+        "number_columns": [
+          "satilan_oda",
+          "oda_geliri",
+          "adr",
+          "revpar",
+          "doluluk_yuzde"
+        ]
+      },
+      "bind": {
+        "table": "steps.doluluk.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.doluluk.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "doluluk-adr-revpar.xlsx"
+    }
+  }
+}

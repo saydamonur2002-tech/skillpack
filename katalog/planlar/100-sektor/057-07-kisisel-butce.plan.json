@@ -1,0 +1,98 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "057-07-kisisel-butce",
+  "version": "0.1.0",
+  "description": "Sektör 57, kişisel bütçe: gelir ve gider kalemlerini (ay, kalem, gelir, gider) CSV'den okur; her satır tutarını kendi sütununa yazar, diğer sütuna 0 konur; ay bazında gelir ve gideri ayrı ayrı toplar (table-group-sum, kesin, yuvarlamasız); net = gelir − gider hesaplar (negatif net açık veren aydır) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; müşteri, hesap, banka ve mevduat kodları, tutarlar, faiz oranları, enflasyon değerleri, bütçe kalemleri, sigorta eşiği ve tarihler gerçek değer değildir; oranlar ve eşikler BDDK/TCMB/TMSF düzenlemelerinden ya da vergi mevzuatından alınmamıştır. Hiçbir çıktı yatırım, vergi ya da hukuki görüş değildir.",
+  "inputs": {
+    "butce_csv": {
+      "description": "UTF-8 CSV; başlıkta ay (YYYY-AA), kalem, gelir, gider; gelir ve gider ondalık metin, kalemin olmadığı sütunda 0.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.butce_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "ay"
+        ],
+        "sum_columns": [
+          "gelir",
+          "gider"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "net",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "gelir",
+        "subtrahend": {
+          "column": "gider"
+        },
+        "result_column": "net"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Butce",
+        "number_columns": [
+          "gelir",
+          "gider",
+          "net"
+        ]
+      },
+      "bind": {
+        "table": "steps.net.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.net.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kisisel-butce.xlsx"
+    }
+  }
+}

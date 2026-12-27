@@ -1,0 +1,101 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "005-08-verim-uzlastirma",
+  "version": "0.1.0",
+  "description": "Sektör 5, kimya: parti verim uzlaştırması. Parti başına teorik girdi, gerçek ürün, fire ve numune miktarlarını CSV'den okur, 21 CFR 210.3 tanımlarıyla teorik verim yüzdesini, hesaba katılan miktar yüzdesini (2 basamak, half_up) ve açıklanamayan farkı hesaplar, hesaba katılan yüzdeyi 98–102 kabul aralığına göre low/ok/high işaretler ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta parti, teorik_kg, urun_kg, fire_kg, numune_kg (hepsi kg).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "uzlastir",
+      "skill": {
+        "name": "batch-yield-reconciliation",
+        "version": "0.1.0",
+        "archive_sha256": "ef316f7b3d2882960439b954953b8957b86547d8a6fad76d735b3cbeaecb62f4"
+      },
+      "params": {
+        "input_column": "teorik_kg",
+        "output_column": "urun_kg",
+        "loss_columns": [
+          "fire_kg",
+          "numune_kg"
+        ],
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "accounted_pct",
+        "lower": "98",
+        "upper": "102",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.uzlastir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Verim",
+        "number_columns": [
+          "teorik_kg",
+          "urun_kg",
+          "fire_kg",
+          "numune_kg",
+          "yield_pct",
+          "accounted_pct",
+          "unaccounted"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "verim-uzlastirma.xlsx"
+    }
+  }
+}

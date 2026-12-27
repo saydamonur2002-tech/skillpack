@@ -1,0 +1,193 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "skillpack-arayuz/0.1",
+ "title": "SkillPack arayüz sözleşmesi",
+ "$defs": {
+  "ui_kind": {
+   "enum": [
+    "widget",
+    "uygulama",
+    "form",
+    "arka_plan",
+    "tarayici",
+    "sohbet"
+   ]
+  },
+  "ui_template": {
+   "enum": [
+    "widget",
+    "form",
+    "tablo",
+    "belge",
+    "grafik",
+    "zaman_cizgisi",
+    "harita",
+    "tuval",
+    "konsol",
+    "dosya_secici"
+   ]
+  },
+  "kontrol": {
+   "enum": [
+    "metin",
+    "metin_alani",
+    "sayi",
+    "anahtar",
+    "secim",
+    "sabit",
+    "tarih",
+    "liste",
+    "tablo",
+    "sutun_secici",
+    "sutun_secici_coklu",
+    "dosya_secici",
+    "grup",
+    "json"
+   ]
+  },
+  "gorunum": {
+   "enum": [
+    "sonuc_karti",
+    "tablo",
+    "liste",
+    "metin_blogu",
+    "onizleme",
+    "dosya_indirme",
+    "ayrinti_karti"
+   ]
+  },
+  "gorev": {
+   "type": "object",
+   "required": [
+    "task_id",
+    "ad",
+    "queue",
+    "workflow_type",
+    "ui_kind",
+    "ui_template",
+    "ekran",
+    "plan",
+    "approval_policy",
+    "retry_policy",
+    "version"
+   ],
+   "properties": {
+    "task_id": {
+     "type": "string",
+     "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "ui_kind": {
+     "$ref": "#/$defs/ui_kind"
+    },
+    "ui_template": {
+     "$ref": "#/$defs/ui_template"
+    },
+    "approval_policy": {
+     "enum": [
+      "yok",
+      "acik_onay"
+     ]
+    },
+    "plan": {
+     "type": "object",
+     "required": [
+      "durum",
+      "adimlar"
+     ],
+     "properties": {
+      "durum": {
+       "enum": [
+        "kabul",
+        "recete_yok"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "beceri": {
+   "type": "object",
+   "required": [
+    "ad",
+    "kategori",
+    "surumler",
+    "guncel_surum",
+    "arayuz",
+    "yurutme"
+   ],
+   "properties": {
+    "arayuz": {
+     "type": "object",
+     "required": [
+      "ui_kind",
+      "ui_template",
+      "girdi",
+      "cikti"
+     ],
+     "properties": {
+      "ui_kind": {
+       "$ref": "#/$defs/ui_kind"
+      },
+      "ui_template": {
+       "$ref": "#/$defs/ui_template"
+      },
+      "girdi": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "alan",
+         "zorunlu",
+         "tip",
+         "kontrol"
+        ],
+        "properties": {
+         "kontrol": {
+          "$ref": "#/$defs/kontrol"
+         }
+        }
+       }
+      },
+      "cikti": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "alan",
+         "gorunum"
+        ],
+        "properties": {
+         "gorunum": {
+          "$ref": "#/$defs/gorunum"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "uygulama": {
+   "type": "object",
+   "required": [
+    "plan",
+    "sektor",
+    "kategori",
+    "queue",
+    "ui_kind",
+    "ui_template",
+    "girdi",
+    "adimlar",
+    "cikti"
+   ],
+   "properties": {
+    "ui_kind": {
+     "$ref": "#/$defs/ui_kind"
+    },
+    "ui_template": {
+     "$ref": "#/$defs/ui_template"
+    }
+   }
+  }
+ }
+}

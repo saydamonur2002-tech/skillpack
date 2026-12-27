@@ -1,0 +1,99 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "024-01-hakedis",
+  "version": "0.1.0",
+  "description": "Sektör 24, inşaat: metraj ve hakediş. Poz satırlarını (kısım, sözleşme miktarı, birim fiyat, kümülatif gerçekleşen miktar, önceki hakediş tutarı) CSV'den okur, progress-payment ile kümülatif iş tutarı = kümülatif miktar × birim fiyat (2 basamak, half_up) ve bu dönem tutarı = kümülatif tutar − önceki tutar hesaplar, kısma göre önceki, kümülatif ve dönem tutarlarını toplar ve tek sayfalık XLSX'e yazar. KDV, teminat, avans mahsubu ve fiyat farkı bu zincirin işi değildir. Veriler uydurma örnektir: metrajlar, birim fiyatlar, iş süreleri, PV/EV/AC değerleri, donatı çap ve boyları, çelik yoğunluğu ve tarihler gerçek değer değildir; resmi birim fiyat tablosundan değer kopyalanmamıştır.",
+  "inputs": {
+    "hakedis_csv": {
+      "description": "UTF-8 CSV; başlıkta kisim, poz, birim, sozlesme_miktari, birim_fiyat, kumulatif_miktar, onceki_tutar (nokta ondalık ayracı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.hakedis_csv"
+      }
+    },
+    {
+      "id": "hakedis",
+      "skill": {
+        "name": "progress-payment",
+        "version": "0.1.0",
+        "archive_sha256": "2c3e072540514cfb6ba2284ebb5a5a6ce13de90c7434b6054d50ba7ec7b19c90"
+      },
+      "params": {
+        "contract_quantity_column": "sozlesme_miktari",
+        "unit_price_column": "birim_fiyat",
+        "cumulative_quantity_column": "kumulatif_miktar",
+        "previous_amount_column": "onceki_tutar",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "kisim"
+        ],
+        "sum_columns": [
+          "onceki_tutar",
+          "cumulative_amount",
+          "period_amount"
+        ]
+      },
+      "bind": {
+        "table": "steps.hakedis.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Hakediş",
+        "number_columns": [
+          "onceki_tutar",
+          "cumulative_amount",
+          "period_amount"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "hakedis.xlsx"
+    }
+  }
+}

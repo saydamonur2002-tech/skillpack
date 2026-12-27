@@ -1,0 +1,98 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "052-08-kurye-km-tazminat",
+  "version": "0.1.0",
+  "description": "Sektör 52, kurye ve son mil teslimat: kuryelerin günlük km kayıtlarını CSV'den okur, kurye başına km'yi kesin toplar, toplam km'yi sabit km başı tazminatla (3.75 TL/km) çarpar (2 basamak, half_up, kurye başına bir kez yuvarlama) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: gönderi, kurye, bölge, depo, durak ve müşteri kodları, adresler, koordinatlar, mesafeler, ücretler, tutarlar, tarihler ve saatler gerçek değer değildir; kişi adı, gerçek adres ve telefon yoktur.",
+  "inputs": {
+    "km_csv": {
+      "description": "UTF-8 CSV; başlıkta tarih, kurye, km (günlük kat edilen km, nokta ayraçlı ondalık).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.km_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "kurye"
+        ],
+        "sum_columns": [
+          "km"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "tazminat",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "km",
+        "right": {
+          "constant": "3.75"
+        },
+        "result_column": "tazminat_tl",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Km tazminati",
+        "number_columns": [
+          "km",
+          "tazminat_tl"
+        ]
+      },
+      "bind": {
+        "table": "steps.tazminat.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.tazminat.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kurye-km-tazminat.xlsx"
+    }
+  }
+}

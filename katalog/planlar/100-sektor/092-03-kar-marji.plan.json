@@ -1,0 +1,136 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "092-03-kar-marji",
+  "version": "0.1.0",
+  "description": "Danışmanlık, proje kâr marjı: gelir CSV'sini (proje, musteri, gelir) maliyet CSV'siyle (proje, maliyet) proje sütunu üzerinden iç birleşimle birleştirir, kar = gelir − maliyet farkını kesin hesaplar, marj = kar / gelir oranını 4 basamak half_up hesaplar ve tek sayfalık XLSX'e yazar. Uydurma örnek veri; çıktı muhasebe kaydı ya da resmî maliyet raporu değildir.",
+  "inputs": {
+    "gelir_csv": {
+      "description": "UTF-8 CSV; başlıkta proje, musteri, gelir (birimsiz ondalık, sıfırdan büyük).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "maliyet_csv": {
+      "description": "UTF-8 CSV; başlıkta proje, maliyet (birimsiz ondalık).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_gelir",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.gelir_csv"
+      }
+    },
+    {
+      "id": "oku_maliyet",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.maliyet_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "proje"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_gelir.result.table",
+        "right": "steps.oku_maliyet.result.table"
+      }
+    },
+    {
+      "id": "kar",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "gelir",
+        "subtrahend": {
+          "column": "maliyet"
+        },
+        "result_column": "kar"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "marj",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "kar",
+        "denominator": {
+          "column": "gelir"
+        },
+        "result_column": "marj",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.kar.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kar marji",
+        "number_columns": [
+          "gelir",
+          "maliyet",
+          "kar",
+          "marj"
+        ]
+      },
+      "bind": {
+        "table": "steps.marj.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.marj.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kar-marji.xlsx"
+    }
+  }
+}

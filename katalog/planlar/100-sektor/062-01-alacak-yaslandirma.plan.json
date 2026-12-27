@@ -1,0 +1,125 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "062-01-alacak-yaslandirma",
+  "version": "0.1.0",
+  "description": "Sektör 62, tahsilat: alacak yaşlandırma. Açık faturaları (musteri, fatura, vade, acik_tutar) CSV'den okur, date-diff-days ile vadeden sabit rapor tarihi 2026-12-15'e takvim günü farkını (gecikme_gun; vadesi gelmemişte negatif) bulur, table-bucketize ile uydurma bantlara (sınırlar 1, 31, 61, 91; alt sınır dahil: vadesi_gelmedi < 1, 1_30, 31_60, 61_90, 90_ustu ≥ 91) ayırır, table-group-sum ile bant başına açık tutarı kesin toplar (gruplar ilk görülme sırasında; anahtar ve toplam dışı sütunlar düşer) ve tek sayfalık XLSX'e yazar. Bant sınırları uydurma değerdir, bir standarttan alınmamıştır. Veriler uydurma örnektir: müşteri, fatura, tutar, tarih, oran ve tahsilat değerleri gerçek değildir; kısa kodlar kullanılmıştır. Çıktı hukuki, icra ya da muhasebe görüşü değildir.",
+  "inputs": {
+    "alacak_csv": {
+      "description": "UTF-8 CSV; başlıkta musteri, fatura, vade (YYYY-MM-DD), acik_tutar (ondalık metin, nokta ayraç).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.alacak_csv"
+      }
+    },
+    {
+      "id": "gun",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "vade"
+        },
+        "end": {
+          "constant": "2026-12-15"
+        },
+        "output_column": "gecikme_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "bant",
+      "skill": {
+        "name": "table-bucketize",
+        "version": "0.1.0",
+        "archive_sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600"
+      },
+      "params": {
+        "column": "gecikme_gun",
+        "breaks": [
+          "1",
+          "31",
+          "61",
+          "91"
+        ],
+        "labels": [
+          "vadesi_gelmedi",
+          "1_30",
+          "31_60",
+          "61_90",
+          "90_ustu"
+        ],
+        "output_column": "yas_bandi"
+      },
+      "bind": {
+        "table": "steps.gun.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "yas_bandi"
+        ],
+        "sum_columns": [
+          "acik_tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.bant.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yaslandirma",
+        "number_columns": [
+          "acik_tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "alacak-yaslandirma.xlsx"
+    }
+  }
+}

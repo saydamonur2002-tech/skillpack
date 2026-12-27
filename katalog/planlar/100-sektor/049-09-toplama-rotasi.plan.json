@@ -1,0 +1,81 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "049-09-toplama-rotasi",
+  "version": "0.1.0",
+  "description": "Sektör 49, depo yönetimi: depo ızgarasındaki toplama lokasyonlarının düzlem koordinatlarını (metre) CSV'den okur, K-00 paketleme noktasından başlayıp en yakın komşu sezgiseliyle ziyaret sırasını kurar, sonunda K-00'a döner; bacak ve kümülatif düz çizgi uzaklığını 2 basamakla yazar ve tek sayfalık XLSX'e yazar. Sezgisel en kısa rotayı garanti etmez. Veriler uydurma örnektir; SKU, lokasyon ve diğer kodlar, adetler, ölçüler, ağırlıklar ve koordinatlar gerçek değer değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta lokasyon, x_m, y_m (ondalık metin, metre); lokasyon kimlikleri benzersiz, K-00 başlangıç noktası.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "rota",
+      "skill": {
+        "name": "route-nearest-neighbor",
+        "version": "0.1.0",
+        "archive_sha256": "7d79e84d723a7296aecea11dd4ed62fe38fcf05b7ccee3f9227a6dbd062c56b4"
+      },
+      "params": {
+        "id_column": "lokasyon",
+        "x_column": "x_m",
+        "y_column": "y_m",
+        "start_id": "K-00",
+        "return_to_start": true,
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Toplama rotasi",
+        "number_columns": [
+          "x_m",
+          "y_m",
+          "sequence",
+          "leg_distance",
+          "cumulative_distance"
+        ]
+      },
+      "bind": {
+        "table": "steps.rota.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.rota.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "toplama-rotasi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "069-10-barthel",
+  "version": "0.1.0",
+  "description": "Sektör 69, yaşlı bakımı: hastaların Barthel indeksi (0–100 sürümü) on madde puanlarını CSV'den okur, toplam puanı ve sözleşmedeki sabit sınırlarla bağımlılık düzeyini ekler (barthel-index: 0–20 total, 21–60 severe, 61–90 moderate, 91–99 slight, 100 independent) ve tek sayfalık XLSX'e yazar. Madde puanları uydurma örnektir; puanı beceri belirlemez, yalnız toplar ve sınıflar. Veriler uydurma örnektir; hasta, personel ve ilaç kodları gerçek kişi, kurum ya da ürün değildir. Hiçbir çıktı tıbbi tanı, bakım planı, ilaç dozu önerisi ya da klinik karar değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta hasta, banyo, bakim, yemek, giyinme, bagirsak, mesane, tuvalet, transfer, hareket, merdiven; madde hücreleri izinli puan metni (sıfırdan maddenin en yüksek puanına kadar 5'in katları).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "puanla",
+      "skill": {
+        "name": "barthel-index",
+        "version": "0.1.0",
+        "archive_sha256": "a99c2226ef6760c5830dd9c190237c5e23def69f6a19dece4d59dbc8f2e09e9f"
+      },
+      "params": {
+        "item_columns": {
+          "feeding": "yemek",
+          "bathing": "banyo",
+          "grooming": "bakim",
+          "dressing": "giyinme",
+          "bowels": "bagirsak",
+          "bladder": "mesane",
+          "toilet_use": "tuvalet",
+          "transfers": "transfer",
+          "mobility": "hareket",
+          "stairs": "merdiven"
+        },
+        "total_column": "barthel_toplam",
+        "level_column": "bagimlilik"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Barthel",
+        "number_columns": [
+          "banyo",
+          "bakim",
+          "yemek",
+          "giyinme",
+          "bagirsak",
+          "mesane",
+          "tuvalet",
+          "transfer",
+          "hareket",
+          "merdiven",
+          "barthel_toplam"
+        ]
+      },
+      "bind": {
+        "table": "steps.puanla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.puanla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "barthel.xlsx"
+    }
+  }
+}

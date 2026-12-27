@@ -1,0 +1,102 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "050-08-cii-derece",
+  "version": "0.1.0",
+  "description": "Sektör 50, denizcilik (uydurma örnek veri ve UYDURMA katsayılar): gemi-yıl yakıt tüketimlerini CSV'den okur, cii-rating ile elde edilen CII, gerekli CII, oran ve A–E derecesini hesaplar, XLSX'e yazar. Katsayılar gerçek IMO değeri değildir, örnek için uydurulmuştur: Cf hfo 3.1, mgo 3.2; a = 5000, c = 0.5, z = 10; d1..d4 = 0.80, 0.90, 1.10, 1.20; 2 basamak.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta gemi, yil, hfo_t, mgo_t (ton), dwt, mil (deniz mili).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "cii",
+      "skill": {
+        "name": "cii-rating",
+        "version": "0.1.0",
+        "archive_sha256": "5fec4de8a047a7f885d63b91b79385c7ee752f9d5ada7283231c543ac5b38293"
+      },
+      "params": {
+        "ship_column": "gemi",
+        "fuel_columns": [
+          {
+            "column": "hfo_t",
+            "cf": "3.1"
+          },
+          {
+            "column": "mgo_t",
+            "cf": "3.2"
+          }
+        ],
+        "capacity_column": "dwt",
+        "distance_column": "mil",
+        "a": "5000",
+        "c": "0.5",
+        "z": "10",
+        "d1": "0.80",
+        "d2": "0.90",
+        "d3": "1.10",
+        "d4": "1.20",
+        "attained_column": "cii_elde",
+        "required_column": "cii_gerekli",
+        "ratio_column": "cii_oran",
+        "rating_column": "cii_derece",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "CII",
+        "number_columns": [
+          "hfo_t",
+          "mgo_t",
+          "dwt",
+          "mil",
+          "cii_elde",
+          "cii_gerekli",
+          "cii_oran"
+        ]
+      },
+      "bind": {
+        "table": "steps.cii.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.cii.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "cii-derece.xlsx"
+    }
+  }
+}

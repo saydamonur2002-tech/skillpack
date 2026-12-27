@@ -1,0 +1,100 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "053-09-enerji-ton-km",
+  "version": "0.1.0",
+  "description": "Sektör 53, demiryolu: sefer kayıtlarını (tarih, sefer, hat, enerji_kwh, brut_ton_km) CSV'den okur, table-group-sum ile hat başına enerjiyi ve brüt ton-km'yi kesin toplar, table-column-divide ile brüt ton-km başına enerjiyi (kwh_ton_km = enerji_kwh / brut_ton_km, 4 kesir basamağı, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: vagon, tren, sefer, hat, istasyon, durak ve bakım kodları, UIC numaraları, ağırlıklar, dingil sayıları, hat sınıfı sınırları, kilometreler, enerji değerleri, tarihler ve saatler gerçek değer değildir; hat sınıfı sınırları EN 15528'den alınmamıştır; gerçek işletme ya da istasyon adı ve kişi adı yoktur.",
+  "inputs": {
+    "sefer_csv": {
+      "description": "UTF-8 CSV; başlıkta tarih, sefer, hat, enerji_kwh (kWh), brut_ton_km (brüt ton-km), nokta ayraçlı ondalık.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sefer_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "hat"
+        ],
+        "sum_columns": [
+          "enerji_kwh",
+          "brut_ton_km"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "enerji_kwh",
+        "denominator": {
+          "column": "brut_ton_km"
+        },
+        "result_column": "kwh_ton_km",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Enerji ton-km",
+        "number_columns": [
+          "enerji_kwh",
+          "brut_ton_km",
+          "kwh_ton_km"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "enerji-ton-km.xlsx"
+    }
+  }
+}

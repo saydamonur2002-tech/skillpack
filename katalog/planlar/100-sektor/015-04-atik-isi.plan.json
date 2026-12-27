@@ -1,0 +1,94 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "015-04-atik-isi",
+  "version": "0.1.0",
+  "description": "Sektör 15, enerji: atık ısı akışlarını (kütle debisi kg/s, özgül ısı kJ/(kg·K), giriş ve hedef çıkış sıcaklığı °C, geri kazanım verimi %, yıllık çalışma saati) CSV'den okur, geri kazanılabilir ısı gücünü Q = ṁ·cp·(T_giriş − T_çıkış)·η/100 kW (2 basamak) ve yıllık enerjiyi E = Q·saat/1000 MWh (1 basamak, kesin Q'dan) half_up ile hesaplar ve tek sayfalık XLSX'e yazar. Gizli ısı, çiğ noktası ve değiştirici tasarımı modellenmez.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, ayraç virgül; başlıkta akis, m_kg_s, cp, T_giris, T_cikis, verim (%), saat (yıllık, 0–8784).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "potansiyel",
+      "skill": {
+        "name": "heat-recovery-potential",
+        "version": "0.1.0",
+        "archive_sha256": "e94eeefc56f1f9a23b57e7f5311e1a84e82197f59726e99ff869f096f46749d1"
+      },
+      "params": {
+        "mass_flow_column": "m_kg_s",
+        "cp_column": "cp",
+        "inlet_column": "T_giris",
+        "outlet_column": "T_cikis",
+        "efficiency": {
+          "column": "verim"
+        },
+        "output_column": "Q_kW",
+        "decimals": 2,
+        "annual": {
+          "hours": {
+            "column": "saat"
+          },
+          "column": "E_MWh",
+          "decimals": 1
+        }
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Atık ısı",
+        "number_columns": [
+          "m_kg_s",
+          "cp",
+          "T_giris",
+          "T_cikis",
+          "verim",
+          "saat",
+          "Q_kW",
+          "E_MWh"
+        ]
+      },
+      "bind": {
+        "table": "steps.potansiyel.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.potansiyel.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "atik-isi.xlsx"
+    }
+  }
+}

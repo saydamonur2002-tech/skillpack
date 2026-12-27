@@ -1,0 +1,134 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "077-02-teklif-degerlendirme",
+  "version": "0.1.0",
+  "description": "Sektör 77, kamu ihale: isteklilerin kalem bazında teklif tutarlarını (istekli, kalem, tutar) ihalenin kalem listesiyle (kalem, birim, miktar) kalem sütunu üzerinden iç birleşimle birleştirir (listede olmayan kalem satırı düşer), istekli bazında toplam tutarı toplar, toplama göre artan sıralar (eşitlikte girdi sırası korunur) ve tek sayfalık XLSX'e yazar. Kalem tutarı CSV'de hazır verilir; birim fiyat × miktar çarpımı bu zincirde yapılmaz. Bütün idare, istekli, ihale, kalem, teklif, tutar ve tarih değerleri uydurma örnektir; katsayılar, eşikler ve süreler uydurma ya da bellekten alınmıştır, yürürlükteki mevzuatla karşılaştırılmamıştır. Çıktı resmî ihale kararı, hukuki görüş, teklif tavsiyesi ya da usulsüzlük tespiti değildir.",
+  "inputs": {
+    "teklif_csv": {
+      "description": "UTF-8 CSV; başlıkta istekli, kalem, tutar (kalem teklif tutarı, ondalık metin).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "kalem_csv": {
+      "description": "UTF-8 CSV; başlıkta kalem, birim, miktar (ihalenin kalem listesi).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_teklif",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.teklif_csv"
+      }
+    },
+    {
+      "id": "oku_kalem",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kalem_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "kalem"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_teklif.result.table",
+        "right": "steps.oku_kalem.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "istekli"
+        ],
+        "sum_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "tutar",
+            "order": "asc",
+            "type": "decimal"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Teklif degerlendirme",
+        "number_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sirala.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "teklif-degerlendirme.xlsx"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "054-04-yerli-katki",
+  "version": "0.1.0",
+  "description": "Sektör 54, gümrük: ürün girdi maliyetlerini (urun, girdi, para_birimi, yerli_maliyet, toplam_maliyet; ithal girdide yerli_maliyet 0) CSV'den okur; ürün ve para birimi bazında yerli ve toplam maliyeti toplar, yerli katkı oranı = yerli / toplam (4 kesir, half_up) hesaplar, oranı 0.4 alt eşiğine göre low/ok işaretler (eşik dahil) ve tek sayfalık XLSX'e yazar. 0.4 eşiği istekte verilen uydurma değerdir, Gümrük Tarife Cetveli'nden ya da mevzuattan (menşe ya da yerli malı kuralları) alınmamıştır. Veriler uydurma örnektir; beyanname, kalem, firma, ürün, antrepo ve stok kodları, GTİP kodları, tutarlar, oranlar ve tarihler gerçek değer değildir. Hiçbir çıktı gümrük kıymeti tespiti, tarife sınıflandırma kararı ya da vergi görüşü değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta urun, girdi, para_birimi, yerli_maliyet, toplam_maliyet; tutarlar 2 kesirli ondalık metin.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "urun",
+          "para_birimi"
+        ],
+        "sum_columns": [
+          "yerli_maliyet",
+          "toplam_maliyet"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "yerli_maliyet",
+        "denominator": {
+          "column": "toplam_maliyet"
+        },
+        "result_column": "yerli_oran",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "yerli_oran",
+        "lower": "0.4",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yerli katkı",
+        "number_columns": [
+          "yerli_maliyet",
+          "toplam_maliyet",
+          "yerli_oran"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yerli-katki.xlsx"
+    }
+  }
+}

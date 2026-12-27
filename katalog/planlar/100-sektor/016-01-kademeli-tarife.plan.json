@@ -1,0 +1,106 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "016-01-kademeli-tarife",
+  "version": "0.1.0",
+  "description": "Sektör 16, elektrik dağıtımı: abone dönem tüketimlerini (kWh) CSV'den okur, istekte verilen üç kademeli artan blok tarifeyi (0–150 kWh 1.80, 150–400 kWh 2.40, 400 üstü 3.10 TL/kWh) her satıra ayrı uygular ve tutarı tek seferde 2 basamağa half_up yuvarlar; table-column-round aynı 2 basamakla yalnız biçim güvencesi olarak çalışır (çift yuvarlama değeri değiştirmez). Kademe sınırları ve fiyatlar örnek değerlerdir, gerçek bir tarife değildir. Sabit bedel, vergi ve fonlar kapsam dışıdır. Sonuç tek sayfalık XLSX'e yazılır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta abone, donem, kwh (dönem tüketimi, kWh).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "tarife",
+      "skill": {
+        "name": "tiered-rate-apply",
+        "version": "0.1.0",
+        "archive_sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb"
+      },
+      "params": {
+        "quantity_column": "kwh",
+        "tiers": [
+          {
+            "up_to": "150",
+            "price": "1.80"
+          },
+          {
+            "up_to": "400",
+            "price": "2.40"
+          },
+          {
+            "up_to": null,
+            "price": "3.10"
+          }
+        ],
+        "output_column": "tutar_tl",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yuvarla",
+      "skill": {
+        "name": "table-column-round",
+        "version": "0.1.0",
+        "archive_sha256": "26d81be5e97a8f0accde7f1e933f43acca7978d19978f92228c0b84ce09a4b49"
+      },
+      "params": {
+        "columns": [
+          "tutar_tl"
+        ],
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.tarife.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Fatura",
+        "number_columns": [
+          "kwh",
+          "tutar_tl"
+        ]
+      },
+      "bind": {
+        "table": "steps.yuvarla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.yuvarla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kademeli-tarife.xlsx"
+    }
+  }
+}

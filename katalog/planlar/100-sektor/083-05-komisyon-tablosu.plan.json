@@ -1,0 +1,89 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "083-05-komisyon-tablosu",
+  "version": "0.1.0",
+  "description": "Komisyon tablosu örneği: satış tutarlarını CSV'den okur, dilimli komisyon uygular (0–10000 %2, 10000–40000 %3, 40000 üstü %4; alt sınır hariç, üst sınır dahil; her dilime düşen tutar o dilimin oranıyla), komisyonu 2 basamak half_up yazar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; tur, fiyat, masraf, vize, uçuş, koordinat ve komisyon değerleri gerçek değildir. Hiçbir çıktı resmî uçuş saati, bilet, vize kararı, seyahat belgesi, fatura ya da kredi teklifi değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta satici, satis_tutari (nokta ayraçlı ondalık, ≥ 0).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "komisyon",
+      "skill": {
+        "name": "tiered-rate-apply",
+        "version": "0.1.0",
+        "archive_sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb"
+      },
+      "params": {
+        "quantity_column": "satis_tutari",
+        "tiers": [
+          {
+            "up_to": "10000",
+            "price": "0.02"
+          },
+          {
+            "up_to": "40000",
+            "price": "0.03"
+          },
+          {
+            "up_to": null,
+            "price": "0.04"
+          }
+        ],
+        "output_column": "komisyon",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Komisyon",
+        "number_columns": [
+          "satis_tutari",
+          "komisyon"
+        ]
+      },
+      "bind": {
+        "table": "steps.komisyon.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.komisyon.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "komisyon-tablosu.xlsx"
+    }
+  }
+}

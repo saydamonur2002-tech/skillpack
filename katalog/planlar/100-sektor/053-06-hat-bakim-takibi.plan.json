@@ -1,0 +1,93 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "053-06-hat-bakim-takibi",
+  "version": "0.1.0",
+  "description": "Sektör 53, demiryolu: hat kesimlerinin son bakım tarihi ve bakım aralığını (gün) CSV'den okur, date-add-days ile sonraki bakım tarihini (son_bakim + aralik_gun) bulur, table-filter-rows ile sonraki bakım tarihi rapor tarihi 2027-01-15'ten önce ya da ona eşit (date türü, le) olan kesimleri süzer ve tek sayfalık XLSX'e yazar. Rapor tarihi planda sabittir. Veriler uydurma örnektir: vagon, tren, sefer, hat, istasyon, durak ve bakım kodları, UIC numaraları, ağırlıklar, dingil sayıları, hat sınıfı sınırları, kilometreler, enerji değerleri, tarihler ve saatler gerçek değer değildir; hat sınıfı sınırları EN 15528'den alınmamıştır; gerçek işletme ya da istasyon adı ve kişi adı yoktur.",
+  "inputs": {
+    "bakim_csv": {
+      "description": "UTF-8 CSV; başlıkta kesim, hat, son_bakim (YYYY-MM-DD), aralik_gun (tam sayı gün).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.bakim_csv"
+      }
+    },
+    {
+      "id": "sonraki",
+      "skill": {
+        "name": "date-add-days",
+        "version": "0.1.0",
+        "archive_sha256": "e9aee083e35e8e49d0d4916529e7c3b22e6513ddc3a39d923d5d2b8a336b384c"
+      },
+      "params": {
+        "date_column": "son_bakim",
+        "days": {
+          "column": "aralik_gun"
+        },
+        "output_column": "sonraki_bakim"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "suz",
+      "skill": {
+        "name": "table-filter-rows",
+        "version": "0.1.0",
+        "archive_sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e"
+      },
+      "params": {
+        "column": "sonraki_bakim",
+        "operator": "le",
+        "type": "date",
+        "value": "2027-01-15"
+      },
+      "bind": {
+        "table": "steps.sonraki.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Bakım takibi",
+        "number_columns": [
+          "aralik_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.suz.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.suz.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "hat-bakim-takibi.xlsx"
+    }
+  }
+}

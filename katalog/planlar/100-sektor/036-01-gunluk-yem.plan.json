@@ -1,0 +1,117 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "036-01-gunluk-yem",
+  "version": "0.1.0",
+  "description": "Sektör 36, su ürünleri: havuz/kafes tablosunu (havuz, tur, adet, ort_agirlik_g, sicaklik_c) ve yemleme oranı bant tablosunu CSV'den okur, her havuz için bandı yarı açık aralıkla seçip biyokütleyi (adet × ağırlık / 1000, kg) ve günlük yemi (biyokütle × oran / 100, kg/gün, 2 basamak half_up) hesaplar, tür bazında biyokütle ve günlük yemi toplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; havuz/kafes kodları, sayılar ve oranlar gerçek değer değildir, katalog, tür kılavuzu ya da resmî tablodan alınmamıştır.",
+  "inputs": {
+    "havuz_csv": {
+      "description": "UTF-8 CSV; başlıkta havuz, tur, adet, ort_agirlik_g (g/balık), sicaklik_c (°C).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "yem_tablosu_csv": {
+      "description": "UTF-8 CSV; başlıkta weight_min, weight_max (g), temp_min, temp_max (°C), rate (biyokütlenin %'si/gün), aciklama; bantlar yarı açık, çakışmasız (uydurma oranlar).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_havuz",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.havuz_csv"
+      }
+    },
+    {
+      "id": "oku_bant",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.yem_tablosu_csv"
+      }
+    },
+    {
+      "id": "yem",
+      "skill": {
+        "name": "fish-feeding-table",
+        "version": "0.1.0",
+        "archive_sha256": "ac93b49ff1aeb7ef0e183bf6400f6b4b120fdfe6ab071cf409830edfd2649181"
+      },
+      "params": {
+        "count_column": "adet",
+        "weight_column": "ort_agirlik_g",
+        "temperature_column": "sicaklik_c",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku_havuz.result.table",
+        "feeding_table": "steps.oku_bant.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "tur"
+        ],
+        "sum_columns": [
+          "biomass_kg",
+          "feed_kg_day"
+        ]
+      },
+      "bind": {
+        "table": "steps.yem.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Gunluk yem",
+        "number_columns": [
+          "biomass_kg",
+          "feed_kg_day"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gunluk-yem.xlsx"
+    }
+  }
+}

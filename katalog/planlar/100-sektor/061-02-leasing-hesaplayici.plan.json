@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "061-02-leasing-hesaplayici",
+  "version": "0.1.0",
+  "description": "Sektör 61, leasing/kiralama: leasing hesaplayıcı. 061-01 ile aynı zincir (csv-table-read → loan-amortization-schedule → table-xlsx-write); farkı tek sözleşme yerine birden çok sözleşmeyi (sozlesme, kiraci, tutar_tl, donem_orani, vade_donem) aynı çağrıda işlemesidir: her satır bir sözleşme, her sözleşmenin dönemleri girdideki sırayla art arda yazılır. Faizsiz (oran 0), tek dönemlik ve üç aylık oranlı sözleşmeler birlikte verilebilir; oran dönemliktir, yüzde değildir; dönem süresini beceri bilmez. Tutarlar 2 basamak half_up. kiraci sütunu plana taşınmaz. Veriler uydurma örnektir: sözleşme, kiracı, ekipman, kira, oran, tarih ve vade değerleri gerçek değildir; kısa kodlar kullanılmıştır. Bütün oranlar uydurma değerdir; mevzuattan, IFRS 16/TFRS 16 metninden ya da BDDK verilerinden alınmamıştır. Çıktı muhasebe, denetim, vergi ya da hukuki görüş değildir.",
+  "inputs": {
+    "sozlesmeler_csv": {
+      "description": "UTF-8 CSV; başlıkta sozlesme, kiraci, tutar_tl, donem_orani (dönemlik oran, yüzde değil), vade_donem; bir satır bir sözleşme, sozlesme kodları tekil.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sozlesmeler_csv"
+      }
+    },
+    {
+      "id": "plan",
+      "skill": {
+        "name": "loan-amortization-schedule",
+        "version": "0.1.0",
+        "archive_sha256": "39854c45cee295b94a900ea872a843b8679ee963e8e534c3d0eb82f5ef8a5459"
+      },
+      "params": {
+        "loan_id_column": "sozlesme",
+        "principal_column": "tutar_tl",
+        "rate_column": "donem_orani",
+        "periods_column": "vade_donem",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Leasing planlari",
+        "number_columns": [
+          "period",
+          "payment",
+          "interest",
+          "principal_paid",
+          "balance"
+        ]
+      },
+      "bind": {
+        "table": "steps.plan.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.plan.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "leasing-hesaplayici.xlsx"
+    }
+  }
+}

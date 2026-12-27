@@ -1,0 +1,81 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "052-04-rota-sirasi",
+  "version": "0.1.0",
+  "description": "Sektör 52, kurye ve teslimat: bir depo ve yedi teslim noktasının düzlem koordinatlarını (metre, uydurma yerel ızgara, depo 0,0) CSV'den okur, DEPO'dan başlayıp en yakın komşu sezgiseliyle ziyaret sırasını bulur (eşit kare uzaklıkta girdi satır sırası önce olan seçilir), depoya dönüş bacağını ekler, bacak ve kümülatif düz çizgi uzaklığını 1 basamağa half_up yazar ve tek sayfalık XLSX'e yazar. Sezgisel en kısa rotayı garanti etmez; yol ağı uzaklığı değildir. Veriler uydurma örnektir: gönderi, kurye, bölge, depo, müşteri ve nokta kodları, adresler, koordinatlar, mesafeler, ücretler, tutarlar, tarihler ve saatler gerçek değer değildir; kişi adı, gerçek adres ve telefon yoktur.",
+  "inputs": {
+    "nokta_csv": {
+      "description": "UTF-8 CSV; başlıkta nokta, tip, x_m, y_m (düzlem koordinatı, metre, uydurma).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.nokta_csv"
+      }
+    },
+    {
+      "id": "rota",
+      "skill": {
+        "name": "route-nearest-neighbor",
+        "version": "0.1.0",
+        "archive_sha256": "7d79e84d723a7296aecea11dd4ed62fe38fcf05b7ccee3f9227a6dbd062c56b4"
+      },
+      "params": {
+        "id_column": "nokta",
+        "x_column": "x_m",
+        "y_column": "y_m",
+        "start_id": "DEPO",
+        "return_to_start": true,
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Rota sirasi",
+        "number_columns": [
+          "x_m",
+          "y_m",
+          "sequence",
+          "leg_distance",
+          "cumulative_distance"
+        ]
+      },
+      "bind": {
+        "table": "steps.rota.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.rota.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "rota-sirasi.xlsx"
+    }
+  }
+}

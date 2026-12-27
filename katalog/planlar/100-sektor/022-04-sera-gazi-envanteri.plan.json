@@ -1,0 +1,146 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "022-04-sera-gazi-envanteri",
+  "version": "0.1.0",
+  "description": "Sektör 22, emisyon: kaynak kategorisi anahtarlı sera gazı envanterini CSV'den okur, kategoriye göre CO2, CH4, N2O ve HFC-134a faktörlerini ve GWP ile CO2e'yi uygular, kapsam ve kategoriye göre toplar ve tek sayfalık XLSX'e yazar. Faaliyet miktarları, emisyon faktörleri, GWP değerleri, şebeke faktörü, karbon fiyatları, birim çarpanları ve koordinatlar uydurma örnek değerlerdir; IPCC/DEFRA/EPA/AB tablolarından alınmamıştır, gerçek değer değildir.",
+  "inputs": {
+    "envanter_csv": {
+      "description": "UTF-8 CSV; başlıkta kapsam, kategori, kaynak, birim, miktar; kategori sabit_yanma (Sm3), mobil_yanma (litre), kacak_sogutucu (kg R-134a) ya da satin_alinan_elektrik (kWh).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.envanter_csv"
+      }
+    },
+    {
+      "id": "emisyon",
+      "skill": {
+        "name": "emission-factor-apply",
+        "version": "0.1.0",
+        "archive_sha256": "75ac89104b92d6ca4689af146824a9184fb75bd43423eb4b04d06a5fa077b41f"
+      },
+      "params": {
+        "activity_column": "miktar",
+        "key_column": "kategori",
+        "gases": [
+          "CO2",
+          "CH4",
+          "N2O",
+          "HFC-134a"
+        ],
+        "factors": {
+          "sabit_yanma": {
+            "CO2": "1.95",
+            "CH4": "0.00004",
+            "N2O": "0.000004",
+            "HFC-134a": "0"
+          },
+          "mobil_yanma": {
+            "CO2": "2.61",
+            "CH4": "0.00011",
+            "N2O": "0.00013",
+            "HFC-134a": "0"
+          },
+          "kacak_sogutucu": {
+            "CO2": "0",
+            "CH4": "0",
+            "N2O": "0",
+            "HFC-134a": "1"
+          },
+          "satin_alinan_elektrik": {
+            "CO2": "0.43",
+            "CH4": "0.00002",
+            "N2O": "0.000005",
+            "HFC-134a": "0"
+          },
+          "atiksu_aritma": {
+            "CO2": "0",
+            "CH4": "0.21",
+            "N2O": "0.005",
+            "HFC-134a": "0"
+          }
+        },
+        "gwp": {
+          "CO2": "1",
+          "CH4": "26",
+          "N2O": "280",
+          "HFC-134a": "1350"
+        },
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "kapsam",
+          "kategori"
+        ],
+        "sum_columns": [
+          "CO2_kg",
+          "CH4_kg",
+          "N2O_kg",
+          "HFC-134a_kg",
+          "co2e_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.emisyon.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Envanter",
+        "number_columns": [
+          "CO2_kg",
+          "CH4_kg",
+          "N2O_kg",
+          "HFC-134a_kg",
+          "co2e_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "sera-gazi-envanteri.xlsx"
+    }
+  }
+}

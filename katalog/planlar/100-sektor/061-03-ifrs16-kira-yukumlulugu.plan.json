@@ -1,0 +1,86 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "061-03-ifrs16-kira-yukumlulugu",
+  "version": "0.1.0",
+  "description": "Sektör 61, leasing/kiralama: IFRS 16 tarzı kira yükümlülüğü aritmetiği. Dönem dönem kira ödeme planını (donem 1'den 1'er artan, odeme, not) CSV'den okur, ifrs16-lease-liability ile uydurma dönemlik (üç aylık) 0.03 borçlanma oranı ve dönem sonu ödeme (timing end) varsayımıyla başlangıç yükümlülüğünü (L0, birinci satırın açılışı) ve açılış, faiz, kapanış, iskonto faktörü sütunlarını hesaplar (tutarlar 2, faktör 6 basamak half_up; her sütun kendi kesin değerinden yuvarlanır) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: sözleşme, kiracı, ekipman, kira, oran, tarih ve vade değerleri gerçek değildir; kısa kodlar kullanılmıştır. Bütün oranlar uydurma değerdir; mevzuattan, IFRS 16/TFRS 16 metninden ya da BDDK verilerinden alınmamıştır. Çıktı muhasebe, denetim, vergi ya da hukuki görüş değildir.",
+  "inputs": {
+    "odeme_plani_csv": {
+      "description": "UTF-8 CSV; başlıkta donem (1'den başlayıp 1'er artan tam sayı), odeme (≥ 0 ondalık metin), not; bir satır bir dönem (üç ay).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.odeme_plani_csv"
+      }
+    },
+    {
+      "id": "yukumluluk",
+      "skill": {
+        "name": "ifrs16-lease-liability",
+        "version": "0.1.0",
+        "archive_sha256": "b8b084a4322e8cd4bf8e61bf829f8d1d91bb94b68e7837f9e03f782fb7811755"
+      },
+      "params": {
+        "period_column": "donem",
+        "payment_column": "odeme",
+        "period_rate": "0.03",
+        "timing": "end",
+        "opening_column": "acilis",
+        "interest_column": "faiz",
+        "closing_column": "kapanis",
+        "discount_factor_column": "iskonto",
+        "decimals": 2,
+        "factor_decimals": 6
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kira yukumlulugu",
+        "number_columns": [
+          "donem",
+          "odeme",
+          "acilis",
+          "faiz",
+          "kapanis",
+          "iskonto"
+        ]
+      },
+      "bind": {
+        "table": "steps.yukumluluk.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.yukumluluk.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ifrs16-kira-yukumlulugu.xlsx"
+    }
+  }
+}

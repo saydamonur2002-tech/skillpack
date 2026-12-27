@@ -1,0 +1,117 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "060-03-kasko-deger",
+  "version": "0.1.0",
+  "description": "Sektör 60, sigorta: araç listesini (police, model_kodu, yil) ve uydurma araç değer tablosunu (model_kodu, yil, arac_degeri) iki ayrı CSV'den okur, model_kodu ve yil ile iç birleşimle birleştirir (değer tablosunda eşi olmayan araç düşer), kasko primini araç değeri × 0.0215 uydurma kasko oranı olarak 2 basamak half_up hesaplar ve tek sayfalık XLSX'e yazar. Bütün poliçe, prim, hasar, araç değeri ve oran değerleri uydurma örnektir; mevzuattan, Teknik Karşılıklar Yönetmeliği'nden, TRAMER'den ya da yayımlanmış tablolardan alınmamıştır. Çıktı aktüer görüşü, rezerv yeterlilik raporu ya da hukuki görüş değildir.",
+  "inputs": {
+    "arac_csv": {
+      "description": "UTF-8 CSV; başlıkta police, model_kodu, yil.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "deger_csv": {
+      "description": "UTF-8 CSV; başlıkta model_kodu, yil, arac_degeri (ondalık metin); model_kodu ve yil çifti benzersiz.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_arac",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.arac_csv"
+      }
+    },
+    {
+      "id": "oku_deger",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.deger_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "model_kodu",
+          "yil"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_arac.result.table",
+        "right": "steps.oku_deger.result.table"
+      }
+    },
+    {
+      "id": "prim",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "arac_degeri",
+        "right": {
+          "constant": "0.0215"
+        },
+        "result_column": "kasko_primi",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kasko deger",
+        "number_columns": [
+          "arac_degeri",
+          "kasko_primi"
+        ]
+      },
+      "bind": {
+        "table": "steps.prim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.prim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kasko-deger.xlsx"
+    }
+  }
+}

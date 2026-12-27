@@ -1,0 +1,74 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "088-06-imei-kontrol",
+  "version": "0.1.0",
+  "description": "Telekom, cihaz: uydurma cihaz IMEI listesini CSV'den okur, her IMEI'yi tire ve boşluk atarak normalize eder, 15 hane ve Luhn kontrol hanesini denetler, geçerli/geçersiz etiketi, normalize IMEI ve 8 haneli TAC sütunlarını ekler ve XLSX'e yazar. Yalnız biçim ve kontrol hanesi denetimidir; cihaz kayıt (IMEI) sorgusu değildir, cihazın kayıtlı, çalıntı ya da kara listede olup olmadığına ve TAC'ın gerçek bir modele ait olup olmadığına bakmaz.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta cihaz, imei. IMEI'ler uydurmadır.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "denetle",
+      "skill": {
+        "name": "imei-luhn-check",
+        "version": "0.1.0",
+        "archive_sha256": "d8cb6bfeecb25618019a5a06b4a99dc2e94fe25d5f2fea5834c5b9b52bc247e6"
+      },
+      "params": {
+        "imei_column": "imei",
+        "valid_label": "geçerli",
+        "invalid_label": "geçersiz",
+        "output_column": "kontrol",
+        "normalized_column": "imei_norm",
+        "tac_column": "tac"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "IMEI kontrol"
+      },
+      "bind": {
+        "table": "steps.denetle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denetle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "imei-kontrol.xlsx"
+    }
+  }
+}

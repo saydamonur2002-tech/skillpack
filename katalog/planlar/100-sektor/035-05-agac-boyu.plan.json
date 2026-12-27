@@ -1,0 +1,78 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "035-05-agac-boyu",
+  "version": "0.1.0",
+  "description": "Sektör 35, ormancılık: klinometre boy ölçümlerini (yatay mesafe m, tepe ve dip eğim açısı derece; göz hizasının altı eksi) CSV'den okur, her ağacın boyunu tanjant yöntemiyle H = D × (tan α_tepe − tan α_dip) (m, 2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: bölme ve örnek alan kodları, ağaç/tomruk numaraları, çaplar, boylar, açılar, mesafeler, katsayılar ve odun/kömür ağırlıkları gerçek değer değildir; hiçbir resmî tablodan değer alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta agac, mesafe_m, tepe_derece, dip_derece (ondalık derece, göz hizasının üstü artı, altı eksi).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "boy",
+      "skill": {
+        "name": "tree-height-calc",
+        "version": "0.1.0",
+        "archive_sha256": "041691e17d4cf809b3fd46a52ecbda280199ef88746e52ec4477b3ced7480b1a"
+      },
+      "params": {
+        "distance_column": "mesafe_m",
+        "top_angle_column": "tepe_derece",
+        "base_angle_column": "dip_derece",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Ağaç boyu",
+        "number_columns": [
+          "mesafe_m",
+          "tepe_derece",
+          "dip_derece",
+          "height_m"
+        ]
+      },
+      "bind": {
+        "table": "steps.boy.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.boy.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "agac-boyu.xlsx"
+    }
+  }
+}

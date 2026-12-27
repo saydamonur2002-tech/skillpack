@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "018-06-ruzgar-kaynak",
+  "version": "0.1.0",
+  "description": "Sektör 18, rüzgâr enerjisi: 40 m direk ölçümündeki saatlik rüzgâr hızlarını CSV'den okur, her saatin kendi kayma üssüyle (alfa sütunu) üstel kayma yasası v100 = v40·(100/40)^alfa ile 100 m göbek yüksekliğine taşır (2 basamak, half_up) ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta zaman, v40_ms (40 m'de ölçülen hız, m/s), alfa (o saatin kayma üssü, 0–1).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "tasi",
+      "skill": {
+        "name": "wind-shear-extrapolate",
+        "version": "0.1.0",
+        "archive_sha256": "4d7bea11f8fa73fc012a17d140ec7645ed86a1c2f883e828d5b2890b84b029a2"
+      },
+      "params": {
+        "speed_column": "v40_ms",
+        "measurement_height": {
+          "constant": "40"
+        },
+        "target_height": {
+          "constant": "100"
+        },
+        "alpha": {
+          "column": "alfa"
+        },
+        "output_column": "v100_ms",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Rüzgâr kaynağı",
+        "number_columns": [
+          "v40_ms",
+          "alfa",
+          "v100_ms"
+        ]
+      },
+      "bind": {
+        "table": "steps.tasi.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.tasi.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ruzgar-kaynak.xlsx"
+    }
+  }
+}

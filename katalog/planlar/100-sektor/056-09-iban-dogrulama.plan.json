@@ -1,0 +1,88 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "056-09-iban-dogrulama",
+  "version": "0.1.0",
+  "description": "Sektör 56, bankacılık: hesap kayıtlarını (hesap, musteri, iban) CSV'den okur; IBAN'ları biçim, istekteki uydurma ülke uzunluk tablosu ve mod 97 kontrolüyle doğrular, boşluksuz biçimi, ülke kodunu, geçerliği ve red gerekçesini ekler (iban-validate); tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; başvuru, müşteri, kredi, hesap ve kart kodları, tutarlar, faiz ve komisyon oranları, gelirler, skor kartı puanları, tarihler ve IBAN'lar gerçek değer değildir. QZ, ZY, XQ, XZ kodları ve hesap kısımları elle kurulmuş uydurma değerlerdir; gerçek ülke, banka ya da hesaba ait değildir. Ülke uzunluk tablosu (QZ 16, ZY 18, XQ 20) istekte verilen uydurma tablodur, IBAN kayıt tablosundan alınmamıştır. Geçerli sonuç yalnız biçim, ülke, uzunluk ve mod 97 sınamalarının tuttuğunu söyler; hesabın varlığı ya da ödeme yapılabilirliği hakkında görüş değildir. Hiçbir çıktı kredi kararı, kredi notu, yatırım ya da hukuki görüş değildir.",
+  "inputs": {
+    "hesap_csv": {
+      "description": "UTF-8 CSV; başlıkta hesap, musteri, iban (IBAN dörtlü boşluklu gruplarla).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.hesap_csv"
+      }
+    },
+    {
+      "id": "dogrula",
+      "skill": {
+        "name": "iban-validate",
+        "version": "0.1.0",
+        "archive_sha256": "eb4e4c56da9d4819d74195878c8a2e37cd712702fef43e95739fd46d992845fd"
+      },
+      "params": {
+        "number_column": "iban",
+        "country_lengths": [
+          {
+            "country": "QZ",
+            "length": 16
+          },
+          {
+            "country": "ZY",
+            "length": 18
+          },
+          {
+            "country": "XQ",
+            "length": 20
+          }
+        ],
+        "electronic_column": "iban_elektronik",
+        "country_column": "ulke",
+        "valid_column": "gecerli",
+        "reason_column": "neden"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "IBAN dogrulama",
+        "number_columns": []
+      },
+      "bind": {
+        "table": "steps.dogrula.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.dogrula.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "iban-dogrulama.xlsx"
+    }
+  }
+}

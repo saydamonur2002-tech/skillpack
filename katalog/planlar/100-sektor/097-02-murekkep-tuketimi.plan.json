@@ -1,0 +1,82 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "097-02-murekkep-tuketimi",
+  "version": "0.1.0",
+  "description": "Sektör 4, matbaa: iş ve renk satırlarını (her renk ayrı satır; is, renk, alan_m2 = bir tabakada o rengin basıldığı alan m², kaplama oran, tiraj) CSV'den okur, uydurma sarfiyat katsayısı 1.4 g/m² ve 0.03 fire oranıyla mürekkep tüketimini gram olarak (2 kesir, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Katsayı örnektir, gerçek bir mürekkep ya da kâğıt değeri değildir. Veriler uydurma örnektir; hiçbir çıktı resmî fiyat teklifi, renk yönetimi (ICC profili) sonucu, prova onayı, sipariş taahhüdü ya da tedarikçi belgesi değildir.",
+  "inputs": {
+    "renk_csv": {
+      "description": "UTF-8 CSV; başlıkta is, renk, alan_m2, kaplama, tiraj; kaplama 0–1 arası oran.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.renk_csv"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "ink-consumption",
+        "version": "0.1.0",
+        "archive_sha256": "a35e3ab3573301548aa34187eca9548797626d923592d78497507c265aa958c5"
+      },
+      "params": {
+        "area_column": "alan_m2",
+        "coverage_column": "kaplama",
+        "run_column": "tiraj",
+        "area_unit": "m2",
+        "ink_factor": "1.4",
+        "waste_rate": "0.03",
+        "output_column": "murekkep_g",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Mürekkep",
+        "number_columns": [
+          "alan_m2",
+          "kaplama",
+          "tiraj",
+          "murekkep_g"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "murekkep-tuketimi.xlsx"
+    }
+  }
+}

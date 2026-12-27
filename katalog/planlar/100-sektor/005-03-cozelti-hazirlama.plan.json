@@ -1,0 +1,81 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "005-03-cozelti-hazirlama",
+  "version": "0.1.0",
+  "description": "Sektör 5, kimya: hazırlanacak çözeltileri (molarite mol/L, hacim mL, mol kütlesi g/mol, saflık %) CSV'den okur, tartılacak katı kütlesini m = M × V/1000 × MW × 100 / saflık ile 4 kesir basamağına half_up hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "cozelti_csv": {
+      "description": "UTF-8 CSV; başlıkta kod, madde, molarite_M, hacim_mL, mol_kutlesi_g_mol, saflik_yuzde.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.cozelti_csv"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "solution-preparation",
+        "version": "0.1.0",
+        "archive_sha256": "f617a11a68760dfbe380cef571a939c02a3aab54a19a44763553f8e0f0f15cd2"
+      },
+      "params": {
+        "molarity_column": "molarite_M",
+        "volume_column": "hacim_mL",
+        "molar_mass_column": "mol_kutlesi_g_mol",
+        "purity_column": "saflik_yuzde",
+        "output_column": "tartim_g",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Cozelti",
+        "number_columns": [
+          "molarite_M",
+          "hacim_mL",
+          "mol_kutlesi_g_mol",
+          "saflik_yuzde",
+          "tartim_g"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "cozelti-hazirlama.xlsx"
+    }
+  }
+}

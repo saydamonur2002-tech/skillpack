@@ -1,0 +1,99 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "022-05-karbon-maliyeti",
+  "version": "0.1.0",
+  "description": "Sektör 22, emisyon: tesislerin dönemlik CO2e emisyonunu (ton) ve o dönemin karbon fiyatını (EUR/ton) CSV'den okur, iki sütunu çarparak karbon maliyetini (EUR, 2 basamak) bulur, tesise göre emisyon ve maliyeti toplar ve tek sayfalık XLSX'e yazar. Faaliyet miktarları, emisyon faktörleri, GWP değerleri, şebeke faktörü, karbon fiyatları, birim çarpanları ve koordinatlar uydurma örnek değerlerdir; IPCC/DEFRA/EPA/AB tablolarından alınmamıştır, gerçek değer değildir.",
+  "inputs": {
+    "emisyon_fiyat_csv": {
+      "description": "UTF-8 CSV; başlıkta tesis, donem, co2e_ton, fiyat_eur_ton.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.emisyon_fiyat_csv"
+      }
+    },
+    {
+      "id": "carp",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "co2e_ton",
+        "right": {
+          "column": "fiyat_eur_ton"
+        },
+        "result_column": "maliyet_eur",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "tesis"
+        ],
+        "sum_columns": [
+          "co2e_ton",
+          "maliyet_eur"
+        ]
+      },
+      "bind": {
+        "table": "steps.carp.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Karbon maliyeti",
+        "number_columns": [
+          "co2e_ton",
+          "maliyet_eur"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "karbon-maliyeti.xlsx"
+    }
+  }
+}

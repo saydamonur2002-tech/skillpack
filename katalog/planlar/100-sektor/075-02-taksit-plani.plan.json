@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "075-02-taksit-plani",
+  "version": "0.1.0",
+  "description": "Sektör 75, kurs ve eğitim merkezi: kurs ücreti taksit planı CSV'sini (plan, kurs, ucret, aylik_oran, taksit_sayisi) okur, her plan için eşit taksitli (annüite) ödeme planını kuruş (2 basamak) yuvarlamasıyla kurar, son taksitte kalan borcun tamamını kapatan düzeltmeyi uygular ve tek sayfalık XLSX'e yazar. aylik_oran dönem (ay) başına orandır, yüzde değildir (0.02 = aylık %2); 0 faizsiz taksittir. kurs sütunu çıktıya taşınmaz. Kurs ücretleri, aylık oranlar ve taksit sayıları uydurma değerdir; hiçbir kurumun tarifesinden alınmamıştır. Veriler uydurma örnektir; kursiyer, kurs, sınıf, makbuz ve plan kodları ile bütün değerler gerçek değildir. Hiçbir çıktı resmî sınav sonucu, yerleştirme puanı, sertifika kararı, kredi teklifi ya da mali tavsiye değildir.",
+  "inputs": {
+    "taksit_csv": {
+      "description": "UTF-8 CSV; başlıkta plan, kurs, ucret, aylik_oran, taksit_sayisi; ucret en çok 2 kesir basamaklı, aylik_oran ay başına oran (yüzde değil, 0 faizsiz), taksit_sayisi tam sayı.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.taksit_csv"
+      }
+    },
+    {
+      "id": "plan",
+      "skill": {
+        "name": "loan-amortization-schedule",
+        "version": "0.1.0",
+        "archive_sha256": "39854c45cee295b94a900ea872a843b8679ee963e8e534c3d0eb82f5ef8a5459"
+      },
+      "params": {
+        "loan_id_column": "plan",
+        "principal_column": "ucret",
+        "rate_column": "aylik_oran",
+        "periods_column": "taksit_sayisi",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Taksit plani",
+        "number_columns": [
+          "period",
+          "payment",
+          "interest",
+          "principal_paid",
+          "balance"
+        ]
+      },
+      "bind": {
+        "table": "steps.plan.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.plan.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "taksit-plani.xlsx"
+    }
+  }
+}

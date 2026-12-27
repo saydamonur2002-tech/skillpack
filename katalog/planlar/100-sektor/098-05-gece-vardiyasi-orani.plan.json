@@ -1,0 +1,184 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "098-05-gece-vardiyasi-orani",
+  "version": "0.1.0",
+  "description": "Özel güvenlik, gece vardiyası oranı: görevli çalışma kayıtlarını (başlangıç damgası, saat) CSV'den okur, başlangıç damgasından vardiya dilimini (D 06:00–22:00, G 22:00–06:00) bulur, görevli ve dilim başına saati ve görevli başına toplam saati toplar, iki toplamı görevli üzerinden iç birleşimle birleştirir, dilim payı = dilim saati / toplam saat (4 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. G satırları gece vardiyası oranıdır. Resmî puantaj değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta gorevli, baslangic, saat; baslangic YYYY-MM-DD HH:MM, saat nokta ondalık (en çok 2 kesir basamağı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "dilim",
+      "skill": {
+        "name": "timestamp-to-shift",
+        "version": "0.1.0",
+        "archive_sha256": "76297902c298f3caf6c321846b344234783fa1e2e4af95947f905de829372539"
+      },
+      "params": {
+        "time_column": "baslangic",
+        "shifts": [
+          {
+            "code": "D",
+            "start": "06:00",
+            "end": "22:00"
+          },
+          {
+            "code": "G",
+            "start": "22:00",
+            "end": "06:00"
+          }
+        ],
+        "shift_column": "vardiya",
+        "shift_day_column": "vardiya_gunu"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "kopya",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "saat",
+        "denominator": {
+          "constant": "1"
+        },
+        "result_column": "toplam_saat",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.dilim.result.table"
+      }
+    },
+    {
+      "id": "topla_dilim",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "gorevli",
+          "vardiya"
+        ],
+        "sum_columns": [
+          "saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.kopya.result.table"
+      }
+    },
+    {
+      "id": "topla_gorevli",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "gorevli"
+        ],
+        "sum_columns": [
+          "toplam_saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.kopya.result.table"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "gorevli"
+        ]
+      },
+      "bind": {
+        "left": "steps.topla_dilim.result.table",
+        "right": "steps.topla_gorevli.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "saat",
+        "denominator": {
+          "column": "toplam_saat"
+        },
+        "result_column": "oran",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Gece orani",
+        "number_columns": [
+          "saat",
+          "toplam_saat",
+          "oran"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gece-vardiyasi-orani.xlsx"
+    }
+  }
+}

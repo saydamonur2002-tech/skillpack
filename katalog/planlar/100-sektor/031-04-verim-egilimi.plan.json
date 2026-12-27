@@ -1,0 +1,82 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "031-04-verim-egilimi",
+  "version": "0.1.0",
+  "description": "Sektör 31, bitkisel üretim: parsellerin yıllık verimlerini (sezon sıra no x, verim_kg_da y) CSV'den okur, linear-regression-baseline ile parsel başına en küçük kareler eğilim doğrusunu (y = a + b·sezon) kurar; her gözlem için doğrunun tahmini (y_hat), kalıntı, eğim, kesişim ve R² (2 basamak, half_up) ekler ve tek sayfalık XLSX'e yazar. Gelecek sezon için tahmin beceri kapsamı dışındadır; y_hat gözlenen sezonların doğru üzerindeki değeridir. Veriler uydurma örnektir: parsel ve gübre/ilaç kodları, verimler, içerik oranları, hedef besin miktarları, dozlar, tank hacmi ve tarihler gerçek değer değildir; resmî gübre tavsiye tablosu, ilaç etiketi ya da laboratuvar yorum tablosundan alınmamıştır; çiftçi adı yerine parsel kodu kullanılmıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta parsel, urun, yil, sezon (tam sayı sıra no), verim_kg_da.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "egilim",
+      "skill": {
+        "name": "linear-regression-baseline",
+        "version": "0.1.0",
+        "archive_sha256": "5fd2c312354d393d98b806a9db98308a4be52c561adece392f3f3dc931bf7280"
+      },
+      "params": {
+        "x_column": "sezon",
+        "y_column": "verim_kg_da",
+        "group_column": "parsel",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Verim eğilimi",
+        "number_columns": [
+          "yil",
+          "sezon",
+          "verim_kg_da",
+          "y_hat",
+          "residual",
+          "slope",
+          "intercept",
+          "r_squared"
+        ]
+      },
+      "bind": {
+        "table": "steps.egilim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.egilim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "verim-egilimi.xlsx"
+    }
+  }
+}

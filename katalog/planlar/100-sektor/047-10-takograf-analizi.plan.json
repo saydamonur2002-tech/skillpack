@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "047-10-takograf-analizi",
+  "version": "0.1.0",
+  "description": "Sektör 47, taşımacılık: bir sürücünün iki ISO haftasına (2026-W48, 2026-W49) yayılan takograf etkinlik kayıtlarını CSV'den okur, sürücü ve takvim günü başına günlük sürüş, kesintisiz sürüş molası, ISO haftası ve ardışık iki ISO haftası sürüş sınırlarını AB 561/2006 kurallarının aritmetik özetiyle denetler ve tek sayfalık XLSX'e yazar. Sınırlar 561/2006 değerleridir (270/45/15/30/540/600/2), yalnız haftalık 600 ve iki haftalık 1200 dakika gösterim için küçültülmüş uydurma değerlerdir. Bu bir yorum ya da hukuki değerlendirme aracı değildir; takvim günü 24 saatlik dönemi yaklaşıklar. Bütün veriler uydurma örnektir: araç, sefer, sürücü ve nokta kodları, koordinatlar, kilometreler, yakıt litreleri, litre ve km fiyatları, gelir ve maliyetler, tarihler ve sürüş süreleri gerçek değer değildir; gerçek plaka ya da kişi adı yoktur.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta surucu, arac, tarih (YYYY-MM-DD), etkinlik (drive/break/rest/other), dakika (1–1440 tam sayı); kayıtlar sürücü başına kronolojik.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "denetle",
+      "skill": {
+        "name": "driving-time-compliance",
+        "version": "0.1.0",
+        "archive_sha256": "31f05a43c2a07d9525f70c95adb475624e4982de5ac1cc6b6f1fccc3d9e0ae37"
+      },
+      "params": {
+        "driver_column": "surucu",
+        "date_column": "tarih",
+        "activity_column": "etkinlik",
+        "minutes_column": "dakika",
+        "max_continuous": 270,
+        "break_full": 45,
+        "break_split_first": 15,
+        "break_split_second": 30,
+        "daily_max": 540,
+        "daily_ext": 600,
+        "ext_per_week": 2,
+        "weekly_max": 600,
+        "fortnight_max": 1200
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Takograf",
+        "number_columns": [
+          "drive_minutes",
+          "week_minutes"
+        ]
+      },
+      "bind": {
+        "table": "steps.denetle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denetle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "takograf-analizi.xlsx"
+    }
+  }
+}

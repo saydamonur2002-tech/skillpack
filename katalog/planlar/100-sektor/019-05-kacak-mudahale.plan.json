@@ -1,0 +1,113 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "019-05-kacak-mudahale",
+  "version": "0.1.0",
+  "description": "Sektör 19, doğalgaz dağıtım: kaçak ihbarlarını (ihbar ve müdahale tarihi) CSV'den okur, müdahale süresini takvim günü olarak (müdahale − ihbar) hesaplar, 0–2 gün aralığına göre işaretler (< 0 low: hatalı kayıt, > 2 high: geç müdahale, aksi ok; eşikler dahil), bölge ve durum başına ihbar sayısını çıkarır ve tek sayfalık XLSX'e yazar. Doğalgaz verileri uydurma örnektir; 2 günlük eşik gerçek mevzuat değeri değildir.",
+  "inputs": {
+    "ihbar_csv": {
+      "description": "UTF-8 CSV; başlıkta ihbar_no, bolge, ihbar_tarihi, mudahale_tarihi (YYYY-MM-DD).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.ihbar_csv"
+      }
+    },
+    {
+      "id": "sure",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "ihbar_tarihi"
+        },
+        "end": {
+          "column": "mudahale_tarihi"
+        },
+        "output_column": "sure_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "sure_gun",
+        "lower": "0",
+        "upper": "2",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.sure.result.table"
+      }
+    },
+    {
+      "id": "say",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "bolge",
+          "durum"
+        ],
+        "output_column": "adet"
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Mudahale",
+        "number_columns": [
+          "adet"
+        ]
+      },
+      "bind": {
+        "table": "steps.say.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.say.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kacak-mudahale.xlsx"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "018-03-weibull-ruzgar",
+  "version": "0.1.0",
+  "description": "Sektör 18, rüzgâr: ölçüm direklerinin saatlik ortalama rüzgâr hızlarını CSV'den okur, direk başına iki parametreli Weibull dağılımının şekil (k = beta) ve ölçek (c = eta, m/s) parametrelerini medyan sıra regresyonuyla R² ile birlikte 3 basamakla hesaplar ve tek sayfalık XLSX'e yazar. Hız > 0 olmalı (sakin, 0 m/s saatler girdiye konmaz); direk başına en az 2 ve en az iki farklı hız gerekir.",
+  "inputs": {
+    "hiz_csv": {
+      "description": "UTF-8 CSV; başlıkta direk, zaman, hiz_ms (saatlik ortalama, m/s, > 0).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.hiz_csv"
+      }
+    },
+    {
+      "id": "weibull",
+      "skill": {
+        "name": "weibull-fit",
+        "version": "0.1.0",
+        "archive_sha256": "f6f589b73fe8d93dd091bdc356f23731c873b9189d2d0c8d2f6dc7ca22a714fe"
+      },
+      "params": {
+        "time_column": "hiz_ms",
+        "group_column": "direk",
+        "include_r_squared": true,
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Weibull",
+        "number_columns": [
+          "n",
+          "beta",
+          "eta",
+          "r_squared"
+        ]
+      },
+      "bind": {
+        "table": "steps.weibull.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.weibull.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "weibull-ruzgar.xlsx"
+    }
+  }
+}

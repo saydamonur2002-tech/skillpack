@@ -1,0 +1,106 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "058-02-banka-mutabakati",
+  "version": "0.1.0",
+  "description": "Sektör 58, muhasebe: banka hareketleri CSV'sini (ref, tarih, tutar, aciklama) ve defter nakit kayıtları CSV'sini (fis, tarih, tutar, aciklama) okur, banka hareketlerini defter kayıtlarıyla tutar eşitliği (işaret dahil) ve en çok 3 takvim günü farkıyla birebir, açgözlü eşleştirir; eşleşen çiftleri, bankada açık ve defterde açık kalemleri tek tabloda listeler ve tek sayfalık XLSX'e yazar. Açıklama sütunları kullanılmaz. En çok gün farkı 3 uydurma değerdir, mevzuattan alınmamıştır. Mutabakat tutarı (düzeltilmiş bakiye) hesaplanmaz. Veriler uydurma örnektir; şirket, hesap, fiş, fatura, cari, banka hareketi kodları, tutarlar, kurlar, oranlar ve tarihler gerçek değer değildir. Hiçbir çıktı denetim görüşü, hile tespiti, vergi ya da hukuki görüş değildir.",
+  "inputs": {
+    "banka_csv": {
+      "description": "UTF-8 CSV; başlıkta ref, tarih, tutar, aciklama; tarih YYYY-MM-DD, tutar işaretli (hesaba giriş artı, çıkış eksi), ref benzersiz.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "defter_csv": {
+      "description": "UTF-8 CSV; başlıkta fis, tarih, tutar, aciklama; tarih YYYY-MM-DD, tutar bankayla aynı işaret yönüyle, fis benzersiz.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_banka",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.banka_csv"
+      }
+    },
+    {
+      "id": "oku_defter",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.defter_csv"
+      }
+    },
+    {
+      "id": "eslestir",
+      "skill": {
+        "name": "bank-reconciliation-match",
+        "version": "0.1.0",
+        "archive_sha256": "bf35ce7c2440cca758cee2e291c5c4c88c2283bce216fe69dd9a0e78adefcaac"
+      },
+      "params": {
+        "bank_id_column": "ref",
+        "bank_date_column": "tarih",
+        "bank_amount_column": "tutar",
+        "book_id_column": "fis",
+        "book_date_column": "tarih",
+        "book_amount_column": "tutar",
+        "max_day_gap": 3,
+        "out_status_column": "durum",
+        "out_bank_id_column": "banka_ref",
+        "out_book_id_column": "defter_fis",
+        "out_bank_date_column": "banka_tarih",
+        "out_book_date_column": "defter_tarih",
+        "out_amount_column": "tutar",
+        "out_day_gap_column": "gun_farki"
+      },
+      "bind": {
+        "bank": "steps.oku_banka.result.table",
+        "book": "steps.oku_defter.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Banka mutabakatı",
+        "number_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.eslestir.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.eslestir.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "banka-mutabakati.xlsx"
+    }
+  }
+}

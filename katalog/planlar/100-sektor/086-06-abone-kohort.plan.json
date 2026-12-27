@@ -1,0 +1,77 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "086-06-abone-kohort",
+  "version": "0.1.0",
+  "description": "Sektör 86, yayıncılık ve medya: aboneliğin etkin olduğu ay kayıtlarını (abone, ay YYYY-MM, paket) CSV'den okur, cohort-retention ile her aboneyi ilk etkin olduğu aya (kohort) atar ve her kohort için verideki son aya kadar her ayda etkin kalan abone sayısını ve elde tutma oranını (2 basamak, half_up) üretir, tek sayfalık XLSX'e yazar. Beceri elde tutma oranı verir; kayıp (churn) oranı bu becerinin kapsamı dışındadır, kayıp oranı = 1 − retention olarak okunur ama zincirde ayrı sütun olarak hesaplanmaz. Ay etiketi CSV'de doğrudan YYYY-MM verilir (date-to-period adımı yoktur). Veriler uydurma örnektir: abone, paket, yazı, içerik ve kanal kodları, tarihler ve süreler gerçek değildir; gerçek bir dergi, yayınevi, platform, kişi ya da marka adı kullanılmamıştır. Çıktı resmî abonelik kaydı, fatura, sözleşme ya da ticari karar değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta abone, ay (YYYY-MM, aboneliğin etkin olduğu ay), paket.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "kohort",
+      "skill": {
+        "name": "cohort-retention",
+        "version": "0.1.0",
+        "archive_sha256": "30811c10592e976821d3ab3d09561c6a95ff622f84b549d6196e234dd55d9d39"
+      },
+      "params": {
+        "customer_column": "abone",
+        "period_column": "ay",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Abone kohort",
+        "number_columns": [
+          "period_index",
+          "cohort_size",
+          "active_customers",
+          "retention"
+        ]
+      },
+      "bind": {
+        "table": "steps.kohort.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kohort.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "abone-kohort.xlsx"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "044-05-karekod-ayristirma",
+  "version": "0.1.0",
+  "description": "Sektör 44, eczane: GS1 DataMatrix karekodlarından okunmuş ham içerikleri (eleman dizgisi; alan ayırıcı CSV'de görünür olsun diye \"|\" yer tutucusu) CSV'den okur, gs1-element-string-parse ile (01) GTIN (kontrol hanesi doğrulanır), (17) son kullanma (yüzyıl 20, GG 00 ayın son günü), (10) parti ve (21) seri alanlarına ayırır ve tek sayfalık XLSX'e yazar. GTIN'ler uydurmadır (kısıtlı dolaşım önekli, kontrol hanesi doğru), gerçek bir ürünün GTIN'i değildir; parti ve seri numaraları da uydurmadır. İTS sorgusu yapılmaz. Veriler uydurma örnektir: ürün, parti, hasta ve eczane kodları, tarihler, miktarlar, fiyatlar gerçek değer değildir; ilaç adı yazılmamış, ürün kodu kullanılmıştır.",
+  "inputs": {
+    "karekod_csv": {
+      "description": "UTF-8 CSV; başlıkta satir, karekod (ham eleman dizgisi, ayırıcı |, isteğe bağlı ]d2 öneki).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.karekod_csv"
+      }
+    },
+    {
+      "id": "ayristir",
+      "skill": {
+        "name": "gs1-element-string-parse",
+        "version": "0.1.0",
+        "archive_sha256": "d0ec3be6ea0124b20f918fb0b438b56867b7515e706e5f552bd729bd775578cf"
+      },
+      "params": {
+        "code_column": "karekod",
+        "separator": "|",
+        "century": "20",
+        "gtin_column": "gtin",
+        "expiry_column": "skt",
+        "batch_column": "parti",
+        "serial_column": "seri"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Karekod",
+        "number_columns": [
+          "satir"
+        ]
+      },
+      "bind": {
+        "table": "steps.ayristir.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.ayristir.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "karekod.xlsx"
+    }
+  }
+}

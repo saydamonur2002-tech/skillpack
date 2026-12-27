@@ -1,0 +1,90 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "019-03-boru-cap",
+  "version": "0.1.0",
+  "description": "Sektör 19, doğalgaz tesisat: hat başına debi (m³/h), boru uzunluğu (m) ve izin verilen basınç kaybını (mbar) CSV'den okur, ΔP = k·L·Q^a·D^(−b) (Pa; k = 2400000, a = 2, b = 5) ile aday iç çaplar 16, 20, 25, 32, 40, 50 mm arasından kaybı izin verilenin altında ya da ona eşit kalan en küçük çapı seçer, seçilen çaptaki kaybı mbar olarak 3 basamak half_up yazar ve tek sayfalık XLSX'e yazar. Doğalgaz verileri uydurma örnektir; k, a, b katsayıları ve izin değerleri gerçek bir gaz, boru malzemesi ya da standart için değildir. Hiçbir çapın yetmediği hatta çap ve kayıp boş kalır.",
+  "inputs": {
+    "hat_csv": {
+      "description": "UTF-8 CSV; başlıkta hat, Q_m3h (m³/h), L_m (m), izin_mbar (mbar).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.hat_csv"
+      }
+    },
+    {
+      "id": "cap",
+      "skill": {
+        "name": "gas-pipe-sizing",
+        "version": "0.1.0",
+        "archive_sha256": "99da52334c7823d133fdde9a6b1942a77624a9e43bbba5b49b8fc2b0823236b0"
+      },
+      "params": {
+        "flow_column": "Q_m3h",
+        "length_column": "L_m",
+        "allowed_loss_column": "izin_mbar",
+        "allowed_loss_unit": "mbar",
+        "formula_unit": "Pa",
+        "k": "2400000",
+        "a": "2",
+        "b": "5",
+        "diameters": [
+          "16",
+          "20",
+          "25",
+          "32.0",
+          "40",
+          "50"
+        ],
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Boru cap",
+        "number_columns": [
+          "Q_m3h",
+          "L_m",
+          "izin_mbar"
+        ]
+      },
+      "bind": {
+        "table": "steps.cap.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.cap.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "boru-cap.xlsx"
+    }
+  }
+}

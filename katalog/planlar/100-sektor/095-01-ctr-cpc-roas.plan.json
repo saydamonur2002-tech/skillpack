@@ -1,0 +1,146 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "095-01-ctr-cpc-roas",
+  "version": "0.1.0",
+  "description": "Sektör 95, reklam ve pazarlama: günlük kampanya satırlarını CSV'den okur, kampanya başına gösterim, tıklama, harcama ve geliri toplar; art arda üç bölme adımıyla CTR = tıklama / gösterim (4 basamak), CPC = harcama / tıklama (2 basamak), ROAS = gelir / harcama (2 basamak, hepsi half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: kampanya, kanal, gösterim, tıklama, harcama, gelir, dönüşüm, segment ve bütçe değerleri gerçek değildir. Hiçbir çıktı reklam bütçesi kararı, istatistik danışmanlığı, denetlenmiş kampanya raporu ya da yatırım tavsiyesi değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta tarih, kampanya, kanal, gosterim, tiklama, harcama, gelir. Her kampanyanın toplam gösterim, tıklama ve harcaması sıfırdan büyük olmalıdır.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "kampanya"
+        ],
+        "sum_columns": [
+          "gosterim",
+          "tiklama",
+          "harcama",
+          "gelir"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "ctr",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "tiklama",
+        "denominator": {
+          "column": "gosterim"
+        },
+        "result_column": "ctr",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "cpc",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "harcama",
+        "denominator": {
+          "column": "tiklama"
+        },
+        "result_column": "cpc",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.ctr.result.table"
+      }
+    },
+    {
+      "id": "roas",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "gelir",
+        "denominator": {
+          "column": "harcama"
+        },
+        "result_column": "roas",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.cpc.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kampanya",
+        "number_columns": [
+          "gosterim",
+          "tiklama",
+          "harcama",
+          "gelir",
+          "ctr",
+          "cpc",
+          "roas"
+        ]
+      },
+      "bind": {
+        "table": "steps.roas.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.roas.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ctr-cpc-roas.xlsx"
+    }
+  }
+}

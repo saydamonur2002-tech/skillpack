@@ -1,0 +1,137 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "090-06-varlik-risk-skoru",
+  "version": "0.1.0",
+  "description": "Sektör 90, siber güvenlik: zafiyet CSV'sini (zafiyet, varlik, cvss_skor) varlık kritiklik CSV'siyle (varlik, carpan) varlik sütunu üzerinden iç birleşimle birleştirir, risk_skoru = cvss_skor × carpan (2 basamak, half_up) hesaplar, risk skoruna göre azalan sıralar ve tek sayfalık XLSX'e yazar. Veriler uydurmadır; çıktı güvenlik denetimi ya da resmî zafiyet değerlendirmesi değildir.",
+  "inputs": {
+    "zafiyet_csv": {
+      "description": "UTF-8 CSV; başlıkta zafiyet, varlik, cvss_skor (ondalık metin, nokta ayraç).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "kritiklik_csv": {
+      "description": "UTF-8 CSV; başlıkta varlik, carpan (ondalık metin, nokta ayraç).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_zafiyet",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.zafiyet_csv"
+      }
+    },
+    {
+      "id": "oku_kritiklik",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kritiklik_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "varlik"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_zafiyet.result.table",
+        "right": "steps.oku_kritiklik.result.table"
+      }
+    },
+    {
+      "id": "carp",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "cvss_skor",
+        "right": {
+          "column": "carpan"
+        },
+        "result_column": "risk_skoru",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "risk_skoru",
+            "order": "desc",
+            "type": "decimal"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.carp.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Risk",
+        "number_columns": [
+          "cvss_skor",
+          "carpan",
+          "risk_skoru"
+        ]
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sirala.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "varlik-risk-skoru.xlsx"
+    }
+  }
+}

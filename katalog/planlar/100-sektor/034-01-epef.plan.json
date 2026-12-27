@@ -1,0 +1,84 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "034-01-epef",
+  "version": "0.1.0",
+  "description": "Sektör 34, kanatlı yetiştiriciliği: parti tablosunu (konulan civciv, kesimde canlı, ortalama canlı ağırlık kg, kesim yaşı gün, toplam yem kg) CSV'den okur, her parti için yaşama gücü %, FCR ve Avrupa verim faktörünü (EPEF) 2 basamak half_up hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; kümes ve parti kodları, civciv sayıları, canlı ağırlıklar, yem tüketimleri, ölüm sayıları, aşı adları ve tarihleri, katsayılar gerçek değer değildir ve hiçbir ırk performans kataloğundan, hedef eğriden ya da üretici kılavuzundan alınmamıştır.",
+  "inputs": {
+    "parti_csv": {
+      "description": "UTF-8 CSV; başlıkta parti, konulan (adet), canli (adet), agirlik_kg (kg/hayvan), yas_gun (gün), yem_kg (kg, toplam); ondalık nokta.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.parti_csv"
+      }
+    },
+    {
+      "id": "verim",
+      "skill": {
+        "name": "epef-calc",
+        "version": "0.1.0",
+        "archive_sha256": "fcbeb3785100123142b29f5d8e18fe8376a77241fe42b491989a80953711ac24"
+      },
+      "params": {
+        "placed_column": "konulan",
+        "alive_column": "canli",
+        "weight_column": "agirlik_kg",
+        "age_column": "yas_gun",
+        "feed_column": "yem_kg",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "EPEF parti",
+        "number_columns": [
+          "konulan",
+          "canli",
+          "agirlik_kg",
+          "yas_gun",
+          "yem_kg",
+          "livability",
+          "fcr",
+          "epef"
+        ]
+      },
+      "bind": {
+        "table": "steps.verim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.verim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "epef-parti.xlsx"
+    }
+  }
+}

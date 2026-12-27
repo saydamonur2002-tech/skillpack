@@ -1,0 +1,71 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "054-10-vkn-dogrulama",
+  "version": "0.1.0",
+  "description": "Sektör 54, dış ticaret: firma vergi kimlik numaraları CSV'sini (firma, vkn) okur, her numaranın 10 haneli biçimini ve kontrol hanesini (konum ağırlıklı mod 10 / mod 9 yöntemi) tax-id-check ile doğrular, rakamlar ve gecerli sütunlarını ekler ve bütün hücreleri metin olan tek sayfalık XLSX'e yazar. Vergi kimlik numaraları ve firma kodları elle kurulmuş uydurma örnektir; gerçek bir mükellefe ait olarak seçilmemiştir. Yalnız biçim ve kontrol hanesi aritmetiği denetlenir; GİB kaydı, etkinlik ya da unvan eşleşmesi denetlenmez. Çıktı vergi ya da hukuki görüş değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta firma, vkn; vkn metin olarak okunur, kırpılmaz.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "denetle",
+      "skill": {
+        "name": "tax-id-check",
+        "version": "0.1.0",
+        "archive_sha256": "1edeee3d0a34c4205c687a5bbbb93ae2eceb324ca3e31562ce4b76c50eac0075"
+      },
+      "params": {
+        "number_column": "vkn",
+        "digits_column": "rakamlar",
+        "valid_column": "gecerli"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "VKN"
+      },
+      "bind": {
+        "table": "steps.denetle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denetle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "vkn-dogrulama.xlsx"
+    }
+  }
+}

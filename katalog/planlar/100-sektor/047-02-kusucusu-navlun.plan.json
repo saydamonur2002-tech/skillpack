@@ -1,0 +1,119 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "047-02-kusucusu-navlun",
+  "version": "0.1.0",
+  "description": "Sektör 4, taşımacılık: sefer CSV'sini (sefer, musteri, cikis_enlem, cikis_boylam, varis_enlem, varis_boylam; ondalık derece) okur, her seferde çıkış ile varış arasındaki kuşuçuşu (büyük daire, haversine, küresel yaklaşım) mesafeyi R = 6371.0088 km ile 1 basamak km olarak bulur, km başına 18.75 birim uydurma fiyatla çarpar (2 basamak half_up), müşteri bazında km ve navlunu toplar ve tek sayfalık XLSX'e yazar. Kuşuçuşu mesafe yol mesafesi değildir; rota çarpanı uygulanmaz. Veriler uydurma örnektir; kodlar, ölçüler, ağırlıklar, tarihler ve fiyatlar gerçek değer değildir. Koordinatlar genel şehir merkezi yaklaşık değerleridir, adres değildir.",
+  "inputs": {
+    "sefer_csv": {
+      "description": "UTF-8 CSV; başlıkta sefer, musteri, cikis_enlem, cikis_boylam, varis_enlem, varis_boylam (ondalık derece, kuzey ve doğu artı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sefer_csv"
+      }
+    },
+    {
+      "id": "mesafe",
+      "skill": {
+        "name": "great-circle-distance",
+        "version": "0.1.0",
+        "archive_sha256": "4b7e435d7f7d70fdb583f66c4c0be5b89ec1e1b1a1799c44dbb6a3b2be1fbcd4"
+      },
+      "params": {
+        "lat1_column": "cikis_enlem",
+        "lon1_column": "cikis_boylam",
+        "lat2_column": "varis_enlem",
+        "lon2_column": "varis_boylam",
+        "radius": "6371.0088",
+        "output_column": "km",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "navlun",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "km",
+        "right": {
+          "constant": "18.75"
+        },
+        "result_column": "navlun",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.mesafe.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "musteri"
+        ],
+        "sum_columns": [
+          "km",
+          "navlun"
+        ]
+      },
+      "bind": {
+        "table": "steps.navlun.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Navlun",
+        "number_columns": [
+          "km",
+          "navlun"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kusucusu-navlun.xlsx"
+    }
+  }
+}

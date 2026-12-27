@@ -1,0 +1,89 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "063-08-tarihsel-var",
+  "version": "0.1.0",
+  "description": "Sektör 63, yatırım ve portföy: bir portföyün günlük getiri serisini (kesir) CSV'den okur, historical-var ile 0.95 ve 0.99 güven düzeylerinde tarihsel (ampirik, enterpolasyonsuz) riske maruz değeri ve beklenen kaybı getiri ve tutar olarak (portföy değeri 1250000, 4 kesir basamağı, half_up) hesaplar; güven düzeyi başına bir satırlık sonucu tek sayfalık XLSX'e yazar. Yasal sermaye yeterliliği hesabı değildir. Bütün veriler uydurma örnektir: tahvil, dönem ve portföy kodları, fiyatlar, getiriler, kupon oranları ve tutarlar gerçek değildir; gerçek bir fon, hisse, tahvil ya da kurumla ilgisi yoktur. Hiçbir çıktı yatırım tavsiyesi, alım-satım emri ya da SPK lisanslı yatırım danışmanlığı değildir; yalnız verilen varsayımlarla aritmetik yapılır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, ayraç virgül; başlıkta gun, getiri. getiri günlük getiri kesir olarak (0.012 = %1,2).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "var",
+      "skill": {
+        "name": "historical-var",
+        "version": "0.1.0",
+        "archive_sha256": "1ef8ed0301b4650bbf9fc318a685f7d2c674d358931ceebd54aa861e7e07dce7"
+      },
+      "params": {
+        "return_column": "getiri",
+        "confidence_levels": [
+          "0.95",
+          "0.99"
+        ],
+        "portfolio_value": "1250000",
+        "confidence_column": "guven",
+        "var_return_column": "var_getiri",
+        "var_amount_column": "var_tutar",
+        "cvar_return_column": "cvar_getiri",
+        "cvar_amount_column": "cvar_tutar",
+        "observations_column": "gozlem",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Tarihsel VaR",
+        "number_columns": [
+          "guven",
+          "var_getiri",
+          "var_tutar",
+          "cvar_getiri",
+          "cvar_tutar",
+          "gozlem"
+        ]
+      },
+      "bind": {
+        "table": "steps.var.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.var.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "tarihsel-var.xlsx"
+    }
+  }
+}

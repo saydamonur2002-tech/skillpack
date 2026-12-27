@@ -1,0 +1,102 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "060-02-kazanilmamis-prim",
+  "version": "0.1.0",
+  "description": "Sektör 60, sigorta: poliçe listesini (police, brans, baslangic, bitis, prim) CSV'den okur, 2026-12-31 değerleme tarihine göre gün esaslı oransal yöntemle her poliçenin süre gününü, kalan gününü, kazanılmamış ve kazanılmış primini (2 basamak) hesaplar, branş bazında kazanılmamış ve kazanılmış primi kesin toplar ve tek sayfalık XLSX'e yazar. Değerleme tarihi uydurma örnektir; yasal karşılık hesabı değildir. Bütün poliçe, prim, hasar, araç değeri ve oran değerleri uydurma örnektir; mevzuattan, Teknik Karşılıklar Yönetmeliği'nden, TRAMER'den ya da yayımlanmış tablolardan alınmamıştır. Çıktı aktüer görüşü, rezerv yeterlilik raporu ya da hukuki görüş değildir.",
+  "inputs": {
+    "police_csv": {
+      "description": "UTF-8 CSV; başlıkta police, brans, baslangic, bitis (YYYY-MM-DD), prim (ondalık metin, 0.01'in katı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.police_csv"
+      }
+    },
+    {
+      "id": "ayir",
+      "skill": {
+        "name": "unearned-premium",
+        "version": "0.1.0",
+        "archive_sha256": "c31e8cf491b7f0f02af41c039bfe19cd764b54fa104e6e3cd17296103f854095"
+      },
+      "params": {
+        "id_column": "police",
+        "start_column": "baslangic",
+        "end_column": "bitis",
+        "premium_column": "prim",
+        "valuation_date": "2026-12-31",
+        "term_days_column": "sure_gun",
+        "unexpired_days_column": "kalan_gun",
+        "unearned_column": "kazanilmamis_prim",
+        "earned_column": "kazanilmis_prim",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "brans"
+        ],
+        "sum_columns": [
+          "kazanilmamis_prim",
+          "kazanilmis_prim"
+        ]
+      },
+      "bind": {
+        "table": "steps.ayir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kazanilmamis prim",
+        "number_columns": [
+          "kazanilmamis_prim",
+          "kazanilmis_prim"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kazanilmamis-prim.xlsx"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "023-08-ekipman-oee",
+  "version": "0.1.0",
+  "description": "Sektör 23, madencilik: maden ekipmanlarının (kamyon, ekskavatör, delici, yükleyici) vardiyalık planlı ve çalışma süresi (dk), ideal çevrim süresi (sn/adet; adet kamyonda sefer, ekskavatör ve yükleyicide kova, delicide delik), toplam ve sağlam (tam yüklü/kabul edilen) adetlerini CSV'den okur, her ekipman için kullanılabilirlik, performans, kalite ve OEE yüzdelerini (2 basamak, yarım yukarı) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; gerçek değer değildir. Çevrim süreleri, kamyon sefer sayıları ve süreler gerçek değer değildir.",
+  "inputs": {
+    "ekipman_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta ekipman, tur, planlanan_dk, calisma_dk, ideal_cevrim_sn, toplam_adet, saglam_adet (adetler tam sayı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.ekipman_csv"
+      }
+    },
+    {
+      "id": "oee",
+      "skill": {
+        "name": "oee-calc",
+        "version": "0.1.0",
+        "archive_sha256": "01a97f99dad5c4a1fa98dfd46f7084d0c3ac058e6fe54faa40a275082decdf8b"
+      },
+      "params": {
+        "columns": {
+          "planned_minutes": "planlanan_dk",
+          "run_minutes": "calisma_dk",
+          "ideal_cycle_seconds": "ideal_cevrim_sn",
+          "total_count": "toplam_adet",
+          "good_count": "saglam_adet"
+        },
+        "output_columns": {
+          "availability": "kullanilabilirlik",
+          "performance": "performans",
+          "quality": "kalite",
+          "oee": "oee"
+        }
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Ekipman OEE",
+        "number_columns": [
+          "planlanan_dk",
+          "calisma_dk",
+          "ideal_cevrim_sn",
+          "toplam_adet",
+          "saglam_adet",
+          "kullanilabilirlik",
+          "performans",
+          "kalite",
+          "oee"
+        ]
+      },
+      "bind": {
+        "table": "steps.oee.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oee.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ekipman-oee.xlsx"
+    }
+  }
+}

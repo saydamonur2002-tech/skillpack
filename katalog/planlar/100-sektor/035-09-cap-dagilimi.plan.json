@@ -1,0 +1,101 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "035-09-cap-dagilimi",
+  "version": "0.1.0",
+  "description": "Sektör 35, ormancılık: örnek alan ağaç ölçümlerini (göğüs çapı cm) CSV'den okur, table-bucketize ile 10, 25 ve 40 cm sınırlarıyla dört çap sınıfına ayırır (alt sınır dahil, üst sınır hariç), table-group-count ile sınıf başına ağaç sayar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; kodlar ve değerler gerçek ölçüm ya da resmî tablo değeri değildir. Çap sınıfı sınırları orman idaresi çap basamaklarından alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta ornek_alan, agac_no, cap_cm.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "siniflandir",
+      "skill": {
+        "name": "table-bucketize",
+        "version": "0.1.0",
+        "archive_sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600"
+      },
+      "params": {
+        "column": "cap_cm",
+        "breaks": [
+          "10",
+          "25",
+          "40"
+        ],
+        "labels": [
+          "d<10",
+          "10<=d<25",
+          "25<=d<40",
+          "d>=40"
+        ],
+        "output_column": "cap_sinifi"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "say",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "cap_sinifi"
+        ],
+        "output_column": "agac_sayisi"
+      },
+      "bind": {
+        "table": "steps.siniflandir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Cap dagilimi",
+        "number_columns": [
+          "agac_sayisi"
+        ]
+      },
+      "bind": {
+        "table": "steps.say.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.say.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "cap-dagilimi.xlsx"
+    }
+  }
+}

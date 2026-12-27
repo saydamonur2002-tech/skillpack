@@ -1,0 +1,100 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "027-01-m2-birim-fiyat",
+  "version": "0.1.0",
+  "description": "Sektör 27, gayrimenkul: ilan CSV'sinden (ilan_no, bolge, fiyat_tl, net_m2) m² birim fiyatı = fiyat_tl / net_m2 (2 basamak, half_up) hesaplar, bölge başına birim fiyatın sayı, en küçük, en büyük, ortalama ve örneklem standart sapmasını (2 basamak) çıkarır ve tek sayfalık XLSX'e yazar. Gayrimenkul verileri uydurma örnektir; fiyat, metrekare, kira, faiz oranı, vade, harç ve komisyon oranları gerçek değer değildir, banka, resmi harç ya da tapu tablosundan kopyalanmamıştır.",
+  "inputs": {
+    "ilan_csv": {
+      "description": "UTF-8 CSV; başlıkta ilan_no, bolge, fiyat_tl, net_m2 (ondalık, nokta ayraç).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.ilan_csv"
+      }
+    },
+    {
+      "id": "birim",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "fiyat_tl",
+        "denominator": {
+          "column": "net_m2"
+        },
+        "result_column": "birim_fiyat_tl",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "ozet",
+      "skill": {
+        "name": "table-column-stats",
+        "version": "0.1.0",
+        "archive_sha256": "5c3dbfc7b44ad3a844f637817508520c52af7e6cfe55b92eb2ff1d8d99b783fa"
+      },
+      "params": {
+        "value_columns": [
+          "birim_fiyat_tl"
+        ],
+        "group_column": "bolge",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.birim.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "m2 birim fiyat",
+        "number_columns": [
+          "count",
+          "min",
+          "max",
+          "mean",
+          "stdev"
+        ]
+      },
+      "bind": {
+        "table": "steps.ozet.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.ozet.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "m2-birim-fiyat.xlsx"
+    }
+  }
+}

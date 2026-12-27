@@ -1,0 +1,93 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "049-10-palet-hesabi",
+  "version": "0.1.0",
+  "description": "Sektör 49, depo yönetimi: her satırda bir palet tipi ve bir koli tipinin ölçülerini (mm) ve ağırlıklarını (kg) CSV'den okur, kolinin dik durduğu tek yönlü ızgara yerleşimiyle (düz ya da 90° döndürülmüş, büyüğü) kat başına koli, kat sayısı, yükseklikle ve ağırlıkla sınırlanan koli sayısını ve bağlayıcı sınırı hesaplar ve tek sayfalık XLSX'e yazar. Karışık yönlü desen hesaba katılmaz; sonuç optimum değildir. Veriler uydurma örnektir; SKU, lokasyon ve diğer kodlar, adetler, ölçüler, ağırlıklar ve koordinatlar gerçek değer değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta sku, palet_boy_mm, palet_en_mm, palet_yuk_mm, azami_yuk_mm (palet dahil toplam), azami_agirlik_kg (yalnız koliler), koli_boy_mm, koli_en_mm, koli_yuk_mm, koli_agirlik_kg.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "pallet-load-count",
+        "version": "0.1.0",
+        "archive_sha256": "18e9827da00263f190c8061de37e33eb62b84bd854f9b40d3e5086e60eb64236"
+      },
+      "params": {
+        "pallet_length_column": "palet_boy_mm",
+        "pallet_width_column": "palet_en_mm",
+        "pallet_height_column": "palet_yuk_mm",
+        "max_height_column": "azami_yuk_mm",
+        "max_weight_column": "azami_agirlik_kg",
+        "carton_length_column": "koli_boy_mm",
+        "carton_width_column": "koli_en_mm",
+        "carton_height_column": "koli_yuk_mm",
+        "carton_weight_column": "koli_agirlik_kg"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Palet hesabi",
+        "number_columns": [
+          "palet_boy_mm",
+          "palet_en_mm",
+          "palet_yuk_mm",
+          "azami_yuk_mm",
+          "azami_agirlik_kg",
+          "koli_boy_mm",
+          "koli_en_mm",
+          "koli_yuk_mm",
+          "koli_agirlik_kg",
+          "cartons_per_layer",
+          "layers",
+          "count_by_height",
+          "count_by_weight",
+          "carton_count"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "palet-hesabi.xlsx"
+    }
+  }
+}

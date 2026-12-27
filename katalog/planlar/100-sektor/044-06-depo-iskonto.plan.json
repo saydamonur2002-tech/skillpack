@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "044-06-depo-iskonto",
+  "version": "0.1.0",
+  "description": "Sektör 44, eczane: depo fatura satırlarını (urun, depo, liste_fiyati, isk_depo, isk_kampanya, isk_vade) CSV'den okur, liste fiyatına üç depo iskontosunu sırayla (zincir iskonto: her oran bir öncekinden kalan fiyata) uygular; net_fiyat ve etkin_iskonto (toplam etkin iskonto yüzdesi) sütunlarını 2 basamak half_up ekler ve tek sayfalık XLSX'e yazar. Etkin iskonto, liste fiyatı üzerinden eczanenin depo alışındaki toplam iskonto payıdır (marj göstergesi). Veriler uydurma örnektir: ürün, reçete, hasta, eczane ve depo kodları, tarihler, adetler, fiyatlar ve iskontolar gerçek değer değildir; ilaç adı yazılmaz, ürünler kodla (ör. U-12), hastalar kısa kodla (ör. H-3) gösterilir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta urun, depo, liste_fiyati, isk_depo, isk_kampanya, isk_vade; fiyat nokta ayraçlı ondalık, iskontolar yüzde (0–100).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "iskonto",
+      "skill": {
+        "name": "chain-discount",
+        "version": "0.1.0",
+        "archive_sha256": "6e9b384e04981071ce2c5f71c2898870fa81ea9060ddaa01e0075991f355d99a"
+      },
+      "params": {
+        "price_column": "liste_fiyati",
+        "discount_columns": [
+          "isk_depo",
+          "isk_kampanya",
+          "isk_vade"
+        ],
+        "net_column": "net_fiyat",
+        "effective_column": "etkin_iskonto",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Iskonto",
+        "number_columns": [
+          "liste_fiyati",
+          "isk_depo",
+          "isk_kampanya",
+          "isk_vade",
+          "net_fiyat",
+          "etkin_iskonto"
+        ]
+      },
+      "bind": {
+        "table": "steps.iskonto.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.iskonto.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "depo-iskonto.xlsx"
+    }
+  }
+}

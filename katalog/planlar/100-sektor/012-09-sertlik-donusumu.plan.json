@@ -1,0 +1,105 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "012-09-sertlik-donusumu",
+  "version": "0.1.0",
+  "description": "Sertlik dönüşümü (HB, HRC, HV): numune HB ölçümlerini CSV'den, kullanıcının dönüşüm tablosunu ikinci CSV'den okur, HB değerini tablo üzerinde doğrusal aradeğerlemeyle HRC ve HV'ye çevirir (1 basamak, half_up; tablo dışı ya da tabloda değeri olmayan hücre boş) ve tek sayfalık XLSX'e yazar. Örnek dönüşüm tablosu uydurmadır, gerçek dönüşüm değildir.",
+  "inputs": {
+    "olcum_csv": {
+      "description": "UTF-8 CSV; başlıkta numune, hb (Brinell ölçümü, ondalık metin).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "donusum_csv": {
+      "description": "UTF-8 CSV dönüşüm tablosu; başlıkta HB, HRC, HV (ve isteğe bağlı açıklama sütunu); HB kesin tekdüze, HRC/HV aynı yönde, boş hücre değer yok demektir. Kullanıcının kendi tablosu; örnek dosya uydurmadır.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_olcum",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.olcum_csv"
+      }
+    },
+    {
+      "id": "oku_donusum",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.donusum_csv"
+      }
+    },
+    {
+      "id": "cevir",
+      "skill": {
+        "name": "hardness-convert",
+        "version": "0.1.0",
+        "archive_sha256": "7dd509bf872ce77febbd55ce07a41cbf73e0ad930e952e7c61c460987b1d3b69"
+      },
+      "params": {
+        "value_column": "hb",
+        "from_scale": "HB",
+        "targets": [
+          {
+            "scale": "HRC",
+            "column": "hrc"
+          },
+          {
+            "scale": "HV",
+            "column": "hv"
+          }
+        ],
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku_olcum.result.table",
+        "conversion_table": "steps.oku_donusum.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Sertlik",
+        "number_columns": [
+          "hb"
+        ]
+      },
+      "bind": {
+        "table": "steps.cevir.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.cevir.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "sertlik-donusumu.xlsx"
+    }
+  }
+}

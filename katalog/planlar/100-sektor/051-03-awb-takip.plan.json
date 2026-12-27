@@ -1,0 +1,88 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "051-03-awb-takip",
+  "version": "0.1.0",
+  "description": "Sektör 51, hava kargo: konşimento (AWB) listesini CSV'den okur, her AWB numarasının biçimini ve 8 haneli serinin mod 7 kontrol hanesini doğrular (seri ve gecerli sütunları eklenir), yalnız geçersiz olanları (gecerli = false, metin eşitliği) süzer ve XLSX'e yazar. Veriler uydurma örnektir: gönderi, uçuş, havalimanı, plan, müşteri kodları, AWB numaraları ve önekleri, ağırlıklar, ölçüler, kollar ve sınırlar gerçek değer değildir.",
+  "inputs": {
+    "konsimento_csv": {
+      "description": "UTF-8 CSV; başlıkta gonderi, awb, varis; awb ddd-dddddddd ya da 11 hane.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.konsimento_csv"
+      }
+    },
+    {
+      "id": "kontrol",
+      "skill": {
+        "name": "awb-check-digit",
+        "version": "0.1.0",
+        "archive_sha256": "43f48b8a6df6b669557228e61941021b6bddfc46d22336e872f6167f1254a096"
+      },
+      "params": {
+        "awb_column": "awb",
+        "serial_column": "seri",
+        "valid_column": "gecerli"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "suz",
+      "skill": {
+        "name": "table-filter-rows",
+        "version": "0.1.0",
+        "archive_sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e"
+      },
+      "params": {
+        "column": "gecerli",
+        "operator": "eq",
+        "type": "text",
+        "value": "false"
+      },
+      "bind": {
+        "table": "steps.kontrol.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Gecersiz AWB"
+      },
+      "bind": {
+        "table": "steps.suz.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.suz.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gecersiz-awb.xlsx"
+    }
+  }
+}

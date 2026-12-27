@@ -1,0 +1,119 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "050-09-konteyner-bekleme",
+  "version": "0.1.0",
+  "description": "Sektör 50, denizcilik (uydurma örnek veri): konteyner tahliye ve sahadan çıkış tarihlerini CSV'den okur, bekleme gününü (cikis − tahliye) bulur, 0-3, 4-7, 8+ gün sınıflarına ayırır (sınırlar 4 ve 8, alt sınır dahil), sınıf başına konteyner sayar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta konteyner, tahliye, cikis (YYYY-MM-DD).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "gun",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "tahliye"
+        },
+        "end": {
+          "column": "cikis"
+        },
+        "output_column": "bekleme_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "sinif",
+      "skill": {
+        "name": "table-bucketize",
+        "version": "0.1.0",
+        "archive_sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600"
+      },
+      "params": {
+        "column": "bekleme_gun",
+        "breaks": [
+          "4",
+          "8"
+        ],
+        "labels": [
+          "0-3",
+          "4-7",
+          "8+"
+        ],
+        "output_column": "sinif"
+      },
+      "bind": {
+        "table": "steps.gun.result.table"
+      }
+    },
+    {
+      "id": "say",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "sinif"
+        ],
+        "output_column": "konteyner_sayisi"
+      },
+      "bind": {
+        "table": "steps.sinif.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Bekleme",
+        "number_columns": [
+          "konteyner_sayisi"
+        ]
+      },
+      "bind": {
+        "table": "steps.say.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.say.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "konteyner-bekleme.xlsx"
+    }
+  }
+}

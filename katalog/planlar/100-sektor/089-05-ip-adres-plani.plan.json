@@ -1,0 +1,72 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "089-05-ip-adres-plani",
+  "version": "0.1.0",
+  "description": "BT hizmetleri IP adres planı: alt ağ satırlarını (site, cidr, aciklama) CSV'den okur, her IPv4 CIDR için ağ adresi, yayın adresi, ağ maskesi, ilk ve son kullanılabilir adres ve kullanılabilir konak sayısını hesaplar (/31 ve /32'de yayın boş), tek sayfalık XLSX'e yazar. Adresler belgeleme ve özel aralıklardandır. Uydurma örnek veridir; çıktı SLA sözleşmesi, fatura, garanti belgesi, güvenlik denetimi, kapasite planlama onayı ya da ağ yapılandırma onayı değildir, yalnız aritmetik hesaptır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta site, cidr, aciklama; cidr 'a.b.c.d/n' (yalnız IPv4).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "subnet-calc",
+        "version": "0.1.0",
+        "archive_sha256": "bf34a6da9bfb15df78ac19f7238c2e169d7671446598badb596396373691a6e4"
+      },
+      "params": {
+        "cidr_column": "cidr"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Alt ağ",
+        "number_columns": [
+          "host_count"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ip-adres-plani.xlsx"
+    }
+  }
+}

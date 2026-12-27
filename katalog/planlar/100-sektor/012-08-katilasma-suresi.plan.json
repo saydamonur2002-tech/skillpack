@@ -1,0 +1,82 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "012-08-katilasma-suresi",
+  "version": "0.1.0",
+  "description": "Katılaşma süresi (Chvorinov): döküm parça listesini (parca, kalip, hacim cm³, soğuma yüzeyi cm², kalıp sabiti B dk/cm²) CSV'den okur, t = B·(V/A)^2 ile katılaşma süresini dakika olarak (kesin yol, 2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta parca, kalip, hacim_cm3, yuzey_cm2 (kalıba ısı veren soğuma yüzeyi), b_dk_cm2 (kalıp sabiti, dk/cm²).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "sure",
+      "skill": {
+        "name": "chvorinov-solidification",
+        "version": "0.1.0",
+        "archive_sha256": "503559e11620b54cbe29e3fdf68a8f16fc3788da48876fa6eedcc2717b3dfca6"
+      },
+      "params": {
+        "volume_column": "hacim_cm3",
+        "area_column": "yuzey_cm2",
+        "mold_constant": {
+          "column": "b_dk_cm2"
+        },
+        "exponent": "2",
+        "output_column": "t_kat_dk",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Katilasma",
+        "number_columns": [
+          "hacim_cm3",
+          "yuzey_cm2",
+          "b_dk_cm2",
+          "t_kat_dk"
+        ]
+      },
+      "bind": {
+        "table": "steps.sure.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sure.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "katilasma-suresi.xlsx"
+    }
+  }
+}

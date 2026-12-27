@@ -1,0 +1,76 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "084-08-cikis-genisligi",
+  "version": "0.1.0",
+  "description": "Etkinlik alanı kapıları: kapı başına hazır kullanıcı yükünü CSV'den okur, gerekli kaçış genişliğini yük × 6.4 mm/kişi olarak hesaplar, 800 mm en küçük genişlikle büyüğünü alır (yuvarlama yok) ve tek sayfalık XLSX'e yazar. Katsayı ve en küçük genişlik uydurma örnek değerlerdir, yönetmelik değeri değildir; çıktı yangın güvenliği ya da kapasite onayı değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta cikis, konum, yuk; yuk tam sayı değerli kişi sayısı.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "genislik",
+      "skill": {
+        "name": "egress-width-calc",
+        "version": "0.1.0",
+        "archive_sha256": "ed7c9bd808f540555935323f463891719b92a10154034dbae988ae3c813d618d"
+      },
+      "params": {
+        "occupant_load_column": "yuk",
+        "width_per_person_mm": "6.4",
+        "min_width_mm": "800"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Çıkış genişliği",
+        "number_columns": [
+          "yuk",
+          "computed_width_mm",
+          "egress_width_mm"
+        ]
+      },
+      "bind": {
+        "table": "steps.genislik.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.genislik.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "cikis-genisligi.xlsx"
+    }
+  }
+}

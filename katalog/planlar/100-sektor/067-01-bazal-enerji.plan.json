@@ -1,0 +1,82 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "067-01-bazal-enerji",
+  "version": "0.1.0",
+  "description": "Sektör 67, diyetisyenlik: danışan CSV'sinden (kilo kg, boy cm, yaş, cinsiyet K/E) Mifflin-St Jeor denklemiyle bazal enerji ihtiyacını kcal/gün olarak hesaplar (2 kesir, half_up) ve tek sayfalık XLSX'e yazar. Kapsam: tıbbi tanı, diyet reçetesi, kilo verme ya da kalori kısıtlama hedefi ya da tedavi önerisi değildir; hedef ya da 'olması gereken' değer üretilmez. Danışan, besin, menü ve öğün kodları ile bütün değerler uydurma örnektir.",
+  "inputs": {
+    "danisan_csv": {
+      "description": "UTF-8 CSV; başlıkta danisan, kilo (kg), boy (cm), yas (tam yıl, 18–120), cinsiyet (K ya da E).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.danisan_csv"
+      }
+    },
+    {
+      "id": "bazal",
+      "skill": {
+        "name": "bmr-mifflin-st-jeor",
+        "version": "0.1.0",
+        "archive_sha256": "97c36cb436998553bb1994f0d4265af5040232d887702917055457d94eb5eb11"
+      },
+      "params": {
+        "weight_column": "kilo",
+        "height_column": "boy",
+        "age_column": "yas",
+        "sex_column": "cinsiyet",
+        "female_label": "K",
+        "male_label": "E",
+        "output_column": "bmr_kcal",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Bazal enerji",
+        "number_columns": [
+          "kilo",
+          "boy",
+          "yas",
+          "bmr_kcal"
+        ]
+      },
+      "bind": {
+        "table": "steps.bazal.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.bazal.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "bazal-enerji.xlsx"
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "001-09-standart-maliyet",
+  "version": "0.1.0",
+  "description": "Standart ürün maliyeti: tek seviyeli ürün ağacı bağlarını CSV'den okur, MASA-01'in 1 birimini bütün alt seviyelere patlatır, bileşenleri birim maliyet tablosuyla component sütunu üzerinden iç birleşimle birleştirir, maliyet = toplam miktar × birim maliyet (2 basamak, half_up) hesaplar, maliyet türü (malzeme, montaj) başına toplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "agac_csv": {
+      "description": "UTF-8 CSV; başlıkta ust, alt, miktar (bir birim üst için alt miktarı).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "maliyet_csv": {
+      "description": "UTF-8 CSV; başlıkta component, maliyet_turu, birim_maliyet (TL/birim).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_agac",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.agac_csv"
+      }
+    },
+    {
+      "id": "oku_maliyet",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.maliyet_csv"
+      }
+    },
+    {
+      "id": "patlat",
+      "skill": {
+        "name": "bom-explode",
+        "version": "0.1.0",
+        "archive_sha256": "fa2f3948cf85193caeba0d43d5a9ffdc463224285b97dcf875006d5cfb94550d"
+      },
+      "params": {
+        "parent_column": "ust",
+        "child_column": "alt",
+        "quantity_column": "miktar",
+        "item": "MASA-01",
+        "quantity": "1"
+      },
+      "bind": {
+        "table": "steps.oku_agac.result.table"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "component"
+        ]
+      },
+      "bind": {
+        "left": "steps.patlat.result.table",
+        "right": "steps.oku_maliyet.result.table"
+      }
+    },
+    {
+      "id": "carp",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "total_quantity",
+        "right": {
+          "column": "birim_maliyet"
+        },
+        "result_column": "maliyet",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "maliyet_turu"
+        ],
+        "sum_columns": [
+          "maliyet"
+        ]
+      },
+      "bind": {
+        "table": "steps.carp.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Standart maliyet",
+        "number_columns": [
+          "maliyet"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "standart-maliyet.xlsx"
+    }
+  }
+}

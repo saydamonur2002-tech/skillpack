@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "030-08-basincli-kap",
+  "version": "0.1.0",
+  "description": "Sektör 30, muayene ve denetim: basınçlı kapların tasarım basıncı (bar) ile test ve tasarım sıcaklığındaki izin verilen gerilmeleri (MPa) CSV'den okur, hidrostatik test basıncını P_t = max(k1·P_d·S_t/S_d, k2·P_d) ile uydurma katsayılar k1 = 1.2 ve k2 = 1.35 kullanarak hesaplar (2 basamak, belirleyici terim oran/taban) ve XLSX'e yazar. Katsayılar ve gerilme değerleri PED/EN 13445, ASME ya da İş Ekipmanları Yönetmeliği değeri değildir. Veriler uydurma örnektir; tarihler, ekipman, denetçi ve müşteri kodları, katsayılar, sınır değerleri ve ücret kademeleri gerçek değer değildir, hiçbir standart ya da yönetmelik tablosundan alınmamıştır; kişi adı yerine kod kullanılır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta kap, pd_bar, st_mpa, sd_mpa; ondalık ayraç nokta.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "test",
+      "skill": {
+        "name": "pressure-test-value",
+        "version": "0.1.0",
+        "archive_sha256": "f59b5a69588ea2a1b15580f3c0059afdcb0f9047a080088c705df61d2f1dc953"
+      },
+      "params": {
+        "design_pressure_column": "pd_bar",
+        "test_stress_column": "st_mpa",
+        "design_stress_column": "sd_mpa",
+        "k1": "1.2",
+        "k2": "1.35",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Test basinci",
+        "number_columns": [
+          "pd_bar",
+          "st_mpa",
+          "sd_mpa",
+          "test_pressure"
+        ]
+      },
+      "bind": {
+        "table": "steps.test.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.test.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "basincli-kap.xlsx"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "048-01-yakit-tuketimi",
+  "version": "0.1.0",
+  "description": "Sektör 48, filo: yakıt alım kayıtlarını (arac, tarih, litre, km) CSV'den okur, araç başına litre ve km toplar, litre / km oranını 4 basamağa half_up yuvarlar (tek yuvarlama burada), 100 ile çarparak L/100 km bulur (çarpım kesin, 2 basamakla yazılır) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: araç, sürücü kodları, km'ler, litreler, tutarlar, tarihler ve puanlar gerçek değer değildir.",
+  "inputs": {
+    "yakit_csv": {
+      "description": "UTF-8 CSV; başlıkta arac, tarih, litre, km (km: o alımdan önceki dolumdan beri yapılan yol).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.yakit_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "arac"
+        ],
+        "sum_columns": [
+          "litre",
+          "km"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "bol",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "litre",
+        "denominator": {
+          "column": "km"
+        },
+        "result_column": "litre_km",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "carp",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "litre_km",
+        "right": {
+          "constant": "100"
+        },
+        "result_column": "l_100km",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.bol.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yakit tuketimi",
+        "number_columns": [
+          "litre",
+          "km",
+          "litre_km",
+          "l_100km"
+        ]
+      },
+      "bind": {
+        "table": "steps.carp.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.carp.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yakit-tuketimi.xlsx"
+    }
+  }
+}

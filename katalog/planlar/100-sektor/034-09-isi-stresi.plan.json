@@ -1,0 +1,76 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "034-09-isi-stresi",
+  "version": "0.1.0",
+  "description": "Sektör 34, kanatlı yetiştiriciliği: kümes içi saatlik sıcaklık (°C) ve bağıl nem (%) ölçümlerini CSV'den okur, her satırda THI = (1.8·T + 32) − (0.55 − 0.0055·RH) × (1.8·T − 26) ısı stresi indeksini (2 basamak, half_up) hesaplayıp thi sütununu ekler ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: kümes ve parti kodları, hayvan sayıları, ağırlıklar, sıcaklık ve nem değerleri, katsayılar, hedefler ve eşikler gerçek değer değildir; ırk performans kataloğundan, hedef eğriden ya da üretici kılavuzundan alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta zaman, sicaklik_c (°C, kuru termometre), nem_yuzde (%, 0–100).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "indeks",
+      "skill": {
+        "name": "thi-index",
+        "version": "0.1.0",
+        "archive_sha256": "5ffd6bd6928be93ba9eb3962fd5c357c77bc9ae77ec2733dc2e3169fbf352f55"
+      },
+      "params": {
+        "temperature_column": "sicaklik_c",
+        "humidity_column": "nem_yuzde",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "THI",
+        "number_columns": [
+          "sicaklik_c",
+          "nem_yuzde",
+          "thi"
+        ]
+      },
+      "bind": {
+        "table": "steps.indeks.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.indeks.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "isi-stresi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "089-03-yardim-masasi",
+  "version": "0.1.0",
+  "description": "BT hizmetleri yardım masası: talepleri CSV'den okur, kategori başına talep sayar (kategori adları harf duyarlı, birebir), sayıya göre sayısal azalan ve kararlı sıralar (eşit sayılar ilk görülme sırasını korur), tek sayfalık XLSX'e yazar. Uydurma örnek veridir; çıktı SLA sözleşmesi, fatura, garanti belgesi, güvenlik denetimi, kapasite planlama onayı ya da ağ yapılandırma onayı değildir, yalnız aritmetik hesaptır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta talep, kategori, kanal.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "say",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "kategori"
+        ],
+        "output_column": "talep_sayisi"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "talep_sayisi",
+            "order": "desc",
+            "type": "decimal"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.say.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yardım masası",
+        "number_columns": [
+          "talep_sayisi"
+        ]
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sirala.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yardim-masasi.xlsx"
+    }
+  }
+}

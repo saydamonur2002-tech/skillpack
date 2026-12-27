@@ -1,0 +1,92 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "077-06-ihale-yonetimi",
+  "version": "0.1.0",
+  "description": "Sektör 77, kamu ihale: ihale listesini CSV'den okur, ilan_tarihi sütununa göre artan sıralar (table-sort-rows tarih türü taşımadığından YYYY-MM-DD metni kod noktası sırasıyla; dört haneli yıl ve iki haneli ay/gün ile kronolojik sırayla aynı), durum = 'acik' olan ihaleleri metin eşitliğiyle süzer ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir (idare, ihale, kalem, talep, tutar ve tarih değerleri gerçek değildir); ilan tarihleri ve durum değerleri uydurmadır, yürürlükteki mevzuatla karşılaştırılmamıştır. Çıktı resmî ihale kararı, hukuki görüş, teklif tavsiyesi ya da usulsüzlük tespiti değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta ihale, idare, alim_turu, ilan_tarihi (YYYY-MM-DD), durum.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "ilan_tarihi",
+            "order": "asc",
+            "type": "text"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "suz",
+      "skill": {
+        "name": "table-filter-rows",
+        "version": "0.1.0",
+        "archive_sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e"
+      },
+      "params": {
+        "column": "durum",
+        "operator": "eq",
+        "type": "text",
+        "value": "acik"
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Açık ihaleler"
+      },
+      "bind": {
+        "table": "steps.suz.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.suz.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "acik-ihaleler.xlsx"
+    }
+  }
+}

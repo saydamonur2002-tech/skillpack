@@ -1,0 +1,97 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "036-04-do-doygunluk",
+  "version": "0.1.0",
+  "description": "Sektör 36, su ürünleri: ölçüm noktalarının su sıcaklığı (°C), tuzluluk (‰), barometrik basınç (atm) ve ölçülen çözünmüş oksijen (mg/L) değerlerini CSV'den okur, Benson-Krause denklemiyle doygunluk derişimini ve doygunluk yüzdesini (2 basamak, half_up) hesaplar, yüzdeyi 80 alt eşiğiyle (dahil) low/ok işaretler ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; havuz/kafes kodları, sayılar ve oranlar gerçek değer değildir, katalog, tür kılavuzu ya da resmî tablodan alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta istasyon, ortam, sicaklik_c, tuzluluk_ppt, basinc_atm, do_mgl.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "doygunluk",
+      "skill": {
+        "name": "do-saturation",
+        "version": "0.1.0",
+        "archive_sha256": "3960c1e10fc87408d34610886d99a9d38940af1a5586b990d2cbc5e185bb8d1c"
+      },
+      "params": {
+        "temperature_column": "sicaklik_c",
+        "salinity_column": "tuzluluk_ppt",
+        "pressure_column": "basinc_atm",
+        "do_column": "do_mgl",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "saturation_pct",
+        "lower": "80",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.doygunluk.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "DO doygunluk",
+        "number_columns": [
+          "sicaklik_c",
+          "tuzluluk_ppt",
+          "basinc_atm",
+          "do_mgl",
+          "do_saturation_mgl",
+          "saturation_pct"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "do-doygunluk.xlsx"
+    }
+  }
+}

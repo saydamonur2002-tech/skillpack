@@ -1,0 +1,87 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "025-06-beton-sevkiyat",
+  "version": "0.1.0",
+  "description": "Sektör 25, hazır beton: döküm planlarını CSV'den okur (döküm hızı m³/saat, araç kapasitesi m³, tek yön mesafe km, ortalama hız km/saat, yükleme, boşaltma ve bekleme süreleri saat), her plan için transmikser çevrim süresini (saat, 2 basamak, half_up) ve sürekli döküm için gereken araç sayısını (tavana yuvarlama) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; karışım, dayanım, sıcaklık, mesafe, hız, kapasite, elek ve kütle değerleri gerçek değildir ve TS EN 206, ACI 211 ya da ASTM tablolarından alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta plan, santiye, dokum_hizi_m3sa, arac_kapasite_m3, mesafe_km, ortalama_hiz_kmsa, yukleme_sa, bosaltma_sa, bekleme_sa; süreler saat cinsinden.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "cevrim",
+      "skill": {
+        "name": "truck-cycle-count",
+        "version": "0.1.0",
+        "archive_sha256": "59a318f3a070ae82ca5a150063681b04983ff04346f4ec0888e4dcae70e82f81"
+      },
+      "params": {
+        "placement_rate_column": "dokum_hizi_m3sa",
+        "truck_capacity_column": "arac_kapasite_m3",
+        "distance_column": "mesafe_km",
+        "speed_column": "ortalama_hiz_kmsa",
+        "loading_time_column": "yukleme_sa",
+        "unloading_time_column": "bosaltma_sa",
+        "waiting_time_column": "bekleme_sa",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Sevkiyat",
+        "number_columns": [
+          "dokum_hizi_m3sa",
+          "arac_kapasite_m3",
+          "mesafe_km",
+          "ortalama_hiz_kmsa",
+          "yukleme_sa",
+          "bosaltma_sa",
+          "bekleme_sa",
+          "cycle_time",
+          "truck_count"
+        ]
+      },
+      "bind": {
+        "table": "steps.cevrim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.cevrim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "beton-sevkiyat.xlsx"
+    }
+  }
+}

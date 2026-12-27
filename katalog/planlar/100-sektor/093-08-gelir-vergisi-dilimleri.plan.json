@@ -1,0 +1,93 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "093-08-gelir-vergisi-dilimleri",
+  "version": "0.1.0",
+  "description": "Sektör 93, mali müşavirlik: mükellef matrahlarını (mukellef, matrah) CSV'den okur, uydurma artan oranlı dilim tablosunu (0–30000 × 0.11, 30000–80000 × 0.18, 80000–200000 × 0.24, 200000 üstü × 0.32; birikimli üst sınır, alt sınır hariç üst sınır dahil) her matraha uygular (tiered-rate-apply; kesin hesap, sonda 2 kesir basamağına half_up) ve tek sayfalık XLSX'e yazar. Dilimler ve oranlar gerçek gelir vergisi tarifesi değildir. Veriler uydurma örnektir; mükellef, kayıt, firma, fatura, hesap ve banka hareketi kodları, tutarlar, gün sayıları, oranlar, dilimler ve tarihler gerçek değer değildir ve gerçek bir kişiye, şirkete ya da bankaya ait değildir. Hiçbir çıktı vergi danışmanlığı, beyanname, resmî defter kaydı, e-fatura denetimi, bordro, mali müşavir raporu ya da vergi idaresine bildirim değildir.",
+  "inputs": {
+    "matrah_csv": {
+      "description": "UTF-8 CSV; başlıkta mukellef, matrah; matrah sıfır ya da artı ondalık metin (nokta ayraç).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.matrah_csv"
+      }
+    },
+    {
+      "id": "vergi",
+      "skill": {
+        "name": "tiered-rate-apply",
+        "version": "0.1.0",
+        "archive_sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb"
+      },
+      "params": {
+        "quantity_column": "matrah",
+        "tiers": [
+          {
+            "up_to": "30000",
+            "price": "0.11"
+          },
+          {
+            "up_to": "80000",
+            "price": "0.18"
+          },
+          {
+            "up_to": "200000",
+            "price": "0.24"
+          },
+          {
+            "up_to": null,
+            "price": "0.32"
+          }
+        ],
+        "output_column": "vergi",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Vergi dilimleri",
+        "number_columns": [
+          "matrah",
+          "vergi"
+        ]
+      },
+      "bind": {
+        "table": "steps.vergi.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.vergi.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gelir-vergisi-dilimleri.xlsx"
+    }
+  }
+}

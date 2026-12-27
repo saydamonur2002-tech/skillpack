@@ -1,0 +1,76 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "037-10-fertigasyon",
+  "version": "0.1.0",
+  "description": "Sektör 37, seracılık: gübre tablosunu (fertilizer, besin, target_ppm, nutrient_pct, tank A/B) CSV'den okur, 1:100 enjeksiyon oranı ve 500 L stok tankı için her gübrenin tanka konacak miktarını (stock_kg, 2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Tank ayrımı tabloda verilir; iki besinli gübre katkısı hesaba katılmaz. Sera, çeşit, parti, gübre ve tank kodları ile bütün değerler uydurma örnektir; gerçek ölçüm, katalog, etiket ya da resmî tablo değeri değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta fertilizer, besin, target_ppm (mg/L), nutrient_pct (%), tank (A ya da B).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "karisim",
+      "skill": {
+        "name": "fertigation-mix",
+        "version": "0.1.0",
+        "archive_sha256": "538e5db0c31ad89a0a1a841a3ea3f05b5359d205a33cde832e00f9e5d2a2dd76"
+      },
+      "params": {
+        "stock_ratio": 100,
+        "tank_volume_l": "500",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Fertigasyon",
+        "number_columns": [
+          "target_ppm",
+          "nutrient_pct",
+          "stock_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.karisim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.karisim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "fertigasyon.xlsx"
+    }
+  }
+}

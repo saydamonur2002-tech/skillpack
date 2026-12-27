@@ -1,0 +1,79 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "092-02-kritik-yol",
+  "version": "0.1.0",
+  "description": "Danışmanlık, proje yönetimi: uydurma görev ağını (gorev, ad, sure_gun, onculler; öncüller ';' ile ayrılmış görev kimlikleri) CSV'den okur, kritik yol yöntemiyle her görevin ES, EF, LS, LF, toplam bolluk ve kritik bilgisini hesaplar ve tek sayfalık XLSX'e yazar. Uydurma örnek veri; çıktı proje onayı ya da resmî plan değildir.",
+  "inputs": {
+    "gorev_csv": {
+      "description": "UTF-8 CSV; başlıkta gorev, ad, sure_gun (gün, ondalık), onculler (boş ya da ';' ayraçlı görev kimlikleri).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.gorev_csv"
+      }
+    },
+    {
+      "id": "kritik_yol",
+      "skill": {
+        "name": "critical-path-method",
+        "version": "0.1.0",
+        "archive_sha256": "13360f70b4a4755b76ddaf559ae23703868e9f3683d678fe70e589660596a4e1"
+      },
+      "params": {
+        "activity_column": "gorev",
+        "duration_column": "sure_gun",
+        "predecessors_column": "onculler"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kritik yol",
+        "number_columns": [
+          "sure_gun",
+          "es",
+          "ef",
+          "ls",
+          "lf",
+          "total_float"
+        ]
+      },
+      "bind": {
+        "table": "steps.kritik_yol.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kritik_yol.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kritik-yol.xlsx"
+    }
+  }
+}

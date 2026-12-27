@@ -1,0 +1,120 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "067-04-menu-besin",
+  "version": "0.1.0",
+  "description": "Sektör 67, diyetisyenlik: menü kalemleri CSV'si (menu, besin, gram) ile besinlerin 100 g başına uydurma besin değeri tablosunu besin kodu üzerinden iç birleşimle birleştirir (tabloda eşi olmayan kalem düşer), her menünün toplam gramını ve 100 g menü başına enerji, protein, yağ, karbonhidrat değerlerini gramla ağırlıklı olarak hesaplar (2 kesir, half_up) ve tek sayfalık XLSX'e yazar. Besin değerleri uydurma örnektir; besin bileşim tablosundan alınmamıştır. Kapsam: tıbbi tanı, diyet reçetesi, kilo verme ya da kalori kısıtlama hedefi ya da tedavi önerisi değildir; hedef ya da 'olması gereken' değer üretilmez. Danışan, besin, menü ve öğün kodları ile bütün değerler uydurma örnektir.",
+  "inputs": {
+    "menu_csv": {
+      "description": "UTF-8 CSV; başlıkta menu, besin, gram (menü kalemi başına).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "besin_csv": {
+      "description": "UTF-8 CSV; başlıkta besin, enerji_kcal, protein_g, yag_g, karbonhidrat_g (100 g başına, uydurma örnek).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_menu",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.menu_csv"
+      }
+    },
+    {
+      "id": "oku_besin",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.besin_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "besin"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_menu.result.table",
+        "right": "steps.oku_besin.result.table"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "nutrition-label-calc",
+        "version": "0.1.0",
+        "archive_sha256": "05e26f252008bc897b403f9c98da32d8b3ffaac970b14e9c2e72fb1b2068c612"
+      },
+      "params": {
+        "product_column": "menu",
+        "amount_column": "gram",
+        "nutrient_columns": [
+          "enerji_kcal",
+          "protein_g",
+          "yag_g",
+          "karbonhidrat_g"
+        ]
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Menü besin değeri",
+        "number_columns": [
+          "gram",
+          "enerji_kcal",
+          "protein_g",
+          "yag_g",
+          "karbonhidrat_g"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "menu-besin.xlsx"
+    }
+  }
+}

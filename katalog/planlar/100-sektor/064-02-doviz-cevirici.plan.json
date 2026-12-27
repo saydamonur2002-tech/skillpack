@@ -1,0 +1,117 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "064-02-doviz-cevirici",
+  "version": "0.1.0",
+  "description": "Sektör 64, döviz: çeviri talepleri CSV'si (talep, birim, miktar) ile uydurma kur CSV'sini (birim, kur) birim sütunuyla iç birleşimle birleştirir (eşi olmayan satırlar düşer), tutar_try = miktar × kur değerini table-column-multiply'ın kendi yuvarlamasıyla 2 basamağa half_up yazar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: kurlar, tutarlar, kodlar ve tarihler gerçek değildir, hiçbir resmî ya da piyasa kuru değildir. Çıktı kur kotasyonu, alım-satım işlemi, yasal bildirim ya da vergi hesabı değildir.",
+  "inputs": {
+    "talep_csv": {
+      "description": "UTF-8 CSV; başlıkta talep, birim, miktar.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "kur_csv": {
+      "description": "UTF-8 CSV; başlıkta birim, kur (1 birim kaç TRY; uydurma değer).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_talep",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.talep_csv"
+      }
+    },
+    {
+      "id": "oku_kur",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kur_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "birim"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_talep.result.table",
+        "right": "steps.oku_kur.result.table"
+      }
+    },
+    {
+      "id": "carp",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "miktar",
+        "right": {
+          "column": "kur"
+        },
+        "result_column": "tutar_try",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Doviz cevirici",
+        "number_columns": [
+          "miktar",
+          "kur",
+          "tutar_try"
+        ]
+      },
+      "bind": {
+        "table": "steps.carp.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.carp.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "doviz-cevirici.xlsx"
+    }
+  }
+}

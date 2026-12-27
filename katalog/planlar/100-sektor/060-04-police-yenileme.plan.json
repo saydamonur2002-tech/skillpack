@@ -1,0 +1,112 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "060-04-police-yenileme",
+  "version": "0.1.0",
+  "description": "Sektör 60, sigorta poliçe yönetimi: poliçe listesini (police, brans, bitis) CSV'den okur, 2026-12-15 rapor tarihinden poliçe bitişine kalan takvim gününü (bitiş − rapor tarihi) hesaplar, süresi geçmiş poliçeleri (kalan gün < 0) eler, kalan günü 30 ve altı olanları yenilemesi yaklaşan poliçe olarak süzer ve tek sayfalık XLSX'e yazar. Rapor tarihi ve 30 günlük eşik uydurma örnektir. Bütün poliçe, prim, hasar, araç değeri ve oran değerleri uydurma örnektir; mevzuattan, Teknik Karşılıklar Yönetmeliği'nden, TRAMER'den ya da yayımlanmış tablolardan alınmamıştır. Çıktı aktüer görüşü, rezerv yeterlilik raporu ya da hukuki görüş değildir.",
+  "inputs": {
+    "police_csv": {
+      "description": "UTF-8 CSV; başlıkta police, brans, bitis (YYYY-MM-DD).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.police_csv"
+      }
+    },
+    {
+      "id": "kalan",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "constant": "2026-12-15"
+        },
+        "end": {
+          "column": "bitis"
+        },
+        "output_column": "kalan_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "suz_gecmis",
+      "skill": {
+        "name": "table-filter-rows",
+        "version": "0.1.0",
+        "archive_sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e"
+      },
+      "params": {
+        "column": "kalan_gun",
+        "operator": "ge",
+        "type": "decimal",
+        "value": "0"
+      },
+      "bind": {
+        "table": "steps.kalan.result.table"
+      }
+    },
+    {
+      "id": "suz_esik",
+      "skill": {
+        "name": "table-filter-rows",
+        "version": "0.1.0",
+        "archive_sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e"
+      },
+      "params": {
+        "column": "kalan_gun",
+        "operator": "le",
+        "type": "decimal",
+        "value": "30"
+      },
+      "bind": {
+        "table": "steps.suz_gecmis.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yenileme",
+        "number_columns": [
+          "kalan_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.suz_esik.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.suz_esik.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "police-yenileme.xlsx"
+    }
+  }
+}

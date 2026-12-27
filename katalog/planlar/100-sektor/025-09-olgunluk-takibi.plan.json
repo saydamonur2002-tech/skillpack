@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "025-09-olgunluk-takibi",
+  "version": "0.1.0",
+  "description": "Sektör 25, hazır beton: gömülü sensörlerin zaman sıralı sıcaklık okumalarını (numune, saat, °C) CSV'den okur, girdi olarak verilen datum sıcaklığıyla numune başına kümülatif Nurse-Saul olgunluğunu (°C·saat, 1 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Datum sıcaklığı (örnekte -5 °C) uydurma bir değerdir. Veriler uydurma örnektir; karışım, dayanım, sıcaklık, mesafe, hız, kapasite, elek ve kütle değerleri gerçek değildir ve TS EN 206, ACI 211 ya da ASTM tablolarından alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta numune, konum, saat, sicaklik_c; her numunede saat tablo sırasına göre kesin artan.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "datum_sicaklik": {
+      "description": "Datum sıcaklığı T_0, °C, ondalık metin (ör. -5).",
+      "schema": {
+        "type": "string",
+        "pattern": "^-?[0-9]{1,32}(\\.[0-9]{1,8})?$"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "olgunluk",
+      "skill": {
+        "name": "maturity-method",
+        "version": "0.1.0",
+        "archive_sha256": "f6c64bd05cb44564508e814acb01daae35f0591ea3e4002b5f6dfcfdaaa0eae5"
+      },
+      "params": {
+        "specimen_column": "numune",
+        "time_column": "saat",
+        "temperature_column": "sicaklik_c",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table",
+        "datum_temperature": "inputs.datum_sicaklik"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Olgunluk",
+        "number_columns": [
+          "saat",
+          "sicaklik_c",
+          "maturity"
+        ]
+      },
+      "bind": {
+        "table": "steps.olgunluk.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.olgunluk.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "olgunluk-takibi.xlsx"
+    }
+  }
+}

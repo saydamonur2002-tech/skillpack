@@ -1,0 +1,151 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "053-08-km-bakim-periyodu",
+  "version": "0.1.0",
+  "description": "Sektör 53, demiryolu: araç km sayaçlarını (arac, tip, son_bakim_km, guncel_km) ve araç tipine göre bakım periyodu planını (tip, periyot_km) iki CSV'den okur, tip anahtarıyla iç birleşimle birleştirir, kat_edilen_km = guncel_km − son_bakim_km ve kalan_km = periyot_km − kat_edilen_km (= sonraki bakım km − güncel km) farklarını table-column-subtract ile kesin çıkarır, kalan_km'yi sabit 2000 km alt eşiğine göre işaretler (< 2000 low: bakım yakın ya da geçmiş; eşik dahil ok) ve tek sayfalık XLSX'e yazar. Toplama becerisi olmadığından sonraki bakım km ayrı yazılmaz, iki çıkarmayla aynı fark bulunur. Plan tablosunda olmayan tipteki araç iç birleşimde düşer. Veriler uydurma örnektir: vagon, tren, sefer, hat, istasyon, durak ve bakım kodları, UIC numaraları, ağırlıklar, dingil sayıları, hat sınıfı sınırları, kilometreler, enerji değerleri, tarihler ve saatler gerçek değer değildir; hat sınıfı sınırları EN 15528'den alınmamıştır; gerçek işletme ya da istasyon adı ve kişi adı yoktur.",
+  "inputs": {
+    "sayac_csv": {
+      "description": "UTF-8 CSV; başlıkta arac, tip, son_bakim_km, guncel_km (nokta ayraçlı ondalık km).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "bakim_plani_csv": {
+      "description": "UTF-8 CSV; başlıkta tip, periyot_km (araç tipine göre iki bakım arası km).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_sayac",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sayac_csv"
+      }
+    },
+    {
+      "id": "oku_plan",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.bakim_plani_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "tip"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_sayac.result.table",
+        "right": "steps.oku_plan.result.table"
+      }
+    },
+    {
+      "id": "kat_edilen",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "guncel_km",
+        "subtrahend": {
+          "column": "son_bakim_km"
+        },
+        "result_column": "kat_edilen_km"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "kalan",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "periyot_km",
+        "subtrahend": {
+          "column": "kat_edilen_km"
+        },
+        "result_column": "kalan_km"
+      },
+      "bind": {
+        "table": "steps.kat_edilen.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "kalan_km",
+        "lower": "2000",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.kalan.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Km bakım",
+        "number_columns": [
+          "son_bakim_km",
+          "guncel_km",
+          "periyot_km",
+          "kat_edilen_km",
+          "kalan_km"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "km-bakim-periyodu.xlsx"
+    }
+  }
+}

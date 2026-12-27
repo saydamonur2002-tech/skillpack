@@ -1,0 +1,83 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "032-08-su-butcesi",
+  "version": "0.1.0",
+  "description": "Sektör 32, sulama: tek bir parselin gün sıralı tablosunu (tarih, günlük bitki su tüketimi ETc, yağış, uygulanan sulama; mm) CSV'den okur, FAO-56 kök bölgesi su dengesiyle TAW 60 mm, p 0.5 (RAW 30 mm), başlangıç tükenmesi 12 mm için günlük tükenmeyi, derine sızmayı, sulama gereği işaretini (evet/hayir) ve önerilen net sulamayı 1 basamak half_up hesaplar ve tek sayfalık XLSX'e yazar. Satır sırası gün sırasıdır; tablo tek parsel içerir. Veriler uydurma örnektir: parsel, tarihler, günlük ETc, yağış ve sulama miktarları, TAW (60 mm), tükenme oranı p (0.5) ve başlangıç tükenmesi (12 mm) gerçek değer değildir; FAO-56 Kc tablosu, toprak tablosu ya da birlik tarifesinden değer kopyalanmadı; çiftçi adı yerine kod kullanıldı.",
+  "inputs": {
+    "gunluk_csv": {
+      "description": "UTF-8 CSV; tek parsel, gün sıralı; başlıkta tarih, etc_mm (mm/gün), yagis_mm, sulama_mm (o günün mm toplamı; yoksa 0).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.gunluk_csv"
+      }
+    },
+    {
+      "id": "denge",
+      "skill": {
+        "name": "soil-water-balance",
+        "version": "0.1.0",
+        "archive_sha256": "a02853b8895fab2b0c3584fd7bdd85461b7bb2d0b7759e4f8573c57d52c5bf0b"
+      },
+      "params": {
+        "etc_column": "etc_mm",
+        "rain_column": "yagis_mm",
+        "irrigation_column": "sulama_mm",
+        "taw": "60",
+        "depletion_fraction": "0.5",
+        "initial_depletion": "12",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Su butcesi",
+        "number_columns": [
+          "etc_mm",
+          "yagis_mm",
+          "sulama_mm",
+          "depletion",
+          "deep_percolation",
+          "suggested_irrigation"
+        ]
+      },
+      "bind": {
+        "table": "steps.denge.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denge.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "su-butcesi.xlsx"
+    }
+  }
+}

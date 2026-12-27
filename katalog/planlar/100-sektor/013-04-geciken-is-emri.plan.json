@@ -1,0 +1,114 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "013-04-geciken-is-emri",
+  "version": "0.1.0",
+  "description": "Sektör 13, bakım: açık bakım iş emirlerini CSV'den okur, rapor tarihi 2026-12-13 ile hedef tarih arasındaki takvim günü farkını gecikme_gun = rapor − hedef olarak hesaplar, gecikmesi 0'dan büyük iş emirlerini high (gecikmiş) işaretler, gecikmeye göre azalan sıralar ve tek sayfalık XLSX'e yazar. Rapor tarihi planda sabittir.",
+  "inputs": {
+    "is_emri_csv": {
+      "description": "UTF-8 CSV; yalnız açık iş emirleri; başlıkta is_emri, ekipman, aciklama, hedef_tarih (YYYY-MM-DD).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.is_emri_csv"
+      }
+    },
+    {
+      "id": "gecikme",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "hedef_tarih"
+        },
+        "end": {
+          "constant": "2026-12-13"
+        },
+        "output_column": "gecikme_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "gecikme_gun",
+        "upper": "0",
+        "output_column": "gecikme_durumu"
+      },
+      "bind": {
+        "table": "steps.gecikme.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "gecikme_gun",
+            "order": "desc",
+            "type": "decimal"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Geciken is emirleri",
+        "number_columns": [
+          "gecikme_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sirala.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "geciken-is-emirleri.xlsx"
+    }
+  }
+}

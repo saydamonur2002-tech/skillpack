@@ -1,0 +1,118 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "093-01-kdv-oran-ozeti",
+  "version": "0.1.0",
+  "description": "Mali müşavirlik, uydurma örnek: fatura satırlarını (fatura, oran_grubu, kdv_orani, matrah) CSV'den okur, KDV oran grubu ve oran sütunu birlikte anahtar olacak biçimde matrahı kesin toplar, matrahı satırdaki oranla çarparak KDV'yi 4 kesir basamağıyla kesin yazar, matrah ve KDV'yi 2 basamağa half_up yuvarlar ve tek sayfalık XLSX'e yazar. Oranlar uydurmadır; resmî KDV oranı ya da beyanname değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta fatura, oran_grubu, kdv_orani (kesir olarak oran, ör. 0.12), matrah (nokta ayraçlı ondalık; iade negatif).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "oran_grubu",
+          "kdv_orani"
+        ],
+        "sum_columns": [
+          "matrah"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "carp",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "matrah",
+        "right": {
+          "column": "kdv_orani"
+        },
+        "result_column": "kdv",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yuvarla",
+      "skill": {
+        "name": "table-column-round",
+        "version": "0.1.0",
+        "archive_sha256": "26d81be5e97a8f0accde7f1e933f43acca7978d19978f92228c0b84ce09a4b49"
+      },
+      "params": {
+        "columns": [
+          "matrah",
+          "kdv"
+        ],
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.carp.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "KDV ozeti",
+        "number_columns": [
+          "kdv_orani",
+          "matrah",
+          "kdv"
+        ]
+      },
+      "bind": {
+        "table": "steps.yuvarla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.yuvarla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kdv-oran-ozeti.xlsx"
+    }
+  }
+}

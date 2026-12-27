@@ -1,0 +1,71 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "053-10-uic-vagon-no",
+  "version": "0.1.0",
+  "description": "Sektör 53, demiryolu: vagon numaralarını CSV'den okur, uic-wagon-check-digit ile 12 haneli UIC numarasının kontrol hanesini (ilk 11 hane 2-1 ağırlıklı rakam toplamı, k = (10 − S mod 10) mod 10) doğrular; rakamlar (ayırıcısız 12 hane ya da biçimsizse boş) ve gecerli (true/false) sütunlarını ekler, tek sayfalık XLSX'e metin hücreleriyle yazar. Veriler uydurma örnektir: vagon, tren, sefer, hat, istasyon, durak ve bakım kodları, UIC numaraları, ağırlıklar, dingil sayıları, hat sınıfı sınırları, kilometreler, enerji değerleri, tarihler ve saatler gerçek değer değildir; hat sınıfı sınırları EN 15528'den alınmamıştır; gerçek işletme ya da istasyon adı ve kişi adı yoktur.",
+  "inputs": {
+    "vagon_csv": {
+      "description": "UTF-8 CSV; başlıkta arac, numara (12 haneli UIC numarası; rakam grupları tek boşluk ya da tireyle ayrılabilir).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.vagon_csv"
+      }
+    },
+    {
+      "id": "denetle",
+      "skill": {
+        "name": "uic-wagon-check-digit",
+        "version": "0.1.0",
+        "archive_sha256": "4daf4730684c54416850e2b6a02fac64dadce49557544778811bec17cb70fc43"
+      },
+      "params": {
+        "number_column": "numara",
+        "digits_column": "rakamlar",
+        "valid_column": "gecerli"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "UIC kontrol"
+      },
+      "bind": {
+        "table": "steps.denetle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denetle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "uic-vagon-no.xlsx"
+    }
+  }
+}

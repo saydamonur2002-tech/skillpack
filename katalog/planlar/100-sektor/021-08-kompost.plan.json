@@ -1,0 +1,78 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "021-08-kompost",
+  "version": "0.1.0",
+  "description": "Sektör 21, atık yönetimi: kompost yığınının bileşen satırlarını (bilesen, kg yaş kütle, nem yüzdesi, kuru madde bazında C ve N yüzdesi) CSV'den okur, bütün tabloyu tek karışım sayarak toplam yaş kütle, karışım nemi ve C/N oranını kesin hesapla 2 basamak (half_up) bulur ve tek sayfalık XLSX'e yazar. Atık verileri (tonajlar, birim maliyetler, C/N ve nem değerleri, koordinatlar) uydurma örnektir, gerçek değer değildir.",
+  "inputs": {
+    "bilesen_csv": {
+      "description": "UTF-8 CSV; başlıkta bilesen, kg, nem_pct, c_pct, n_pct (nem yaş baz, C ve N kuru madde bazında yüzde).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.bilesen_csv"
+      }
+    },
+    {
+      "id": "karistir",
+      "skill": {
+        "name": "cn-ratio-mix",
+        "version": "0.1.0",
+        "archive_sha256": "825c7ac098c33a267d793ab81e8dd63824748fd25c939c5f0018b9977f75a17f"
+      },
+      "params": {
+        "mass_column": "kg",
+        "moisture_column": "nem_pct",
+        "carbon_column": "c_pct",
+        "nitrogen_column": "n_pct",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kompost",
+        "number_columns": [
+          "wet_mass_kg",
+          "moisture_pct",
+          "cn_ratio"
+        ]
+      },
+      "bind": {
+        "table": "steps.karistir.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.karistir.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kompost.xlsx"
+    }
+  }
+}

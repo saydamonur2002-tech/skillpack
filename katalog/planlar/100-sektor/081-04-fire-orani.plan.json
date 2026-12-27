@@ -1,0 +1,136 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "081-04-fire-orani",
+  "version": "0.1.0",
+  "description": "Sektör 81, restoran: sayımdan bulunan gerçek malzeme kullanımı CSV'sini reçetelerden beklenen kullanım CSV'siyle malzeme sütunu üzerinden iç birleşimle birleştirir, fire_kg = sayim_kullanim_kg − beklenen_kg (kesin, yuvarlamasız) ve fire_orani = fire_kg / beklenen_kg (4 basamak, half_up; eksi değer sayım fazlasıdır) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; çıktı resmî fatura, bordro, vergi belgesi ya da ticari karar değildir.",
+  "inputs": {
+    "sayim_csv": {
+      "description": "UTF-8 CSV; başlıkta malzeme, sayim_kullanim_kg (dönem başı + alış − dönem sonu sayım).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "teorik_csv": {
+      "description": "UTF-8 CSV; başlıkta malzeme, beklenen_kg (satış × reçete; sıfır olmayan).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_sayim",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sayim_csv"
+      }
+    },
+    {
+      "id": "oku_teorik",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.teorik_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "malzeme"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_sayim.result.table",
+        "right": "steps.oku_teorik.result.table"
+      }
+    },
+    {
+      "id": "fark",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "sayim_kullanim_kg",
+        "subtrahend": {
+          "column": "beklenen_kg"
+        },
+        "result_column": "fire_kg"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "fire_kg",
+        "denominator": {
+          "column": "beklenen_kg"
+        },
+        "result_column": "fire_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.fark.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Fire orani",
+        "number_columns": [
+          "sayim_kullanim_kg",
+          "beklenen_kg",
+          "fire_kg",
+          "fire_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "fire-orani.xlsx"
+    }
+  }
+}

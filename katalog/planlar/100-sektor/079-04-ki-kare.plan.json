@@ -1,0 +1,79 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "079-04-ki-kare",
+  "version": "0.1.0",
+  "description": "Anket çapraz tablo: tek tek yanıt satırlarını (kod, grup, tercih) CSV'den okur, grup × tercih çapraz tablosundan Pearson ki-kare istatistiğini, serbestlik derecesini ve en küçük beklenen frekansı hesaplar, istatistiği kullanıcının verdiği kritik değerle (5.991) karşılaştırır ve tek sayfalık XLSX'e yazar; p değeri yoktur. Veriler uydurma örnektir; z ve kritik değer kullanıcının verdiği uydurma girdilerdir; çıktı bilimsel ya da resmî bir sonuç, karar veya tavsiye değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta kod, grup, tercih; her satır bir yanıt.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "test",
+      "skill": {
+        "name": "chi-square-test",
+        "version": "0.1.0",
+        "archive_sha256": "31e4981a68068983eab8cf39fdcc5947464d9cb45836ad19d4147d37d4e7dbe3"
+      },
+      "params": {
+        "row_column": "grup",
+        "column_column": "tercih",
+        "critical_value": "5.991",
+        "decimals": 3,
+        "significant_label": "anlamli",
+        "not_significant_label": "anlamli_degil"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Ki kare",
+        "number_columns": [
+          "chi_square",
+          "df",
+          "min_expected"
+        ]
+      },
+      "bind": {
+        "table": "steps.test.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.test.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ki-kare.xlsx"
+    }
+  }
+}

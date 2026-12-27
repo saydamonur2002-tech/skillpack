@@ -1,0 +1,208 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "038-04-kampanya-etkisi",
+  "version": "0.1.0",
+  "description": "Sektör 38, perakende: kampanya öncesi (ekim) ve sonrası (kasım) satış CSV'lerini ayrı okur, tarihleri date-to-period ile aya çevirir, her birini mağaza ve ay başına table-group-sum ile toplar, iki tabloyu mağazada table-join ile iç birleşimle birleştirir, fark = sonra − önce ve değişim oranı = fark / önce (4 basamak, half_up) hesaplar ve XLSX'e yazar. Veriler uydurma örnektir; mağaza, fiş, ürün kodları, tarihler, tutarlar gerçek değer değildir.",
+  "inputs": {
+    "once_csv": {
+      "description": "UTF-8 CSV; kampanya öncesi; başlıkta magaza, tarih (YYYY-MM-DD), tutar_once.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "sonra_csv": {
+      "description": "UTF-8 CSV; kampanya sonrası; başlıkta magaza, tarih (YYYY-MM-DD), tutar_sonra.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_once",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.once_csv"
+      }
+    },
+    {
+      "id": "oku_sonra",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sonra_csv"
+      }
+    },
+    {
+      "id": "donem_once",
+      "skill": {
+        "name": "date-to-period",
+        "version": "0.1.0",
+        "archive_sha256": "f90792b2e6ecbc693d73b4f2552d50ff03411e8a998ea640599857ad88a3b869"
+      },
+      "params": {
+        "date_column": "tarih",
+        "period": "month",
+        "output_column": "ay_once"
+      },
+      "bind": {
+        "table": "steps.oku_once.result.table"
+      }
+    },
+    {
+      "id": "donem_sonra",
+      "skill": {
+        "name": "date-to-period",
+        "version": "0.1.0",
+        "archive_sha256": "f90792b2e6ecbc693d73b4f2552d50ff03411e8a998ea640599857ad88a3b869"
+      },
+      "params": {
+        "date_column": "tarih",
+        "period": "month",
+        "output_column": "ay_sonra"
+      },
+      "bind": {
+        "table": "steps.oku_sonra.result.table"
+      }
+    },
+    {
+      "id": "topla_once",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "magaza",
+          "ay_once"
+        ],
+        "sum_columns": [
+          "tutar_once"
+        ]
+      },
+      "bind": {
+        "table": "steps.donem_once.result.table"
+      }
+    },
+    {
+      "id": "topla_sonra",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "magaza",
+          "ay_sonra"
+        ],
+        "sum_columns": [
+          "tutar_sonra"
+        ]
+      },
+      "bind": {
+        "table": "steps.donem_sonra.result.table"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "magaza"
+        ]
+      },
+      "bind": {
+        "left": "steps.topla_once.result.table",
+        "right": "steps.topla_sonra.result.table"
+      }
+    },
+    {
+      "id": "fark",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "tutar_sonra",
+        "subtrahend": {
+          "column": "tutar_once"
+        },
+        "result_column": "fark"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "fark",
+        "denominator": {
+          "column": "tutar_once"
+        },
+        "result_column": "degisim_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.fark.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kampanya etkisi",
+        "number_columns": [
+          "tutar_once",
+          "tutar_sonra",
+          "fark",
+          "degisim_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kampanya-etkisi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "088-08-link-butcesi",
+  "version": "0.1.0",
+  "description": "Telekom, radyo: uydurma bağlantı listesini CSV'den okur; her satırda Friis/serbest uzay formülüyle FSPL = 20·log10(d·f) + 32.44 (d km, f MHz), alınan güç Pr = Pt + Gt + Gr − FSPL − ek kayıp ve pay = Pr − duyarlılık hesaplar (2 basamak, kesin tamsayı karşılaştırmasıyla yuvarlama) ve XLSX'e yazar. Atmosfer, yağmur, engel ve sönümleme kapsam dışıdır; çıktı şebeke planlama ya da mühendislik onayı değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta baglanti, pt_dbm, gt_dbi, gr_dbi, f_mhz, d_km, ek_kayip_db, duyarlilik_dbm (uydurma değerler).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "butce",
+      "skill": {
+        "name": "link-budget",
+        "version": "0.1.0",
+        "archive_sha256": "5934a32e77d2664c8039f902d7c03e1890239dfe9f27ac74b7c87ddfa4c3319b"
+      },
+      "params": {
+        "tx_power_column": "pt_dbm",
+        "tx_gain_column": "gt_dbi",
+        "rx_gain_column": "gr_dbi",
+        "frequency_column": "f_mhz",
+        "distance_column": "d_km",
+        "loss_column": "ek_kayip_db",
+        "sensitivity_column": "duyarlilik_dbm",
+        "fspl_column": "fspl_db",
+        "received_column": "pr_dbm",
+        "margin_column": "pay_db"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Link butcesi",
+        "number_columns": [
+          "pt_dbm",
+          "gt_dbi",
+          "gr_dbi",
+          "f_mhz",
+          "d_km",
+          "ek_kayip_db",
+          "duyarlilik_dbm",
+          "fspl_db",
+          "pr_dbm",
+          "pay_db"
+        ]
+      },
+      "bind": {
+        "table": "steps.butce.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.butce.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "link-butcesi.xlsx"
+    }
+  }
+}

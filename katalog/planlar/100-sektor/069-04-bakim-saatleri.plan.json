@@ -1,0 +1,94 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "069-04-bakim-saatleri",
+  "version": "0.1.0",
+  "description": "Sektör 69, yaşlı bakım yönetimi: bakım ziyareti kayıtlarını (bakici, sakin, tarih, bakim_saat) CSV'den okur, bakıcı başına iki günlük bakım saatini table-group-sum ile kesin toplar (sakin ve tarih düşer), toplamı uydurma 12 saat eşiğini aşanları (gt, eşit olan kalmaz) table-filter-rows ile süzer ve tek sayfalık XLSX'e yazar. 12 saat eşiği uydurma değerdir; mesai kuralı değildir, mevzuattan ya da kılavuzdan alınmamıştır. Veriler uydurma örnektir (hasta, personel, bakıcı, vardiya ve puan değerleri gerçek değildir). Çıktı tıbbi tanı, bakım planı, ilaç dozu önerisi ya da klinik karar değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta bakici, sakin, tarih, bakim_saat; bakim_saat ondalık metin (saat).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "bakici"
+        ],
+        "sum_columns": [
+          "bakim_saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "suz",
+      "skill": {
+        "name": "table-filter-rows",
+        "version": "0.1.0",
+        "archive_sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e"
+      },
+      "params": {
+        "column": "bakim_saat",
+        "operator": "gt",
+        "type": "decimal",
+        "value": "12"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Bakim saatleri",
+        "number_columns": [
+          "bakim_saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.suz.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.suz.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "bakim-saatleri.xlsx"
+    }
+  }
+}

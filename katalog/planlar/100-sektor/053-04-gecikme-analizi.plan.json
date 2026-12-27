@@ -1,0 +1,99 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "053-04-gecikme-analizi",
+  "version": "0.1.0",
+  "description": "Sektör 53, demiryolu: tren seferlerinin varış gecikmesini (sefer, hat, gecikme_dk; dakika, erken varış negatif) CSV'den okur; hat bazında gecikme_dk için sayı, en küçük, en büyük, ortalama ve örneklem standart sapması (n − 1; 2 kesir, half_up) hesaplar (table-column-stats, group_column hat); hatları ortalamaya göre azalan sıralar (eşit ortalamada ilk görülme sırası korunur) ve tek sayfalık XLSX'e yazar. Tek seferli hatta stdev boş kalır; bu yüzden stdev sütunu XLSX'te metin hücresidir. Veriler uydurma örnektir; sefer ve hat kodları, gecikme dakikaları gerçek değer değildir.",
+  "inputs": {
+    "gecikme_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta sefer, hat, gecikme_dk (dakika, ondalık nokta, erken varış eksi).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.gecikme_csv"
+      }
+    },
+    {
+      "id": "istatistik",
+      "skill": {
+        "name": "table-column-stats",
+        "version": "0.1.0",
+        "archive_sha256": "5c3dbfc7b44ad3a844f637817508520c52af7e6cfe55b92eb2ff1d8d99b783fa"
+      },
+      "params": {
+        "value_columns": [
+          "gecikme_dk"
+        ],
+        "group_column": "hat",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "mean",
+            "order": "desc",
+            "type": "decimal"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.istatistik.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Gecikme",
+        "number_columns": [
+          "count",
+          "min",
+          "max",
+          "mean"
+        ]
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sirala.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gecikme-analizi.xlsx"
+    }
+  }
+}

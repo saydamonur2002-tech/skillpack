@@ -1,0 +1,137 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "052-07-teslimat-bolgesi",
+  "version": "0.1.0",
+  "description": "Sektör 52, kurye ve son mil teslimat: teslimat noktalarını düzlem koordinatıyla (x_m, y_m, metre, yerel ızgara) CSV'den okur, istekte verilen üç uydurma teslimat bölgesi çokgeniyle (B-KAD, B-MOD, B-FEN; bu sırayla sınanır, örtüşmede ilk bölge kazanır, kenar ve köşe içeride sayılır) her noktanın bölgesini bulur, hiçbirine düşmeyene bolge-disi yazar ve tek sayfalık XLSX'e yazar. Bölge adı yalnız verilen köşelerle düzlemde yapılan sayısal sınamanın sonucudur; adres doğrulaması değildir. Veriler uydurma örnektir: gönderi, kurye, bölge, depo, durak ve müşteri kodları, adresler, koordinatlar, mesafeler, ücretler, tutarlar, tarihler ve saatler gerçek değer değildir; kişi adı, gerçek adres ve telefon yoktur.",
+  "inputs": {
+    "teslimat_csv": {
+      "description": "UTF-8 CSV; başlıkta teslimat, x_m, y_m (düzlem koordinatı, metre).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.teslimat_csv"
+      }
+    },
+    {
+      "id": "bolgele",
+      "skill": {
+        "name": "point-in-polygon",
+        "version": "0.1.0",
+        "archive_sha256": "ffde5b7c727001bfb77f94a827eebadd6fe58c4cdb1a48731755b70af34b38e8"
+      },
+      "params": {
+        "x_column": "x_m",
+        "y_column": "y_m",
+        "zones": [
+          {
+            "name": "B-KAD",
+            "vertices": [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "400",
+                "0"
+              ],
+              [
+                "400",
+                "300"
+              ],
+              [
+                "0",
+                "300"
+              ]
+            ]
+          },
+          {
+            "name": "B-MOD",
+            "vertices": [
+              [
+                "300",
+                "100"
+              ],
+              [
+                "700",
+                "100"
+              ],
+              [
+                "700",
+                "500"
+              ],
+              [
+                "300",
+                "500"
+              ]
+            ]
+          },
+          {
+            "name": "B-FEN",
+            "vertices": [
+              [
+                "0",
+                "400"
+              ],
+              [
+                "200",
+                "400"
+              ],
+              [
+                "100",
+                "600"
+              ]
+            ]
+          }
+        ],
+        "outside_label": "bolge-disi",
+        "zone_column": "bolge"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Teslimat bolgesi",
+        "number_columns": [
+          "x_m",
+          "y_m"
+        ]
+      },
+      "bind": {
+        "table": "steps.bolgele.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.bolgele.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "teslimat-bolgesi.xlsx"
+    }
+  }
+}

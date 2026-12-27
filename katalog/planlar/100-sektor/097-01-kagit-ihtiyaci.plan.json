@@ -1,0 +1,81 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "097-01-kagit-ihtiyaci",
+  "version": "0.1.0",
+  "description": "Sektör 4, matbaa: iş satırlarını (is, tiraj, forma, tbf = tabaka başına forma, fire = oran) CSV'den okur, her iş için net tabaka = ⌈tiraj × forma / tbf⌉, toplam = ⌈net × (1 + fire)⌉ ve fire tabakası = toplam − net hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; hiçbir çıktı resmî fiyat teklifi, renk yönetimi (ICC profili) sonucu, prova onayı, sipariş taahhüdü ya da tedarikçi belgesi değildir.",
+  "inputs": {
+    "is_csv": {
+      "description": "UTF-8 CSV; başlıkta is, tiraj, forma, tbf, fire (fire oran, ör. 0.03).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.is_csv"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "print-sheet-requirement",
+        "version": "0.1.0",
+        "archive_sha256": "ecc629d6d855d22c752e2a05864d7c97b1c99b9b6febd429ceb3ca11967e6012"
+      },
+      "params": {
+        "copies_column": "tiraj",
+        "formes_column": "forma",
+        "formes_per_sheet_column": "tbf",
+        "waste_rate_column": "fire"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kağıt ihtiyacı",
+        "number_columns": [
+          "tiraj",
+          "forma",
+          "tbf",
+          "fire",
+          "net_sheets",
+          "waste_sheets",
+          "total_sheets"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kagit-ihtiyaci.xlsx"
+    }
+  }
+}

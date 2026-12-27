@@ -1,0 +1,99 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "029-09-aidat-gecikme",
+  "version": "0.1.0",
+  "description": "Sektör 29, tesis/site yönetimi: aidat tahakkuklarını (daire, dönem, tutar, vade, ödeme tarihi) CSV'den okur, vade ile ödeme tarihi arasındaki takvim günü farkını hesaplar ve yıllık 0.48 oranla (örnek değer, yasal oran değildir), gün tabanı 365, 2 basamak half_up basit gecikme faizini ve toplam borcu hesaplayıp tek sayfalık XLSX'e yazar. Erken ödeme (negatif gün) bu zincirde desteklenmez. Veriler uydurma örnektir; kodlar kişi adı yerine kullanılır, değerler gerçek ya da yönetmelikten alınmış değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta daire, donem, aidat_tl, vade (YYYY-MM-DD), odeme_tarihi (YYYY-MM-DD, vadeden önce olamaz).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "gun",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "vade"
+        },
+        "end": {
+          "column": "odeme_tarihi"
+        },
+        "output_column": "gecikme_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "faiz",
+      "skill": {
+        "name": "late-interest-simple",
+        "version": "0.1.0",
+        "archive_sha256": "071d2119e7540d3e5e199f402eedd51ecfc20062a966298c131374e010bc5763"
+      },
+      "params": {
+        "principal_column": "aidat_tl",
+        "days_column": "gecikme_gun",
+        "annual_rate": "0.48",
+        "day_basis": 365,
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.gun.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Gecikme",
+        "number_columns": [
+          "aidat_tl",
+          "gecikme_gun",
+          "interest",
+          "total"
+        ]
+      },
+      "bind": {
+        "table": "steps.faiz.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.faiz.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "aidat-gecikme.xlsx"
+    }
+  }
+}

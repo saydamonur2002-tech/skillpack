@@ -1,0 +1,101 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "046-03-hurda-alim-marji",
+  "version": "0.1.0",
+  "description": "Sektör 46, kuyumculuk: hurda alım partilerini (parti, tedarikci, brut_g, milyem, alis_bedeli) CSV'den okur, has gram (3 basamak) ve yuvarlanmamış has gramdan saf metal değerini (2 basamak, half_up; has gram fiyatı 3000.00 uydurma) hesaplar, marj = yazılı has_deger − alis_bedeli bulur ve tek sayfalık XLSX'e yazar. İşçilik, fire ve vergi hesaba girmez. Kuyumculuk verileri uydurma örnektir: ürün, parti, müşteri ve tedarikçi kodları, gramlar, milyemler, has gram fiyatları ve tutarlar gerçek değer değildir; gerçek piyasa fiyatı ya da kur yoktur.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta parti, tedarikci, brut_g (gram), milyem (binde saflık), alis_bedeli (ödenen tutar, has gram fiyatıyla aynı para birimi).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "has",
+      "skill": {
+        "name": "gold-fineness-value",
+        "version": "0.1.0",
+        "archive_sha256": "593a4129346e386362ec493417fafc1662608464d4d04c7cd0158bae5b4e9427"
+      },
+      "params": {
+        "gross_column": "brut_g",
+        "fineness_column": "milyem",
+        "pure_price": "3000.00",
+        "pure_column": "has_g",
+        "value_column": "has_deger",
+        "weight_decimals": 3,
+        "value_decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "marj",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "has_deger",
+        "subtrahend": {
+          "column": "alis_bedeli"
+        },
+        "result_column": "marj"
+      },
+      "bind": {
+        "table": "steps.has.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Hurda marj",
+        "number_columns": [
+          "brut_g",
+          "milyem",
+          "alis_bedeli",
+          "has_g",
+          "has_deger",
+          "marj"
+        ]
+      },
+      "bind": {
+        "table": "steps.marj.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.marj.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "hurda-alim-marji.xlsx"
+    }
+  }
+}

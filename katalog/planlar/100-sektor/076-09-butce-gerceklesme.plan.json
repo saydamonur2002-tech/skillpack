@@ -1,0 +1,133 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "076-09-butce-gerceklesme",
+  "version": "0.1.0",
+  "description": "Sektör 76, bütçe gerçekleşme oranı: ödenek ve gerçekleşme CSV'lerini okur, kalem sütunuyla iç birleşimle birleştirir (eşi olmayan kalemler düşer), gerçekleşme oranı = gerceklesen_tl / odenek_tl (4 basamak, half_up) hesaplar, uydurma 0.9 üst eşiğini aşanları high işaretler ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; mahalle, müdürlük, bütçe kalemi, otopark kodları, tutarlar, ödenekler, kapasiteler, tarihler ve eşikler gerçek değildir, hiçbir kanun, tarife ya da meclis kararından alınmamıştır. Çıktı resmî bütçe raporu, tahakkuk, fatura ya da ruhsat kararı değildir.",
+  "inputs": {
+    "odenek_csv": {
+      "description": "UTF-8 CSV; başlıkta kalem, mudurluk, odenek_tl.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "gerceklesme_csv": {
+      "description": "UTF-8 CSV; başlıkta kalem, gerceklesen_tl.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_odenek",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.odenek_csv"
+      }
+    },
+    {
+      "id": "oku_gerceklesme",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.gerceklesme_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "kalem"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_odenek.result.table",
+        "right": "steps.oku_gerceklesme.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "gerceklesen_tl",
+        "denominator": {
+          "column": "odenek_tl"
+        },
+        "result_column": "gerceklesme_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "gerceklesme_orani",
+        "upper": "0.9",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Gerçekleşme",
+        "number_columns": [
+          "odenek_tl",
+          "gerceklesen_tl",
+          "gerceklesme_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "butce-gerceklesme.xlsx"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "008-05-boya-vernik",
+  "version": "0.1.0",
+  "description": "Sektör 8, mobilya: boya/vernik uygulama listesini (yuzey, urun, alan_m2, kat, kuru_film_um, kati_hacim_yuzde, verim_yuzde) CSV'den okur, kuru film kalınlığı, hacimce katı madde ve uygulama veriminden her yüzeyin teorik yayılımını (m²/L) ve litre ihtiyacını (3 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "uygulama_csv": {
+      "description": "UTF-8 CSV; başlıkta yuzey, urun, alan_m2, kat, kuru_film_um (kat başına kuru film), kati_hacim_yuzde, verim_yuzde.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.uygulama_csv"
+      }
+    },
+    {
+      "id": "sarfiyat",
+      "skill": {
+        "name": "coating-consumption",
+        "version": "0.1.0",
+        "archive_sha256": "d0e963834ea1e052de089eba6c58f00ad368f9c2c69c870abad9aa90803dad78"
+      },
+      "params": {
+        "area_column": "alan_m2",
+        "coats": {
+          "column": "kat"
+        },
+        "film_thickness": {
+          "column": "kuru_film_um"
+        },
+        "film_basis": "dry",
+        "solids_percent": {
+          "column": "kati_hacim_yuzde"
+        },
+        "efficiency": {
+          "column": "verim_yuzde"
+        },
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Boya vernik",
+        "number_columns": [
+          "alan_m2",
+          "kat",
+          "kuru_film_um",
+          "kati_hacim_yuzde",
+          "verim_yuzde",
+          "spread_rate_m2_per_l",
+          "coating_l"
+        ]
+      },
+      "bind": {
+        "table": "steps.sarfiyat.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sarfiyat.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "boya-vernik.xlsx"
+    }
+  }
+}

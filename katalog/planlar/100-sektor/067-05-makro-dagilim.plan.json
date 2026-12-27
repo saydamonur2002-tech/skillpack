@@ -1,0 +1,190 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "067-05-makro-dagilim",
+  "version": "0.1.0",
+  "description": "Sektör 67, diyetisyenlik: öğün CSV'sinden karbonhidrat, protein ve yağ gramını satırdaki enerji katsayılarıyla (4, 4, 9 kcal/g) çarpar (1 kesir, half_up), her makronun enerjisini verideki hazır toplam enerjiye böler (4 kesir, half_up) ve tek sayfalık XLSX'e yazar. Enerji katsayıları uydurma ya da yaygın örnek değerlerdir; bir rehberden ya da kılavuzdan alınmamıştır. Toplam enerji zincirde hesaplanmaz, girdideki sütundur. Kapsam: tıbbi tanı, diyet reçetesi, kilo verme ya da kalori kısıtlama hedefi ya da tedavi önerisi değildir; hedef ya da 'olması gereken' değer üretilmez. Danışan, besin, menü ve öğün kodları ile bütün değerler uydurma örnektir.",
+  "inputs": {
+    "ogun_csv": {
+      "description": "UTF-8 CSV; başlıkta ogun, karbonhidrat_g, protein_g, yag_g, toplam_enerji_kcal (hazır toplam), kat_karbonhidrat, kat_protein, kat_yag (kcal/g, uydurma örnek katsayı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.ogun_csv"
+      }
+    },
+    {
+      "id": "carp_k",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "karbonhidrat_g",
+        "right": {
+          "column": "kat_karbonhidrat"
+        },
+        "result_column": "karbonhidrat_kcal",
+        "decimals": 1,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "carp_p",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "protein_g",
+        "right": {
+          "column": "kat_protein"
+        },
+        "result_column": "protein_kcal",
+        "decimals": 1,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.carp_k.result.table"
+      }
+    },
+    {
+      "id": "carp_y",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "yag_g",
+        "right": {
+          "column": "kat_yag"
+        },
+        "result_column": "yag_kcal",
+        "decimals": 1,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.carp_p.result.table"
+      }
+    },
+    {
+      "id": "bol_k",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "karbonhidrat_kcal",
+        "denominator": {
+          "column": "toplam_enerji_kcal"
+        },
+        "result_column": "karbonhidrat_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.carp_y.result.table"
+      }
+    },
+    {
+      "id": "bol_p",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "protein_kcal",
+        "denominator": {
+          "column": "toplam_enerji_kcal"
+        },
+        "result_column": "protein_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.bol_k.result.table"
+      }
+    },
+    {
+      "id": "bol_y",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "yag_kcal",
+        "denominator": {
+          "column": "toplam_enerji_kcal"
+        },
+        "result_column": "yag_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.bol_p.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Makro enerji dağılımı",
+        "number_columns": [
+          "karbonhidrat_g",
+          "protein_g",
+          "yag_g",
+          "toplam_enerji_kcal",
+          "kat_karbonhidrat",
+          "kat_protein",
+          "kat_yag",
+          "karbonhidrat_kcal",
+          "protein_kcal",
+          "yag_kcal",
+          "karbonhidrat_orani",
+          "protein_orani",
+          "yag_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.bol_y.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.bol_y.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "makro-dagilim.xlsx"
+    }
+  }
+}

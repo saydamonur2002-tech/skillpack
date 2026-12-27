@@ -1,0 +1,79 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "013-07-titresim-sinifi",
+  "version": "0.1.0",
+  "description": "Sektör 13, bakım: titreşim hız RMS ölçümlerini (mm/s) ve her satırda verilen A/B, B/C, C/D bölge sınırlarını CSV'den okur, ISO 10816 / ISO 20816 değerlendirme bölgesi kavramıyla her ölçüme A–D bölge harfi verir ve tek sayfalık XLSX'e yazar. Sınırlar girdiden gelir; beceri ve plan hiçbir ISO sınır değeri taşımaz.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta makine, olcum_noktasi, hiz_mm_s, ab, bc, cd (hız RMS ve üç bölge sınırı aynı birimde, mm/s; satır başına 0 < ab < bc < cd).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "siniflandir",
+      "skill": {
+        "name": "vibration-severity-class",
+        "version": "0.1.0",
+        "archive_sha256": "047506d31708db235149d324c5c38af0c51ac3153dec960c4486e4d983dfb2f7"
+      },
+      "params": {
+        "velocity_column": "hiz_mm_s",
+        "ab_column": "ab",
+        "bc_column": "bc",
+        "cd_column": "cd",
+        "output_column": "bolge"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Titresim",
+        "number_columns": [
+          "hiz_mm_s",
+          "ab",
+          "bc",
+          "cd"
+        ]
+      },
+      "bind": {
+        "table": "steps.siniflandir.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.siniflandir.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "titresim-sinifi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "004-06-aql-ornekleme",
+  "version": "0.1.0",
+  "description": "Sektör 4, tekstil ve hazır giyim: parti listesini CSV'den okur, her parti için parti büyüklüğü, muayene seviyesi ve AQL değerinden MIL-STD-105E Tablo I ve II-A ile tek örneklemeli normal muayene planını (kod harfi, örneklem adedi, kabul/ret sayısı, %100 muayene uyarısı) bulur ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta parti, urun, adet, seviye, aql; seviye S-1…S-4, I, II, III; aql MIL-STD-105E tercihli değerlerinden biri.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "plan",
+      "skill": {
+        "name": "aql-sampling-plan",
+        "version": "0.1.0",
+        "archive_sha256": "8894a648ad84594e0bbf0c3f2a181e4da8e6b8b59ac9d02f9929b83a52a82d6c"
+      },
+      "params": {
+        "lot_size_column": "adet",
+        "level": {
+          "column": "seviye"
+        },
+        "aql": {
+          "column": "aql"
+        }
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "AQL plan",
+        "number_columns": [
+          "adet",
+          "aql",
+          "sample_size",
+          "accept",
+          "reject"
+        ]
+      },
+      "bind": {
+        "table": "steps.plan.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.plan.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "aql-ornekleme.xlsx"
+    }
+  }
+}

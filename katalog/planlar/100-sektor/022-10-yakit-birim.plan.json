@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "022-10-yakit-birim",
+  "version": "0.1.0",
+  "description": "Sektör 22, enerji/karbon: yakıt tüketim kalemlerini (kalem, miktar, birim) CSV'den okur; her satırın birimini birim sütunundan alıp ortak taban MJ çarpanlarıyla GJ'ye orantılı çevirir (enerji_gj, 3 basamak half_up; negatif düzeltme kayıtları korunur) ve tek sayfalık XLSX'e yazar. Birim çarpanları bu örnek için seçilmiştir (taban MJ: MJ 1, GJ 1000, kWh 3.6, therm 105) ve resmi tablolardan kopyalanmamıştır; therm çarpanı 105 uydurma yuvarlak değerdir, gerçek değer değildir. Miktarlar uydurma örnektir.",
+  "inputs": {
+    "yakit_csv": {
+      "description": "UTF-8 CSV; başlıkta kalem, miktar, birim; birim MJ, GJ, kWh ya da therm (harf duyarlı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.yakit_csv"
+      }
+    },
+    {
+      "id": "cevir",
+      "skill": {
+        "name": "unit-convert",
+        "version": "0.1.0",
+        "archive_sha256": "59a0bbb595728477bfda4149d5cfe8babc87dc5351dbc7b840408423a414fb7b"
+      },
+      "params": {
+        "value_column": "miktar",
+        "source_unit": {
+          "column": "birim"
+        },
+        "target_unit": "GJ",
+        "units": {
+          "MJ": "1",
+          "GJ": "1000",
+          "kWh": "3.6",
+          "therm": "105"
+        },
+        "output_column": "enerji_gj",
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yakit enerji",
+        "number_columns": [
+          "miktar",
+          "enerji_gj"
+        ]
+      },
+      "bind": {
+        "table": "steps.cevir.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.cevir.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "yakit-enerji.xlsx"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "071-07-bki-hesap",
+  "version": "0.1.0",
+  "description": "Spor salonu, BKİ hesaplayıcı: yetişkin üyelerin boy (cm) ve kilo (kg) ölçümlerini CSV'den okur, bmi-class ile BKİ = 10000 × kilo / boy² değerini 1 kesir basamağıyla (half_up) ve WHO yetişkin sınıf etiketini (kesin BKİ ile, alt sınır dahil) ekler, sonucu XLSX'e yazar. Beceri yaşı denetlemez; bu örnekteki bütün üyeler uydurma yetişkindir. Üye kodları, boy ve kilolar uydurmadır. Veriler uydurma örnektir; çıktı tıbbi değerlendirme, egzersiz reçetesi, antrenman programı, diyet ya da sağlık tavsiyesi değildir. Hedef kilo ya da olması gereken BKİ üretilmez.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta uye, boy_cm, kilo_kg; boy santimetre, kilo kilogram, ondalık metin (> 0).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "bki",
+      "skill": {
+        "name": "bmi-class",
+        "version": "0.1.0",
+        "archive_sha256": "d409826ac3f63a3a75862ef9d2d9b3b49cdaca9123295675c799254c58cf4a71"
+      },
+      "params": {
+        "weight_column": "kilo_kg",
+        "height_column": "boy_cm",
+        "bmi_column": "bki",
+        "class_column": "sinif",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "BKI",
+        "number_columns": [
+          "boy_cm",
+          "kilo_kg",
+          "bki"
+        ]
+      },
+      "bind": {
+        "table": "steps.bki.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.bki.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "bki-hesap.xlsx"
+    }
+  }
+}

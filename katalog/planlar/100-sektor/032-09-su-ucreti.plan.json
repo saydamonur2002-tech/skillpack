@@ -1,0 +1,109 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "032-09-su-ucreti",
+  "version": "0.1.0",
+  "description": "Sektör 32, sulama birliği: parsel başına sezonluk kullanılan sulama suyunu (parsel, uretici, su_m3) CSV'den okur, her parsel satırına ayrı ayrı artan blok kademe tarifesi uygular (birikimli üst sınır, sınırdaki miktar alt kademede; 0–1000 m³ 0.40, 1000–3000 m³ 0.65, 3000 m³ üstü 0.90 TL/m³; 2 basamak half_up), sonra üreticiye göre su miktarını ve ücreti kesin toplar ve tek sayfalık XLSX'e yazar. Kademe üretici toplamına değil parsel satırına uygulanır. Veriler uydurma örnektir: parsel ve üretici kodları, su miktarları ve kademe tarifesi (0–1000 m³ 0.40, 1000–3000 m³ 0.65, 3000 m³ üstü 0.90 TL/m³) gerçek değer değildir; FAO-56 Kc tablosu, toprak tablosu ya da birlik tarifesinden değer kopyalanmadı; çiftçi adı yerine kod kullanıldı.",
+  "inputs": {
+    "tuketim_csv": {
+      "description": "UTF-8 CSV; başlıkta parsel, uretici (üretici kodu), su_m3 (sezonluk kullanılan su, m³; kullanılmadıysa 0).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.tuketim_csv"
+      }
+    },
+    {
+      "id": "ucret",
+      "skill": {
+        "name": "tiered-rate-apply",
+        "version": "0.1.0",
+        "archive_sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb"
+      },
+      "params": {
+        "quantity_column": "su_m3",
+        "tiers": [
+          {
+            "up_to": "1000",
+            "price": "0.40"
+          },
+          {
+            "up_to": "3000",
+            "price": "0.65"
+          },
+          {
+            "up_to": null,
+            "price": "0.90"
+          }
+        ],
+        "output_column": "ucret_tl",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "uretici"
+        ],
+        "sum_columns": [
+          "su_m3",
+          "ucret_tl"
+        ]
+      },
+      "bind": {
+        "table": "steps.ucret.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Su ucreti",
+        "number_columns": [
+          "su_m3",
+          "ucret_tl"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "su-ucreti.xlsx"
+    }
+  }
+}

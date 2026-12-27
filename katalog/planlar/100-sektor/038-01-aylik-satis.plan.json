@@ -1,0 +1,90 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "038-01-aylik-satis",
+  "version": "0.1.0",
+  "description": "Sektör 38, perakende: satış CSV'sini (tarih, tutar) sales-csv-read 0.1.1 ile okur, sales-monthly-total 0.1.1 ile takvim ayı başına kesin ondalık toplar (para birimi TRY), monthly-totals-table 0.1.0 ile aylık toplam listesini değerleri değiştirmeden Ay, Toplam, Para birimi başlıklı ortak tabloya çevirir ve table-xlsx-write 0.1.0 ile tek sayfalık XLSX'e yazar (Toplam sayı hücresi). sales-xlsx-write usta kararıyla zincirden çıkarıldı. Veriler uydurma örnektir; tarihler, tutarlar ve para birimi seçimi gerçek değer değildir.",
+  "inputs": {
+    "satis_csv": {
+      "description": "UTF-8 CSV; başlıkta tarih (YYYY-MM-DD), tutar (nokta ayraçlı ondalık; iade eksi).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "sales-csv-read",
+        "version": "0.1.1",
+        "archive_sha256": "51db7266d444544c04264ab9b4dd6d9d08fbe6f1908c3f6d2bb5ece3f3f48a4b"
+      },
+      "params": {
+        "delimiter": ",",
+        "date_column": "tarih",
+        "amount_column": "tutar"
+      },
+      "bind": {
+        "csv_text": "inputs.satis_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "sales-monthly-total",
+        "version": "0.1.1",
+        "archive_sha256": "96f5e28550cc5d666dde51c85a2667062d0eabaf38b9151a40f3cef1f0a1b2e4"
+      },
+      "params": {
+        "currency": "TRY"
+      },
+      "bind": {
+        "sales_rows": "steps.oku.result.sales_rows"
+      }
+    },
+    {
+      "id": "donustur",
+      "skill": {
+        "name": "monthly-totals-table",
+        "version": "0.1.0",
+        "archive_sha256": "31d79ed7718cef2a14b6ac9bedaf105f77d5b090f4a075b801b447c1fbd32100"
+      },
+      "params": {
+        "month_header": "Ay",
+        "total_header": "Toplam",
+        "currency_header": "Para birimi"
+      },
+      "bind": {
+        "monthly_totals": "steps.topla.result.monthly_totals"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Aylık satış",
+        "number_columns": [
+          "Toplam"
+        ]
+      },
+      "bind": {
+        "table": "steps.donustur.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.donustur.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "aylik-satis.xlsx"
+    }
+  }
+}

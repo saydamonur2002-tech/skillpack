@@ -1,0 +1,91 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "097-09-renk-donusumu",
+  "version": "0.1.0",
+  "description": "Sektör 97, matbaa: RGB renk değerlerini (0–255 tam sayı) CSV'den okur, renk yönetimsiz basit formülle (K = 1 − max(R′, G′, B′)) yüzde CMYK'ya çevirir (cmyk-convert, rgb → cmyk, 1 kesir basamağı, half_up) ve tek sayfalık XLSX'e yazar. Formül kâğıt, mürekkep, ton artışı ve profil içermez. Veriler uydurma örnektir; çıktı resmî fiyat teklifi, renk yönetimi (ICC profili) sonucu, prova onayı, sipariş taahhüdü ya da tedarikçi belgesi değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta renk_kodu, r, g, b (0–255 tam sayı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "cevir",
+      "skill": {
+        "name": "cmyk-convert",
+        "version": "0.1.0",
+        "archive_sha256": "4923c070ee7bda017be195dc77e7407494922a51bd4d18223a93c0cfb86eed25"
+      },
+      "params": {
+        "source": "rgb",
+        "target": "cmyk",
+        "source_columns": [
+          "r",
+          "g",
+          "b"
+        ],
+        "output_columns": [
+          "c",
+          "m",
+          "y",
+          "k"
+        ],
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Renk",
+        "number_columns": [
+          "r",
+          "g",
+          "b",
+          "c",
+          "m",
+          "y",
+          "k"
+        ]
+      },
+      "bind": {
+        "table": "steps.cevir.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.cevir.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "renk-donusumu.xlsx"
+    }
+  }
+}

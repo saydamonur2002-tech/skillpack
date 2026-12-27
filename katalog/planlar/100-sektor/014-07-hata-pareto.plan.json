@@ -1,0 +1,132 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "014-07-hata-pareto",
+  "version": "0.1.0",
+  "description": "Sektör 14, kalite: hata kayıtlarını (tarih, hat, hata_turu) CSV'den okur, hata türü başına kayıt sayar, adedi büyükten küçüğe sıralar (eşitlikte ilk görülme sırası korunur), birikimli adedi ve birikimli yüzdeyi = birikimli adet / (toplam kayıt / 100) (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Toplam kayıt sayısı (12) plan sabitidir: payda sabiti 0.12 = 12/100; listedeki becerilerle genel toplam satırlara taşınamaz, başka dönem için payda değiştirilmelidir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta tarih, hat, hata_turu; her satır bir hata kaydı.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "say",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "hata_turu"
+        ],
+        "output_column": "adet"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "adet",
+            "order": "desc",
+            "type": "decimal"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.say.result.table"
+      }
+    },
+    {
+      "id": "birikim",
+      "skill": {
+        "name": "table-running-total",
+        "version": "0.1.0",
+        "archive_sha256": "11fce33b721ace90fd84ac7be10556ed91b95ac8ee03715c5ac0783ce8911c53"
+      },
+      "params": {
+        "value_column": "adet",
+        "output_column": "kumulatif_adet"
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    },
+    {
+      "id": "yuzde",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "kumulatif_adet",
+        "denominator": {
+          "constant": "0.12"
+        },
+        "result_column": "kumulatif_yuzde",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birikim.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Hata Pareto",
+        "number_columns": [
+          "adet",
+          "kumulatif_adet",
+          "kumulatif_yuzde"
+        ]
+      },
+      "bind": {
+        "table": "steps.yuzde.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.yuzde.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "hata-pareto.xlsx"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "093-06-beyanname-takvimi",
+  "version": "0.1.0",
+  "description": "Sektör 93, mali müşavirlik: beyan kayıtlarını (kayit, mukellef, tur, donem_sonu, ek_gun) CSV'den okur, dönem sonu tarihine kayda ait uydurma gün sayısını takvim günü olarak ekleyip son_gun sütununu yazar (date-add-days), kayıtları son_gun'e göre artan sıralar (table-sort-rows, text türü; YYYY-MM-DD metninde kod noktası sırası takvim sırasıyla aynıdır, sıralama kararlıdır) ve tek sayfalık XLSX'e yazar. Bu resmî bir beyanname takvimi değildir; gün sayıları ve tarihler gerçek beyanname son günü değildir. Veriler uydurma örnektir; mükellef, kayıt, firma, fatura, hesap ve banka hareketi kodları, tutarlar, gün sayıları, oranlar, dilimler ve tarihler gerçek değer değildir ve gerçek bir kişiye, şirkete ya da bankaya ait değildir. Hiçbir çıktı vergi danışmanlığı, beyanname, resmî defter kaydı, e-fatura denetimi, bordro, mali müşavir raporu ya da vergi idaresine bildirim değildir.",
+  "inputs": {
+    "kayit_csv": {
+      "description": "UTF-8 CSV; başlıkta kayit, mukellef, tur, donem_sonu, ek_gun; donem_sonu YYYY-MM-DD, ek_gun tam sayı (takvim günü).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kayit_csv"
+      }
+    },
+    {
+      "id": "son_gun",
+      "skill": {
+        "name": "date-add-days",
+        "version": "0.1.0",
+        "archive_sha256": "e9aee083e35e8e49d0d4916529e7c3b22e6513ddc3a39d923d5d2b8a336b384c"
+      },
+      "params": {
+        "date_column": "donem_sonu",
+        "days": {
+          "column": "ek_gun"
+        },
+        "output_column": "son_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "son_gun",
+            "order": "asc",
+            "type": "text"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.son_gun.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Beyan takvimi",
+        "number_columns": [
+          "ek_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sirala.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "beyanname-takvimi.xlsx"
+    }
+  }
+}

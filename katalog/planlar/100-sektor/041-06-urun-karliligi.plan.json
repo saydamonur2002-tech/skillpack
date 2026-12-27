@@ -1,0 +1,158 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "041-06-urun-karliligi",
+  "version": "0.1.0",
+  "description": "Sektör 41, e-ticaret: satış satırları CSV'sini (siparis, urun, tutar, bedel, kargo) ürün CSV'siyle (urun, oran, maliyet) urun anahtarıyla iç birleşimle birleştirir (ürün tablosunda olmayan satış düşer), marketplace-fee-net ile komisyon = tutar × oran / 100 (2 basamak, half_up) ve net = tutar − komisyon − bedel hesaplar, table-column-subtract ile önce kargoyu (kargo_sonrasi = net − kargo), sonra ürün maliyetini (kar = kargo_sonrasi − maliyet) düşer ve satır başına kârı tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: sipariş, müşteri, ürün ve kargo kodları, tarihler, tutarlar, oranlar ve desiler gerçek değer değildir; gerçek bir pazar yerinin komisyon tablosundan ya da bir firmanın verisinden alınmamıştır.",
+  "inputs": {
+    "satis_csv": {
+      "description": "UTF-8 CSV; başlıkta siparis, urun, tutar, bedel, kargo (satır başına tek adet; bedel sabit hizmet bedeli, kargo kargo kesintisi).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "urun_csv": {
+      "description": "UTF-8 CSV; başlıkta urun, oran, maliyet (oran yüzde komisyon, maliyet birim ürün maliyeti).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_satis",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.satis_csv"
+      }
+    },
+    {
+      "id": "oku_urun",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.urun_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "urun"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_satis.result.table",
+        "right": "steps.oku_urun.result.table"
+      }
+    },
+    {
+      "id": "komisyon",
+      "skill": {
+        "name": "marketplace-fee-net",
+        "version": "0.1.0",
+        "archive_sha256": "dc587fac770feb580db0bbe186b17baa979aba3aa702e9e8679d02c3ee35dffc"
+      },
+      "params": {
+        "amount_column": "tutar",
+        "rate_column": "oran",
+        "fee_column": "bedel",
+        "commission_column": "komisyon",
+        "net_column": "net",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "kargo_dus",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "net",
+        "subtrahend": {
+          "column": "kargo"
+        },
+        "result_column": "kargo_sonrasi"
+      },
+      "bind": {
+        "table": "steps.komisyon.result.table"
+      }
+    },
+    {
+      "id": "maliyet_dus",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "kargo_sonrasi",
+        "subtrahend": {
+          "column": "maliyet"
+        },
+        "result_column": "kar"
+      },
+      "bind": {
+        "table": "steps.kargo_dus.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Ürün kârlılığı",
+        "number_columns": [
+          "tutar",
+          "bedel",
+          "kargo",
+          "oran",
+          "maliyet",
+          "komisyon",
+          "net",
+          "kargo_sonrasi",
+          "kar"
+        ]
+      },
+      "bind": {
+        "table": "steps.maliyet_dus.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.maliyet_dus.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "urun-karliligi.xlsx"
+    }
+  }
+}

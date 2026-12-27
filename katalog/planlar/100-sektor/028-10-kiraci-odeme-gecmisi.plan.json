@@ -1,0 +1,94 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "028-10-kiraci-odeme-gecmisi",
+  "version": "0.1.0",
+  "description": "Sektör 28, kiralama/mülk: kiracı ödemelerini (kiraci, odeme_tarihi YYYY-MM-DD, tutar) CSV'den okur, ödeme tarihini aya (YYYY-MM) çevirir, kiracı ve aya göre ödenen tutarı toplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir (gerçek kira, depozito, gider, mülk değeri, tarih değildir); kiracı ve bölüm adları yerine kod kullanıldı.",
+  "inputs": {
+    "odeme_csv": {
+      "description": "UTF-8 CSV; başlıkta kiraci, odeme_tarihi, tutar; odeme_tarihi YYYY-MM-DD.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.odeme_csv"
+      }
+    },
+    {
+      "id": "donem",
+      "skill": {
+        "name": "date-to-period",
+        "version": "0.1.0",
+        "archive_sha256": "f90792b2e6ecbc693d73b4f2552d50ff03411e8a998ea640599857ad88a3b869"
+      },
+      "params": {
+        "date_column": "odeme_tarihi",
+        "period": "month",
+        "output_column": "ay"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "kiraci",
+          "ay"
+        ],
+        "sum_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.donem.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Odeme gecmisi",
+        "number_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kiraci-odeme-gecmisi.xlsx"
+    }
+  }
+}

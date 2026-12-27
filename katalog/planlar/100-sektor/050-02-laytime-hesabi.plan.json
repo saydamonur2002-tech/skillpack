@@ -1,0 +1,88 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "050-02-laytime-hesabi",
+  "version": "0.1.0",
+  "description": "Sektör 50, denizcilik: liman çağrısı CSV'sini (sefer, liman, yuk_ton, oran_ton_gun, nor, bitis, haric_saat; zamanlar YYYY-MM-DDTHH:MM, hepsi aynı yerel saat) okur, her çağrıda izinli laytime saatini (yük / günlük oran × 24), NOR + istekte verilen 6 saat bildirim bekleme süresinden (turn time) bitişe kadar geçen süreden hariç saat düşülerek kullanılan saati, kalan saati (izinli − kullanılan) ve durumu (despatch, exact, demurrage; kesin değerle) hesaplar, saatleri 2 basamağa half_up yuvarlar ve tek sayfalık XLSX'e yazar. Turn time 6 saat istekte verilen uydurma değerdir; hariç saatler kullanıcının önceden topladığı uydurma değerlerdir. Despatch ve demuraj bedeli, SHINC/SHEX kuralları ve 'bir kez demurajda hep demurajda' kapsam dışıdır. Veriler uydurma örnektir; gemi kodları, tarihler, saatler, tonajlar, hızlar, tüketimler, mesafeler, koordinatlar, ücretler, katsayılar ve sınırlar gerçek değer değildir.",
+  "inputs": {
+    "sefer_csv": {
+      "description": "UTF-8 CSV; başlıkta sefer, liman, yuk_ton, oran_ton_gun, nor, bitis, haric_saat; nor ve bitis YYYY-MM-DDTHH:MM.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sefer_csv"
+      }
+    },
+    {
+      "id": "laytime",
+      "skill": {
+        "name": "laytime-calc",
+        "version": "0.1.0",
+        "archive_sha256": "bdb2a3ec482b3a72fa6bf5511ca9c50ca3a7d0c6fc4fdaa0e1fb2bf0f5831174"
+      },
+      "params": {
+        "id_column": "sefer",
+        "quantity_column": "yuk_ton",
+        "rate_column": "oran_ton_gun",
+        "nor_column": "nor",
+        "completion_column": "bitis",
+        "excluded_hours_column": "haric_saat",
+        "turn_time_hours": "6",
+        "allowed_column": "izinli_saat",
+        "used_column": "kullanilan_saat",
+        "balance_column": "kalan_saat",
+        "status_column": "durum",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Laytime",
+        "number_columns": [
+          "yuk_ton",
+          "oran_ton_gun",
+          "haric_saat",
+          "izinli_saat",
+          "kullanilan_saat",
+          "kalan_saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.laytime.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.laytime.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "laytime-hesabi.xlsx"
+    }
+  }
+}

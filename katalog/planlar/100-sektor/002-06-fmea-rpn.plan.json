@@ -1,0 +1,103 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "002-06-fmea-rpn",
+  "version": "0.1.0",
+  "description": "Sektör 2, otomotiv: proses FMEA satırlarını CSV'den okur, her hata modu için RPN = şiddet × olasılık × saptama hesaplar, RPN'e göre büyükten küçüğe, eşitlikte şiddete göre büyükten küçüğe sıralar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta madde, proses_adimi, hata_modu, siddet, olasilik, saptama; puanlar 1–10 tam sayı.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "rpn",
+      "skill": {
+        "name": "fmea-rpn",
+        "version": "0.1.0",
+        "archive_sha256": "4e639c0d84d408c8af303c2b91cdf9c15e540b6878492c9384ca5364be582ad6"
+      },
+      "params": {
+        "severity_column": "siddet",
+        "occurrence_column": "olasilik",
+        "detection_column": "saptama",
+        "output_column": "rpn"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "table-sort-rows",
+        "version": "0.1.0",
+        "archive_sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8"
+      },
+      "params": {
+        "keys": [
+          {
+            "column": "rpn",
+            "order": "desc",
+            "type": "decimal"
+          },
+          {
+            "column": "siddet",
+            "order": "desc",
+            "type": "decimal"
+          }
+        ]
+      },
+      "bind": {
+        "table": "steps.rpn.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "FMEA RPN",
+        "number_columns": [
+          "siddet",
+          "olasilik",
+          "saptama",
+          "rpn"
+        ]
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sirala.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "fmea-rpn.xlsx"
+    }
+  }
+}

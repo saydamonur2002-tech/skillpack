@@ -1,0 +1,122 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "050-07-varis-tahmini",
+  "version": "0.1.0",
+  "description": "Sektör 50, denizcilik (uydurma örnek veri): gemi konumu ve varış limanı koordinatlarını CSV'den okur, haversine büyük daire mesafesini deniz mili olarak bulur (R = 3440.0695 nm ≈ 6371.0088 km / 1.852, 1 basamak), mesafeyi satırdaki günlük seyir mesafesine böler ve tam güne half_up yuvarlar (date-add-days yalnız tam gün alır), gün sayısını satırdaki rapor tarihine ekleyerek tahmini varış tarihini bulur ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta gemi, enlem, boylam, liman, liman_enlem, liman_boylam (ondalık derece), gunluk_mil (deniz mili/gün), rapor_tarihi (YYYY-MM-DD).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "mesafe",
+      "skill": {
+        "name": "great-circle-distance",
+        "version": "0.1.0",
+        "archive_sha256": "4b7e435d7f7d70fdb583f66c4c0be5b89ec1e1b1a1799c44dbb6a3b2be1fbcd4"
+      },
+      "params": {
+        "lat1_column": "enlem",
+        "lon1_column": "boylam",
+        "lat2_column": "liman_enlem",
+        "lon2_column": "liman_boylam",
+        "radius": "3440.0695",
+        "output_column": "mesafe_nm",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "gun",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "mesafe_nm",
+        "denominator": {
+          "column": "gunluk_mil"
+        },
+        "result_column": "seyir_gun",
+        "decimals": 0,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.mesafe.result.table"
+      }
+    },
+    {
+      "id": "varis",
+      "skill": {
+        "name": "date-add-days",
+        "version": "0.1.0",
+        "archive_sha256": "e9aee083e35e8e49d0d4916529e7c3b22e6513ddc3a39d923d5d2b8a336b384c"
+      },
+      "params": {
+        "date_column": "rapor_tarihi",
+        "days": {
+          "column": "seyir_gun"
+        },
+        "output_column": "tahmini_varis"
+      },
+      "bind": {
+        "table": "steps.gun.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Varis tahmini",
+        "number_columns": [
+          "enlem",
+          "boylam",
+          "liman_enlem",
+          "liman_boylam",
+          "gunluk_mil",
+          "mesafe_nm",
+          "seyir_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.varis.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.varis.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "varis-tahmini.xlsx"
+    }
+  }
+}

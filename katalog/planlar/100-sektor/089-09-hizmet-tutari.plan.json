@@ -1,0 +1,134 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "089-09-hizmet-tutari",
+  "version": "0.1.0",
+  "description": "BT hizmetleri, uydurma örnek: müşteri hizmet kullanım CSV'sini (musteri, hizmet, miktar) birim fiyat CSV'siyle hizmet sütunu üzerinden iç birleşimle birleştirir, satır tutarı = miktar × birim_fiyat (2 basamak, half_up) hesaplar, müşteri başına tutarları toplar ve XLSX'e yazar. Fiyat tablosunda olmayan hizmet satırı düşer. Fatura değildir.",
+  "inputs": {
+    "kullanim_csv": {
+      "description": "UTF-8 CSV; başlıkta musteri, hizmet, miktar; miktar nokta ayraçlı ondalık metin.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "fiyat_csv": {
+      "description": "UTF-8 CSV; başlıkta hizmet, birim_fiyat; birim_fiyat nokta ayraçlı ondalık metin.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_kullanim",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kullanim_csv"
+      }
+    },
+    {
+      "id": "oku_fiyat",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.fiyat_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "hizmet"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_kullanim.result.table",
+        "right": "steps.oku_fiyat.result.table"
+      }
+    },
+    {
+      "id": "tutar",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "miktar",
+        "right": {
+          "column": "birim_fiyat"
+        },
+        "result_column": "tutar",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "musteri"
+        ],
+        "sum_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.tutar.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Hizmet tutari",
+        "number_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "hizmet-tutari.xlsx"
+    }
+  }
+}

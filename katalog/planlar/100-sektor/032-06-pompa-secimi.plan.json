@@ -1,0 +1,86 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "032-06-pompa-secimi",
+  "version": "0.1.0",
+  "description": "Sektör 32, sulama: aday sulama pompalarının debi (m³/h), toplam basma yüksekliği (m), pompa verimi, motor verimi ve günlük çalışma süresini (h) CSV'den okur; su yoğunluğu 1000 kg/m³ ile hidrolik güç, mil gücü, şebekeden çekilen güç (kW) ve günlük enerjiyi (kWh) 3 basamak half_up hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: pompa kodları, debi, basma yüksekliği, verim ve çalışma süreleri gerçek değer değildir; FAO-56 Kc tablosu, toprak tablosu ya da birlik tarifesinden değer kopyalanmadı; çiftçi adı yerine kod kullanıldı.",
+  "inputs": {
+    "pompa_csv": {
+      "description": "UTF-8 CSV; başlıkta pompa, debi_m3h (m³/h), basma_m (m), pompa_verimi ve motor_verimi (0–1 oran, yüzde değil), calisma_saat (h); nokta ondalık ayraç.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.pompa_csv"
+      }
+    },
+    {
+      "id": "guc",
+      "skill": {
+        "name": "pump-power-calc",
+        "version": "0.1.0",
+        "archive_sha256": "c1b2fa20972c24e2ec95acaf221768d9b6badeadf5b439f8676730acc41c8469"
+      },
+      "params": {
+        "flow_column": "debi_m3h",
+        "head_column": "basma_m",
+        "pump_efficiency_column": "pompa_verimi",
+        "motor_efficiency_column": "motor_verimi",
+        "hours_column": "calisma_saat",
+        "density": "1000",
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Pompa gucu",
+        "number_columns": [
+          "debi_m3h",
+          "basma_m",
+          "pompa_verimi",
+          "motor_verimi",
+          "calisma_saat",
+          "hydraulic_kw",
+          "shaft_kw",
+          "input_kw",
+          "energy_kwh"
+        ]
+      },
+      "bind": {
+        "table": "steps.guc.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.guc.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "pompa-gucu.xlsx"
+    }
+  }
+}

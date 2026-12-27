@@ -1,0 +1,72 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "086-02-isbn-kontrol",
+  "version": "0.1.0",
+  "description": "Sektör 86, yayıncılık: ISBN listesini CSV'den okur, her satırda ISBN-10 ya da ISBN-13 kontrol hanesini doğrular (isbn-check; yalnız tire ve boşluk atılır; 978/979 önek denetimi; tiresiz isbn13 ve isbn10 karşılıkları) ve tek sayfalık XLSX'e yazar. Bütün ISBN'ler uydurmadır, yalnız kontrol haneleri bilerek doğru ya da yanlış seçildi; kısa kodlar gerçek kitap ya da yayınevi değildir. Çıktı resmî ISBN tahsisi ya da kayıt belgesi değildir, numaranın bir yayına verildiğini göstermez.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta kod, isbn (tireli ya da boşluklu yazım kabul).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "denetle",
+      "skill": {
+        "name": "isbn-check",
+        "version": "0.1.0",
+        "archive_sha256": "4648a7b0d462e64d378a8805c1118632d97b23bdce108a7ad9de323c24005e67"
+      },
+      "params": {
+        "isbn_column": "isbn",
+        "valid_label": "gecerli",
+        "invalid_label": "gecersiz"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "ISBN",
+        "number_columns": []
+      },
+      "bind": {
+        "table": "steps.denetle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denetle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "isbn-kontrol.xlsx"
+    }
+  }
+}

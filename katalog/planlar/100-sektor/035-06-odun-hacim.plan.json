@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "035-06-odun-hacim",
+  "version": "0.1.0",
+  "description": "Sektör 35, ormancılık: parti başına odun hacmi kayıtlarını (değer ve birim sütunu: m3, dm3, L, cm3) CSV'den okur, unit-convert ile istekte verilen kesin tanım çarpanlarıyla (taban dm3: m3 = 1000, dm3 = 1, L = 1, cm3 = 0.001) m3'e çevirir (4 basamak, half_up) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; kodlar ve değerler gerçek ölçüm ya da resmî tablo değeri değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta parti, hacim, birim; birim m3, dm3, L ya da cm3.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "cevir",
+      "skill": {
+        "name": "unit-convert",
+        "version": "0.1.0",
+        "archive_sha256": "59a0bbb595728477bfda4149d5cfe8babc87dc5351dbc7b840408423a414fb7b"
+      },
+      "params": {
+        "value_column": "hacim",
+        "source_unit": {
+          "column": "birim"
+        },
+        "target_unit": "m3",
+        "units": {
+          "m3": "1000",
+          "dm3": "1",
+          "L": "1",
+          "cm3": "0.001"
+        },
+        "output_column": "hacim_m3",
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Odun hacmi",
+        "number_columns": [
+          "hacim",
+          "hacim_m3"
+        ]
+      },
+      "bind": {
+        "table": "steps.cevir.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.cevir.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "odun-hacim.xlsx"
+    }
+  }
+}

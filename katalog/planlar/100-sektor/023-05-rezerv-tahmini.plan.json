@@ -1,0 +1,99 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "023-05-rezerv-tahmini",
+  "version": "0.1.0",
+  "description": "Sektör 23, madencilik: blok modelinden blok hacmi (m³) ve yerinde yoğunluğu (t/m³) CSV'den okur, tonaj_t = hacim_m3 × yogunluk_t_m3 (1 basamak, half_up) hesaplar, zona göre hacim ve tonaj toplar ve tek sayfalık XLSX'e yazar. Madencilik verileri uydurma örnektir; blok hacimleri ve yoğunluklar gerçek değer değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta blok, zon, hacim_m3 (m³), yogunluk_t_m3 (t/m³).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "tonaj",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "hacim_m3",
+        "right": {
+          "column": "yogunluk_t_m3"
+        },
+        "result_column": "tonaj_t",
+        "decimals": 1,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "zon"
+        ],
+        "sum_columns": [
+          "hacim_m3",
+          "tonaj_t"
+        ]
+      },
+      "bind": {
+        "table": "steps.tonaj.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Rezerv",
+        "number_columns": [
+          "hacim_m3",
+          "tonaj_t"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "rezerv-tahmini.xlsx"
+    }
+  }
+}

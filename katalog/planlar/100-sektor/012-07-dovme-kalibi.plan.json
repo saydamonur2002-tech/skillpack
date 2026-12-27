@@ -1,0 +1,83 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "012-07-dovme-kalibi",
+  "version": "0.1.0",
+  "description": "Dövme kalıbı hesabı: kalıp/parça listesini (parca, aciklama, çapak dahil izdüşüm alanı mm², akış gerilmesi MPa, şekil faktörü k) CSV'den okur, her satır için dövme kuvvetini F = k·σf·A ile N ve kN olarak (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta parca, aciklama, alan_mm2 (çapak dahil izdüşüm alanı, mm²), akis_mpa (dövme sıcaklığında akış gerilmesi, MPa), k (şekil faktörü).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "kuvvet",
+      "skill": {
+        "name": "forging-force-estimate",
+        "version": "0.1.0",
+        "archive_sha256": "6d68975bb19133f4cdde0f6d814f00fa662dba2624d3cac8a8b915e8b55f4cdc"
+      },
+      "params": {
+        "area_column": "alan_mm2",
+        "flow_stress": {
+          "column": "akis_mpa"
+        },
+        "shape_factor": {
+          "column": "k"
+        },
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Dovme kuvveti",
+        "number_columns": [
+          "alan_mm2",
+          "akis_mpa",
+          "k",
+          "force_n",
+          "force_kn"
+        ]
+      },
+      "bind": {
+        "table": "steps.kuvvet.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kuvvet.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "dovme-kalibi.xlsx"
+    }
+  }
+}

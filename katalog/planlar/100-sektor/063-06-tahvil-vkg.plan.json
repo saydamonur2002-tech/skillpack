@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "063-06-tahvil-vkg",
+  "version": "0.1.0",
+  "description": "Sektör 63, yatırım ve portföy: kupon tarihinde değerlenen tahvillerin temiz fiyat, nominal, yıllık kupon oranı ve kalan kupon dönemi sayısını CSV'den okur, bond-ytm ile yılda 2 kuponlu fiyat-getiri denkleminin kökünü kesin işaret testiyle bulur (arama aralığı -0.5 ile 1, 6 kesir basamağı, half_up) ve vadeye kadar getiriyi (yıllık nominal oran, kesir) tek sayfalık XLSX'e yazar. Fiyat, aynı satırdaki nominalle aynı ölçektedir. Bütün veriler uydurma örnektir: tahvil, dönem ve portföy kodları, fiyatlar, getiriler, kupon oranları ve tutarlar gerçek değildir; gerçek bir fon, hisse, tahvil ya da kurumla ilgisi yoktur. Hiçbir çıktı yatırım tavsiyesi, alım-satım emri ya da SPK lisanslı yatırım danışmanlığı değildir; yalnız verilen varsayımlarla aritmetik yapılır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, ayraç virgül; başlıkta kod, fiyat, nominal, kupon, donem. kupon yıllık oran kesir olarak, donem kalan kupon dönemi sayısı (yılda 2 kupon).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "getiri",
+      "skill": {
+        "name": "bond-ytm",
+        "version": "0.1.0",
+        "archive_sha256": "b67e211624b0322a153a79f81a243ec84bc6f61d0284e692ec6b3bdba147091c"
+      },
+      "params": {
+        "id_column": "kod",
+        "price_column": "fiyat",
+        "face_column": "nominal",
+        "coupon_rate_column": "kupon",
+        "periods_column": "donem",
+        "frequency": 2,
+        "lower_rate": "-0.5",
+        "upper_rate": "1",
+        "output_column": "vkg",
+        "decimals": 6
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Tahvil VKG",
+        "number_columns": [
+          "fiyat",
+          "nominal",
+          "kupon",
+          "donem",
+          "vkg"
+        ]
+      },
+      "bind": {
+        "table": "steps.getiri.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.getiri.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "tahvil-vkg.xlsx"
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "049-02-toplama-verimi",
+  "version": "0.1.0",
+  "description": "Sektör 49, depo: toplama kayıtlarını (toplayici, siparis, satir_sayisi) ve toplayıcı çalışma saatlerini (toplayici, calisma_saat) iki CSV'den okur, toplayıcı bazında toplanan sipariş satırını toplar, saat tablosuyla toplayici sütununda iç birleşimle birleştirir (saat kaydı olmayan toplayıcı düşer), saat başı satır = satir_sayisi / calisma_saat (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; ürün (SKU), lokasyon, raf, toplayıcı, sipariş, dalga, palet, irsaliye ve tedarikçi kodları, adetler, hacimler, süreler, saatler ve tarihler gerçek değer değildir; gerçek bir deponun verisi değildir.",
+  "inputs": {
+    "toplama_csv": {
+      "description": "UTF-8 CSV; başlıkta toplayici, siparis, satir_sayisi (sipariş başına toplanan satır sayısı, tam sayı).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "saat_csv": {
+      "description": "UTF-8 CSV; başlıkta toplayici, calisma_saat (nokta ondalıklı saat, sıfırdan büyük; her toplayıcı bir kez).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_toplama",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.toplama_csv"
+      }
+    },
+    {
+      "id": "oku_saat",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.saat_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "toplayici"
+        ],
+        "sum_columns": [
+          "satir_sayisi"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku_toplama.result.table"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "toplayici"
+        ]
+      },
+      "bind": {
+        "left": "steps.topla.result.table",
+        "right": "steps.oku_saat.result.table"
+      }
+    },
+    {
+      "id": "verim",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "satir_sayisi",
+        "denominator": {
+          "column": "calisma_saat"
+        },
+        "result_column": "satir_saat",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Toplama verimi",
+        "number_columns": [
+          "satir_sayisi",
+          "calisma_saat",
+          "satir_saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.verim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.verim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "toplama-verimi.xlsx"
+    }
+  }
+}

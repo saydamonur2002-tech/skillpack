@@ -1,0 +1,86 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "020-04-pompa-enerji",
+  "version": "0.1.0",
+  "description": "Sektör 20, su: pompa işletme CSV'sini (debi m³/h, toplam basma yüksekliği m, pompa ve motor verimi oran, çalışma saati) okur, ρ = 998.2 kg/m³ ve g = 9.80665 m/s² ile hidrolik gücü, mil gücünü, şebekeden çekilen gücü (kW) ve enerjiyi (kWh) 3 basamakla hesaplar ve tek sayfalık XLSX'e yazar. Su verileri uydurma örnektir: debi, yükseklik, pompa ve motor verimleri gerçek bir tesisten ya da pompa kataloğundan alınmamıştır.",
+  "inputs": {
+    "pompa_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta pompa, debi_m3h, basma_m, pompa_verimi, motor_verimi, calisma_saat (verimler 0–1 oran, nokta ondalık).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.pompa_csv"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "pump-power-calc",
+        "version": "0.1.0",
+        "archive_sha256": "c1b2fa20972c24e2ec95acaf221768d9b6badeadf5b439f8676730acc41c8469"
+      },
+      "params": {
+        "flow_column": "debi_m3h",
+        "head_column": "basma_m",
+        "pump_efficiency_column": "pompa_verimi",
+        "motor_efficiency_column": "motor_verimi",
+        "hours_column": "calisma_saat",
+        "density": "998.2",
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Pompa enerji",
+        "number_columns": [
+          "debi_m3h",
+          "basma_m",
+          "pompa_verimi",
+          "motor_verimi",
+          "calisma_saat",
+          "hydraulic_kw",
+          "shaft_kw",
+          "input_kw",
+          "energy_kwh"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "pompa-enerji.xlsx"
+    }
+  }
+}

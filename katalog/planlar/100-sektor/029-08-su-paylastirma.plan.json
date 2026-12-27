@@ -1,0 +1,119 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "029-08-su-paylastirma",
+  "version": "0.1.0",
+  "description": "Sektör 29, tesis/site yönetimi: daire su sayaçlarının dönem tüketimini (litre) CSV'den okur, daireye göre toplar, 1000'e bölerek m³'e çevirir (3 basamak, half_up) ve m³ tüketimi 42.50 TL/m³ birim tarifeyle (örnek değer) çarparak daire su bedelini (2 basamak, half_up) bulur; tek sayfalık XLSX'e yazar. Paylaştırma toplam tüketime oranla değil birim tarifeyle yapılır. Veriler uydurma örnektir; kodlar kişi adı yerine kullanılır, değerler gerçek ya da yönetmelikten alınmış değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta daire, sayac, tuketim_l (dönem tüketimi, tam litre).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "daire"
+        ],
+        "sum_columns": [
+          "tuketim_l"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "m3",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "tuketim_l",
+        "denominator": {
+          "constant": "1000"
+        },
+        "result_column": "tuketim_m3",
+        "decimals": 3,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "bedel",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "tuketim_m3",
+        "right": {
+          "constant": "42.50"
+        },
+        "result_column": "tutar_tl",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.m3.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Su paylastirma",
+        "number_columns": [
+          "tuketim_l",
+          "tuketim_m3",
+          "tutar_tl"
+        ]
+      },
+      "bind": {
+        "table": "steps.bedel.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.bedel.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "su-paylastirma.xlsx"
+    }
+  }
+}

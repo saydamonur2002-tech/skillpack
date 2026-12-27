@@ -1,0 +1,119 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "054-09-ithalat-maliyeti",
+  "version": "0.1.0",
+  "description": "Sektör 54, dış ticaret: tedarikçi sevkiyatları CSV'sini (sevkiyat, tedarikci, para_birimi, fob, navlun; USD) okur, sigorta = 0.003 × (FOB + navlun) ve CIF = FOB + navlun + sigorta hesaplar (cif-value-calc oranla, 2 basamak half_up), yazılan CIF'i sabit 34.5250 kuruyla çarpıp maliyet_try (2 basamak half_up) bulur, tedarikçi başına cif ve maliyet_try toplar ve tek sayfalık XLSX'e yazar. Veriler (sevkiyat ve tedarikçi kodları, FOB, navlun), sigorta oranı 0.003 ve USD/TRY kuru 34.5250 uydurma örnektir; Gümrük Tarife Cetveli'nden, mevzuattan ya da resmi bir kur kaynağından alınmamıştır. Çıktı gümrük kıymeti tespiti, tarife sınıflandırma kararı ya da vergi görüşü değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta sevkiyat, tedarikci, para_birimi, fob, navlun; sevkiyat benzersiz; tutarlar USD, nokta ondalıklı, ≥ 0.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "cif",
+      "skill": {
+        "name": "cif-value-calc",
+        "version": "0.1.0",
+        "archive_sha256": "b2e3ffcb1d8631c931b0c1ee19713b9f66de1d115f24998f66eda18fa61111f8"
+      },
+      "params": {
+        "id_column": "sevkiyat",
+        "fob_column": "fob",
+        "freight_column": "navlun",
+        "insurance_rate": "0.003",
+        "insurance_out_column": "sigorta",
+        "cif_column": "cif",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "kur",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "cif",
+        "right": {
+          "constant": "34.5250"
+        },
+        "result_column": "maliyet_try",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.cif.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "tedarikci"
+        ],
+        "sum_columns": [
+          "cif",
+          "maliyet_try"
+        ]
+      },
+      "bind": {
+        "table": "steps.kur.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Ithalat maliyeti",
+        "number_columns": [
+          "cif",
+          "maliyet_try"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ithalat-maliyeti.xlsx"
+    }
+  }
+}

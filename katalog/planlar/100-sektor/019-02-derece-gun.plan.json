@@ -1,0 +1,81 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "019-02-derece-gun",
+  "version": "0.1.0",
+  "description": "Sektör 19, doğalgaz dağıtım: günlük en düşük ve en yüksek sıcaklıkları (°C) CSV'den okur, günlük ortalama (tmin + tmax) / 2 üzerinden 15 °C ısıtma bazıyla ısıtma derece-gün (HDD) ve 22 °C soğutma bazıyla soğutma derece-gün (CDD) değerlerini 1 basamak half_up hesaplar ve tek sayfalık XLSX'e yazar. Doğalgaz verileri uydurma örnektir; baz sıcaklıklar ve sıcaklıklar örnek değerdir.",
+  "inputs": {
+    "sicaklik_csv": {
+      "description": "UTF-8 CSV; başlıkta tarih, tmin, tmax (°C, günlük en düşük ve en yüksek).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sicaklik_csv"
+      }
+    },
+    {
+      "id": "derece",
+      "skill": {
+        "name": "degree-days",
+        "version": "0.1.0",
+        "archive_sha256": "ab925fa5d098f38c36b8f74f6691c6dff3f10a61814d3c6db51a47f37f6860ca"
+      },
+      "params": {
+        "temperature": {
+          "min_column": "tmin",
+          "max_column": "tmax"
+        },
+        "heating_base": "15",
+        "cooling_base": "22",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Derece-gun",
+        "number_columns": [
+          "tmin",
+          "tmax",
+          "hdd",
+          "cdd"
+        ]
+      },
+      "bind": {
+        "table": "steps.derece.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.derece.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "derece-gun.xlsx"
+    }
+  }
+}

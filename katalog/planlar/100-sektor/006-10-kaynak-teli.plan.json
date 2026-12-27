@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "006-10-kaynak-teli",
+  "version": "0.1.0",
+  "description": "Sektör 6, kaynak: dikiş listesini (dikiş tipi fillet/area, a ölçüsü ya da kesit alanı, dikiş boyu mm, yığma verimi %) CSV'den okur, çelik yoğunluğu 7.85 g/cm³ sabitiyle her dikişte yığılan kaynak metali ve kaynak teli sarfiyatını kg olarak (3 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta dikis, tip, olcu, boy_mm, verim (tip fillet ise olcu boğaz a mm, area ise kesit mm²; verim yüzde).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "sarfiyat",
+      "skill": {
+        "name": "weld-metal-consumption",
+        "version": "0.1.0",
+        "archive_sha256": "cba4e2dca188906d36054ae5a2fc460558741229ca68029d51b72d1c31231f60"
+      },
+      "params": {
+        "weld_type_column": "tip",
+        "size_column": "olcu",
+        "length_column": "boy_mm",
+        "density": {
+          "constant": "7.85"
+        },
+        "efficiency": {
+          "column": "verim"
+        },
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kaynak teli",
+        "number_columns": [
+          "olcu",
+          "boy_mm",
+          "verim",
+          "deposited_kg",
+          "wire_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.sarfiyat.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sarfiyat.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kaynak-teli.xlsx"
+    }
+  }
+}

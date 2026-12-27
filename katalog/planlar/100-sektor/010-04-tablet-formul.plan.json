@@ -1,0 +1,76 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "010-04-tablet-formul",
+  "version": "0.1.0",
+  "description": "İlaç, tablet üretimi: 120000 tabletlik (200 mg çekirdek) taban parti ana formülünü (bilesen, islev, miktar_kg) CSV'den okur ve bileşen miktarlarını 250000 tabletlik hedef partiye doğru orantıyla ölçekler (k = 250000 / 120000 = 25/12; sonuç 8 kesir basamağında half_up, en kısa yazım; gösterim yuvarlaması yok) ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "recete_csv": {
+      "description": "UTF-8 CSV; başlıkta bilesen, islev, miktar_kg (120000 tabletlik taban parti için); virgül içeren ad tırnaklıdır.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.recete_csv"
+      }
+    },
+    {
+      "id": "olcekle",
+      "skill": {
+        "name": "recipe-scale",
+        "version": "0.1.0",
+        "archive_sha256": "642fe827eda9aae6f834cf395f75715820e2fb79851feecdefa990ebb3148a59"
+      },
+      "params": {
+        "quantity_column": "miktar_kg",
+        "base_batch": "120000",
+        "target_batch": "250000",
+        "output_column": "olcekli_kg"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Tablet formul",
+        "number_columns": [
+          "miktar_kg",
+          "olcekli_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.olcekle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.olcekle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "tablet-formul.xlsx"
+    }
+  }
+}

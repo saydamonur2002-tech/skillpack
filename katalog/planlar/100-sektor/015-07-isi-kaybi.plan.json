@@ -1,0 +1,126 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "015-07-isi-kaybi",
+  "version": "0.1.0",
+  "description": "Bina kabuğu ısı kaybı: yapı elemanlarının katmanlarını (kalınlık m, ısıl iletkenlik W/(m·K)) ve eleman başına alan (m²) ile iç-dış sıcaklık farkını (K) CSV'den okur; eleman başına R_toplam = Rsi + Σ d/λ + Rse ve U = 1/R_toplam (4 basamak) hesaplar, alan ve sıcaklık farkını taşır; UA = U × alan (W/K, 6 basamak) ve ısı kaybı Φ = UA × ΔT (W, 1 basamak, half_up) hesaplar ve XLSX'e yazar. Rsi 0.13 ve Rse 0.04 m²·K/W örnek değerdir (bir standarttan alınmadı, bütün elemanlara aynı uygulanır); ısı köprüleri ve düzeltmeler modellenmez.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta eleman, katman, d_m, lambda_w_mk, alan_m2, dT_K; bir satır bir katman; alan_m2 ve dT_K aynı elemanın bütün satırlarında birebir aynı metin.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "u_degeri",
+      "skill": {
+        "name": "u-value-calc",
+        "version": "0.1.0",
+        "archive_sha256": "5aea61b42b92b51842dce3cbbd5878e653313d80659d560281a03d1141183aaa"
+      },
+      "params": {
+        "group_column": "eleman",
+        "thickness_column": "d_m",
+        "conductivity_column": "lambda_w_mk",
+        "rsi": "0.13",
+        "rse": "0.04",
+        "carry_columns": [
+          "alan_m2",
+          "dT_K"
+        ],
+        "decimals": 4
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "ua",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "u_value",
+        "right": {
+          "column": "alan_m2"
+        },
+        "result_column": "UA_W_K",
+        "decimals": 6,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.u_degeri.result.table"
+      }
+    },
+    {
+      "id": "kayip",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "UA_W_K",
+        "right": {
+          "column": "dT_K"
+        },
+        "result_column": "isi_kaybi_W",
+        "decimals": 1,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.ua.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Isi kaybi",
+        "number_columns": [
+          "alan_m2",
+          "dT_K",
+          "r_total",
+          "u_value",
+          "UA_W_K",
+          "isi_kaybi_W"
+        ]
+      },
+      "bind": {
+        "table": "steps.kayip.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kayip.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "isi-kaybi.xlsx"
+    }
+  }
+}

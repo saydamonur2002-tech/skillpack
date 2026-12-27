@@ -1,0 +1,103 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "004-02-pastal-kumas",
+  "version": "0.1.0",
+  "description": "Sektör 4, konfeksiyon: pastal listesini (pastal boyu m, kat sayısı, kumaş eni cm, gramaj g/m², fire %) CSV'den okur, her pastal için fireli kumaş ihtiyacını metre (2 basamak) ve kilogram (3 basamak, half_up) olarak hesaplar, kumaş türü başına toplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta pastal, kumas, boy_m, kat, en_cm, gramaj, fire_yuzde; boy metre, en santimetre, gramaj g/m², fire yüzde (3 = %3).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "kumas",
+      "skill": {
+        "name": "fabric-requirement",
+        "version": "0.1.0",
+        "archive_sha256": "33b0d7e537d44f1285c38a0b84eb4d89fdac8bffaa166914bd4669dbb48b0cac"
+      },
+      "params": {
+        "marker_length_column": "boy_m",
+        "plies_column": "kat",
+        "width_cm": {
+          "column": "en_cm"
+        },
+        "gsm": {
+          "column": "gramaj"
+        },
+        "waste_percent": {
+          "column": "fire_yuzde"
+        }
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "kumas"
+        ],
+        "sum_columns": [
+          "fabric_m",
+          "fabric_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.kumas.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kumaş ihtiyacı",
+        "number_columns": [
+          "fabric_m",
+          "fabric_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kumas-ihtiyaci.xlsx"
+    }
+  }
+}

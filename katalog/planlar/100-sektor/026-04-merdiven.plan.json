@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "026-04-merdiven",
+  "version": "0.1.0",
+  "description": "Sektör 26, mimarlık: merdiven kolları CSV'sinden (kat yüksekliği H_cm, rıht sayısı n, basamak genişliği g_cm) rıht yüksekliği r = H/n ve Blondel değeri 2r + g'yi kesin hesaplar, uçlar dahil 59–63 cm aralığına göre denetler ve tek sayfalık XLSX'e yazar. Aralık ve ölçüler uydurma örnektir, imar ya da yangın yönetmeliğinden alınmış değer değildir; yalnız Blondel aralığı denetlenir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta merdiven, H_cm, n, g_cm (cm).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "denetle",
+      "skill": {
+        "name": "stair-dimension-check",
+        "version": "0.1.0",
+        "archive_sha256": "26c2ea831fbba234f96837269449012bf209cf91ad936589ece1805f13599eb6"
+      },
+      "params": {
+        "height_column": "H_cm",
+        "riser_count_column": "n",
+        "tread_column": "g_cm",
+        "blondel_min": "59",
+        "blondel_max": "63"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Merdiven",
+        "number_columns": [
+          "H_cm",
+          "n",
+          "g_cm",
+          "riser_height",
+          "blondel_value"
+        ]
+      },
+      "bind": {
+        "table": "steps.denetle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denetle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "merdiven.xlsx"
+    }
+  }
+}

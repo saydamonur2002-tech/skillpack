@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "039-06-fifo-stok-maliyeti",
+  "version": "0.1.0",
+  "description": "Sektör 39, toptan ticaret: stok hareketlerini (IN giriş, OUT çıkış) CSV'den okur, satır sırasıyla her ürün için FIFO katmanlarını tüketerek çıkış maliyetini, kalan miktarı ve kalan stok değerini hesaplar (2 basamak, yalnız son adımda half_up) ve tek sayfalık XLSX'e yazar. Toptan ticaret verileri uydurma örnektir: müşteri, ürün, fatura, sevkiyat ve bölge kodları, tarihler, tutarlar ve faiz oranı gerçek değer değildir; gerçek bir firmanın verisi ya da resmî oran tablosu kullanılmadı.",
+  "inputs": {
+    "hareket_csv": {
+      "description": "UTF-8 CSV; başlıkta tarih, belge, urun, hareket (IN/OUT), miktar, birim_maliyet; satırlar tarih sırasında; OUT satırında birim_maliyet boş.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.hareket_csv"
+      }
+    },
+    {
+      "id": "fifo",
+      "skill": {
+        "name": "fifo-cost-layers",
+        "version": "0.1.0",
+        "archive_sha256": "3e134de829be6ee44648b0ab26607c3fb4bfa430538fe49c95a99c84c2c10df3"
+      },
+      "params": {
+        "item_column": "urun",
+        "type_column": "hareket",
+        "quantity_column": "miktar",
+        "unit_cost_column": "birim_maliyet",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "FIFO maliyet",
+        "number_columns": [
+          "in_quantity",
+          "out_quantity",
+          "out_cost",
+          "remaining_quantity",
+          "remaining_value"
+        ]
+      },
+      "bind": {
+        "table": "steps.fifo.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.fifo.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "fifo-stok-maliyeti.xlsx"
+    }
+  }
+}

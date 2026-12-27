@@ -1,0 +1,95 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "089-08-varlik-yasi",
+  "version": "0.1.0",
+  "description": "BT hizmetleri, uydurma örnek: BT varlık listesini CSV'den okur, alım tarihinden sabit bugüne (2026-12-18) takvim günü olarak yaşı hesaplar, uydurma 1461 gün (dört yıl, bir artık gün dahil) eşiğine eşit ya da daha eski varlıkları süzer ve XLSX'e yazar. Garanti belgesi ya da envanter denetimi değildir.",
+  "inputs": {
+    "varlik_csv": {
+      "description": "UTF-8 CSV; başlıkta varlik, tur, alim_tarihi; alim_tarihi YYYY-MM-DD.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.varlik_csv"
+      }
+    },
+    {
+      "id": "yas",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "alim_tarihi"
+        },
+        "end": {
+          "constant": "2026-12-18"
+        },
+        "output_column": "yas_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "suz",
+      "skill": {
+        "name": "table-filter-rows",
+        "version": "0.1.0",
+        "archive_sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e"
+      },
+      "params": {
+        "column": "yas_gun",
+        "operator": "ge",
+        "type": "decimal",
+        "value": "1461"
+      },
+      "bind": {
+        "table": "steps.yas.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Varlik yasi",
+        "number_columns": [
+          "yas_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.suz.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.suz.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "varlik-yasi.xlsx"
+    }
+  }
+}

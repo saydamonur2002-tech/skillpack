@@ -1,0 +1,85 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "023-06-metalurjik-kazanim",
+  "version": "0.1.0",
+  "description": "Sektör 23, madencilik: flotasyon tesisinin vardiya başına besleme, konsantre ve artık bakır tenörlerini (%) CSV'den okur, iki ürün formülüyle konsantre kütle verimini ve metalurjik kazanımı yüzde olarak (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; gerçek değer değildir. Tenör değerleri gerçek tesis verisi değildir.",
+  "inputs": {
+    "vardiya_csv": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta tarih, vardiya, besleme_cu_pct, konsantre_cu_pct, artik_cu_pct (bakır tenörleri %, nokta ondalık; her satırda 0 ≤ artık < besleme < konsantre).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.vardiya_csv"
+      }
+    },
+    {
+      "id": "kazanim",
+      "skill": {
+        "name": "metallurgical-recovery",
+        "version": "0.1.0",
+        "archive_sha256": "595a78e7c43224049096031650137f0a58c4c3d31dd77bd2696a1eb741904325"
+      },
+      "params": {
+        "feed_grade": {
+          "column": "besleme_cu_pct"
+        },
+        "concentrate_grade": {
+          "column": "konsantre_cu_pct"
+        },
+        "tailing_grade": {
+          "column": "artik_cu_pct"
+        },
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Metalurjik kazanım",
+        "number_columns": [
+          "besleme_cu_pct",
+          "konsantre_cu_pct",
+          "artik_cu_pct",
+          "concentrate_yield_pct",
+          "recovery_pct"
+        ]
+      },
+      "bind": {
+        "table": "steps.kazanim.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kazanim.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "metalurjik-kazanim.xlsx"
+    }
+  }
+}

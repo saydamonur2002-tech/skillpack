@@ -1,0 +1,78 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "018-09-ruzgar-tahmin",
+  "version": "0.1.0",
+  "description": "Sektör 18, rüzgâr enerjisi: iki ölçüm direğinin saatlik rüzgâr hızlarını CSV'den okur, her direk için ayrı basit üstel düzeltme uygular (alfa 0.3, ilk değer serinin ilk gözlemi) ve düzeltilmiş hızı ile bir adım ileri tahmini (önceki saatin düzeltilmiş değeri) 2 basamakla yazar; sonucu XLSX'e yazar. Her direğin ilk saatinde tahmin hücresi boş olduğundan tahmin sütunu XLSX'te metin hücresi kalır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta saat, direk, hiz_ms; satırlar saat sırasında, direkler iç içe.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "duzelt",
+      "skill": {
+        "name": "exponential-smoothing",
+        "version": "0.1.0",
+        "archive_sha256": "964e2ac4f29965b2d464424a1e16d3f69f9cbbe0fa24b248243c1f85697fa883"
+      },
+      "params": {
+        "value_column": "hiz_ms",
+        "group_column": "direk",
+        "alpha": "0.3",
+        "output_column": "duzeltilmis_ms",
+        "forecast_column": "tahmin_ms",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Rüzgâr tahmini",
+        "number_columns": [
+          "hiz_ms",
+          "duzeltilmis_ms"
+        ]
+      },
+      "bind": {
+        "table": "steps.duzelt.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.duzelt.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ruzgar-tahmin.xlsx"
+    }
+  }
+}

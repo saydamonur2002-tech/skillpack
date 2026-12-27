@@ -1,0 +1,137 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "058-04-kur-farki",
+  "version": "0.1.0",
+  "description": "Sektör 58, muhasebe: döviz cinsinden açık alacak kalemleri CSV'sini (kalem, cari, para_birimi, doviz_tutar, kayitli_tl) dönem sonu kur CSV'siyle (para_birimi, donem_sonu_kur) para birimi anahtarıyla iç birleşimle birleştirir; kur tablosunda olmayan para birimli kalem düşer. TL karşılığını yeniden hesaplar (döviz tutarı × kur, 2 kesir, half_up), kayıtlı TL değerinden çıkararak kur farkını bulur (pozitif: değerleme kaydı aşar) ve tek sayfalık XLSX'e yazar. Kurlar uydurma değerdir, resmî kurlardan ya da mevzuattan alınmamıştır. Veriler uydurma örnektir; şirket, hesap, fiş, fatura, cari, banka hareketi kodları, tutarlar, kurlar, oranlar ve tarihler gerçek değer değildir. Hiçbir çıktı denetim görüşü, hile tespiti, vergi ya da hukuki görüş değildir.",
+  "inputs": {
+    "kalem_csv": {
+      "description": "UTF-8 CSV; başlıkta kalem, cari, para_birimi, doviz_tutar, kayitli_tl; tutarlar 2 kesirli ondalık metin.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "kur_csv": {
+      "description": "UTF-8 CSV; başlıkta para_birimi, donem_sonu_kur; bir para birimi bir kez; kur uydurma değer.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_kalem",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kalem_csv"
+      }
+    },
+    {
+      "id": "oku_kur",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kur_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "para_birimi"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_kalem.result.table",
+        "right": "steps.oku_kur.result.table"
+      }
+    },
+    {
+      "id": "degerle",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "doviz_tutar",
+        "right": {
+          "column": "donem_sonu_kur"
+        },
+        "result_column": "degerleme_tl",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "fark",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "degerleme_tl",
+        "subtrahend": {
+          "column": "kayitli_tl"
+        },
+        "result_column": "kur_farki"
+      },
+      "bind": {
+        "table": "steps.degerle.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kur farkı",
+        "number_columns": [
+          "doviz_tutar",
+          "kayitli_tl",
+          "donem_sonu_kur",
+          "degerleme_tl",
+          "kur_farki"
+        ]
+      },
+      "bind": {
+        "table": "steps.fark.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.fark.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kur-farki.xlsx"
+    }
+  }
+}

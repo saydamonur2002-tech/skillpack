@@ -1,0 +1,99 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "041-09-indirim-hesaplayici",
+  "version": "0.1.0",
+  "description": "Sektör 41, e-ticaret: ürün fiyat CSV'sini (urun, liste_fiyati, indirim_katsayisi; katsayı 0–1, ör. 0.15 = %15) okur, table-column-multiply ile indirim_tutari = liste_fiyati × indirim_katsayisi (2 basamak, half_up), table-column-subtract ile indirimli_fiyat = liste_fiyati − indirim_tutari hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: sipariş, müşteri, ürün ve kargo kodları, tarihler, tutarlar, oranlar ve desiler gerçek değer değildir; gerçek bir pazar yerinin komisyon tablosundan ya da bir firmanın verisinden alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta urun, liste_fiyati, indirim_katsayisi (ondalık katsayı, 0.15 = %15).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "indirim",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "liste_fiyati",
+        "right": {
+          "column": "indirim_katsayisi"
+        },
+        "result_column": "indirim_tutari",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "fiyat",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "liste_fiyati",
+        "subtrahend": {
+          "column": "indirim_tutari"
+        },
+        "result_column": "indirimli_fiyat"
+      },
+      "bind": {
+        "table": "steps.indirim.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "İndirim",
+        "number_columns": [
+          "liste_fiyati",
+          "indirim_katsayisi",
+          "indirim_tutari",
+          "indirimli_fiyat"
+        ]
+      },
+      "bind": {
+        "table": "steps.fiyat.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.fiyat.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "indirim-hesaplayici.xlsx"
+    }
+  }
+}

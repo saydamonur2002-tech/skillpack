@@ -1,0 +1,99 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "073-07-karne",
+  "version": "0.1.0",
+  "description": "Sektör 73, eğitim: bir sınıfın ham puanlarını CSV'den okur, sınıf ortalaması ve popülasyon standart sapmasıyla T puanına çevirir (T = 50 + 10 (x − m) / s, 1 basamak half_up yazılır), harfi kesin T'den uydurma bantlara göre verir (A ≥ 62, B ≥ 55, C ≥ 50, D ≥ 48, E ≥ 40, altı F) ve tek sayfalık XLSX'e yazar. T bantları ve harfler uydurma değerdir, bir yönetmelikten alınmamıştır. Veriler uydurma örnektir (öğrenci, servis, sınıf kodları gerçek değildir). Çıktı resmî bir kayıt, not, karne, sınıf geçme, rehberlik ya da ölçme değerlendirme kararı değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta ogrenci, puan (ham puan, ondalık metin; bir satır bir öğrenci).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "notla",
+      "skill": {
+        "name": "relative-grading",
+        "version": "0.1.0",
+        "archive_sha256": "df77b3e3ad0d646fcf19597823443ca8930cc75d295163b26da26eceee510418"
+      },
+      "params": {
+        "score_column": "puan",
+        "t_column": "t_puani",
+        "grade_column": "harf",
+        "decimals": 1,
+        "grade_bands": [
+          {
+            "label": "A",
+            "min_t": "62"
+          },
+          {
+            "label": "B",
+            "min_t": "55"
+          },
+          {
+            "label": "C",
+            "min_t": "50"
+          },
+          {
+            "label": "D",
+            "min_t": "48"
+          },
+          {
+            "label": "E",
+            "min_t": "40"
+          }
+        ],
+        "fallback_label": "F"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Karne",
+        "number_columns": [
+          "puan",
+          "t_puani"
+        ]
+      },
+      "bind": {
+        "table": "steps.notla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.notla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "karne.xlsx"
+    }
+  }
+}

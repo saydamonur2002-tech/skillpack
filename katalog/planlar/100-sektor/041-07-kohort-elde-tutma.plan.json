@@ -1,0 +1,93 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "041-07-kohort-elde-tutma",
+  "version": "0.1.0",
+  "description": "Sektör 41, e-ticaret: sipariş CSV'sini (siparis, musteri, tarih, tutar) okur, date-to-period ile tarih sütununu aylık döneme (YYYY-MM, ay sütunu) çevirir, cohort-retention ile her müşteriyi ilk sipariş ayına (kohort) atar ve her kohort için verideki son aya kadar her ayda en az bir siparişi olan müşteri sayısını ve elde tutma oranını (2 basamak, half_up) yeni tablo olarak üretir, tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: sipariş, müşteri, ürün ve kargo kodları, tarihler, tutarlar, oranlar ve desiler gerçek değer değildir; gerçek bir pazar yerinin komisyon tablosundan ya da bir firmanın verisinden alınmamıştır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta siparis, musteri, tarih (YYYY-MM-DD), tutar.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "donem",
+      "skill": {
+        "name": "date-to-period",
+        "version": "0.1.0",
+        "archive_sha256": "f90792b2e6ecbc693d73b4f2552d50ff03411e8a998ea640599857ad88a3b869"
+      },
+      "params": {
+        "date_column": "tarih",
+        "period": "month",
+        "output_column": "ay"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "kohort",
+      "skill": {
+        "name": "cohort-retention",
+        "version": "0.1.0",
+        "archive_sha256": "30811c10592e976821d3ab3d09561c6a95ff622f84b549d6196e234dd55d9d39"
+      },
+      "params": {
+        "customer_column": "musteri",
+        "period_column": "ay",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.donem.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kohort",
+        "number_columns": [
+          "period_index",
+          "cohort_size",
+          "active_customers",
+          "retention"
+        ]
+      },
+      "bind": {
+        "table": "steps.kohort.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kohort.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kohort-elde-tutma.xlsx"
+    }
+  }
+}

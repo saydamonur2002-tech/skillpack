@@ -1,0 +1,136 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "048-06-arac-kullanim-orani",
+  "version": "0.1.0",
+  "description": "Sektör 48, filo: araç kullanım günlerini CSV'den okur, araç bazında toplar, uydurma kullanılabilir gün tablosuyla arac sütunu üzerinden iç birleşimle birleştirir (eşleşmeyen araçlar düşer), kullanım oranı = kullanim_gun / musait_gun (4 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; araç, lastik kodları, km, litre, gün, tutar, oran ve katsayılar gerçek değer değildir.",
+  "inputs": {
+    "kullanim_csv": {
+      "description": "UTF-8 CSV; başlıkta arac, ay, kullanim_gun (gün, yarım gün olabilir).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "musait_csv": {
+      "description": "UTF-8 CSV; başlıkta arac, musait_gun (dönemde kullanılabilir gün).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_kullanim",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kullanim_csv"
+      }
+    },
+    {
+      "id": "oku_musait",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.musait_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "arac"
+        ],
+        "sum_columns": [
+          "kullanim_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku_kullanim.result.table"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "arac"
+        ]
+      },
+      "bind": {
+        "left": "steps.topla.result.table",
+        "right": "steps.oku_musait.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "kullanim_gun",
+        "denominator": {
+          "column": "musait_gun"
+        },
+        "result_column": "kullanim_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kullanim orani",
+        "number_columns": [
+          "kullanim_gun",
+          "musait_gun",
+          "kullanim_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "arac-kullanim-orani.xlsx"
+    }
+  }
+}

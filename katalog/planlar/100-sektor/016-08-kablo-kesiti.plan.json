@@ -1,0 +1,115 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "016-08-kablo-kesiti",
+  "version": "0.1.0",
+  "description": "Sektör 16, enerji: devre listesini (tasarım akımı Ib ve ortam sıcaklığı ile gruplama düzeltme katsayıları) CSV'den okur, istekte verilen akım taşıma tablosunda Iz = It × k_sicaklik × k_grup ≥ Ib olan en küçük kesiti seçer, seçilen kesiti ve düzeltilmiş taşıma akımını (2 basamak) ekler ve tek sayfalık XLSX'e yazar. UYARI: plandaki taşıma tablosu (1.5–35 mm², 18–125 A) yalnız zincir testi için uydurulmuş örnek değerlerdir; IEC 60364-5-52 ya da NEC (NFPA 70) tablosu değildir ve tasarımda kullanılmamalıdır. Koruma koordinasyonu, gerilim düşümü ve kısa devre dayanımı denetlenmez. Hiçbir kesit yetmezse kesit ve Iz hücreleri boş kalır; bu yüzden bu iki sütun XLSX'te metin yazılır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta devre, aciklama, ib_a (tasarım akımı, A), k_sicaklik, k_grup (çarpan olarak düzeltme katsayıları, > 0).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "sec",
+      "skill": {
+        "name": "cable-ampacity-select",
+        "version": "0.1.0",
+        "archive_sha256": "d454e44f8fcb5290a344e4b1e63ff4d834992efe4207258d2b65c81dd57aeb2f"
+      },
+      "params": {
+        "current_column": "ib_a",
+        "factor_columns": [
+          "k_sicaklik",
+          "k_grup"
+        ],
+        "ampacity_table": [
+          {
+            "size": "1.5",
+            "ampacity": "18"
+          },
+          {
+            "size": "2.5",
+            "ampacity": "25"
+          },
+          {
+            "size": "4",
+            "ampacity": "32"
+          },
+          {
+            "size": "6",
+            "ampacity": "42"
+          },
+          {
+            "size": "10",
+            "ampacity": "58"
+          },
+          {
+            "size": "16",
+            "ampacity": "76"
+          },
+          {
+            "size": "25",
+            "ampacity": "100"
+          },
+          {
+            "size": "35",
+            "ampacity": "125"
+          }
+        ],
+        "size_output_column": "kesit_mm2",
+        "ampacity_output_column": "iz_a",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kablo kesiti",
+        "number_columns": [
+          "ib_a",
+          "k_sicaklik",
+          "k_grup"
+        ]
+      },
+      "bind": {
+        "table": "steps.sec.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sec.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kablo-kesiti.xlsx"
+    }
+  }
+}

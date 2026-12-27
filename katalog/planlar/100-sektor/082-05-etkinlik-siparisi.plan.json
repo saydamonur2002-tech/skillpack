@@ -1,0 +1,94 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "082-05-etkinlik-siparisi",
+  "version": "0.1.0",
+  "description": "Sektör 82, catering: 10 kişilik uydurma taban reçeteleri (yemek, bilesen, miktar_g; çorba, pilav, sütlaç) CSV'den okur, iki etkinlik için ayrı ayrı doğru orantıyla ölçekler (EV-31: 10 kişi, k = 1, değişmez; EV-32: 45 kişi, k = 4.5) ve tek sayfalık XLSX sipariş listesine yazar. Veriler uydurma örnektir (reçete, porsiyon, miktar, fiyat, tutar ve müşteri kodları gerçek değildir); çıktı resmî gıda etiketi, alerjen beyanı, fatura ya da ticari karar değildir.",
+  "inputs": {
+    "recete_csv": {
+      "description": "UTF-8 CSV; başlıkta yemek, bilesen, miktar_g (10 kişilik taban reçete, gram).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.recete_csv"
+      }
+    },
+    {
+      "id": "olcekle_ev31",
+      "skill": {
+        "name": "recipe-scale",
+        "version": "0.1.0",
+        "archive_sha256": "642fe827eda9aae6f834cf395f75715820e2fb79851feecdefa990ebb3148a59"
+      },
+      "params": {
+        "quantity_column": "miktar_g",
+        "base_batch": "10",
+        "target_batch": "10",
+        "output_column": "ev31_g"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "olcekle_ev32",
+      "skill": {
+        "name": "recipe-scale",
+        "version": "0.1.0",
+        "archive_sha256": "642fe827eda9aae6f834cf395f75715820e2fb79851feecdefa990ebb3148a59"
+      },
+      "params": {
+        "quantity_column": "miktar_g",
+        "base_batch": "10",
+        "target_batch": "45",
+        "output_column": "ev32_g"
+      },
+      "bind": {
+        "table": "steps.olcekle_ev31.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Siparis",
+        "number_columns": [
+          "miktar_g",
+          "ev31_g",
+          "ev32_g"
+        ]
+      },
+      "bind": {
+        "table": "steps.olcekle_ev32.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.olcekle_ev32.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "etkinlik-siparisi.xlsx"
+    }
+  }
+}

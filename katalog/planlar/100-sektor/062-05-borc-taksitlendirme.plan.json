@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "062-05-borc-taksitlendirme",
+  "version": "0.1.0",
+  "description": "Sektör 62, tahsilat: gecikmiş alacak için borç taksitlendirme planı. Yapılandırılacak gecikmiş alacakları (borc_id, musteri, anapara, aylik_oran, taksit_sayisi) CSV'den okur, loan-amortization-schedule ile her alacak için eşit taksitli (annüite) aylık ödeme planını 2 basamak half_up kuruş yuvarlamasıyla üretir (son taksit kalan anaparayı kapatacak biçimde düzeltilir) ve tek sayfalık XLSX'e yazar. Oran dönem (ay) başına orandır, yüzde değil. musteri sütunu plana taşınmaz. Aylık oranlar (0.02, 0.015, 0, 0.025) uydurma değerdir; 3095 sayılı Kanun ya da başka bir mevzuattan veya banka tablosundan alınmamıştır. Veriler uydurma örnektir: müşteri, fatura, tutar, tarih, oran ve tahsilat değerleri gerçek değildir; kısa kodlar kullanılmıştır. Çıktı hukuki, icra ya da muhasebe görüşü değildir.",
+  "inputs": {
+    "borc_csv": {
+      "description": "UTF-8 CSV; başlıkta borc_id (benzersiz), musteri, anapara (> 0, en çok 2 kesir), aylik_oran (0–1, oran olarak), taksit_sayisi (1–600, tam sayı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.borc_csv"
+      }
+    },
+    {
+      "id": "plan",
+      "skill": {
+        "name": "loan-amortization-schedule",
+        "version": "0.1.0",
+        "archive_sha256": "39854c45cee295b94a900ea872a843b8679ee963e8e534c3d0eb82f5ef8a5459"
+      },
+      "params": {
+        "loan_id_column": "borc_id",
+        "principal_column": "anapara",
+        "rate_column": "aylik_oran",
+        "periods_column": "taksit_sayisi",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Taksit plani",
+        "number_columns": [
+          "period",
+          "payment",
+          "interest",
+          "principal_paid",
+          "balance"
+        ]
+      },
+      "bind": {
+        "table": "steps.plan.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.plan.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "borc-taksitlendirme.xlsx"
+    }
+  }
+}

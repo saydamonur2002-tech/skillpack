@@ -1,0 +1,79 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "028-01-kira-artis",
+  "version": "0.1.0",
+  "description": "Sektör 28, kiralama: kira sözleşmeleri CSV'sinden (sozlesme, kiraci_kodu, kira, endeks, tavan; oranlar yüzde değil oran) her sözleşmeye tek dönemlik artış uygular: uygulanan oran = min(endeks, tavan), yeni kira = kira × (1 + oran), 2 basamak half_up; sonucu tek sayfalık XLSX'e yazar. Kiralama verileri uydurma örnektir; kiralar, endeks ve tavan oranları, depozitolar, kesintiler, doluluk, kiracı kodları ve tarihler gerçek değer değildir, resmi TÜFE/ÜFE tablosundan ya da kanun metninden kopyalanmamıştır; kişi adı yerine kod kullanılır.",
+  "inputs": {
+    "kira_csv": {
+      "description": "UTF-8 CSV; başlıkta sozlesme, kiraci_kodu, kira, endeks, tavan; endeks ve tavan oran olarak (0.25 = %25).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.kira_csv"
+      }
+    },
+    {
+      "id": "artis",
+      "skill": {
+        "name": "rent-indexation",
+        "version": "0.1.0",
+        "archive_sha256": "bf995f7a4f833db516553e6d3f4789cc1e03def702a4d8180e155f07fddac078"
+      },
+      "params": {
+        "rent_column": "kira",
+        "index_rate_column": "endeks",
+        "cap_rate_column": "tavan",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kira artis",
+        "number_columns": [
+          "kira",
+          "endeks",
+          "tavan",
+          "applied_rate",
+          "new_rent"
+        ]
+      },
+      "bind": {
+        "table": "steps.artis.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.artis.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kira-artis.xlsx"
+    }
+  }
+}

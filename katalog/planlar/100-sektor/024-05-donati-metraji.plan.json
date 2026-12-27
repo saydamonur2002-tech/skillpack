@@ -1,0 +1,104 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "024-05-donati-metraji",
+  "version": "0.1.0",
+  "description": "Sektör 24, inşaat: donatı metrajı. Donatı pozlarını (eleman, poz, cap mm, boy m açınım boyu, adet) CSV'den okur, rebar-weight ile ağırlık = π × d² × L × n × ρ / 4000000 (ρ sabit 7850 kg/m³ uydurma örnek değer, 2 basamak, half_up) hesaplar, çapa göre toplar ve tek sayfalık XLSX'e yazar. Bindirme, kanca ve fire bu zincirin işi değildir. Veriler uydurma örnektir: metrajlar, birim fiyatlar, iş süreleri, PV/EV/AC değerleri, donatı çap ve boyları, çelik yoğunluğu ve tarihler gerçek değer değildir; resmi birim fiyat tablosundan değer kopyalanmamıştır.",
+  "inputs": {
+    "donati_csv": {
+      "description": "UTF-8 CSV; başlıkta eleman, poz, cap (mm), boy (m), adet.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.donati_csv"
+      }
+    },
+    {
+      "id": "agirlik",
+      "skill": {
+        "name": "rebar-weight",
+        "version": "0.1.0",
+        "archive_sha256": "429d8927eaca64c816b2a8527eb82adabff38bb218dcf7bfedab73b104318472"
+      },
+      "params": {
+        "diameter": {
+          "column": "cap"
+        },
+        "length": {
+          "column": "boy"
+        },
+        "count": {
+          "column": "adet"
+        },
+        "density": {
+          "constant": "7850"
+        },
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "cap"
+        ],
+        "sum_columns": [
+          "weight_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.agirlik.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Donatı",
+        "number_columns": [
+          "cap",
+          "weight_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "donati-metraji.xlsx"
+    }
+  }
+}

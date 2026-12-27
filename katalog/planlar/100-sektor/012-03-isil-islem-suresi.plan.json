@@ -1,0 +1,83 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "012-03-isil-islem-suresi",
+  "version": "0.1.0",
+  "description": "Isıl işlem tutma süresi: parça listesini CSV'den okur, kesit kalınlığından 'her 25 mm kesit için 1 saat' genel pratik kural biçimiyle (rate 2.4 dk/mm, base 0 dk, en kısa süre 30 dk) tutma süresini dakika (tam sayı) ve saat (2 basamak) olarak half_up ile hesaplar ve XLSX'e yazar. Parametreler örnek amaçlıdır; belirli bir malzeme ya da işlem talimatı değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta parca, malzeme, islem, kalinlik_mm (yönetici kesit kalınlığı, mm).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "sure",
+      "skill": {
+        "name": "heat-treatment-time",
+        "version": "0.1.0",
+        "archive_sha256": "0085fa6c9a641b0e62a5d841dd070d686a41c479dc517106e8fe5144d82d829d"
+      },
+      "params": {
+        "thickness_column": "kalinlik_mm",
+        "rate": "2.4",
+        "base": "0",
+        "minimum": "30",
+        "minutes_column": "tutma_dk",
+        "decimals": 0,
+        "hours": {
+          "column": "tutma_saat",
+          "decimals": 2
+        }
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Isıl işlem",
+        "number_columns": [
+          "kalinlik_mm",
+          "tutma_dk",
+          "tutma_saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.sure.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sure.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "isil-islem-suresi.xlsx"
+    }
+  }
+}

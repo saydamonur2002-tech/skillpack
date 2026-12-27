@@ -1,0 +1,136 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "021-07-bertaraf-maliyeti",
+  "version": "0.1.0",
+  "description": "Sektör 21, atık yönetimi: sevkiyat CSV'sini (sevk_no, tesis, atik_kodu, miktar_ton) atık kodu başına yöntem ve ton başına birim maliyet tarifesi CSV'siyle atik_kodu üzerinden iç birleşimle birleştirir (tarifede olmayan kodun sevkiyatı düşer), her sevkiyatın maliyetini miktar_ton × birim_maliyet_tl (2 basamak, half_up) hesaplar, yöntem başına tonaj ve maliyeti toplar ve tek sayfalık XLSX'e yazar. Atık verileri (tonajlar, birim maliyetler, C/N ve nem değerleri, koordinatlar) uydurma örnektir, gerçek değer değildir.",
+  "inputs": {
+    "sevkiyat_csv": {
+      "description": "UTF-8 CSV; başlıkta sevk_no, tesis, atik_kodu, miktar_ton.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "tarife_csv": {
+      "description": "UTF-8 CSV; başlıkta atik_kodu, yontem, birim_maliyet_tl (TL/ton); atik_kodu tarifede benzersiz.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_sevkiyat",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sevkiyat_csv"
+      }
+    },
+    {
+      "id": "oku_tarife",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.tarife_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "atik_kodu"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_sevkiyat.result.table",
+        "right": "steps.oku_tarife.result.table"
+      }
+    },
+    {
+      "id": "maliyet",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "miktar_ton",
+        "right": {
+          "column": "birim_maliyet_tl"
+        },
+        "result_column": "maliyet_tl",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "yontem"
+        ],
+        "sum_columns": [
+          "miktar_ton",
+          "maliyet_tl"
+        ]
+      },
+      "bind": {
+        "table": "steps.maliyet.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Bertaraf maliyeti",
+        "number_columns": [
+          "miktar_ton",
+          "maliyet_tl"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "bertaraf-maliyeti.xlsx"
+    }
+  }
+}

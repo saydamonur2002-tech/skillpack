@@ -1,0 +1,83 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "006-06-takim-omru",
+  "version": "0.1.0",
+  "description": "Sektör 6, talaşlı imalat: takım/iş malzemesi kombinasyonlarını ve kesme hızlarını CSV'den okur, her satırda Taylor denklemiyle (V·T^n = C, T = (C/V)^(1/n)) n ve C satırdaki sütunlardan alınarak takım ömrünü dakika olarak (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta takim, takim_tipi, is_malzemesi, V_m_dak, n, C_m_dak (V ve C m/dak, n birimsiz).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "omur",
+      "skill": {
+        "name": "taylor-tool-life",
+        "version": "0.1.0",
+        "archive_sha256": "a24af1427431c1b1f18ebad448cea6caf0ba15ee7a0970b0a4184ef8b409e926"
+      },
+      "params": {
+        "speed_column": "V_m_dak",
+        "taylor_n": {
+          "column": "n"
+        },
+        "taylor_c": {
+          "column": "C_m_dak"
+        },
+        "output_column": "T_dak",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Takim omru",
+        "number_columns": [
+          "V_m_dak",
+          "n",
+          "C_m_dak",
+          "T_dak"
+        ]
+      },
+      "bind": {
+        "table": "steps.omur.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.omur.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "takim-omru.xlsx"
+    }
+  }
+}

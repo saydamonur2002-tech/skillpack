@@ -1,0 +1,89 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "045-09-konsinye-komisyon",
+  "version": "0.1.0",
+  "description": "Sektör 45, oto galeri: konsinye araç satışlarını CSV'den okur, satış tutarına blok (kademeli) komisyon uygular (0–250000 arası %5, 250000–750000 arası %3, 750000 üstü %2; her kademe yalnız kendi dilimine), komisyonu 2 basamağa half_up yuvarlar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: araç, stok, müşteri, satıcı ve galeri kodları, VIN'ler, tarihler, kilometreler, fiyatlar, komisyon oranları ve düzeltme yüzdeleri gerçek değer değildir; gerçek bir aracın, kişinin ya da galerinin verisinden alınmamıştır.",
+  "inputs": {
+    "konsinye_csv": {
+      "description": "UTF-8 CSV; başlıkta konsinye_no, sahip, sinif, satis_tutari.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.konsinye_csv"
+      }
+    },
+    {
+      "id": "komisyon",
+      "skill": {
+        "name": "tiered-rate-apply",
+        "version": "0.1.0",
+        "archive_sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb"
+      },
+      "params": {
+        "quantity_column": "satis_tutari",
+        "tiers": [
+          {
+            "up_to": "250000",
+            "price": "0.05"
+          },
+          {
+            "up_to": "750000",
+            "price": "0.03"
+          },
+          {
+            "up_to": null,
+            "price": "0.02"
+          }
+        ],
+        "output_column": "komisyon",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Konsinye komisyon",
+        "number_columns": [
+          "satis_tutari",
+          "komisyon"
+        ]
+      },
+      "bind": {
+        "table": "steps.komisyon.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.komisyon.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "konsinye-komisyon.xlsx"
+    }
+  }
+}

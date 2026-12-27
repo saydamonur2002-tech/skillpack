@@ -1,0 +1,90 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "025-01-beton-karisim",
+  "version": "0.1.0",
+  "description": "Sektör 25, hazır beton: karışım satırlarını (1 m³ için su, su/çimento oranı, hava yüzdesi, çimento/ince/iri agrega özgül ağırlıkları ve iri agrega kütlesi) CSV'den okur, mutlak hacim yöntemiyle 1 m³ başına çimento, su, ince agrega ve iri agrega kütlelerini (kg, 1 basamak, half_up; su yoğunluğu 1000 kg/m³ girdi) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; karışım oranları, özgül ağırlıklar, hava içerikleri, dayanımlar, mesafeler, hızlar ve tarihler gerçek değer değildir, standart tablolarından (TS EN 206, ACI 211, ASTM) değer alınmadı.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta karisim, su_kg, su_cimento, hava_yuzde, cimento_oa, ince_oa, iri_oa, iri_kg, not.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "concrete-mix-quantities",
+        "version": "0.1.0",
+        "archive_sha256": "cb6240c198e07e10865d0cf69a09eb4221af5d5a51e86202ef1d4c2175d4462a"
+      },
+      "params": {
+        "water_column": "su_kg",
+        "wc_ratio_column": "su_cimento",
+        "air_content_column": "hava_yuzde",
+        "cement_sg_column": "cimento_oa",
+        "fine_sg_column": "ince_oa",
+        "coarse_sg_column": "iri_oa",
+        "coarse_mass_column": "iri_kg",
+        "water_density": "1000",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Karisim",
+        "number_columns": [
+          "su_kg",
+          "su_cimento",
+          "hava_yuzde",
+          "cimento_oa",
+          "ince_oa",
+          "iri_oa",
+          "iri_kg",
+          "cement_kg",
+          "water_kg",
+          "fine_aggregate_kg",
+          "coarse_aggregate_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "beton-karisim.xlsx"
+    }
+  }
+}

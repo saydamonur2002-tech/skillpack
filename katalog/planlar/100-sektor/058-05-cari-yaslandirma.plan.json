@@ -1,0 +1,126 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "058-05-cari-yaslandirma",
+  "version": "0.1.0",
+  "description": "Sektör 58, muhasebe: cari hesap açık faturaları CSV'sini (fatura, cari, vade_tarihi, rapor_tarihi, tutar) okur, vade tarihinden rapor tarihine takvim günü farkını (gecikme günü; vadesi gelmemişte negatif) hesaplar, günleri bantlara ayırır (vadesi_gelmedi < 0, 0-30, 31-60, 61-90, 91+; alt sınır dahil), cari ve bant bazında tutarı toplar ve tek sayfalık XLSX'e yazar. Bant sınırları 0, 31, 61, 91 uydurma değerdir, mevzuattan alınmamıştır. Veriler uydurma örnektir; şirket, hesap, fiş, fatura, cari, banka hareketi kodları, tutarlar, kurlar, oranlar ve tarihler gerçek değer değildir. Şüpheli alacak karşılığı hesaplanmaz. Hiçbir çıktı denetim görüşü, hile tespiti, vergi ya da hukuki görüş değildir.",
+  "inputs": {
+    "fatura_csv": {
+      "description": "UTF-8 CSV; başlıkta fatura, cari, vade_tarihi, rapor_tarihi, tutar; tarihler YYYY-MM-DD, tutar ondalık metin.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.fatura_csv"
+      }
+    },
+    {
+      "id": "gun",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "vade_tarihi"
+        },
+        "end": {
+          "column": "rapor_tarihi"
+        },
+        "output_column": "gecikme_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "bant",
+      "skill": {
+        "name": "table-bucketize",
+        "version": "0.1.0",
+        "archive_sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600"
+      },
+      "params": {
+        "column": "gecikme_gun",
+        "breaks": [
+          "0",
+          "31",
+          "61",
+          "91"
+        ],
+        "labels": [
+          "vadesi_gelmedi",
+          "0-30",
+          "31-60",
+          "61-90",
+          "91+"
+        ],
+        "output_column": "bant"
+      },
+      "bind": {
+        "table": "steps.gun.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "cari",
+          "bant"
+        ],
+        "sum_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.bant.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Yaşlandırma",
+        "number_columns": [
+          "tutar"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "cari-yaslandirma.xlsx"
+    }
+  }
+}

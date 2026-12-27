@@ -1,0 +1,99 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "099-01-adam-saat-plani",
+  "version": "0.1.0",
+  "description": "Temizlik hizmetleri: alan listesini CSV'den okur, her alanın m²'sini saatlik temizlik verimine (m²/saat, aynı satırdaki sütun) bölerek adam-saat hesaplar (2 kesir basamağı, half_up), bina bazında alan m² ve adam-saat toplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir (alan, m², verim, personel, rota, puan ve fiyat değerleri gerçek değildir); bu çıktı resmî fiyat teklifi, iş sözleşmesi, hijyen sertifikası, iş güvenliği değerlendirmesi ya da müşteri taahhüdü değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV, virgül ayraçlı; başlıkta alan_kodu, bina, alan_m2, verim_m2_saat (verim sıfır değil).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "bol",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "alan_m2",
+        "denominator": {
+          "column": "verim_m2_saat"
+        },
+        "result_column": "adam_saat",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "bina"
+        ],
+        "sum_columns": [
+          "alan_m2",
+          "adam_saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.bol.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Adam-saat",
+        "number_columns": [
+          "alan_m2",
+          "adam_saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "adam-saat-plani.xlsx"
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "039-05-kredi-riski",
+  "version": "0.1.0",
+  "description": "Toptan ticaret: müşteri açık bakiye CSV'si (musteri, acik_bakiye; eksi bakiye müşteri alacağıdır) ile kredi limiti CSV'sini (musteri, kredi_limiti, vade_gun) musteri sütununda iç birleşimle birleştirir (iki tarafta da bulunmayan müşteri düşer), kredi kullanım oranı = açık bakiye / kredi limiti (4 basamak, half_up) hesaplar, 0.8 üst eşiğiyle (eşik dahil) high/ok işaretler ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: ürün, temsilci, müşteri kodları, tutarlar, oranlar ve limitler gerçek değer değildir.",
+  "inputs": {
+    "bakiye_csv": {
+      "description": "UTF-8 CSV; başlıkta musteri, acik_bakiye.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "limit_csv": {
+      "description": "UTF-8 CSV; başlıkta musteri, kredi_limiti, vade_gun; kredi_limiti sıfırdan büyük.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_bakiye",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.bakiye_csv"
+      }
+    },
+    {
+      "id": "oku_limit",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.limit_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "musteri"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_bakiye.result.table",
+        "right": "steps.oku_limit.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "acik_bakiye",
+        "denominator": {
+          "column": "kredi_limiti"
+        },
+        "result_column": "kullanim_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "kullanim_orani",
+        "upper": "0.8",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Kredi riski",
+        "number_columns": [
+          "acik_bakiye",
+          "kredi_limiti",
+          "vade_gun",
+          "kullanim_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.isaret.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "kredi-riski.xlsx"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "025-02-beton-dayanim",
+  "version": "0.1.0",
+  "description": "Sektör 25, hazır beton: numune başına su/çimento oranı ve 28 günlük basınç dayanımını (MPa) CSV'den okur, dayanımın su/çimento oranına en küçük kareler doğrusunu (eğim, kesişim, R²) kurar, her numuneye tahmin ve kalıntı ekler (2 basamak, half_up) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; karışım oranları, özgül ağırlıklar, hava içerikleri, dayanımlar, mesafeler, hızlar ve tarihler gerçek değer değildir, standart tablolarından (TS EN 206, ACI 211, ASTM) değer alınmadı.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta numune, su_cimento, dayanim_mpa.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "regresyon",
+      "skill": {
+        "name": "linear-regression-baseline",
+        "version": "0.1.0",
+        "archive_sha256": "5fd2c312354d393d98b806a9db98308a4be52c561adece392f3f3dc931bf7280"
+      },
+      "params": {
+        "x_column": "su_cimento",
+        "y_column": "dayanim_mpa",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Dayanim",
+        "number_columns": [
+          "su_cimento",
+          "dayanim_mpa",
+          "y_hat",
+          "residual",
+          "slope",
+          "intercept",
+          "r_squared"
+        ]
+      },
+      "bind": {
+        "table": "steps.regresyon.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.regresyon.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "beton-dayanim.xlsx"
+    }
+  }
+}

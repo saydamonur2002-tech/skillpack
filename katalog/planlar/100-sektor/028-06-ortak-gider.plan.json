@@ -1,0 +1,76 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "028-06-ortak-gider",
+  "version": "0.1.0",
+  "description": "Sektör 28, kiralama/mülk: bağımsız bölüm listesini (bolum, m2) CSV'den okur, 8437.50 TL aylık ortak gideri m² ağırlığıyla en büyük kalan (Hamilton) yöntemiyle kuruşa (2 basamak) dağıtır; paylar toplamı tam tutardır. Tek sayfalık XLSX'e yazar. Veriler uydurma örnektir (gerçek kira, depozito, gider, mülk değeri, tarih değildir); kiracı ve bölüm adları yerine kod kullanıldı.",
+  "inputs": {
+    "daire_csv": {
+      "description": "UTF-8 CSV; başlıkta bolum, m2 (m2 ondalık metin, nokta ayraç).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.daire_csv"
+      }
+    },
+    {
+      "id": "dagit",
+      "skill": {
+        "name": "table-allocate-by-weight",
+        "version": "0.1.0",
+        "archive_sha256": "d32954f316b293a80514de748c8e1de1467f168e7725bd983df8670b4cc6ff1c"
+      },
+      "params": {
+        "weight_column": "m2",
+        "amount": "8437.50",
+        "decimals": 2,
+        "output_column": "pay_tl"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Ortak gider",
+        "number_columns": [
+          "m2",
+          "pay_tl"
+        ]
+      },
+      "bind": {
+        "table": "steps.dagit.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.dagit.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "ortak-gider.xlsx"
+    }
+  }
+}

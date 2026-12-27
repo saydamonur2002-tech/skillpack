@@ -1,0 +1,117 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "086-04-iade-orani",
+  "version": "0.1.0",
+  "description": "Sektör 86, yayıncılık: kitap satış adetleri CSV'si ile iade adetleri CSV'sini kitap sütunuyla iç birleşimle birleştirir (table-join; eşi olmayan kitap düşer), iade oranı = iade_adet / satis_adet hesaplar (table-column-divide, 4 basamak half_up) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir (kısa kodlar gerçek kitap, yazar, yayınevi, matbaa ya da kişi değildir); çıktı dağıtım ya da iade sözleşmesi, fatura ya da ticari karar değildir.",
+  "inputs": {
+    "satis_csv": {
+      "description": "UTF-8 CSV; başlıkta kitap, satis_adet (sıfırdan büyük tam sayı).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "iade_csv": {
+      "description": "UTF-8 CSV; başlıkta kitap, iade_adet.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_satis",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.satis_csv"
+      }
+    },
+    {
+      "id": "oku_iade",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.iade_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "kitap"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_satis.result.table",
+        "right": "steps.oku_iade.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "iade_adet",
+        "denominator": {
+          "column": "satis_adet"
+        },
+        "result_column": "iade_orani",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "İade oranı",
+        "number_columns": [
+          "satis_adet",
+          "iade_adet",
+          "iade_orani"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "iade-orani.xlsx"
+    }
+  }
+}

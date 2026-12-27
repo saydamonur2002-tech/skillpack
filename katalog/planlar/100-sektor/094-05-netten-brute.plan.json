@@ -1,0 +1,121 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "094-05-netten-brute",
+  "version": "0.1.0",
+  "description": "Sektör 94, insan kaynakları: çalışanların bir ay için hedef net ücretini ve önceki kümülatif matrahını CSV'den okur, payroll-net-to-gross ile 0.01 adımlı brüt üzerinde ikiye bölme aramasıyla brütü bulur, o brütle kesintileri, matrahları, gelir ve damga vergisini ve hesaplanan neti ekler; tek sayfalık XLSX'e yazar. Parametreler 094-04 ile aynı uydurma değerlerdir (0.14 ve 0.01 kesinti, 150000 tavan; dilimler 110000 / 230000 / 870000 sınırlarıyla 0.15, 0.20, 0.27, 0.35; damga 0.00759; 2 basamak). Bütün kodlar, tarihler, ücretler, oranlar, tavanlar, dilimler ve eşikler uydurma örnektir; gerçek resmî değer değildir. Çıktı bordro, resmî izin ya da kıdem hesabı, işe alım kararı ya da hukuki görüş değildir.",
+  "inputs": {
+    "hedef_csv": {
+      "description": "UTF-8 CSV; başlıkta calisan, ay, hedef_net, onceki_matrah; onceki_matrah en çok 2 kesir basamaklı, yılın ilk ayında 0.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.hedef_csv"
+      }
+    },
+    {
+      "id": "brut",
+      "skill": {
+        "name": "payroll-net-to-gross",
+        "version": "0.1.0",
+        "archive_sha256": "eedc8bfefa76654ed0a58f9fe17319f64c92c20771c34dc65b10cb7d880ed89a"
+      },
+      "params": {
+        "id_column": "calisan",
+        "net_column": "hedef_net",
+        "prior_base_column": "onceki_matrah",
+        "deductions": [
+          {
+            "name": "sgk_isci",
+            "rate": "0.14",
+            "ceiling": "150000"
+          },
+          {
+            "name": "issizlik_isci",
+            "rate": "0.01",
+            "ceiling": "150000"
+          }
+        ],
+        "brackets": [
+          {
+            "upto": "110000",
+            "rate": "0.15"
+          },
+          {
+            "upto": "230000",
+            "rate": "0.20"
+          },
+          {
+            "upto": "870000",
+            "rate": "0.27"
+          },
+          {
+            "upto": null,
+            "rate": "0.35"
+          }
+        ],
+        "stamp_rate": "0.00759",
+        "gross_column": "brut",
+        "base_column": "gv_matrahi",
+        "cum_base_column": "kumulatif_matrah",
+        "income_tax_column": "gelir_vergisi",
+        "stamp_column": "damga_vergisi",
+        "computed_net_column": "hesaplanan_net",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Netten brute",
+        "number_columns": [
+          "hedef_net",
+          "onceki_matrah",
+          "brut",
+          "sgk_isci",
+          "issizlik_isci",
+          "gv_matrahi",
+          "kumulatif_matrah",
+          "gelir_vergisi",
+          "damga_vergisi",
+          "hesaplanan_net"
+        ]
+      },
+      "bind": {
+        "table": "steps.brut.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.brut.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "netten-brute.xlsx"
+    }
+  }
+}

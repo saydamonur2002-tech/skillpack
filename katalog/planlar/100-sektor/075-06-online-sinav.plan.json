@@ -1,0 +1,84 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "075-06-online-sinav",
+  "version": "0.1.0",
+  "description": "Sektör 75, kurs ve eğitim merkezi: online sınav kâğıtlarını CSV'den okur, her satırda net = doğru − yanlış / 3 ve puan = 50 + net × 2 (kesin netten) hesaplar, soru sayısı 30 ile doğru + yanlış üst sınırını denetler ve tek sayfalık XLSX'e yazar. Yanlış götürü katsayısı 3, taban puan 50, net başına puan 2 ve soru sayısı 30 uydurma değerdir; yönetmelikten ya da ÖSYM'den alınmamıştır. Veriler uydurma örnektir (kursiyer, kurs, tarih ve tutar değerleri gerçek değildir). Çıktı resmî sınav sonucu, yerleştirme puanı ya da kursiyer hakkında değerlendirme değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta kursiyer, sinav, dogru, yanlis; dogru ve yanlis baştaki sıfırsız tam sayı.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "puanla",
+      "skill": {
+        "name": "exam-net-score",
+        "version": "0.1.0",
+        "archive_sha256": "25bf10c7a35a859a4ed141afdc046b5b85c7e5b1efd5a3268fd0d06b967ef086"
+      },
+      "params": {
+        "correct_column": "dogru",
+        "wrong_column": "yanlis",
+        "wrong_per_correct": 3,
+        "question_count": 30,
+        "base_score": "50",
+        "points_per_net": "2",
+        "net_column": "net",
+        "score_column": "puan",
+        "net_decimals": 2,
+        "score_decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Online sinav",
+        "number_columns": [
+          "dogru",
+          "yanlis",
+          "net",
+          "puan"
+        ]
+      },
+      "bind": {
+        "table": "steps.puanla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.puanla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "online-sinav.xlsx"
+    }
+  }
+}

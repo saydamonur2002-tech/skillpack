@@ -1,0 +1,98 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "076-07-butce-payi",
+  "version": "0.1.0",
+  "description": "Sektör 76, belediye bütçesi: harcama kayıtlarını CSV'den okur, müdürlük bazında harcama_tl toplar (kalem sütunu düşer), toplamı uydurma 800000 TL toplam ödeneğe (sabit payda) böler, pay 4 basamak half_up yuvarlanır ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; mahalle, müdürlük, bütçe kalemi, otopark kodları, tutarlar, ödenekler, kapasiteler, tarihler ve eşikler gerçek değildir, hiçbir kanun, tarife ya da meclis kararından alınmamıştır. Çıktı resmî bütçe raporu, tahakkuk, fatura ya da ruhsat kararı değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta mudurluk, kalem, harcama_tl (nokta ayraçlı ondalık, eksi düzeltme kaydı olabilir).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "mudurluk"
+        ],
+        "sum_columns": [
+          "harcama_tl"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "pay",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "harcama_tl",
+        "denominator": {
+          "constant": "800000"
+        },
+        "result_column": "odenek_payi",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Bütçe payı",
+        "number_columns": [
+          "harcama_tl",
+          "odenek_payi"
+        ]
+      },
+      "bind": {
+        "table": "steps.pay.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.pay.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "butce-payi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "091-02-sure-hesabi",
+  "version": "0.1.0",
+  "description": "Hukuk bürosu: tebliğ tarihli süre listesini (dosya, avukat kodu, işlem, tebliğ tarihi, süre miktarı, birim gun/hafta/ay/yil) CSV'den okur; başlangıç günü sayılmadan ham son günü, adli tatil kuralını (20 Temmuz–31 Ağustos arasında biten süre 7 Eylül'e) ve ardından hafta sonu ile istekteki uydurma tatil listesine göre izleyen iş gününü uygulayıp son günü ve uzatma gün sayısını tek sayfalık XLSX'e yazar. Tatil listesi uydurmadır, resmî takvim değildir. Resmî süre tespiti ya da hukuki görüş değildir; her sonucu dosyadan sorumlu avukat denetlemelidir.",
+  "inputs": {
+    "sure_csv": {
+      "description": "UTF-8 CSV; başlıkta dosya, avukat, islem, teblig (YYYY-MM-DD), sure (baştaki sıfırsız pozitif tam sayı), birim (gun, hafta, ay ya da yil).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.sure_csv"
+      }
+    },
+    {
+      "id": "sure",
+      "skill": {
+        "name": "legal-deadline-calc",
+        "version": "0.1.0",
+        "archive_sha256": "5128c46bb785e7de1a239b200f2f46434491eced45616ec469c2eb6a7318ae8d"
+      },
+      "params": {
+        "start_column": "teblig",
+        "amount_column": "sure",
+        "unit_column": "birim",
+        "holidays": [
+          "2026-01-01",
+          "2026-03-20",
+          "2026-03-21",
+          "2026-04-23",
+          "2026-08-30",
+          "2026-10-29",
+          "2025-10-29",
+          "2025-08-30",
+          "2027-01-01",
+          "2027-04-23"
+        ],
+        "judicial_recess": true,
+        "deadline_column": "son_gun",
+        "extension_column": "uzatma_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Süre hesabı",
+        "number_columns": [
+          "sure",
+          "uzatma_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.sure.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sure.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "sure-hesabi.xlsx"
+    }
+  }
+}

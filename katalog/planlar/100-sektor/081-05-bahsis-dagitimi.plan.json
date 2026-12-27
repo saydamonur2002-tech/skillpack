@@ -1,0 +1,76 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "081-05-bahsis-dagitimi",
+  "version": "0.1.0",
+  "description": "Sektör 81, restoran: garson kodu ve çalışılan saat CSV'sini okur, 1500.00 tutarındaki uydurma toplam bahşişi saat ağırlığına göre en büyük kalan (Hamilton) yöntemiyle kuruş katlarında dağıtır (payların toplamı tam tutar) ve tek sayfalık XLSX'e yazar. Yasal ve bordro sonuçları kapsam dışıdır. Veriler uydurma örnektir; çıktı resmî fatura, bordro, vergi belgesi ya da ticari karar değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta garson (kısa kod), saat (≥ 0).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "dagit",
+      "skill": {
+        "name": "table-allocate-by-weight",
+        "version": "0.1.0",
+        "archive_sha256": "d32954f316b293a80514de748c8e1de1467f168e7725bd983df8670b4cc6ff1c"
+      },
+      "params": {
+        "weight_column": "saat",
+        "amount": "1500.00",
+        "decimals": 2,
+        "output_column": "bahsis_payi"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Bahsis",
+        "number_columns": [
+          "saat",
+          "bahsis_payi"
+        ]
+      },
+      "bind": {
+        "table": "steps.dagit.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.dagit.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "bahsis-dagitimi.xlsx"
+    }
+  }
+}

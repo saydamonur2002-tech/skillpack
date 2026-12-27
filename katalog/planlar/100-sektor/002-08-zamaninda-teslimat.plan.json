@@ -1,0 +1,169 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "002-08-zamaninda-teslimat",
+  "version": "0.1.0",
+  "description": "Zamanında teslimat (OTD): sipariş satırlarını CSV'den okur, gecikme = teslim − vade takvim günü hesaplar, −3..0 gün penceresine göre low (erken), ok (zamanında), high (geç) işaretler, müşteri ve durum başına sipariş sayısını müşteri toplamıyla birleştirip oran = adet / toplam (4 basamak, half_up) hesaplar ve XLSX'e yazar. OTD oranı durum 'ok' satırıdır.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta siparis, musteri, vade_tarihi, teslim_tarihi; tarihler YYYY-MM-DD.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "gecikme",
+      "skill": {
+        "name": "date-diff-days",
+        "version": "0.1.0",
+        "archive_sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2"
+      },
+      "params": {
+        "start": {
+          "column": "vade_tarihi"
+        },
+        "end": {
+          "column": "teslim_tarihi"
+        },
+        "output_column": "gecikme_gun"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "isaret",
+      "skill": {
+        "name": "table-threshold-flag",
+        "version": "0.1.0",
+        "archive_sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04"
+      },
+      "params": {
+        "column": "gecikme_gun",
+        "lower": "-3",
+        "upper": "0",
+        "output_column": "durum"
+      },
+      "bind": {
+        "table": "steps.gecikme.result.table"
+      }
+    },
+    {
+      "id": "say_durum",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "musteri",
+          "durum"
+        ],
+        "output_column": "adet"
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    },
+    {
+      "id": "say_toplam",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "musteri"
+        ],
+        "output_column": "toplam"
+      },
+      "bind": {
+        "table": "steps.isaret.result.table"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "musteri"
+        ]
+      },
+      "bind": {
+        "left": "steps.say_durum.result.table",
+        "right": "steps.say_toplam.result.table"
+      }
+    },
+    {
+      "id": "oran",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "adet",
+        "denominator": {
+          "column": "toplam"
+        },
+        "result_column": "oran",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "OTD",
+        "number_columns": [
+          "adet",
+          "toplam",
+          "oran"
+        ]
+      },
+      "bind": {
+        "table": "steps.oran.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.oran.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "zamaninda-teslimat.xlsx"
+    }
+  }
+}

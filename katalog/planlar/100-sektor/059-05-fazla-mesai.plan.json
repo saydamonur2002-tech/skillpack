@@ -1,0 +1,139 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "059-05-fazla-mesai",
+  "version": "0.1.0",
+  "description": "Sektör 59, ücret ve bordro: günlük puantajı CSV'den okur, günlük saatleri table-group-sum ile çalışan-hafta başına haftalık toplama çevirir, overtime-hours ile haftalık sınırı aşan fazla mesai saatini bulur, table-column-multiply ile zamlı saat ücretiyle çarpar, çalışan bazında table-group-sum ile toplar ve tek sayfalık XLSX'e yazar. Uydurma parametreler: haftalık sınır 45 saat; zamlı saat ücreti veride hazır verilir (uydurma saatlik ücret × uydurma katsayı 1.5: 301.60 × 1.5 = 452.40, 274.90 × 1.5 = 412.35); fazla mesai ücreti 2 kesir basamağı, half_up. Bütün oran, tavan, dilim, damga oranı, kıdem tavanı, asgari gün, ihbar bandı ve haftalık sınır değerleri uydurma örnek değerdir; İş Kanunu, SGK ya da Gelir Vergisi mevzuatından alınmamıştır. Çalışan, sicil, departman kodları, ücretler ve tarihler uydurmadır. Hiçbir çıktı hukuki, vergi ya da SGK görüşü değildir.",
+  "inputs": {
+    "puantaj_csv": {
+      "description": "UTF-8 CSV; başlıkta calisan, hafta, tarih, saat, zamli_saat_ucreti; bir satır bir çalışanın bir günü, saat ondalık saat.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.puantaj_csv"
+      }
+    },
+    {
+      "id": "haftalik",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "calisan",
+          "hafta",
+          "zamli_saat_ucreti"
+        ],
+        "sum_columns": [
+          "saat"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "mesai",
+      "skill": {
+        "name": "overtime-hours",
+        "version": "0.1.0",
+        "archive_sha256": "b226710384df35cb0664c69f986a7056105e0dd78266a4e3ff2388f015be62f8"
+      },
+      "params": {
+        "hours_column": "saat",
+        "weekly_limit": "45"
+      },
+      "bind": {
+        "table": "steps.haftalik.result.table"
+      }
+    },
+    {
+      "id": "ucret",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "overtime_hours",
+        "right": {
+          "column": "zamli_saat_ucreti"
+        },
+        "result_column": "fazla_mesai_ucreti",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.mesai.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "calisan"
+        ],
+        "sum_columns": [
+          "saat",
+          "normal_hours",
+          "overtime_hours",
+          "fazla_mesai_ucreti"
+        ]
+      },
+      "bind": {
+        "table": "steps.ucret.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Fazla mesai",
+        "number_columns": [
+          "saat",
+          "normal_hours",
+          "overtime_hours",
+          "fazla_mesai_ucreti"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "fazla-mesai.xlsx"
+    }
+  }
+}

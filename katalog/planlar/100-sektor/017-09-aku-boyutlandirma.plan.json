@@ -1,0 +1,86 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "017-09-aku-boyutlandirma",
+  "version": "0.1.0",
+  "description": "Sektör 17, güneş enerjisi: şebekeden bağımsız sistemlerin günlük enerji ihtiyacı, otonomi gün sayısı, deşarj derinliği, akü bankası gerilimi, verim ve tek akü kapasitesini CSV'den okur, her sistem için gerekli akü bankası kapasitesini C = E·gün / (DoD·η·V) (Ah), kullanılabilir enerjiyi (Wh) ve paralel akü sayısını ceil(C / tek akü Ah) hesaplar (2 basamak, half_up) ve tek sayfalık XLSX'e yazar. Sıcaklık, yaşlanma ve deşarj hızı düzeltmesi yapılmaz; değerler örnektir.",
+  "inputs": {
+    "yuk_csv": {
+      "description": "UTF-8 CSV; başlıkta sistem, aku_tipi, gunluk_wh (Wh/gün), otonomi_gun, dod (oran, 0–1), gerilim_v (akü bankası nominal gerilimi), verim (oran, 0–1), birim_ah (aynı gerilimde bir paralel kolun kapasitesi, Ah).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.yuk_csv"
+      }
+    },
+    {
+      "id": "boyutla",
+      "skill": {
+        "name": "battery-sizing",
+        "version": "0.1.0",
+        "archive_sha256": "7c9982c87bf179515c5cb10726f9e4337ddd094c1cc8477bfbf884403e85215c"
+      },
+      "params": {
+        "energy_column": "gunluk_wh",
+        "days_column": "otonomi_gun",
+        "dod_column": "dod",
+        "voltage_column": "gerilim_v",
+        "efficiency_column": "verim",
+        "unit_capacity_column": "birim_ah",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Akü",
+        "number_columns": [
+          "gunluk_wh",
+          "otonomi_gun",
+          "dod",
+          "gerilim_v",
+          "verim",
+          "birim_ah",
+          "capacity_ah",
+          "usable_wh",
+          "battery_count"
+        ]
+      },
+      "bind": {
+        "table": "steps.boyutla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.boyutla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "aku-boyutlandirma.xlsx"
+    }
+  }
+}

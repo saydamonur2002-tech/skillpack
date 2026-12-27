@@ -1,0 +1,97 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "011-02-koli-agirligi",
+  "version": "0.1.0",
+  "description": "Sektör 11, lojistik ve ambalaj: çeki listesini (koli, kalem, adet, birim ağırlık; koli darası adet 1 olan DARA kalemi) CSV'den okur, satır ağırlığını adet × birim ağırlık (3 basamak, half_up) hesaplar, koli başına brüt ağırlığı toplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "ceki_csv": {
+      "description": "UTF-8 CSV; başlıkta koli_no, kalem, adet, birim_agirlik_kg; koli darası kalem DARA, adet 1 satırıdır.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.ceki_csv"
+      }
+    },
+    {
+      "id": "carp",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "adet",
+        "right": {
+          "column": "birim_agirlik_kg"
+        },
+        "result_column": "agirlik_kg",
+        "decimals": 3,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "koli_no"
+        ],
+        "sum_columns": [
+          "agirlik_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.carp.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Koli agirligi",
+        "number_columns": [
+          "agirlik_kg"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "koli-agirligi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "043-01-tank-kalibrasyon",
+  "version": "0.1.0",
+  "description": "Sektör 43, akaryakıt: T-1 tankının seviye ölçümlerini (cm) CSV'den okur, istekte verilen uydurma dik silindir benzeri kalibrasyon cetveliyle (cm → litre, parçalı doğrusal aradeğerleme, 1 kesir basamağı, half_up) litreye çevirir ve tek sayfalık XLSX'e yazar. Bütün veriler uydurma örnektir: tank, pompa, istasyon, ürün ve belge kodları, tarihler, litreler, sıcaklıklar, katsayılar, fiyatlar ve vergi tutarları gerçek değer değildir. Cetvel hiçbir gerçek tankın cetveli değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta tarih, tank, seviye_cm (T-1 tankı, cetvel aralığı 0–250 cm).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "cevir",
+      "skill": {
+        "name": "tank-strapping-lookup",
+        "version": "0.1.0",
+        "archive_sha256": "1c3af35ca0437a25d401c969ef0cd7f516da79de262caf13cf8efe61f7b58182"
+      },
+      "params": {
+        "level_column": "seviye_cm",
+        "calibration": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "10",
+            "1180"
+          ],
+          [
+            "50",
+            "6100"
+          ],
+          [
+            "100",
+            "12250"
+          ],
+          [
+            "150",
+            "18400"
+          ],
+          [
+            "200",
+            "24550"
+          ],
+          [
+            "250",
+            "30650"
+          ]
+        ],
+        "output_column": "litre",
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Tank kalibrasyon",
+        "number_columns": [
+          "seviye_cm",
+          "litre"
+        ]
+      },
+      "bind": {
+        "table": "steps.cevir.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.cevir.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "tank-kalibrasyon.xlsx"
+    }
+  }
+}

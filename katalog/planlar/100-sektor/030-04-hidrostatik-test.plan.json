@@ -1,0 +1,80 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "030-04-hidrostatik-test",
+  "version": "0.1.0",
+  "description": "Sektör 30, denetim: boru hatlarının tasarım basıncı (bar) ile test ve tasarım sıcaklığındaki izin verilen gerilmelerini (MPa) CSV'den okur, pressure-test-value ile P_t = max(k1·P_d·S_t/S_d, k2·P_d) hidrostatik test basıncını ve belirleyici terimi (oran/taban; eşitlik taban) k1 = 1.2, k2 = 1.4, 2 basamak half_up ile hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; ekipman, denetçi ve tesisat kodları gerçek kişi ya da kurum değildir, değerler hiçbir standart ya da yönetmelik tablosundan alınmamıştır. k1 ve k2 örnek katsayıdır; PED, EN 13445, ASME ya da İş Ekipmanları Yönetmeliği değeri değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta hat_kodu, akiskan, Pd_bar, St_MPa, Sd_MPa.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "hesapla",
+      "skill": {
+        "name": "pressure-test-value",
+        "version": "0.1.0",
+        "archive_sha256": "f59b5a69588ea2a1b15580f3c0059afdcb0f9047a080088c705df61d2f1dc953"
+      },
+      "params": {
+        "design_pressure_column": "Pd_bar",
+        "test_stress_column": "St_MPa",
+        "design_stress_column": "Sd_MPa",
+        "k1": "1.2",
+        "k2": "1.4",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Hidrostatik test",
+        "number_columns": [
+          "Pd_bar",
+          "St_MPa",
+          "Sd_MPa",
+          "test_pressure"
+        ]
+      },
+      "bind": {
+        "table": "steps.hesapla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.hesapla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "hidrostatik-test.xlsx"
+    }
+  }
+}

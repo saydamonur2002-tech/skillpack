@@ -1,0 +1,134 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "046-04-metal-portfoy",
+  "version": "0.1.0",
+  "description": "Sektör 46, kuyumculuk: müşteri portföyü CSV'sini (musteri, metal, miktar_g) uydurma gram fiyat tablosu CSV'siyle (metal, gram_fiyat) metal kodunda iç birleşimle birleştirir (fiyatı olmayan metal düşer), deger = miktar_g × gram_fiyat (2 basamak, half_up) hesaplar, müşteri bazında toplar ve tek sayfalık XLSX'e yazar. Fiyatlar (AU 3000.00, AG 37.25, PD 1500.00) gerçek piyasa fiyatı değildir. Kuyumculuk verileri uydurma örnektir: ürün, parti, müşteri ve tedarikçi kodları, gramlar, milyemler, has gram fiyatları ve tutarlar gerçek değer değildir; gerçek piyasa fiyatı ya da kur yoktur.",
+  "inputs": {
+    "portfoy_csv": {
+      "description": "UTF-8 CSV; başlıkta musteri, metal (kod, ör. AU, AG), miktar_g (gram).",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "fiyat_csv": {
+      "description": "UTF-8 CSV; başlıkta metal, gram_fiyat (uydurma birim fiyat).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_portfoy",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.portfoy_csv"
+      }
+    },
+    {
+      "id": "oku_fiyat",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.fiyat_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "metal"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_portfoy.result.table",
+        "right": "steps.oku_fiyat.result.table"
+      }
+    },
+    {
+      "id": "deger",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "miktar_g",
+        "right": {
+          "column": "gram_fiyat"
+        },
+        "result_column": "deger",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "musteri"
+        ],
+        "sum_columns": [
+          "deger"
+        ]
+      },
+      "bind": {
+        "table": "steps.deger.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Portfoy",
+        "number_columns": [
+          "deger"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "metal-portfoy.xlsx"
+    }
+  }
+}

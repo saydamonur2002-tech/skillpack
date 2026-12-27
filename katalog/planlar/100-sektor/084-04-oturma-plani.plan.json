@@ -1,0 +1,86 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "084-04-oturma-plani",
+  "version": "0.1.0",
+  "description": "Oturma planı: salon CSV'sini okur, her salonda net alan = alan − kullanılamayan alan (boş hücre 0) ve kapasite = ⌊net alan / düzen tipinin kişi başı normu⌋ hesaplar (seating-capacity), tek sayfalık XLSX'e yazar. Normlar (tiyatro 0.8, sınıf 1.4, ziyafet 1.2, kokteyl 0.6 m²/kişi) uydurma, ders kitabı yaklaşığıdır, yönetmelik değeri değildir; çıktı resmî yangın, güvenlik ya da kapasite onayı değildir.",
+  "inputs": {
+    "salon_csv": {
+      "description": "UTF-8 CSV; başlıkta salon, alan_m2, duzen, kullanilamaz_m2; alan > 0, kullanilamaz_m2 boş ya da ≥ 0, duzen norm anahtarlarından biri (harf duyarlı).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.salon_csv"
+      }
+    },
+    {
+      "id": "kapasite",
+      "skill": {
+        "name": "seating-capacity",
+        "version": "0.1.0",
+        "archive_sha256": "d6aa77fdee137203f7fe440158c325b87c0fe772ccacda042641345ae5f37f94"
+      },
+      "params": {
+        "area_column": "alan_m2",
+        "layout_column": "duzen",
+        "unusable_column": "kullanilamaz_m2",
+        "norms": {
+          "tiyatro": "0.8",
+          "sınıf": "1.4",
+          "ziyafet": "1.2",
+          "kokteyl": "0.6"
+        },
+        "net_area_column": "net_alan_m2",
+        "norm_column": "norm_m2",
+        "capacity_column": "kapasite"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Oturma plani",
+        "number_columns": [
+          "alan_m2",
+          "net_alan_m2",
+          "norm_m2",
+          "kapasite"
+        ]
+      },
+      "bind": {
+        "table": "steps.kapasite.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.kapasite.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "oturma-plani.xlsx"
+    }
+  }
+}

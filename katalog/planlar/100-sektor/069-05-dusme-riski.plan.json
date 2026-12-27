@@ -1,0 +1,89 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "069-05-dusme-riski",
+  "version": "0.1.0",
+  "description": "Sektör 69, hasta ve yaşlı bakımı: hasta başına Morse düşme ölçeğinin altı madde puanını (dusme, ikincil, destek, iv, yuruyus, bilinc) CSV'den okur, morse-fall-score ile toplam puanı (0–125) ve istekte verilen 25 ve 45 eşiklerine göre düzeyi (low, moderate, high; alt sınır dahil) ekler ve tek sayfalık XLSX'e yazar. 25 ve 45 sözleşme örneklerindeki eşiklerdir; kurum eşiği değildir, puanlar uydurmadır, mevzuattan ya da kılavuzdan alınmamıştır. Veriler uydurma örnektir (hasta, personel, bakıcı, vardiya ve puan değerleri gerçek değildir). Çıktı tıbbi tanı, bakım planı, ilaç dozu önerisi ya da klinik karar değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta hasta, dusme, ikincil, destek, iv, yuruyus, bilinc; hücreler maddenin izinli puan metni.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "puanla",
+      "skill": {
+        "name": "morse-fall-score",
+        "version": "0.1.0",
+        "archive_sha256": "d4c841545a23de99cb6258e2f8ebde820a7243471fecd967c8e7234b995f98da"
+      },
+      "params": {
+        "item_columns": {
+          "history_of_falling": "dusme",
+          "secondary_diagnosis": "ikincil",
+          "ambulatory_aid": "destek",
+          "iv_access": "iv",
+          "gait": "yuruyus",
+          "mental_status": "bilinc"
+        },
+        "total_column": "morse_toplam",
+        "level_column": "morse_risk",
+        "moderate_from": 25,
+        "high_from": 45
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Morse",
+        "number_columns": [
+          "dusme",
+          "ikincil",
+          "destek",
+          "iv",
+          "yuruyus",
+          "bilinc",
+          "morse_toplam"
+        ]
+      },
+      "bind": {
+        "table": "steps.puanla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.puanla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "morse-dusme.xlsx"
+    }
+  }
+}

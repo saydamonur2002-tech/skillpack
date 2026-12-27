@@ -1,0 +1,120 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "048-03-filo-takip",
+  "version": "0.1.0",
+  "description": "Sektör 48, filo: günlük araç hareket kayıtlarını (arac, tarih, durum, km) CSV'den okur; aynı okunan tablodan iki ayrı özet çıkarır: araç başına toplam km (table-group-sum) ve durum (aktif, bakimda, pasif) başına kayıt sayısı (table-group-count). İki özetin anahtarları farklı olduğundan tek tabloda birleştirilmez; her biri ayrı tek sayfalık XLSX'e yazılır. Veriler uydurma örnektir: araç, sürücü kodları, km'ler, litreler, tutarlar, tarihler ve puanlar gerçek değer değildir.",
+  "inputs": {
+    "hareket_csv": {
+      "description": "UTF-8 CSV; başlıkta arac, tarih, durum, km; durum aktif, bakimda ya da pasif.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.hareket_csv"
+      }
+    },
+    {
+      "id": "km_topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "arac"
+        ],
+        "sum_columns": [
+          "km"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "durum_say",
+      "skill": {
+        "name": "table-group-count",
+        "version": "0.1.0",
+        "archive_sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df"
+      },
+      "params": {
+        "keys": [
+          "durum"
+        ],
+        "output_column": "kayit_sayisi"
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz_km",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Arac km",
+        "number_columns": [
+          "km"
+        ]
+      },
+      "bind": {
+        "table": "steps.km_topla.result.table"
+      }
+    },
+    {
+      "id": "yaz_durum",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Durum sayisi",
+        "number_columns": [
+          "kayit_sayisi"
+        ]
+      },
+      "bind": {
+        "table": "steps.durum_say.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo_km": {
+      "from": "steps.km_topla.result.table",
+      "encoding": "json"
+    },
+    "tablo_durum": {
+      "from": "steps.durum_say.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi_km": {
+      "from": "steps.yaz_km.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "arac-km.xlsx"
+    },
+    "calisma_kitabi_durum": {
+      "from": "steps.yaz_durum.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "durum-sayisi.xlsx"
+    }
+  }
+}

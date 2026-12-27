@@ -1,0 +1,117 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "012-10-metal-fiyat-takibi",
+  "version": "0.1.0",
+  "description": "Metal fiyat takibi: eldeki metal stokunu (metal, miktar_ton) ve günlük fiyat listesini (tarih, metal, fiyat_usd_ton) iki CSV'den okur, metal sütunuyla iç birleşimle birleştirir (her stok satırı her fiyat günüyle eşleşir), deger_usd = miktar_ton × fiyat_usd_ton (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar.",
+  "inputs": {
+    "stok_csv": {
+      "description": "UTF-8 CSV; başlıkta metal, miktar_ton.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "fiyat_csv": {
+      "description": "UTF-8 CSV; başlıkta tarih, metal, fiyat_usd_ton (USD/ton).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_stok",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.stok_csv"
+      }
+    },
+    {
+      "id": "oku_fiyat",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.fiyat_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "metal"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_stok.result.table",
+        "right": "steps.oku_fiyat.result.table"
+      }
+    },
+    {
+      "id": "deger",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "miktar_ton",
+        "right": {
+          "column": "fiyat_usd_ton"
+        },
+        "result_column": "deger_usd",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Metal fiyat",
+        "number_columns": [
+          "miktar_ton",
+          "fiyat_usd_ton",
+          "deger_usd"
+        ]
+      },
+      "bind": {
+        "table": "steps.deger.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.deger.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "metal-fiyat-takibi.xlsx"
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "021-01-tonaj-beyani",
+  "version": "0.1.0",
+  "description": "Sektör 21, atık yönetimi: atık teslim kayıtlarını (tarih, kod, ton) CSV'den okur, atık kodunu EWC/LoW altı haneli biçim, bölüm 01–20 ve tesisin izinli kod listesiyle doğrular, normalleştirilmiş kod (ewc_code) ve tehlikeli bilgisi (ewc_hazardous) başına tonajı toplar ve tek sayfalık XLSX'e yazar. Geçersiz kodlu satırlar düşmez; boş ewc_code/ewc_hazardous anahtarıyla tek bir grupta toplanır. Veriler uydurma örnektir; tonajlar, birim değerler, kapasiteler, C/N değerleri ve eşikler gerçek değer değildir. İzinli kod listesi de uydurma örnektir.",
+  "inputs": {
+    "atik_csv": {
+      "description": "UTF-8 CSV; başlıkta tarih, kod, ton (ton ondalık metin, nokta ayraç).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.atik_csv"
+      }
+    },
+    {
+      "id": "dogrula",
+      "skill": {
+        "name": "ewc-code-validate",
+        "version": "0.1.0",
+        "archive_sha256": "d927b7d63572f37dae08bc0e7ea270a78d8d284bbad2f3b5a1ff653ac1ae4bca"
+      },
+      "params": {
+        "code_column": "kod",
+        "allowed_codes": [
+          "17 01 01",
+          "170106*",
+          "17 05 04",
+          "15 01 01",
+          "17 02 01"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "ewc_code",
+          "ewc_hazardous"
+        ],
+        "sum_columns": [
+          "ton"
+        ]
+      },
+      "bind": {
+        "table": "steps.dogrula.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Tonaj beyanı",
+        "number_columns": [
+          "ton"
+        ]
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.topla.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "tonaj-beyani.xlsx"
+    }
+  }
+}

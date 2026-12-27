@@ -1,0 +1,136 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "039-08-brut-kar-marji",
+  "version": "0.1.0",
+  "description": "Sektör 39, toptan ticaret: ürün bazında dönem satış tutarı CSV'si ile ürün bazında satılan malın maliyeti CSV'sini urun sütununda iç birleşimle birleştirir, brüt kârı (satış − maliyet) ve brüt kâr marjını (brüt kâr / satış, 4 basamak, half_up) hesaplar ve XLSX'e yazar. Her CSV'de ürün başına tek satır vardır; yalnız bir tabloda geçen ürün düşer. Toptan ticaret verileri uydurma örnektir: müşteri, ürün, fatura, sevkiyat ve bölge kodları, tarihler, tutarlar ve faiz oranı gerçek değer değildir; gerçek bir firmanın verisi ya da resmî oran tablosu kullanılmadı.",
+  "inputs": {
+    "satis_csv": {
+      "description": "UTF-8 CSV; başlıkta urun, urun_adi, satis_tutari; ürün başına bir satır, satış tutarı sıfır olamaz.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "maliyet_csv": {
+      "description": "UTF-8 CSV; başlıkta urun, maliyet_tutari; ürün başına bir satır.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku_satis",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.satis_csv"
+      }
+    },
+    {
+      "id": "oku_maliyet",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.maliyet_csv"
+      }
+    },
+    {
+      "id": "birlestir",
+      "skill": {
+        "name": "table-join",
+        "version": "0.1.0",
+        "archive_sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf"
+      },
+      "params": {
+        "keys": [
+          "urun"
+        ]
+      },
+      "bind": {
+        "left": "steps.oku_satis.result.table",
+        "right": "steps.oku_maliyet.result.table"
+      }
+    },
+    {
+      "id": "kar",
+      "skill": {
+        "name": "table-column-subtract",
+        "version": "0.1.0",
+        "archive_sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66"
+      },
+      "params": {
+        "minuend_column": "satis_tutari",
+        "subtrahend": {
+          "column": "maliyet_tutari"
+        },
+        "result_column": "brut_kar"
+      },
+      "bind": {
+        "table": "steps.birlestir.result.table"
+      }
+    },
+    {
+      "id": "marj",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "brut_kar",
+        "denominator": {
+          "column": "satis_tutari"
+        },
+        "result_column": "brut_kar_marji",
+        "decimals": 4,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.kar.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Brut kar marji",
+        "number_columns": [
+          "satis_tutari",
+          "maliyet_tutari",
+          "brut_kar",
+          "brut_kar_marji"
+        ]
+      },
+      "bind": {
+        "table": "steps.marj.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.marj.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "brut-kar-marji.xlsx"
+    }
+  }
+}

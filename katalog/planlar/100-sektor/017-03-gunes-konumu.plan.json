@@ -1,0 +1,78 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "017-03-gunes-konumu",
+  "version": "0.1.0",
+  "description": "Sektör 17, güneş enerjisi: saha adı, UTC tarih-saat, enlem ve boylam satırlarını CSV'den okur, her satır için NOAA/Spencer formülleriyle güneşin geometrik yüksekliğini ve kuzeyden saat yönünde azimutunu (derece, 3 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Zaman yalnız UTC'dir (yerel saat dönüşümü yok); atmosferik kırılma düzeltmesi yoktur, ufuk altındaki güneş eksi yükseklikle yazılır.",
+  "inputs": {
+    "konum_csv": {
+      "description": "UTF-8 CSV; başlıkta saha, zaman_utc (YYYY-MM-DD HH:MM ya da YYYY-MM-DD HH:MM:SS, UTC), enlem (kuzey artı, derece), boylam (doğu artı, derece).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.konum_csv"
+      }
+    },
+    {
+      "id": "konum",
+      "skill": {
+        "name": "solar-position",
+        "version": "0.1.0",
+        "archive_sha256": "4a7367d9bbe6cbd4e3f765c5f6ca084695b38157c5c0dee4af6e4d6c463ffb12"
+      },
+      "params": {
+        "datetime_column": "zaman_utc",
+        "latitude_column": "enlem",
+        "longitude_column": "boylam",
+        "decimals": 3
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Gunes konumu",
+        "number_columns": [
+          "enlem",
+          "boylam",
+          "elevation",
+          "azimuth"
+        ]
+      },
+      "bind": {
+        "table": "steps.konum.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.konum.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "gunes-konumu.xlsx"
+    }
+  }
+}

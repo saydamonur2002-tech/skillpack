@@ -1,0 +1,123 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "062-02-dso",
+  "version": "0.1.0",
+  "description": "Sektör 62, tahsilat: ortalama tahsil süresi (DSO = dönem sonu alacak bakiyesi / dönem satışı × dönem gün sayısı). Müşteri-dönem satırlarını (donem, gun_sayisi, musteri, alacak_bakiye, satis) CSV'den okur, table-group-sum ile donem ve gun_sayisi anahtarlarıyla alacak ve satışı kesin toplar (musteri düşer), table-column-multiply ile alacak × gün (alacak_gun, 2 basamak; kesin), table-column-divide ile alacak_gun / satis (dso_gun, 1 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Çarpma bölmeden önce yapılır; ara yuvarlama yoktur. Veriler uydurma örnektir: müşteri, fatura, tutar, tarih, oran ve tahsilat değerleri gerçek değildir; kısa kodlar kullanılmıştır. Çıktı hukuki, icra ya da muhasebe görüşü değildir.",
+  "inputs": {
+    "bakiye_csv": {
+      "description": "UTF-8 CSV; başlıkta donem (YYYY-MM), gun_sayisi (dönemin takvim günü; aynı dönemde her satırda aynı metin), musteri, alacak_bakiye (dönem sonu), satis (dönem satışı; dönem toplamı sıfır olamaz).",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.bakiye_csv"
+      }
+    },
+    {
+      "id": "topla",
+      "skill": {
+        "name": "table-group-sum",
+        "version": "0.1.0",
+        "archive_sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512"
+      },
+      "params": {
+        "keys": [
+          "donem",
+          "gun_sayisi"
+        ],
+        "sum_columns": [
+          "alacak_bakiye",
+          "satis"
+        ]
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "carp",
+      "skill": {
+        "name": "table-column-multiply",
+        "version": "0.1.0",
+        "archive_sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412"
+      },
+      "params": {
+        "left_column": "alacak_bakiye",
+        "right": {
+          "column": "gun_sayisi"
+        },
+        "result_column": "alacak_gun",
+        "decimals": 2,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.topla.result.table"
+      }
+    },
+    {
+      "id": "bol",
+      "skill": {
+        "name": "table-column-divide",
+        "version": "0.1.0",
+        "archive_sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e"
+      },
+      "params": {
+        "numerator_column": "alacak_gun",
+        "denominator": {
+          "column": "satis"
+        },
+        "result_column": "dso_gun",
+        "decimals": 1,
+        "rounding": "half_up"
+      },
+      "bind": {
+        "table": "steps.carp.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "DSO",
+        "number_columns": [
+          "gun_sayisi",
+          "alacak_bakiye",
+          "satis",
+          "alacak_gun",
+          "dso_gun"
+        ]
+      },
+      "bind": {
+        "table": "steps.bol.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.bol.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "dso.xlsx"
+    }
+  }
+}

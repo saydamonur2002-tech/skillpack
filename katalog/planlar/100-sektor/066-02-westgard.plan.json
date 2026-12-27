@@ -1,0 +1,79 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "066-02-westgard",
+  "version": "0.1.0",
+  "description": "Laboratuvar iç kalite kontrol: tek kontrol materyalinin tek düzeyine ait, koşu sırasıyla dizilmiş ölçümleri CSV'den okur, uydurma hedef ortalama 120 ve sd 4 ile Westgard çok kurallı denetimi (1-2s, 1-3s, 2-2s, R-4s, 4-1s, 10x; sınır kesin büyüktür) uygular; z (2 basamak, half_up), kurallar ve durum (accept/warning/reject) sütunlarını ekleyip XLSX'e yazar. Laboratuvar verileri uydurma örnektir; kontrol materyali, koşular, hedef ortalama (120) ve standart sapma (4) uydurma değerdir, kılavuzdan, kit prospektüsünden ya da mevzuattan alınmamıştır. Hiçbir çıktı tıbbi tanı, klinik karar, sonuç onayı, akreditasyon denetimi ya da tedavi önerisi değildir.",
+  "inputs": {
+    "csv_text": {
+      "description": "UTF-8 CSV; başlıkta kosu, materyal, deger; satır sırası ölçüm sırasıdır, tek materyal ve tek düzey.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.csv_text"
+      }
+    },
+    {
+      "id": "denetle",
+      "skill": {
+        "name": "westgard-rules",
+        "version": "0.1.0",
+        "archive_sha256": "1f851ecc77430c066703cda3ae568c06ca01310db50f9245159bf61a06aa8d34"
+      },
+      "params": {
+        "value_column": "deger",
+        "mean": "120",
+        "sd": "4",
+        "z_column": "z",
+        "rule_column": "kurallar",
+        "status_column": "durum",
+        "decimals": 2
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Westgard",
+        "number_columns": [
+          "deger",
+          "z"
+        ]
+      },
+      "bind": {
+        "table": "steps.denetle.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.denetle.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "westgard.xlsx"
+    }
+  }
+}

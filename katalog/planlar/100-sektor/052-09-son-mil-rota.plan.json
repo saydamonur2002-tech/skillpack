@@ -1,0 +1,81 @@
+{
+  "plan_format": "skillchain-plan/0.1",
+  "name": "052-09-son-mil-rota",
+  "version": "0.1.0",
+  "description": "Sektör 52, kurye ve son mil teslimat: ikinci son mil rotası. Teslim duraklarını düzlem koordinatıyla (x_m, y_m, metre) CSV'den okur, depodan değil kuryenin araç değiştirdiği AKT-3 aktarma noktasından başlayarak en yakın komşu sezgiseliyle ziyaret sırasını kurar (başlangıca dönüş yok; eşit uzaklıkta girdi satır sırası önce olan seçilir; uzaklık düz çizgi, 1 basamak half_up, kümülatif kesin toplamın yuvarlanmışı) ve tek sayfalık XLSX'e yazar. Sıra optimal rota değildir. Veriler uydurma örnektir: gönderi, kurye, bölge, depo, durak ve müşteri kodları, adresler, koordinatlar, mesafeler, ücretler, tutarlar, tarihler ve saatler gerçek değer değildir; kişi adı, gerçek adres ve telefon yoktur.",
+  "inputs": {
+    "durak_csv": {
+      "description": "UTF-8 CSV; başlıkta durak, x_m, y_m (düzlem koordinatı, metre); durak kodları benzersiz.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "oku",
+      "skill": {
+        "name": "csv-table-read",
+        "version": "0.1.0",
+        "archive_sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696"
+      },
+      "params": {
+        "delimiter": ","
+      },
+      "bind": {
+        "csv_text": "inputs.durak_csv"
+      }
+    },
+    {
+      "id": "sirala",
+      "skill": {
+        "name": "route-nearest-neighbor",
+        "version": "0.1.0",
+        "archive_sha256": "7d79e84d723a7296aecea11dd4ed62fe38fcf05b7ccee3f9227a6dbd062c56b4"
+      },
+      "params": {
+        "id_column": "durak",
+        "x_column": "x_m",
+        "y_column": "y_m",
+        "start_id": "AKT-3",
+        "return_to_start": false,
+        "decimals": 1
+      },
+      "bind": {
+        "table": "steps.oku.result.table"
+      }
+    },
+    {
+      "id": "yaz",
+      "skill": {
+        "name": "table-xlsx-write",
+        "version": "0.1.0",
+        "archive_sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b"
+      },
+      "params": {
+        "sheet_name": "Son mil rota",
+        "number_columns": [
+          "x_m",
+          "y_m",
+          "sequence",
+          "leg_distance",
+          "cumulative_distance"
+        ]
+      },
+      "bind": {
+        "table": "steps.sirala.result.table"
+      }
+    }
+  ],
+  "outputs": {
+    "tablo": {
+      "from": "steps.sirala.result.table",
+      "encoding": "json"
+    },
+    "calisma_kitabi": {
+      "from": "steps.yaz.result.xlsx_base64",
+      "encoding": "base64",
+      "file_name": "son-mil-rota.xlsx"
+    }
+  }
+}

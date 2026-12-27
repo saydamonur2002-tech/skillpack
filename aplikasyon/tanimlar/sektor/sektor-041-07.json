@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-041-07",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "041-07-kohort-elde-tutma",
+ "aciklama": "Sektör 41, e-ticaret: sipariş CSV'sini (siparis, musteri, tarih, tutar) okur, date-to-period ile tarih sütununu aylık döneme (YYYY-MM, ay sütunu) çevirir, cohort-retention ile her müşteriyi ilk sipariş ayına (kohort) atar ve her kohort için verideki son aya kadar her ayda en az bir siparişi olan müşteri sayısını ve elde tutma oranını (2 basamak, half_up) yeni tablo olarak üretir, tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: sipariş, müşteri, ürün ve kargo kodları, tarihler, tutarlar, oranlar ve desiler gerçek değer değildir; gerçek bir pazar yerinin komisyon tablosundan ya da bir firmanın verisinden alınmamıştır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-041-07",
+  "alan": "E-ticaret",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "041-07-kohort-elde-tutma",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/041-07-kohort-elde-tutma.plan.json",
+  "sha256": "e4a183823ecd409ba1af4b9703a0aa4e5feb99ff40617b560d4b28d53b8a5f2a"
+ },
+ "beceriler": [
+  {
+   "ad": "cohort-retention",
+   "surum": "0.1.0",
+   "sha256": "30811c10592e976821d3ab3d09561c6a95ff622f84b549d6196e234dd55d9d39",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/cohort-retention-0.1.0.zip"
+  },
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "date-to-period",
+   "surum": "0.1.0",
+   "sha256": "f90792b2e6ecbc693d73b4f2552d50ff03411e8a998ea640599857ad88a3b869",
+   "arsiv": "beceriler/10-kisisel-organizasyon/date-to-period-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "041-07",
+  "ui_kind": "form"
+ }
+}

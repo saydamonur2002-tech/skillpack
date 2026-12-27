@@ -1,0 +1,71 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-pdf-onar",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "pdf-onar",
+ "aciklama": "Repair a damaged or irregular Base64-encoded PDF by opening it with pypdf 6.17.0's lenient reader (strict=False) and rewriting all its pages into a clean PDF; no repair is guaranteed.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-pdf-onar",
+  "alan": "Ofis ve Belge İşleri",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-pdf-onar",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-pdf-onar.plan.json",
+  "sha256": "17094fd277fae5090f9020d2f9e48d204555a706160ec604dee0f441f3ac7ca5"
+ },
+ "beceriler": [
+  {
+   "ad": "pdf-onar",
+   "surum": "0.1.0",
+   "sha256": "48eb3eb5b49249034fa71247396a78af3de9d7e6a3d96b6ef5c67368f545ebcb",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-onar-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "pdf_base64"
+  ],
+  "properties": {
+   "pdf_base64": {
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "pdf_base64"
+  ],
+  "properties": {
+   "pdf_base64": {
+    "description": "pypdf PdfWriter.write baytlarının Base64 metni.",
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "pdf-onar",
+  "ui_kind": "form"
+ }
+}

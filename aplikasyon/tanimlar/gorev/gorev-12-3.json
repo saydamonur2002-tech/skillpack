@@ -1,0 +1,90 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-12-3",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Sınav oluşturma",
+ "aciklama": "Sınav oluşturucu, soru ve puan",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-12-3",
+  "alan": "Diğer → Ofis / Matematik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-12-3",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-12-3.plan.json",
+  "sha256": "7b2f22b0b3a7c50f831c0eb122eb742d8fb8c91a9869232c5979ab31e9142196"
+ },
+ "beceriler": [
+  {
+   "ad": "question-shuffle",
+   "surum": "0.1.0",
+   "sha256": "a172146c889938cd8c3e16d59bee3dcd0ccf2cfaad4df344abd03b6a653c0959",
+   "arsiv": "beceriler/12-egitim/question-shuffle-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "items",
+   "seed"
+  ],
+  "properties": {
+   "items": {
+    "items": {
+     "maxLength": 128,
+     "minLength": 0,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": true
+   },
+   "seed": {
+    "maximum": 4294967295,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "items"
+  ],
+  "properties": {
+   "items": {
+    "items": {
+     "maxLength": 128,
+     "minLength": 0,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": true
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "12.3",
+  "ui_kind": "uygulama"
+ }
+}

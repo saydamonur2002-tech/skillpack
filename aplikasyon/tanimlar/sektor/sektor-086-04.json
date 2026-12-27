@@ -1,0 +1,121 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-086-04",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "086-04-iade-orani",
+ "aciklama": "Sektör 86, yayıncılık: kitap satış adetleri CSV'si ile iade adetleri CSV'sini kitap sütunuyla iç birleşimle birleştirir (table-join; eşi olmayan kitap düşer), iade oranı = iade_adet / satis_adet hesaplar (table-column-divide, 4 basamak half_up) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir (kısa kodlar gerçek kitap, yazar, yayınevi, matbaa ya da kişi değildir); çıktı dağıtım ya da iade sözleşmesi, fatura ya da ticari karar değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-086-04",
+  "alan": "Yayıncılık ve medya",
+  "kuyruk": "ofis"
+ },
+ "plan": {
+  "ad": "086-04-iade-orani",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/086-04-iade-orani.plan.json",
+  "sha256": "31b728175b46fd008d3d4a6a37bd2d7d8134ec5892c943320fc6f188258455bd"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-divide",
+   "surum": "0.1.0",
+   "sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-divide-0.1.0.zip"
+  },
+  {
+   "ad": "table-join",
+   "surum": "0.1.0",
+   "sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-join-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "iade_csv",
+   "satis_csv"
+  ],
+  "properties": {
+   "iade_csv": {
+    "type": "string"
+   },
+   "satis_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 170000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "086-04",
+  "ui_kind": "form"
+ }
+}

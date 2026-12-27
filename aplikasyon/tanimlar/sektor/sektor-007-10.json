@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-007-10",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "007-10-kalip-bakim",
+ "aciklama": "Sektör 7, plastik: kalıp bakım kayıtlarını (kalıp, son bakım tarihi, bakım aralığı gün) CSV'den okur, son bakıma aralığı ekleyerek sonraki bakım tarihini bulur, sonraki bakımı 2026-12-31 dahil öncesine düşen (bu ay sonuna kadar bakımı gelen ya da gecikmiş) kalıpları süzer ve tek sayfalık XLSX'e yazar.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-007-10",
+  "alan": "Plastik enjeksiyon",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "007-10-kalip-bakim",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/007-10-kalip-bakim.plan.json",
+  "sha256": "697962e8d3c0342a56e77938bc30f7cbbec7aa6b4fa604f0cde4298993a9fe98"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "date-add-days",
+   "surum": "0.1.0",
+   "sha256": "e9aee083e35e8e49d0d4916529e7c3b22e6513ddc3a39d923d5d2b8a336b384c",
+   "arsiv": "beceriler/10-kisisel-organizasyon/date-add-days-0.1.0.zip"
+  },
+  {
+   "ad": "table-filter-rows",
+   "surum": "0.1.0",
+   "sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-filter-rows-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "007-10",
+  "ui_kind": "form"
+ }
+}

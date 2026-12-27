@@ -1,0 +1,54 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-extractive-summary",
+ "version": "0.1.0",
+ "description": "extractive-summary becerisini tek başına çalıştırır.",
+ "inputs": {
+  "count": {
+   "schema": {
+    "maximum": 20,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "language": {
+   "schema": {
+    "enum": [
+     "tr",
+     "en"
+    ]
+   }
+  },
+  "text": {
+   "schema": {
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "extractive-summary",
+    "version": "0.1.0",
+    "archive_sha256": "7cb490335767044353cf81d92f2739a5e6f9324eb168619a6a58cce7bb45a90b"
+   },
+   "params": {},
+   "bind": {
+    "count": "inputs.count",
+    "language": "inputs.language",
+    "text": "inputs.text"
+   }
+  }
+ ],
+ "outputs": {
+  "selected": {
+   "from": "steps.calistir.result.selected",
+   "encoding": "json"
+  },
+  "summary": {
+   "from": "steps.calistir.result.summary",
+   "encoding": "json"
+  }
+ }
+}

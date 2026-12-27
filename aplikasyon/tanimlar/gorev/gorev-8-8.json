@@ -1,0 +1,110 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-8-8",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Sürüm kontrolü",
+ "aciklama": "Commit grafiği, diff, dal yönetimi",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-8-8",
+  "alan": "Yazılım",
+  "kuyruk": "yazilim"
+ },
+ "plan": {
+  "ad": "sp03-8-8",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-8-8.plan.json",
+  "sha256": "20b88b080b4c65e73764085509e4a270b3ff25cbe30a8ffc8208ac9f9bd09f03"
+ },
+ "beceriler": [
+  {
+   "ad": "git-diff-parse",
+   "surum": "0.1.0",
+   "sha256": "0348ee71cd3a78888f07ffb0fe810a1e0aa1b2a8852051ec04033937c9895ce7",
+   "arsiv": "beceriler/08-yazilim-gelistirme/git-diff-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "hunks"
+  ],
+  "properties": {
+   "hunks": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "new_count": {
+       "maximum": 1000000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "new_start": {
+       "maximum": 1000000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "old_count": {
+       "maximum": 1000000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "old_start": {
+       "maximum": 1000000,
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "old_start",
+      "old_count",
+      "new_start",
+      "new_count"
+     ],
+     "type": "object"
+    },
+    "maxItems": 8192,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kod_calistirma"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "git-checkout",
+   "git-commit"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "8.8",
+  "ui_kind": "uygulama"
+ }
+}

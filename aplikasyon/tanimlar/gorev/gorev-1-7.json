@@ -1,0 +1,121 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-1-7",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "PDF imzalama",
+ "aciklama": "Belge, imza alanı, kimlik ve son onay",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-1-7",
+  "alan": "Ofis",
+  "kuyruk": "ofis"
+ },
+ "plan": {
+  "ad": "sp03-1-7",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-1-7.plan.json",
+  "sha256": "141109071e1a841c5c114bb6b80d31b0e149b9f6d9ccfd5639fbfd5008f03756"
+ },
+ "beceriler": [
+  {
+   "ad": "pdf-private-key-sign",
+   "surum": "0.1.0",
+   "sha256": "f094bdaa41188d561147f8b50bcfb22961d8937c0a648c94c26f840af1960428",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-private-key-sign-0.1.0.zip"
+  },
+  {
+   "ad": "pdf-signature-prepare",
+   "surum": "0.1.0",
+   "sha256": "16b5a19269d3471b38299a6ad1a4ba83ccc7246067a6a0eb90367a4f70e38eda",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-signature-prepare-0.1.0.zip"
+  },
+  {
+   "ad": "pdf-signature-verify",
+   "surum": "0.1.1",
+   "sha256": "14ddfce03cd3c7403036c6a71a67d94d9f6017158d7b1878221582e482bf18c4",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/pdf-signature-verify-0.1.1.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "certificate_base64",
+   "pdf_base64",
+   "pkcs8_der_base64",
+   "reference_time"
+  ],
+  "properties": {
+   "certificate_base64": {
+    "maxLength": 5464,
+    "minLength": 4,
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "pdf_base64": {
+    "maxLength": 26668,
+    "minLength": 4,
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "pkcs8_der_base64": {
+    "maxLength": 5464,
+    "minLength": 4,
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "reference_time": {
+    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "pdf",
+   "reason",
+   "valid"
+  ],
+  "properties": {
+   "pdf": {
+    "maxLength": 50668,
+    "minLength": 4,
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "reason": {
+    "enum": [
+     "valid",
+     "untrusted_certificate",
+     "certificate_time",
+     "document_digest",
+     "signature"
+    ]
+   },
+   "valid": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 35000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "1.7",
+  "ui_kind": "form"
+ }
+}

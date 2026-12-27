@@ -1,0 +1,112 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-15-8",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Sertifika yönetimi",
+ "aciklama": "Sertifika ayrıntısı, süre, yenileme onayı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-15-8",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-15-8",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-15-8.plan.json",
+  "sha256": "777b622b890e7b377b2768a39bfea567adab941bd32437cc28aacef1fbf412f7"
+ },
+ "beceriler": [
+  {
+   "ad": "x509-certificate-parse",
+   "surum": "0.1.0",
+   "sha256": "ee8fadb2c255fd96d2508d6d0c1a0b20ed1eeab6c101bd9b330440babb05bd22",
+   "arsiv": "beceriler/15-ag-ve-guvenlik/x509-certificate-parse-0.1.0.zip"
+  },
+  {
+   "ad": "x509-expiry-check",
+   "surum": "0.1.0",
+   "sha256": "d905b518ef2cdcd54f1488921cfc843b29a11ad91d883c0b34b0fc9e217044ee",
+   "arsiv": "beceriler/15-ag-ve-guvenlik/x509-expiry-check-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "as_of",
+   "der_base64"
+  ],
+  "properties": {
+   "as_of": {
+    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+    "type": "string"
+   },
+   "der_base64": {
+    "maxLength": 10924,
+    "minLength": 0,
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "not_after",
+   "not_before",
+   "serial",
+   "sha256",
+   "status",
+   "subject"
+  ],
+  "properties": {
+   "not_after": {
+    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+    "type": "string"
+   },
+   "not_before": {
+    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+    "type": "string"
+   },
+   "serial": {
+    "pattern": "^-?[0-9]+$",
+    "type": "string"
+   },
+   "sha256": {
+    "pattern": "^[0-9a-f]{64}$",
+    "type": "string"
+   },
+   "status": {
+    "enum": [
+     "not-yet-valid",
+     "valid",
+     "expired"
+    ]
+   },
+   "subject": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag_yonetimi"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 25000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "15.8",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-1-14",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Form ve anket hazırlama",
+ "aciklama": "Form oluşturucu, alanlar, canlı önizleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-1-14",
+  "alan": "Ofis",
+  "kuyruk": "ofis"
+ },
+ "plan": {
+  "ad": "sp03-1-14",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-1-14.plan.json",
+  "sha256": "027a01844323517861bc2ed4c29c99be54d55136f642296c9da9e7ee951f321e"
+ },
+ "beceriler": [
+  {
+   "ad": "form-field-schema",
+   "surum": "0.1.0",
+   "sha256": "9771f6778c6f4b7b6251fa69fc56decda3d6548fcbdf7ee43cd68e45b13e15eb",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/form-field-schema-0.1.0.zip"
+  },
+  {
+   "ad": "form-response-validate",
+   "surum": "0.1.0",
+   "sha256": "188beb7e0f51a125993faee5610637d991c1a422275e52df8c5e63698f26391c",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/form-response-validate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "answers",
+   "fields"
+  ],
+  "properties": {
+   "answers": {
+    "additionalProperties": {
+     "maxLength": 1024,
+     "minLength": 0,
+     "type": "string"
+    },
+    "maxProperties": 100,
+    "type": "object"
+   },
+   "fields": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      },
+      "required": {
+       "type": "boolean"
+      },
+      "type": {
+       "enum": [
+        "string",
+        "integer",
+        "boolean"
+       ]
+      }
+     },
+     "required": [
+      "name",
+      "type",
+      "required"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "missing",
+   "schema",
+   "valid"
+  ],
+  "properties": {
+   "missing": {
+    "items": {
+     "maxLength": 64,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": true
+   },
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "additionalProperties": {
+      "const": false
+     },
+     "properties": {
+      "additionalProperties": {
+       "additionalProperties": false,
+       "properties": {
+        "type": {
+         "enum": [
+          "string",
+          "integer",
+          "boolean"
+         ]
+        }
+       },
+       "required": [
+        "type"
+       ],
+       "type": "object"
+      },
+      "maxProperties": 100,
+      "type": "object"
+     },
+     "required": {
+      "items": {
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 100,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "type": {
+      "const": "object"
+     }
+    },
+    "required": [
+     "type",
+     "properties",
+     "required",
+     "additionalProperties"
+    ],
+    "type": "object"
+   },
+   "valid": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 71000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "1.14",
+  "ui_kind": "uygulama"
+ }
+}

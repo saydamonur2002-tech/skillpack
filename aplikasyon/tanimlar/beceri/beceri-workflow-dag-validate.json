@@ -1,0 +1,94 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-workflow-dag-validate",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "workflow-dag-validate",
+ "aciklama": "Validate directed acyclicity.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-workflow-dag-validate",
+  "alan": "Yazılım Geliştirme",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-workflow-dag-validate",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-workflow-dag-validate.plan.json",
+  "sha256": "cf8680c5fc6a5db3a80382ddc2a79ece6786efcc4dfef9b3cf03989f5b7a7ec5"
+ },
+ "beceriler": [
+  {
+   "ad": "workflow-dag-validate",
+   "surum": "0.1.0",
+   "sha256": "8586b3c810a60578522797de1118759fc6e9348e8860f543faa1e71774ae7ff3",
+   "arsiv": "beceriler/08-yazilim-gelistirme/workflow-dag-validate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "edges",
+   "nodes"
+  ],
+  "properties": {
+   "edges": {
+    "items": {
+     "items": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
+     },
+     "maxItems": 2,
+     "minItems": 2,
+     "type": "array",
+     "uniqueItems": false
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": true
+   },
+   "nodes": {
+    "items": {
+     "maxLength": 64,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": true
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "acyclic"
+  ],
+  "properties": {
+   "acyclic": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "workflow-dag-validate",
+  "ui_kind": "form"
+ }
+}

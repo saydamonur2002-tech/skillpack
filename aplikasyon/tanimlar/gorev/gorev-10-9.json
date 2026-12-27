@@ -1,0 +1,136 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-10-9",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Bilgi arşivi oluşturma",
+ "aciklama": "Bilgi rafı, arama, etiketler",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-10-9",
+  "alan": "Diğer → Ofis / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-10-9",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-10-9.plan.json",
+  "sha256": "b900e416e7230a6713ac1c995870641e3c127c1a41e6db213ee1252b0073dc52"
+ },
+ "beceriler": [
+  {
+   "ad": "archive-manifest",
+   "surum": "0.1.0",
+   "sha256": "2ab2d3a8e2200b82799e8b34eef93c229fab773fdc61b3418652e9187d508266",
+   "arsiv": "beceriler/03-internet-ve-bilgi/archive-manifest-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "files"
+  ],
+  "properties": {
+   "files": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "bytes": {
+       "maximum": 1000000000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "path": {
+       "maxLength": 128,
+       "minLength": 1,
+       "type": "string"
+      },
+      "sha256": {
+       "maxLength": 64,
+       "minLength": 64,
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "sha256",
+      "bytes"
+     ],
+     "type": "object"
+    },
+    "maxItems": 200,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "files",
+   "total_bytes"
+  ],
+  "properties": {
+   "files": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "bytes": {
+       "maximum": 1000000000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "path": {
+       "maxLength": 128,
+       "minLength": 1,
+       "type": "string"
+      },
+      "sha256": {
+       "maxLength": 64,
+       "minLength": 64,
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "sha256",
+      "bytes"
+     ],
+     "type": "object"
+    },
+    "maxItems": 200,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "total_bytes": {
+    "maximum": 200000000000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kisisel_veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "10.9",
+  "ui_kind": "uygulama"
+ }
+}

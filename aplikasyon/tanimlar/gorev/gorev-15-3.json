@@ -1,0 +1,97 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-15-3",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Ağ trafiği izleme",
+ "aciklama": "Trafik grafiği, zaman filtresi",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-15-3",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-15-3",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-15-3.plan.json",
+  "sha256": "24eb6c43248c07f4f9c6fbb0d0e49119757dc5627034b5f936cea10e3e443f8b"
+ },
+ "beceriler": [
+  {
+   "ad": "packet-header-parse",
+   "surum": "0.1.0",
+   "sha256": "d000f23ccbd872108af56a26b5678e5ff52af282bbc60d0fdaf17f2f08127857",
+   "arsiv": "beceriler/15-ag-ve-guvenlik/packet-header-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "header_hex"
+  ],
+  "properties": {
+   "header_hex": {
+    "pattern": "^[0-9a-f]{40}$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "destination",
+   "header_bytes",
+   "protocol",
+   "source",
+   "total_length",
+   "version"
+  ],
+  "properties": {
+   "destination": {
+    "type": "string"
+   },
+   "header_bytes": {
+    "const": 20
+   },
+   "protocol": {
+    "maximum": 255,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "source": {
+    "type": "string"
+   },
+   "total_length": {
+    "maximum": 65535,
+    "minimum": 20,
+    "type": "integer"
+   },
+   "version": {
+    "const": 4
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag_yonetimi"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "packet-capture"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "15.3",
+  "ui_kind": "uygulama"
+ }
+}

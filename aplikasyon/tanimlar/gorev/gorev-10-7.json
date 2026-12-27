@@ -1,0 +1,199 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-10-7",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Zaman ölçme",
+ "aciklama": "Kronometre, sayaç ve durdur",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-10-7",
+  "alan": "Diğer → Ofis / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-10-7",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-10-7.plan.json",
+  "sha256": "f759a6c9de64c4884c3866998b16567ff6aa60da39afa18d61fca50c1ff1aa6c"
+ },
+ "beceriler": [
+  {
+   "ad": "watson-report",
+   "surum": "0.1.0",
+   "sha256": "10936d0b460df00ce6bc53e9d5b39aa39090d6ed945ee7f7e56ca0a1f14cbc2d",
+   "arsiv": "beceriler/10-kisisel-organizasyon/watson-report-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "frames",
+   "from_day",
+   "to_day"
+  ],
+  "properties": {
+   "frames": {
+    "description": "Tüm ID değerleri benzersiz olmalı; her stop >= start.",
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      },
+      "project": {
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      },
+      "start": {
+       "maximum": 4102444800,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "stop": {
+       "maximum": 4102444800,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "tags": {
+       "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 100,
+       "minItems": 0,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "id",
+      "project",
+      "tags",
+      "start",
+      "stop"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "from_day": {
+    "maximum": 4102444800,
+    "minimum": 1,
+    "multipleOf": 86400,
+    "type": "integer"
+   },
+   "to_day": {
+    "maximum": 4102444800,
+    "minimum": 1,
+    "multipleOf": 86400,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "from_day",
+   "projects",
+   "to_day",
+   "total_seconds"
+  ],
+  "properties": {
+   "from_day": {
+    "maximum": 4102444800,
+    "minimum": 1,
+    "multipleOf": 86400,
+    "type": "integer"
+   },
+   "projects": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "project": {
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      },
+      "seconds": {
+       "minimum": 0,
+       "type": "integer"
+      },
+      "tags": {
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "seconds": {
+          "minimum": 0,
+          "type": "integer"
+         },
+         "tag": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "tag",
+         "seconds"
+        ],
+        "type": "object"
+       },
+       "maxItems": 10000,
+       "minItems": 0,
+       "type": "array",
+       "uniqueItems": false
+      }
+     },
+     "required": [
+      "project",
+      "seconds",
+      "tags"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "to_day": {
+    "maximum": 4102444800,
+    "minimum": 1,
+    "multipleOf": 86400,
+    "type": "integer"
+   },
+   "total_seconds": {
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kisisel_veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "10.7",
+  "ui_kind": "widget"
+ }
+}

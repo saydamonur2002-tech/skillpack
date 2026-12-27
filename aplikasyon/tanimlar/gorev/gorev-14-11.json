@@ -1,0 +1,106 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-14-11",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Renk ve kontrast uyarlama",
+ "aciklama": "Renk/kontrast seçimi, önizleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-14-11",
+  "alan": "Diğer → Veri / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-14-11",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-14-11.plan.json",
+  "sha256": "02b5759e4e3ade8295a593ec23bd1ee56d35cd690b2fef33b0d42e2192965419"
+ },
+ "beceriler": [
+  {
+   "ad": "image-color-adjust",
+   "surum": "0.1.0",
+   "sha256": "e149fac170ff00542584c691e9a548ad3a05213b59b5e0b8221d0ffbe312d416",
+   "arsiv": "beceriler/06-gorsel-tasarim/image-color-adjust-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "height",
+   "offset",
+   "rgb_hex",
+   "width"
+  ],
+  "properties": {
+   "height": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "offset": {
+    "maximum": 255,
+    "minimum": -255,
+    "type": "integer"
+   },
+   "rgb_hex": {
+    "maxLength": 24576,
+    "minLength": 6,
+    "pattern": "^(?:[0-9a-f]{6})+$",
+    "type": "string"
+   },
+   "width": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "height",
+   "rgb_hex",
+   "width"
+  ],
+  "properties": {
+   "height": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "rgb_hex": {
+    "maxLength": 24576,
+    "minLength": 6,
+    "pattern": "^(?:[0-9a-f]{6})+$",
+    "type": "string"
+   },
+   "width": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "saglik_verisi"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "14.11",
+  "ui_kind": "widget"
+ }
+}

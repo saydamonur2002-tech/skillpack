@@ -1,0 +1,141 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-5-4",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Geometrik hesaplama",
+ "aciklama": "Şekil seçimi, ölçü alanları",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-5-4",
+  "alan": "Matematik",
+  "kuyruk": "matematik"
+ },
+ "plan": {
+  "ad": "sp03-5-4",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-5-4.plan.json",
+  "sha256": "c4f4abe216e2c3f1d5e50f976f18572d1a2fde54462125b4ff4a9fd3971e7c54"
+ },
+ "beceriler": [
+  {
+   "ad": "polygon-area",
+   "surum": "0.1.0",
+   "sha256": "b29d5a13ed4c0f8347d814706061278dce0de053b1592606154751b73cf696ba",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/polygon-area-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "decimals",
+   "polygon_column",
+   "table",
+   "x_column",
+   "y_column"
+  ],
+  "properties": {
+   "decimals": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "polygon_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "x_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "y_column": {
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "5.4",
+  "ui_kind": "widget"
+ }
+}

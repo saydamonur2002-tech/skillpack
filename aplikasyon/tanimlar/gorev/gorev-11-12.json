@@ -1,0 +1,150 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-11-12",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Satış analizi",
+ "aciklama": "Satış panosu ve karşılaştırmalar",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-11-12",
+  "alan": "Diğer → Veri / Matematik / Ofis",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-11-12",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-11-12.plan.json",
+  "sha256": "3e0a52d488a21f882bcf98a4cf8c5c3ed89588ce29d9285b62df379f7ae409a6"
+ },
+ "beceriler": [
+  {
+   "ad": "percent-change",
+   "surum": "0.1.0",
+   "sha256": "af384c5ce8d3e6d1026f97b642f3a986818dfdf426d1df9e88d4baa1e630e660",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/percent-change-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "decimals",
+   "new_column",
+   "old_column",
+   "result_column",
+   "rounding",
+   "table"
+  ],
+  "properties": {
+   "decimals": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "new_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "old_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "result_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "rounding": {
+    "enum": [
+     "half_up",
+     "half_even"
+    ]
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "mali_kayit"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "11.12",
+  "ui_kind": "uygulama"
+ }
+}

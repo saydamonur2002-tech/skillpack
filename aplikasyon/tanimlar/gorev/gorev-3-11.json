@@ -1,0 +1,95 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-3-11",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Kamusal kayıtlarda arama",
+ "aciklama": "Resmî sicil arama; yetki ve kaynak",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-3-11",
+  "alan": "İnternet",
+  "kuyruk": "internet"
+ },
+ "plan": {
+  "ad": "sp03-3-11",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-3-11.plan.json",
+  "sha256": "f13b7985ea5406d0acf07567b1c2a49cc761b8e8e2016a4698db1e55b94ba461"
+ },
+ "beceriler": [
+  {
+   "ad": "record-query-build",
+   "surum": "0.1.0",
+   "sha256": "cc5e6c2cf5fe6ba0c6d42be724f4116739e74a833baa83fb6fc90cd631156e8c",
+   "arsiv": "beceriler/03-internet-ve-bilgi/record-query-build-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "field",
+   "value"
+  ],
+  "properties": {
+   "field": {
+    "maxLength": 64,
+    "minLength": 1,
+    "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+    "type": "string"
+   },
+   "value": {
+    "maxLength": 1024,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "parameters",
+   "sql"
+  ],
+  "properties": {
+   "parameters": {
+    "items": {
+     "maxLength": 1024,
+     "minLength": 0,
+     "type": "string"
+    },
+    "maxItems": 1,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "sql": {
+    "maxLength": 96,
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "registry-query"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "3.11",
+  "ui_kind": "tarayici"
+ }
+}

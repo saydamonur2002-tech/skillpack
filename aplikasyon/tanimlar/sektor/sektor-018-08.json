@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-018-08",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "018-08-turbin-guc",
+ "aciklama": "Sektör 18, rüzgâr enerjisi: türbinin 10 dakikalık SCADA kayıtlarını (sıcaklık °C, basınç hPa, hız m/s) CSV'den okur, kuru hava yoğunluğunu ve 1.225 kg/m³ referansa göre yoğunluk düzeltmeli hızı hesaplar (4 basamak), düzeltilmiş hızı güç eğrisinden parçalı doğrusal aradeğerlemeyle güce (kW) ve 0.16666667 saatlik aralık enerjisine (kWh) çevirir (2 basamak) ve XLSX'e yazar. Güç eğrisi (3–25 m/s, 2000 kW) uydurma örnek değerdir; belirli bir türbinin üretici eğrisi değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-018-08",
+  "alan": "Rüzgâr enerjisi",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "018-08-turbin-guc",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/018-08-turbin-guc.plan.json",
+  "sha256": "c05beba034770f64a997ea2960938c25f30d8eafb21b19a003a3460f6fe7aed5"
+ },
+ "beceriler": [
+  {
+   "ad": "air-density-correction",
+   "surum": "0.1.0",
+   "sha256": "a89febe0120853e6c79d032421d89f2e999f8721b14add51dedb47930e5576f1",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/air-density-correction-0.1.0.zip"
+  },
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "power-curve-energy",
+   "surum": "0.1.0",
+   "sha256": "e06750509e394dc123752cd32bfd06f180ae2572bc7c5ddb33f8e286055c9ec4",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/power-curve-energy-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "018-08",
+  "ui_kind": "form"
+ }
+}

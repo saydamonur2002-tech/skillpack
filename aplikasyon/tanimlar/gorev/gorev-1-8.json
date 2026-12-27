@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-1-8",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Elektronik tablo oluşturma",
+ "aciklama": "Hücre ızgarası, formül çubuğu, sekmeler",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-1-8",
+  "alan": "Ofis",
+  "kuyruk": "ofis"
+ },
+ "plan": {
+  "ad": "sp03-1-8",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-1-8.plan.json",
+  "sha256": "ced8008a3f9dd348a28027607e0668466b4753f6839455784af9e73ed90f026d"
+ },
+ "beceriler": [
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "number_columns",
+   "sheet_name",
+   "table"
+  ],
+  "properties": {
+   "number_columns": {
+    "items": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "type": "array",
+    "uniqueItems": true
+   },
+   "sheet_name": {
+    "pattern": "^[^\\[\\]:*?/\\\\'](?:[^\\[\\]:*?/\\\\]{0,29}[^\\[\\]:*?/\\\\'])?$",
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "workbook"
+  ],
+  "properties": {
+   "workbook": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "1.8",
+  "ui_kind": "uygulama"
+ }
+}

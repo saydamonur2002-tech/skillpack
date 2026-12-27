@@ -1,0 +1,142 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-4-14",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Görüntülü görüşme",
+ "aciklama": "Görüşme ekranı, kamera/mikrofon",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-4-14",
+  "alan": "İletişim",
+  "kuyruk": "iletisim"
+ },
+ "plan": {
+  "ad": "sp03-4-14",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-4-14.plan.json",
+  "sha256": "fa083827a7f1ffbf620f0692d6601f96a0cb5f83a852db25b55a59bcd07a0171"
+ },
+ "beceriler": [
+  {
+   "ad": "rtp-packetize",
+   "surum": "0.1.0",
+   "sha256": "c73b979a7c0b2693b1fb8c5e70ee38b3d91278da4a05b1deef9bd842c097cb5e",
+   "arsiv": "beceriler/04-dil-ve-iletisim/rtp-packetize-0.1.0.zip"
+  },
+  {
+   "ad": "vp8-packetize",
+   "surum": "0.1.0",
+   "sha256": "12d4197a069a3fdd8f1c80b12a4432140afbd4457918c3a1a83e3add8f6973ee",
+   "arsiv": "beceriler/04-dil-ve-iletisim/vp8-packetize-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "frame_base64",
+   "max_payload_size",
+   "payload_type",
+   "picture_id",
+   "sequence_number",
+   "ssrc",
+   "timestamp"
+  ],
+  "properties": {
+   "frame_base64": {
+    "maxLength": 40000,
+    "minLength": 4,
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "max_payload_size": {
+    "maximum": 1200,
+    "minimum": 200,
+    "type": "integer"
+   },
+   "payload_type": {
+    "maximum": 127,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "picture_id": {
+    "maximum": 32767,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "sequence_number": {
+    "maximum": 65535,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "ssrc": {
+    "maximum": 4294967295,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "timestamp": {
+    "maximum": 4294967295,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "keyframe",
+   "next_picture_id",
+   "next_sequence_number",
+   "packets"
+  ],
+  "properties": {
+   "keyframe": {
+    "type": "boolean"
+   },
+   "next_picture_id": {
+    "maximum": 32767,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "next_sequence_number": {
+    "maximum": 65535,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "packets": {
+    "items": {
+     "maxLength": 1616,
+     "minLength": 20,
+     "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+     "type": "string"
+    },
+    "maxItems": 256,
+    "minItems": 1,
+    "type": "array"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "iletisim"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 25000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "video-call-connect",
+   "video-capture"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "4.14",
+  "ui_kind": "uygulama"
+ }
+}

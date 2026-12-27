@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-002-06",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "002-06-fmea-rpn",
+ "aciklama": "Sektör 2, otomotiv: proses FMEA satırlarını CSV'den okur, her hata modu için RPN = şiddet × olasılık × saptama hesaplar, RPN'e göre büyükten küçüğe, eşitlikte şiddete göre büyükten küçüğe sıralar ve tek sayfalık XLSX'e yazar.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-002-06",
+  "alan": "Otomotiv yan sanayi",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "002-06-fmea-rpn",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/002-06-fmea-rpn.plan.json",
+  "sha256": "b78bf6f45f58b45667d977003b0e84ed0998e5b41686a29465982fdaca819a28"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "fmea-rpn",
+   "surum": "0.1.0",
+   "sha256": "4e639c0d84d408c8af303c2b91cdf9c15e540b6878492c9384ca5364be582ad6",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/fmea-rpn-0.1.0.zip"
+  },
+  {
+   "ad": "table-sort-rows",
+   "surum": "0.1.0",
+   "sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-sort-rows-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "002-06",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-package-lock-validate",
+ "version": "0.1.0",
+ "description": "package-lock-validate becerisini tek başına çalıştırır.",
+ "inputs": {
+  "packages": {
+   "schema": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "pattern": "^[a-z0-9-]{1,64}$",
+       "type": "string"
+      },
+      "sha256": {
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      },
+      "version": {
+       "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "version",
+      "sha256"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "package-lock-validate",
+    "version": "0.1.0",
+    "archive_sha256": "72fd695ae5d26a4766a72e9f284b78025cd8bbdf22aacfe464f120f09e4558c8"
+   },
+   "params": {},
+   "bind": {
+    "packages": "inputs.packages"
+   }
+  }
+ ],
+ "outputs": {
+  "count": {
+   "from": "steps.calistir.result.count",
+   "encoding": "json"
+  },
+  "valid": {
+   "from": "steps.calistir.result.valid",
+   "encoding": "json"
+  }
+ }
+}

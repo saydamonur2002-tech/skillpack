@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-019-02",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "019-02-derece-gun",
+ "aciklama": "Sektör 19, doğalgaz dağıtım: günlük en düşük ve en yüksek sıcaklıkları (°C) CSV'den okur, günlük ortalama (tmin + tmax) / 2 üzerinden 15 °C ısıtma bazıyla ısıtma derece-gün (HDD) ve 22 °C soğutma bazıyla soğutma derece-gün (CDD) değerlerini 1 basamak half_up hesaplar ve tek sayfalık XLSX'e yazar. Doğalgaz verileri uydurma örnektir; baz sıcaklıklar ve sıcaklıklar örnek değerdir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-019-02",
+  "alan": "Doğalgaz dağıtımı",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "019-02-derece-gun",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/019-02-derece-gun.plan.json",
+  "sha256": "92ee8b8853b901de424bbf957b93fc8d0cf5b3e7e577f3b9314c2f05b6dd7cc3"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "degree-days",
+   "surum": "0.1.0",
+   "sha256": "ab925fa5d098f38c36b8f74f6691c6dff3f10a61814d3c6db51a47f37f6860ca",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/degree-days-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "sicaklik_csv"
+  ],
+  "properties": {
+   "sicaklik_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "019-02",
+  "ui_kind": "form"
+ }
+}

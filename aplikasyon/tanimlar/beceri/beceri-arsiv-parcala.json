@@ -1,0 +1,82 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-arsiv-parcala",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "arsiv-parcala",
+ "aciklama": "Split a Base64 file, usually an archive, into consecutive plain byte parts of a fixed size, the last part holding the remainder, and return each part as Base64.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-arsiv-parcala",
+  "alan": "Dosya ve Cihaz Yönetimi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-arsiv-parcala",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-arsiv-parcala.plan.json",
+  "sha256": "247e0ece121745ef73ddccedb85fe0df84068d2bb318b43d3494c4c4264c33cc"
+ },
+ "beceriler": [
+  {
+   "ad": "arsiv-parcala",
+   "surum": "0.1.0",
+   "sha256": "da3749f9f7d45e31fa1cdf2262694a75203cb5cd222f8568aa842a01dc14dafe",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/arsiv-parcala-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "content_base64",
+   "part_size"
+  ],
+  "properties": {
+   "content_base64": {
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "part_size": {
+    "maximum": 65536,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "parts"
+  ],
+  "properties": {
+   "parts": {
+    "items": {
+     "minLength": 4,
+     "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+     "type": "string"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "arsiv-parcala",
+  "ui_kind": "form"
+ }
+}

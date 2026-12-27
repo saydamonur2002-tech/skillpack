@@ -1,0 +1,83 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-4-11",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "E-posta yönetimi",
+ "aciklama": "Gelen kutusu, mesaj editörü; gönderim onayı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-4-11",
+  "alan": "İletişim",
+  "kuyruk": "iletisim"
+ },
+ "plan": {
+  "ad": "sp03-4-11",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-4-11.plan.json",
+  "sha256": "e4830740a7da86ea9fe43446e7d0a6b4f41cef455f8ca66a82ca8649eb63cfd0"
+ },
+ "beceriler": [
+  {
+   "ad": "email-message-parse",
+   "surum": "0.1.0",
+   "sha256": "78c92eae6aeeb12973772573450cf344e7f13f1d3566a7c5521bbdb6210b8e41",
+   "arsiv": "beceriler/04-dil-ve-iletisim/email-message-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "message"
+  ],
+  "properties": {
+   "message": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "body",
+   "from",
+   "subject"
+  ],
+  "properties": {
+   "body": {
+    "type": "string"
+   },
+   "from": {
+    "type": "string"
+   },
+   "subject": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "iletisim"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 15000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "imap-fetch",
+   "smtp-send"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "4.11",
+  "ui_kind": "uygulama"
+ }
+}

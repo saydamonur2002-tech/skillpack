@@ -1,0 +1,148 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-13-5",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Elektronik devre tasarlama",
+ "aciklama": "Devre şeması tuvali, eleman kütüphanesi",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-13-5",
+  "alan": "Diğer → Matematik / Tasarım / Veri",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-13-5",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-13-5.plan.json",
+  "sha256": "8bd0f2613936e9d0d42f8fa1b12044aa8c507352bf4ad24a0f363b32292ce1ed"
+ },
+ "beceriler": [
+  {
+   "ad": "resistor-color-code",
+   "surum": "0.1.0",
+   "sha256": "579d6ee7580207184aff6b8fb31e7ce89f6adab038857193c3af95d4980aae52",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/resistor-color-code-0.1.0.zip"
+  },
+  {
+   "ad": "voltage-divider",
+   "surum": "0.1.0",
+   "sha256": "c42d350683a079e8e5f331cef22a424922cf2f19386478b2c093e7cd24a381d5",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/voltage-divider-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "current_decimals",
+   "lower_bands_column",
+   "table",
+   "upper_bands_column",
+   "vout_decimals"
+  ],
+  "properties": {
+   "current_decimals": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "lower_bands_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "upper_bands_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "vout_decimals": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "13.5",
+  "ui_kind": "uygulama"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-100-06",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "100-06-dogrusal-regresyon",
+ "aciklama": "Sektör 100, Ar-Ge: uydurma deney ölçümlerini (katalizör miktarı x, verim y) CSV'den okur, tek grup için en küçük kareler doğrusunu y = a + b·x ve R²'yi hesaplar (her satıra y_hat, residual, slope, intercept, r_squared; 2 basamak half_up) ve tek sayfalık XLSX'e yazar. Yeni x için tahmin üretmez; istatistik danışmanlığı ya da onaylı deney protokolü değildir. Bütün veriler uydurma örnektir; gerçek kişi, kurum, proje ya da patent değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-100-06",
+  "alan": "Ar-Ge",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "100-06-dogrusal-regresyon",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/100-06-dogrusal-regresyon.plan.json",
+  "sha256": "e4d19b5f5fda62ff972a58554a6b52dc8ba674189ac043c723a5e531bd039547"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "linear-regression-baseline",
+   "surum": "0.1.0",
+   "sha256": "5fd2c312354d393d98b806a9db98308a4be52c561adece392f3f3dc931bf7280",
+   "arsiv": "beceriler/09-veri-yonetimi/linear-regression-baseline-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "100-06",
+  "ui_kind": "form"
+ }
+}

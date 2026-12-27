@@ -1,0 +1,88 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-6-6",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Vektörel çizim",
+ "aciklama": "Vektör tuvali, düğüm ve yol araçları",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-6-6",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-6-6",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-6-6.plan.json",
+  "sha256": "14c21b570a813bd284512a6f6fd1ed4c51183ba411047e3629ccfce721af046a"
+ },
+ "beceriler": [
+  {
+   "ad": "svg-path-build",
+   "surum": "0.1.0",
+   "sha256": "5cc5d9b951383b48b69985b57a9a8ecd606f3ee69c8e06993dc298cbd2b1b1a0",
+   "arsiv": "beceriler/06-gorsel-tasarim/svg-path-build-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "closed",
+   "points"
+  ],
+  "properties": {
+   "closed": {
+    "type": "boolean"
+   },
+   "points": {
+    "items": {
+     "items": {
+      "maximum": 10000,
+      "minimum": -10000,
+      "type": "integer"
+     },
+     "maxItems": 2,
+     "minItems": 2,
+     "type": "array",
+     "uniqueItems": false
+    },
+    "maxItems": 100,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "d"
+  ],
+  "properties": {
+   "d": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "6.6",
+  "ui_kind": "uygulama"
+ }
+}

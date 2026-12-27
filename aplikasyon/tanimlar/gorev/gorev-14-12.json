@@ -1,0 +1,80 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-14-12",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Erişilebilir belge oluşturma",
+ "aciklama": "Belge editörü, erişilebilirlik denetimi",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-14-12",
+  "alan": "Diğer → Veri / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-14-12",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-14-12.plan.json",
+  "sha256": "4c56f7ef85549ff02937dbff350e8d493aadb8d21b9c9829adbdb553c09f0487"
+ },
+ "beceriler": [
+  {
+   "ad": "docx-accessibility-check",
+   "surum": "0.1.0",
+   "sha256": "bee554576678b82ab8da7f5cb1b092bedebb7c313ebcc13b1d7577d8f31f1b08",
+   "arsiv": "beceriler/14-saglik-ve-erisilebilirlik/docx-accessibility-check-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "document_xml"
+  ],
+  "properties": {
+   "document_xml": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "drawings",
+   "missing_alt"
+  ],
+  "properties": {
+   "drawings": {
+    "maximum": 8192,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "missing_alt": {
+    "maximum": 8192,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "saglik_verisi"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "14.12",
+  "ui_kind": "uygulama"
+ }
+}

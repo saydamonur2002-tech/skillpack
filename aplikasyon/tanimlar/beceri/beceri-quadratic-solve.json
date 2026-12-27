@@ -1,0 +1,148 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-quadratic-solve",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "quadratic-solve",
+ "aciklama": "Solve ax^2 + bx + c = 0 for each row of the shared table and append the root kind and the rounded real and imaginary parts of both roots, real or complex, as five new columns.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-quadratic-solve",
+  "alan": "Matematik ve Hesaplama",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-quadratic-solve",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-quadratic-solve.plan.json",
+  "sha256": "75b4fa83a2e8650caacf6f75c24311925f69e12be756553965fe1d896a09515b"
+ },
+ "beceriler": [
+  {
+   "ad": "quadratic-solve",
+   "surum": "0.1.0",
+   "sha256": "f3f956a92b2d170f7d463869b4b1e22f2d3929856ce2b497f549d8fe5a4ead1b",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/quadratic-solve-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "a_column",
+   "b_column",
+   "c_column",
+   "decimals",
+   "rounding",
+   "table"
+  ],
+  "properties": {
+   "a_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "b_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "c_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "decimals": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "rounding": {
+    "enum": [
+     "half_up",
+     "half_even"
+    ]
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "quadratic-solve",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-pdf-create",
+ "version": "0.1.0",
+ "description": "pdf-create becerisini tek başına çalıştırır.",
+ "inputs": {
+  "height": {
+   "schema": {
+    "maximum": 2000,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "pages": {
+   "schema": {
+    "maximum": 10,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "width": {
+   "schema": {
+    "maximum": 2000,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "pdf-create",
+    "version": "0.1.0",
+    "archive_sha256": "69d46c80346422179234d849335dc43850a9400dab8450e011cc8f08cda82d33"
+   },
+   "params": {},
+   "bind": {
+    "height": "inputs.height",
+    "pages": "inputs.pages",
+    "width": "inputs.width"
+   }
+  }
+ ],
+ "outputs": {
+  "pdf_base64": {
+   "from": "steps.calistir.result.pdf_base64",
+   "encoding": "json"
+  }
+ }
+}

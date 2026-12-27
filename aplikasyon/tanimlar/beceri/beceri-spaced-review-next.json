@@ -1,0 +1,78 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-spaced-review-next",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "spaced-review-next",
+ "aciklama": "Compute next review interval with grade-dependent multiplier and cap.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-spaced-review-next",
+  "alan": "Eğitim",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-spaced-review-next",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-spaced-review-next.plan.json",
+  "sha256": "3a33db90ad52bfcc9b533ca699be093c65b203f347fb4f767678373a1556b0f8"
+ },
+ "beceriler": [
+  {
+   "ad": "spaced-review-next",
+   "surum": "0.1.0",
+   "sha256": "7a386ad3f0b1fd5ac20940b9e2ae979162d4b6e5cfa8e1615db83475a5c62b42",
+   "arsiv": "beceriler/12-egitim/spaced-review-next-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "grade",
+   "interval_days"
+  ],
+  "properties": {
+   "grade": {
+    "maximum": 5,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "interval_days": {
+    "maximum": 3650,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "next_interval_days"
+  ],
+  "properties": {
+   "next_interval_days": {
+    "maximum": 3650,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "spaced-review-next",
+  "ui_kind": "widget"
+ }
+}

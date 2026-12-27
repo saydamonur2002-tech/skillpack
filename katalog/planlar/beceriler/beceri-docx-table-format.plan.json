@@ -1,0 +1,50 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-docx-table-format",
+ "version": "0.1.0",
+ "description": "docx-table-format becerisini tek başına çalıştırır.",
+ "inputs": {
+  "document_xml": {
+   "schema": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  },
+  "index": {
+   "schema": {
+    "maximum": 8192,
+    "minimum": 0,
+    "type": "integer"
+   }
+  },
+  "style": {
+   "schema": {
+    "pattern": "^[A-Za-z0-9_-]{1,64}$",
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "docx-table-format",
+    "version": "0.1.0",
+    "archive_sha256": "1dbfbab90c172e662605867f764994e5b8d2ad966574fcbf108881cecb6ca09d"
+   },
+   "params": {},
+   "bind": {
+    "document_xml": "inputs.document_xml",
+    "index": "inputs.index",
+    "style": "inputs.style"
+   }
+  }
+ ],
+ "outputs": {
+  "document_xml": {
+   "from": "steps.calistir.result.document_xml",
+   "encoding": "json"
+  }
+ }
+}

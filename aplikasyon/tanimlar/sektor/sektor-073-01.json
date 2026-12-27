@@ -1,0 +1,129 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-073-01",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "073-01-not-ortalamasi",
+ "aciklama": "Sektör 73, eğitim: değerlendirme notlarını CSV'den okur, her satırda puan × ağırlık (yüzde) çarpar, öğrenci başına ağırlıklı toplamı ve ağırlık toplamını toplar, ağırlıklı ortalamayı (1 basamak, half_up) böler ve uydurma harf aralıklarına (50/65/75/85; alt sınır dahil) göre harf notu verir, tek sayfalık XLSX'e yazar. Ağırlıklar ve harf aralıkları uydurmadır, yönetmelikten alınmadı. Veriler uydurma örnektir; öğrenci, öğretmen, birim kodları ve değerler gerçek değildir. Hiçbir çıktı resmî not, karne, sınıf geçme kararı, rehberlik ya da ölçme değerlendirme kararı değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-073-01",
+  "alan": "Okullar",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "073-01-not-ortalamasi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/073-01-not-ortalamasi.plan.json",
+  "sha256": "6a670143ce93a6105124e34f8f29974451b58570d54b39d8f6aeae6cdee234f0"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-bucketize",
+   "surum": "0.1.0",
+   "sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600",
+   "arsiv": "beceriler/09-veri-yonetimi/table-bucketize-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-divide",
+   "surum": "0.1.0",
+   "sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-divide-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-multiply",
+   "surum": "0.1.0",
+   "sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-multiply-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-sum",
+   "surum": "0.1.0",
+   "sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-sum-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "notlar_csv"
+  ],
+  "properties": {
+   "notlar_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 203000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "073-01",
+  "ui_kind": "form"
+ }
+}

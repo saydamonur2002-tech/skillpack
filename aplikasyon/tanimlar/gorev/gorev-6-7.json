@@ -1,0 +1,88 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-6-7",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Teknik çizim",
+ "aciklama": "Ölçülü çizim, ızgara, katmanlar",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-6-7",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-6-7",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-6-7.plan.json",
+  "sha256": "245c31ee843bddda707f0f0db467d5fa04f6f1162bc7489c9ac1ad125eee7027"
+ },
+ "beceriler": [
+  {
+   "ad": "cad-sketch-export",
+   "surum": "0.1.0",
+   "sha256": "2ecde5af21b7b216788ab550613f79919221fc29dd9ca6a307c744414f3aafbe",
+   "arsiv": "beceriler/06-gorsel-tasarim/cad-sketch-export-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "closed",
+   "points"
+  ],
+  "properties": {
+   "closed": {
+    "type": "boolean"
+   },
+   "points": {
+    "items": {
+     "items": {
+      "maximum": 10000,
+      "minimum": -10000,
+      "type": "integer"
+     },
+     "maxItems": 2,
+     "minItems": 2,
+     "type": "array",
+     "uniqueItems": false
+    },
+    "maxItems": 100,
+    "minItems": 2,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "dxf"
+  ],
+  "properties": {
+   "dxf": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "6.7",
+  "ui_kind": "uygulama"
+ }
+}

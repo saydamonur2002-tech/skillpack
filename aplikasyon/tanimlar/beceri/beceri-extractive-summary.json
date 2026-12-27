@@ -1,0 +1,90 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-extractive-summary",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "extractive-summary",
+ "aciklama": "Pick the highest-scoring sentences of a Turkish or English text by Luhn's word-frequency method (exact fraction scores, fixed stop words, earlier sentence wins ties) and return them in text order with their indices; the text is never rewritten.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-extractive-summary",
+  "alan": "Yazılım Geliştirme",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-extractive-summary",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-extractive-summary.plan.json",
+  "sha256": "8dfc3e47fdcbc2547a4c04af2c945cb7e9dc8e48c0aa10bdad3b9b8e35d0a45b"
+ },
+ "beceriler": [
+  {
+   "ad": "extractive-summary",
+   "surum": "0.1.0",
+   "sha256": "7cb490335767044353cf81d92f2739a5e6f9324eb168619a6a58cce7bb45a90b",
+   "arsiv": "beceriler/08-yazilim-gelistirme/extractive-summary-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "count",
+   "language",
+   "text"
+  ],
+  "properties": {
+   "count": {
+    "maximum": 20,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "language": {
+    "enum": [
+     "tr",
+     "en"
+    ]
+   },
+   "text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "selected",
+   "summary"
+  ],
+  "properties": {
+   "selected": {
+    "items": {
+     "minimum": 0,
+     "type": "integer"
+    },
+    "type": "array",
+    "uniqueItems": true
+   },
+   "summary": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "extractive-summary",
+  "ui_kind": "form"
+ }
+}

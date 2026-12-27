@@ -1,0 +1,55 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-keyword-in-context",
+ "version": "0.1.0",
+ "description": "keyword-in-context becerisini tek başına çalıştırır.",
+ "inputs": {
+  "ignore_case": {
+   "schema": {
+    "type": "boolean"
+   }
+  },
+  "keyword": {
+   "schema": {
+    "maxLength": 100,
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "text": {
+   "schema": {
+    "type": "string"
+   }
+  },
+  "window": {
+   "schema": {
+    "maximum": 200,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "keyword-in-context",
+    "version": "0.1.0",
+    "archive_sha256": "3ae3260084d618f2cbcdd867f6b67b4bb164f3e859d689aa190f45ed1a08961d"
+   },
+   "params": {},
+   "bind": {
+    "ignore_case": "inputs.ignore_case",
+    "keyword": "inputs.keyword",
+    "text": "inputs.text",
+    "window": "inputs.window"
+   }
+  }
+ ],
+ "outputs": {
+  "hits": {
+   "from": "steps.calistir.result.hits",
+   "encoding": "json"
+  }
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-063-02",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "063-02-para-agirlikli-getiri",
+ "aciklama": "Sektör 63, portföy yönetimi: tarihli nakit akışlarını (tarih, tutar; yatırılan eksi, geri dönen artı, kalan portföy değeri son tarihte artı akış) CSV'den okur; gün sayısı / 365 üslü bugünkü değer toplamını sıfırlayan yıllık para ağırlıklı getiriyi (XIRR) −0.5 ile 1 arasında sözleşmedeki ikiye bölme yöntemiyle 4 basamak bulur ve tek satırlık özeti (akış sayısı, ilk ve son tarih, oran) tek sayfalık XLSX'e yazar. Bütün varlık, tutar, değer ve getiri değerleri uydurma örnektir; gerçek fon, hisse, tahvil ya da kurum verisi değildir. Çıktı yatırım tavsiyesi, alım-satım emri ya da lisanslı yatırım danışmanlığı değildir; yalnız verilen değerlerden aritmetik hesaptır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-063-02",
+  "alan": "Portföy yönetimi",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "063-02-para-agirlikli-getiri",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/063-02-para-agirlikli-getiri.plan.json",
+  "sha256": "3bd79721b55d4079e293186626bbd99a70d85bd84401c4acd1dd6e855d7e971f"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  },
+  {
+   "ad": "xirr-calc",
+   "surum": "0.1.0",
+   "sha256": "65781cf4715c9322ad6ed39a01edc2d722fff699e783e5af97310d8d4b238a3e",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/xirr-calc-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "akis_csv"
+  ],
+  "properties": {
+   "akis_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "063-02",
+  "ui_kind": "form"
+ }
+}

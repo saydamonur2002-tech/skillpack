@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-057-08",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "057-08-gunluk-faiz",
+ "aciklama": "Sektör 57, mevduat: mevduat hesaplarını (hesap, anapara, yillik_oran kesir olarak, baslangic, bitis YYYY-AA-GG) CSV'den okur; istekte sabit ACT/365F kuralıyla gün sayısını (başlangıç hariç, bitiş dahil), yıl kesrini (gün / 365, 10 kesir, half_up) ve basit faiz tahakkukunu (anapara × oran × gün / 365, 2 kesir, half_up) hesaplar (day-count-accrual); tek sayfalık XLSX'e yazar, yil_kesri metin hücresi kalır. Stopaj ve bileşik faiz hesaplanmaz. Veriler uydurma örnektir; müşteri, hesap, banka ve mevduat kodları, tutarlar, faiz oranları, enflasyon değerleri, bütçe kalemleri, sigorta eşiği ve tarihler gerçek değer değildir; oranlar ve eşikler BDDK/TCMB/TMSF düzenlemelerinden ya da vergi mevzuatından alınmamıştır. Hiçbir çıktı yatırım, vergi ya da hukuki görüş değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-057-08",
+  "alan": "Mevduat",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "057-08-gunluk-faiz",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/057-08-gunluk-faiz.plan.json",
+  "sha256": "f2577a787b8f914a775656bfe51578d574709e8af0372e3d8372b2f37dab1e85"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "day-count-accrual",
+   "surum": "0.1.0",
+   "sha256": "0c297aa0a3a472bc6e92428741a81e967179141279a0074b20e3196681fe8ef6",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/day-count-accrual-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "mevduat_csv"
+  ],
+  "properties": {
+   "mevduat_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "057-08",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-17-2",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Cihaz kontrolü",
+ "aciklama": "Cihaz anahtarı, durum; riskli işte onay",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-17-2",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-17-2",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-17-2.plan.json",
+  "sha256": "f04cd3fe24a57a05fc394ca8e2a39223838b66514292397aa0f3d9355acfa99b"
+ },
+ "beceriler": [
+  {
+   "ad": "device-command-validate",
+   "surum": "0.1.0",
+   "sha256": "25a60e54d75b088e037122dfb381d78953d1aecbd6cdf7602791726784144004",
+   "arsiv": "beceriler/17-akilli-cihazlar/device-command-validate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "allowed",
+   "command"
+  ],
+  "properties": {
+   "allowed": {
+    "items": {
+     "maxLength": 64,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": true
+   },
+   "command": {
+    "maxLength": 64,
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "allowed"
+  ],
+  "properties": {
+   "allowed": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "cihaz"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 15000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "device-command"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "17.2",
+  "ui_kind": "widget"
+ }
+}

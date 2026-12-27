@@ -1,0 +1,35 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-srt-parse",
+ "version": "0.1.0",
+ "description": "srt-parse becerisini tek başına çalıştırır.",
+ "inputs": {
+  "text": {
+   "schema": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "srt-parse",
+    "version": "0.1.0",
+    "archive_sha256": "e526dbe0dac2189da262574cea76e8b52ac64f22ea1425c853acc4e69aff8926"
+   },
+   "params": {},
+   "bind": {
+    "text": "inputs.text"
+   }
+  }
+ ],
+ "outputs": {
+  "cues": {
+   "from": "steps.calistir.result.cues",
+   "encoding": "json"
+  }
+ }
+}

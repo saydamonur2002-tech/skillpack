@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-045-09",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "045-09-konsinye-komisyon",
+ "aciklama": "Sektör 45, oto galeri: konsinye araç satışlarını CSV'den okur, satış tutarına blok (kademeli) komisyon uygular (0–250000 arası %5, 250000–750000 arası %3, 750000 üstü %2; her kademe yalnız kendi dilimine), komisyonu 2 basamağa half_up yuvarlar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: araç, stok, müşteri, satıcı ve galeri kodları, VIN'ler, tarihler, kilometreler, fiyatlar, komisyon oranları ve düzeltme yüzdeleri gerçek değer değildir; gerçek bir aracın, kişinin ya da galerinin verisinden alınmamıştır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-045-09",
+  "alan": "Otomotiv galeri",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "045-09-konsinye-komisyon",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/045-09-konsinye-komisyon.plan.json",
+  "sha256": "cf4b6a82631db4573ea4808e11827fe6073f8f64eef1c0377e188711788d9850"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  },
+  {
+   "ad": "tiered-rate-apply",
+   "surum": "0.1.0",
+   "sha256": "3aa2728778f0be037a3e8873cf34b2833bf3749865e564bb389f4b428a0314eb",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/tiered-rate-apply-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "konsinye_csv"
+  ],
+  "properties": {
+   "konsinye_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "045-09",
+  "ui_kind": "form"
+ }
+}

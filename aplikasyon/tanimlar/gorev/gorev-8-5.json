@@ -1,0 +1,94 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-8-5",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Otomatik test",
+ "aciklama": "Test işi, özet ve başarısız test kartı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-8-5",
+  "alan": "Yazılım",
+  "kuyruk": "yazilim"
+ },
+ "plan": {
+  "ad": "sp03-8-5",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-8-5.plan.json",
+  "sha256": "8ce19f5b16faa98eb792b1aafe6e5b5a5915fcbd3962d65aa3527fd133d6cda7"
+ },
+ "beceriler": [
+  {
+   "ad": "test-report-parse",
+   "surum": "0.1.0",
+   "sha256": "58f72883c768e4a61ef9484b78df89239d19c70689284689d9f6bb18b3cdf3eb",
+   "arsiv": "beceriler/08-yazilim-gelistirme/test-report-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "maxLength": 4096,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "failed",
+   "failed_ids",
+   "passed"
+  ],
+  "properties": {
+   "failed": {
+    "maximum": 4096,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "failed_ids": {
+    "items": {
+     "maxLength": 64,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 4096,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "passed": {
+    "maximum": 4096,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kod_calistirma"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "test-run"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "8.5",
+  "ui_kind": "arka_plan"
+ }
+}

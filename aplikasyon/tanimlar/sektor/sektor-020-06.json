@@ -1,0 +1,127 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-020-06",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "020-06-su-kalitesi-limit",
+ "aciklama": "Sektör 20, su: ölçüm noktası analiz sonuçlarını (nokta, parametre, deger) parametre limit tablosuyla (parametre, birim, azami) parametre sütunu üzerinden iç birleşimle birleştirir; limiti olmayan parametre düşer. Limit satıra bağlı olduğundan asim = deger − azami hesaplanır ve asim sütunu 0 üst eşikle işaretlenir (asim > 0 → high, aksi ok), tek sayfalık XLSX'e yazılır. Su verileri uydurma örnektir; limit, eşik ve ölçüm değerleri gerçek mevzuat ya da standart değeri değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-020-06",
+  "alan": "Su ve kanalizasyon",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "020-06-su-kalitesi-limit",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/020-06-su-kalitesi-limit.plan.json",
+  "sha256": "db2d26402f8dadde5a28f2c9880e0b5c1fb948237382da4a86c6ef66629bd9de"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-subtract",
+   "surum": "0.1.0",
+   "sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-subtract-0.1.0.zip"
+  },
+  {
+   "ad": "table-join",
+   "surum": "0.1.0",
+   "sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-join-0.1.0.zip"
+  },
+  {
+   "ad": "table-threshold-flag",
+   "surum": "0.1.0",
+   "sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04",
+   "arsiv": "beceriler/09-veri-yonetimi/table-threshold-flag-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "limit_csv",
+   "olcum_csv"
+  ],
+  "properties": {
+   "limit_csv": {
+    "type": "string"
+   },
+   "olcum_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 203000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "020-06",
+  "ui_kind": "form"
+ }
+}

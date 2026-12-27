@@ -1,0 +1,100 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-package-lock-validate",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "package-lock-validate",
+ "aciklama": "Package lock validate.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-package-lock-validate",
+  "alan": "Yazılım Geliştirme",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-package-lock-validate",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-package-lock-validate.plan.json",
+  "sha256": "f9b41f2f549d9f7cc08e1045974c3aa39f0c5ca27fb388e0803f2eb05c853ed7"
+ },
+ "beceriler": [
+  {
+   "ad": "package-lock-validate",
+   "surum": "0.1.0",
+   "sha256": "72fd695ae5d26a4766a72e9f284b78025cd8bbdf22aacfe464f120f09e4558c8",
+   "arsiv": "beceriler/08-yazilim-gelistirme/package-lock-validate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "packages"
+  ],
+  "properties": {
+   "packages": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "pattern": "^[a-z0-9-]{1,64}$",
+       "type": "string"
+      },
+      "sha256": {
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      },
+      "version": {
+       "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "version",
+      "sha256"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "count",
+   "valid"
+  ],
+  "properties": {
+   "count": {
+    "maximum": 100,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "valid": {
+    "const": true
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "package-lock-validate",
+  "ui_kind": "form"
+ }
+}

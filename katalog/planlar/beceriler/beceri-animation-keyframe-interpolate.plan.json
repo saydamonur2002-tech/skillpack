@@ -1,0 +1,64 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-animation-keyframe-interpolate",
+ "version": "0.1.0",
+ "description": "animation-keyframe-interpolate becerisini tek başına çalıştırır.",
+ "inputs": {
+  "keyframes": {
+   "schema": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "time_ms": {
+       "maximum": 1000000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "value": {
+       "maximum": 1000000,
+       "minimum": -1000000,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "time_ms",
+      "value"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   }
+  },
+  "time_ms": {
+   "schema": {
+    "maximum": 1000000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "animation-keyframe-interpolate",
+    "version": "0.1.0",
+    "archive_sha256": "85be2119ce69430e5e61a7b1a68a1d5b127804db4abd331f68ad68aed39075ed"
+   },
+   "params": {},
+   "bind": {
+    "keyframes": "inputs.keyframes",
+    "time_ms": "inputs.time_ms"
+   }
+  }
+ ],
+ "outputs": {
+  "value": {
+   "from": "steps.calistir.result.value",
+   "encoding": "json"
+  }
+ }
+}

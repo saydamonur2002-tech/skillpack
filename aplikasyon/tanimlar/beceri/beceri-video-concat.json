@@ -1,0 +1,124 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-video-concat",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "video-concat",
+ "aciklama": "Video concat.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-video-concat",
+  "alan": "Ses ve Video",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-video-concat",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-video-concat.plan.json",
+  "sha256": "dfb5a2dfad77ff45bde43e82600cb8c58cc7be2fc777931696f84c3b6438f5e5"
+ },
+ "beceriler": [
+  {
+   "ad": "video-concat",
+   "surum": "0.1.0",
+   "sha256": "35b52570b356660a102bb803efe9301de89494b4f49b7d914282242cc7a368ca",
+   "arsiv": "beceriler/07-ses-ve-video/video-concat-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "clips",
+   "fps",
+   "height",
+   "width"
+  ],
+  "properties": {
+   "clips": {
+    "items": {
+     "items": {
+      "pattern": "^(?:[0-9a-f]{6}){1,64}$",
+      "type": "string"
+     },
+     "maxItems": 20,
+     "minItems": 0,
+     "type": "array",
+     "uniqueItems": false
+    },
+    "maxItems": 4,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "fps": {
+    "maximum": 60,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "height": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "width": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "fps",
+   "frames",
+   "height",
+   "width"
+  ],
+  "properties": {
+   "fps": {
+    "maximum": 60,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "frames": {
+    "items": {
+     "pattern": "^(?:[0-9a-f]{6}){1,64}$",
+     "type": "string"
+    },
+    "maxItems": 40,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "height": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "width": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "video-concat",
+  "ui_kind": "form"
+ }
+}

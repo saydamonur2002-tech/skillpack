@@ -1,0 +1,83 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-1-2",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Belge biçimlendirme",
+ "aciklama": "Belge yerleşimi: stil, kenar boşluğu, önizleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-1-2",
+  "alan": "Ofis",
+  "kuyruk": "ofis"
+ },
+ "plan": {
+  "ad": "sp03-1-2",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-1-2.plan.json",
+  "sha256": "a94d539c1ff3c7d0ab10f9a175f2b6d24bc14aceaf64616f5f8a81df0eca0ae6"
+ },
+ "beceriler": [
+  {
+   "ad": "docx-paragraph-style",
+   "surum": "0.1.0",
+   "sha256": "d1c99cbfdf23339e104cae91f3342a4f637f4f4a4a91ebe4d2e7204a3f188be2",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/docx-paragraph-style-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "document_xml",
+   "index",
+   "style"
+  ],
+  "properties": {
+   "document_xml": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   },
+   "index": {
+    "maximum": 8192,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "style": {
+    "pattern": "^[A-Za-z0-9_-]{1,64}$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "document_xml"
+  ],
+  "properties": {
+   "document_xml": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "1.2",
+  "ui_kind": "uygulama"
+ }
+}

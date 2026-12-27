@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-014-10",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "014-10-normallik-testi",
+ "aciklama": "Sektör 14, kalite: dolum makinesinden alınan numunelerin net ağırlıklarını (numune, agirlik_g) CSV'den okur, Anderson-Darling normallik testiyle (ortalama ve standart sapma örneklemden) n, ortalama, standart sapma, A², düzeltilmiş A*² ve yaklaşık p-değerini hesaplar, alpha 0.05 ile normal yes/no kararını yazar (4 basamak) ve tek sayfalık XLSX'e yazar.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-014-10",
+  "alan": "Kalite kontrol (SPC)",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "014-10-normallik-testi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/014-10-normallik-testi.plan.json",
+  "sha256": "e571af3ebd25d9656e47f01f96ba1d664a7f1bd03f8c000ccc78794d336c2660"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "normality-test",
+   "surum": "0.1.0",
+   "sha256": "93d94d8614ae14b02867657b2137baa9011679e3303de8fd834f71ae78f2cb39",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/normality-test-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "014-10",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-054-04",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "054-04-yerli-katki",
+ "aciklama": "Sektör 54, gümrük: ürün girdi maliyetlerini (urun, girdi, para_birimi, yerli_maliyet, toplam_maliyet; ithal girdide yerli_maliyet 0) CSV'den okur; ürün ve para birimi bazında yerli ve toplam maliyeti toplar, yerli katkı oranı = yerli / toplam (4 kesir, half_up) hesaplar, oranı 0.4 alt eşiğine göre low/ok işaretler (eşik dahil) ve tek sayfalık XLSX'e yazar. 0.4 eşiği istekte verilen uydurma değerdir, Gümrük Tarife Cetveli'nden ya da mevzuattan (menşe ya da yerli malı kuralları) alınmamıştır. Veriler uydurma örnektir; beyanname, kalem, firma, ürün, antrepo ve stok kodları, GTİP kodları, tutarlar, oranlar ve tarihler gerçek değer değildir. Hiçbir çıktı gümrük kıymeti tespiti, tarife sınıflandırma kararı ya da vergi görüşü değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-054-04",
+  "alan": "Gümrük müşavirliği",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "054-04-yerli-katki",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/054-04-yerli-katki.plan.json",
+  "sha256": "61fbf4c336bcd9e32a475d11dcceae2da0832544b3f7c98e56d31f3263a8ea14"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-divide",
+   "surum": "0.1.0",
+   "sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-divide-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-sum",
+   "surum": "0.1.0",
+   "sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-sum-0.1.0.zip"
+  },
+  {
+   "ad": "table-threshold-flag",
+   "surum": "0.1.0",
+   "sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04",
+   "arsiv": "beceriler/09-veri-yonetimi/table-threshold-flag-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 170000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "054-04",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-3-3",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Kaynak doğrulama",
+ "aciklama": "Kaynak URL, doğrulama ayrıntısı, gerekçe",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-3-3",
+  "alan": "İnternet",
+  "kuyruk": "internet"
+ },
+ "plan": {
+  "ad": "sp03-3-3",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-3-3.plan.json",
+  "sha256": "9b6931845f5e1b9e1efc55424ad624496b37eccd9d50472393ecfb188ae321a4"
+ },
+ "beceriler": [
+  {
+   "ad": "source-evidence-compare",
+   "surum": "0.1.0",
+   "sha256": "088911fcb8b75c59dd2d0c2e670536cadce5e537b53b747c62b9398e7d920afd",
+   "arsiv": "beceriler/03-internet-ve-bilgi/source-evidence-compare-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "claims",
+   "evidence"
+  ],
+  "properties": {
+   "claims": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      },
+      "value": {
+       "maxLength": 1024,
+       "minLength": 0,
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "value"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "evidence": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      },
+      "value": {
+       "maxLength": 1024,
+       "minLength": 0,
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "value"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "conflicting",
+   "matching",
+   "missing"
+  ],
+  "properties": {
+   "conflicting": {
+    "items": {
+     "maxLength": 64,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "matching": {
+    "items": {
+     "maxLength": 64,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "missing": {
+    "items": {
+     "maxLength": 64,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "3.3",
+  "ui_kind": "widget"
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-2-10",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Depolama analizi",
+ "aciklama": "Disk kullanım grafiği, en büyük klasörler",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-2-10",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-2-10",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-2-10.plan.json",
+  "sha256": "4ebd1353c37da5e6a2092b125337610f1fa2bfad2bbb6df3c61f84fed948d91a"
+ },
+ "beceriler": [
+  {
+   "ad": "directory-size-aggregate",
+   "surum": "0.1.0",
+   "sha256": "2d34553a40f6306910a40fcd39c039aebe84e70497692cca547c5779a47f4348",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/directory-size-aggregate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "files"
+  ],
+  "properties": {
+   "files": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "bytes": {
+       "maximum": 1000000000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "directory": {
+       "maxLength": 128,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "directory",
+      "bytes"
+     ],
+     "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "directories"
+  ],
+  "properties": {
+   "directories": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "bytes": {
+       "maximum": 1000000000000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "directory": {
+       "maxLength": 128,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "directory",
+      "bytes"
+     ],
+     "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "cihaz",
+   "dosya_sistemi"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "filesystem-stat"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "2.10",
+  "ui_kind": "widget"
+ }
+}

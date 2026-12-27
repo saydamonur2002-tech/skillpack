@@ -1,0 +1,88 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-10-2",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Hatırlatıcı oluşturma",
+ "aciklama": "Tarih/saat, tekrar ve bildirim",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-10-2",
+  "alan": "Diğer → Ofis / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-10-2",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-10-2.plan.json",
+  "sha256": "4e909d6cdcf9e1f04e4acffbe4d6c1258a2f5fea6ef8bcb819b10ecae9f51060"
+ },
+ "beceriler": [
+  {
+   "ad": "cron-next-runs",
+   "surum": "0.1.0",
+   "sha256": "91f76086065dc98e32f1d79a53c0105ee6dc16a4ed945965bba6a9203e921d30",
+   "arsiv": "beceriler/10-kisisel-organizasyon/cron-next-runs-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "count",
+   "expression",
+   "start"
+  ],
+  "properties": {
+   "count": {
+    "maximum": 100,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "expression": {
+    "type": "string"
+   },
+   "start": {
+    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "runs"
+  ],
+  "properties": {
+   "runs": {
+    "items": {
+     "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}$",
+     "type": "string"
+    },
+    "maxItems": 100,
+    "type": "array"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kisisel_veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "notification-send"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "10.2",
+  "ui_kind": "widget"
+ }
+}

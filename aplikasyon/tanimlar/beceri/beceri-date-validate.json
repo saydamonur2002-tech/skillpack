@@ -1,0 +1,114 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-date-validate",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "date-validate",
+ "aciklama": "Check whether a date written in one of four fixed formats is a valid proleptic Gregorian date and, if so, return its ISO 8601 form, ISO weekday and day of the year.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-date-validate",
+  "alan": "Kişisel Organizasyon",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-date-validate",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-date-validate.plan.json",
+  "sha256": "69322adc179c229afa0ebcc20d70dfecebceca8b2d21328d333273891452b8b8"
+ },
+ "beceriler": [
+  {
+   "ad": "date-validate",
+   "surum": "0.1.0",
+   "sha256": "9cd8e7c7d15b1e0827166f4a8b1b8e4167f5cdccb0c3c5f9fee9ca64327ab7f8",
+   "arsiv": "beceriler/10-kisisel-organizasyon/date-validate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "date",
+   "format"
+  ],
+  "properties": {
+   "date": {
+    "maxLength": 100,
+    "type": "string"
+   },
+   "format": {
+    "enum": [
+     "DD.MM.YYYY",
+     "DD/MM/YYYY",
+     "MM/DD/YYYY",
+     "YYYY-MM-DD"
+    ]
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "day_of_year",
+   "iso",
+   "reason",
+   "valid",
+   "weekday"
+  ],
+  "properties": {
+   "day_of_year": {
+    "maximum": 366,
+    "minimum": 1,
+    "type": [
+     "integer",
+     "null"
+    ]
+   },
+   "iso": {
+    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "reason": {
+    "enum": [
+     "day",
+     "format",
+     "month",
+     "ok",
+     "year"
+    ]
+   },
+   "valid": {
+    "type": "boolean"
+   },
+   "weekday": {
+    "maximum": 7,
+    "minimum": 1,
+    "type": [
+     "integer",
+     "null"
+    ]
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "date-validate",
+  "ui_kind": "widget"
+ }
+}

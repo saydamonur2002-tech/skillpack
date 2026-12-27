@@ -1,0 +1,37 @@
+{
+  "id": "merkez",
+  "description": "Merkezi mekanizma. Aplikasyon aktörlerini başlatır, durdurur, izler ve çalışma yerlerini sırayla dağıtır.",
+  "initial": "acik",
+  "on": {
+    "APP.DURDUR": { "actions": "ilet" },
+    "APP.DEVAM": { "actions": "ilet" },
+    "APP.IPTAL": { "actions": "ilet" },
+    "APP.ONAYLA": { "actions": "ilet" },
+    "APP.REDDET": { "actions": "ilet" },
+    "APP.YER_ISTE": { "actions": ["sirayaAl", "yerDagit"] },
+    "APP.YER_BIRAK": { "actions": ["yeriGeriAl", "yerDagit"] },
+    "APP.DEGISTI": { "actions": "durumuYaz" }
+  },
+  "states": {
+    "acik": {
+      "on": {
+        "APP.BASLAT": [
+          { "guard": "appYok", "actions": "reddet" },
+          { "guard": "kosuVar", "actions": "reddet" },
+          { "actions": ["appKur", "appBasla"] }
+        ],
+        "KAPAT": "kapaniyor",
+        "KAPAT_HEMEN": { "target": "kapaniyor", "actions": "hepsiniIptalEt" }
+      }
+    },
+    "kapaniyor": {
+      "description": "Yeni koşu almaz; süren koşuların bitmesini bekler.",
+      "always": { "guard": "surenKosuYok", "target": "kapali" },
+      "on": {
+        "APP.BASLAT": { "actions": "reddet" },
+        "KAPAT_HEMEN": { "actions": "hepsiniIptalEt" }
+      }
+    },
+    "kapali": { "type": "final" }
+  }
+}

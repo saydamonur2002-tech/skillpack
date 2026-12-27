@@ -1,0 +1,160 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-13-10",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Isı transferi hesaplama",
+ "aciklama": "Isı sınırları, parametreler, alan grafiği",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-13-10",
+  "alan": "Diğer → Matematik / Tasarım / Veri",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-13-10",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-13-10.plan.json",
+  "sha256": "360652fbf0089ebee3a0ccd5b1a8f24c31570157cc51269b47c44e1f95fabaac"
+ },
+ "beceriler": [
+  {
+   "ad": "u-value-calc",
+   "surum": "0.1.0",
+   "sha256": "5aea61b42b92b51842dce3cbbd5878e653313d80659d560281a03d1141183aaa",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/u-value-calc-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "carry_columns",
+   "conductivity_column",
+   "decimals",
+   "group_column",
+   "rse",
+   "rsi",
+   "table",
+   "thickness_column"
+  ],
+  "properties": {
+   "carry_columns": {
+    "items": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "type": "array",
+    "uniqueItems": true
+   },
+   "conductivity_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "decimals": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "group_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "rse": {
+    "pattern": "^-?[0-9]{1,32}(\\.[0-9]{1,8})?$",
+    "type": "string"
+   },
+   "rsi": {
+    "pattern": "^-?[0-9]{1,32}(\\.[0-9]{1,8})?$",
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "thickness_column": {
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "13.10",
+  "ui_kind": "uygulama"
+ }
+}

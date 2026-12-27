@@ -1,0 +1,119 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-9-5",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Veri dönüştürme",
+ "aciklama": "Kaynak-hedef şema ve örnek dönüşüm",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-9-5",
+  "alan": "Veri",
+  "kuyruk": "veri"
+ },
+ "plan": {
+  "ad": "sp03-9-5",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-9-5.plan.json",
+  "sha256": "aa5d6e48ae054013b1b93bdbb2a94f65707f40bdba4ed75ed00033f4bddb6090"
+ },
+ "beceriler": [
+  {
+   "ad": "table-column-round",
+   "surum": "0.1.0",
+   "sha256": "26d81be5e97a8f0accde7f1e933f43acca7978d19978f92228c0b84ce09a4b49",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-column-round-0.1.0.zip"
+  },
+  {
+   "ad": "table-json-write",
+   "surum": "0.1.0",
+   "sha256": "a6d6ed2d282fa75e7020b26d438252c6c82c91c04bef2e38abce495b5321dce2",
+   "arsiv": "beceriler/09-veri-yonetimi/table-json-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "decimals",
+   "number_columns",
+   "table"
+  ],
+  "properties": {
+   "decimals": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "number_columns": {
+    "items": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": true
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "json_text"
+  ],
+  "properties": {
+   "json_text": {
+    "description": "Tek satır JSON dizisi; sonda satır sonu yok.",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 71000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "9.5",
+  "ui_kind": "form"
+ }
+}

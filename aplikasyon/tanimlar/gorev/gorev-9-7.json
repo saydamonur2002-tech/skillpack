@@ -1,0 +1,108 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-9-7",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Veri tabanı oluşturma",
+ "aciklama": "Şema, tablo ve alan oluşturucu",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-9-7",
+  "alan": "Veri",
+  "kuyruk": "veri"
+ },
+ "plan": {
+  "ad": "sp03-9-7",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-9-7.plan.json",
+  "sha256": "507b8ca5f86759227a82dc087d7bcbe426ec5d44282e26180daad0a1999b7239"
+ },
+ "beceriler": [
+  {
+   "ad": "table-sql-create",
+   "surum": "0.1.0",
+   "sha256": "38a2bb191bd05ccc10f66072580bcaba066466e9ef184afb6f212732b6224b72",
+   "arsiv": "beceriler/09-veri-yonetimi/table-sql-create-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table",
+   "table_name"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "maxItems": 1000,
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "table_name": {
+    "maxLength": 128,
+    "minLength": 1,
+    "pattern": "^[^\\u0000]*$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "sql"
+  ],
+  "properties": {
+   "sql": {
+    "description": "CREATE TABLE satırı ve her veri satırı için bir INSERT; her satır LF ile biter.",
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "database-create"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "9.7",
+  "ui_kind": "form"
+ }
+}

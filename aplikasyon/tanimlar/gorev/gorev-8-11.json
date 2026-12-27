@@ -1,0 +1,121 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-8-11",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "API test etme",
+ "aciklama": "İstek oluşturucu, yanıt, test geçmişi",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-8-11",
+  "alan": "Yazılım",
+  "kuyruk": "yazilim"
+ },
+ "plan": {
+  "ad": "sp03-8-11",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-8-11.plan.json",
+  "sha256": "8258b052d12c6099204abce42be5838a14e1b9f697e1c897baf72214160add41"
+ },
+ "beceriler": [
+  {
+   "ad": "http-response-validate",
+   "surum": "0.1.0",
+   "sha256": "e6c75be6426e22a8093b508e15c56af83b2c8130a945ed523ac84a2d02e9e361",
+   "arsiv": "beceriler/08-yazilim-gelistirme/http-response-validate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "body",
+   "headers",
+   "status"
+  ],
+  "properties": {
+   "body": {
+    "maxLength": 4096,
+    "minLength": 0,
+    "type": "string"
+   },
+   "headers": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9-]+$",
+       "type": "string"
+      },
+      "value": {
+       "maxLength": 512,
+       "pattern": "^[ -~]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "value"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "status": {
+    "maximum": 599,
+    "minimum": 100,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "issues",
+   "valid"
+  ],
+  "properties": {
+   "issues": {
+    "items": {
+     "enum": [
+      "content-length",
+      "body-forbidden"
+     ]
+    },
+    "maxItems": 2,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": true
+   },
+   "valid": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kod_calistirma"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "http-fetch"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "8.11",
+  "ui_kind": "uygulama"
+ }
+}

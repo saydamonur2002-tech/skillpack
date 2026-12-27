@@ -1,0 +1,127 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-3-10",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Açık veri kümelerine erişme",
+ "aciklama": "Açık veri katalogları, filtre ve indirme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-3-10",
+  "alan": "İnternet",
+  "kuyruk": "internet"
+ },
+ "plan": {
+  "ad": "sp03-3-10",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-3-10.plan.json",
+  "sha256": "0588f40727562cd3467c6f3d29477ae7fa1f4443ce3f3387ef105c3160fdf42e"
+ },
+ "beceriler": [
+  {
+   "ad": "dataset-metadata-parse",
+   "surum": "0.1.0",
+   "sha256": "8e88008004e8c092e283d6c3e85dd746e0974f3596ea18d7bb8415d21ee56558",
+   "arsiv": "beceriler/03-internet-ve-bilgi/dataset-metadata-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "metadata"
+  ],
+  "properties": {
+   "metadata": {
+    "additionalProperties": false,
+    "properties": {
+     "columns": {
+      "items": {
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 100,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "license": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+     },
+     "rows": {
+      "maximum": 1000000000,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "title": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "title",
+     "license",
+     "rows",
+     "columns"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "column_count",
+   "license",
+   "rows",
+   "title"
+  ],
+  "properties": {
+   "column_count": {
+    "maximum": 100,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "license": {
+    "maxLength": 128,
+    "minLength": 1,
+    "type": "string"
+   },
+   "rows": {
+    "maximum": 1000000000,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "title": {
+    "maxLength": 256,
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "http-fetch"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "3.10",
+  "ui_kind": "tarayici"
+ }
+}

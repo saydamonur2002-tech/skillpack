@@ -1,0 +1,47 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-ics-event-parse",
+ "version": "0.1.0",
+ "description": "ics-event-parse becerisini tek başına çalıştırır.",
+ "inputs": {
+  "text": {
+   "schema": {
+    "maxLength": 4096,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "ics-event-parse",
+    "version": "0.1.0",
+    "archive_sha256": "59d1275dbfd99c6013521afe6eca18a79238cc36b730b2fb6ddac006d55da8a5"
+   },
+   "params": {},
+   "bind": {
+    "text": "inputs.text"
+   }
+  }
+ ],
+ "outputs": {
+  "end": {
+   "from": "steps.calistir.result.end",
+   "encoding": "json"
+  },
+  "start": {
+   "from": "steps.calistir.result.start",
+   "encoding": "json"
+  },
+  "summary": {
+   "from": "steps.calistir.result.summary",
+   "encoding": "json"
+  },
+  "uid": {
+   "from": "steps.calistir.result.uid",
+   "encoding": "json"
+  }
+ }
+}

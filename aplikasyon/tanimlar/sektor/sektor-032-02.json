@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-032-02",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "032-02-referans-et0",
+ "aciklama": "Sektör 32, sulama: istasyonun günlük iklim tablosunu (tarih, istasyon, tmax_c, tmin_c, rh_yuzde, u2_ms, rn_mj) CSV'den okur, FAO-56 Penman-Monteith günlük denklemiyle (G = 0, rakım sabit 420 m, RH yüzde 0–100, u2 2 m'de m/s, Rn MJ/m²/gün) referans evapotranspirasyonu et0_mm (mm/gün, 2 basamak, half_up; negatif sonuç 0'a kırpılır) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: iklim değerleri, ET0, Kc, yağış, toprak su tutma (TAW), tükenme oranı, nem ölçümleri, parsel, istasyon ve üretici kodları ile tarihler gerçek değer değildir; FAO-56 Kc tablosu, toprak tablosu ya da birlik tarifesinden alınmadı; çiftçi adı yerine üretici kodu kullanılır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-032-02",
+  "alan": "Sulama",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "032-02-referans-et0",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/032-02-referans-et0.plan.json",
+  "sha256": "1c1c178a9a8bff9eb97435962695167bcf1de55dce5c5afc2292237b75d3d50c"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "et0-penman-monteith",
+   "surum": "0.1.0",
+   "sha256": "58965d129a0855f3d641146b83e7a96f5d5983f5093249c227f43e57cb723d3b",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/et0-penman-monteith-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "iklim_csv"
+  ],
+  "properties": {
+   "iklim_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "032-02",
+  "ui_kind": "form"
+ }
+}

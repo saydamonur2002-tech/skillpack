@@ -1,0 +1,91 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-8-16",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Otomasyon betiği oluşturma",
+ "aciklama": "Betiğe yönelik kod editörü ve test",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-8-16",
+  "alan": "Yazılım",
+  "kuyruk": "yazilim"
+ },
+ "plan": {
+  "ad": "sp03-8-16",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-8-16.plan.json",
+  "sha256": "0f74395b7720a6ac6bd744108f845489334d04eb76e9fb16d4f193b101e8704c"
+ },
+ "beceriler": [
+  {
+   "ad": "template-fill",
+   "surum": "0.1.0",
+   "sha256": "a8a0169119dedb77ccb56f54621308e986831b9514b0f45f6b96a44ce77c45fb",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/template-fill-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "template",
+   "values"
+  ],
+  "properties": {
+   "template": {
+    "type": "string"
+   },
+   "values": {
+    "additionalProperties": {
+     "type": "string"
+    },
+    "propertyNames": {
+     "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+     "type": "string"
+    },
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "missing",
+   "text"
+  ],
+  "properties": {
+   "missing": {
+    "description": "Değeri olmayan adlar, yinelenmesiz, kod noktası sırasıyla.",
+    "items": {
+     "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+     "type": "string"
+    },
+    "type": "array",
+    "uniqueItems": true
+   },
+   "text": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kod_calistirma"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "8.16",
+  "ui_kind": "uygulama"
+ }
+}

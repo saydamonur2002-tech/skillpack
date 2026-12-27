@@ -1,0 +1,86 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-1-9",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Formül hesaplama",
+ "aciklama": "Formül girişi, sonuç ve hata kartı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-1-9",
+  "alan": "Ofis",
+  "kuyruk": "ofis"
+ },
+ "plan": {
+  "ad": "sp03-1-9",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-1-9.plan.json",
+  "sha256": "4806bc63530960def22ed757ea5ce03e63b4dcc42e765c03b777d19fd0e04f11"
+ },
+ "beceriler": [
+  {
+   "ad": "spreadsheet-formula-evaluate",
+   "surum": "0.1.0",
+   "sha256": "7b7637c9778bcfa564e141158878d0f182ee6cedfa617782ccdc99eeda1315c6",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/spreadsheet-formula-evaluate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "cells",
+   "formula"
+  ],
+  "properties": {
+   "cells": {
+    "additionalProperties": false,
+    "maxProperties": 100,
+    "patternProperties": {
+     "^[A-Z]{1,3}[1-9][0-9]{0,5}$": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "formula": {
+    "maxLength": 256,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "value"
+  ],
+  "properties": {
+   "value": {
+    "pattern": "^-?[0-9]+\\.[0-9]{6}$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "1.9",
+  "ui_kind": "widget"
+ }
+}

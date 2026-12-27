@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-084-07",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "084-07-kapi-giris-yogunlugu",
+ "aciklama": "Etkinlik kapıları: giriş zaman damgalarını CSV'den okur, üç dilimlik vardiya tablosuna (D1 08:00–16:00, D2 16:00–22:00, D3 22:00–08:00, gece yarısını aşar) göre dilim koduna ve dilim gününe çevirir, gün ve dilim başına giriş sayısını bulur ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; çıktı resmî onay ya da ticari karar değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-084-07",
+  "alan": "Etkinlik ve organizasyon",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "084-07-kapi-giris-yogunlugu",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/084-07-kapi-giris-yogunlugu.plan.json",
+  "sha256": "ff368b5046b2c0a31e168117cf9d2fedecf0908d5ee8547e1c1b5bb036c543f2"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-count",
+   "surum": "0.1.0",
+   "sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-count-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  },
+  {
+   "ad": "timestamp-to-shift",
+   "surum": "0.1.0",
+   "sha256": "76297902c298f3caf6c321846b344234783fa1e2e4af95947f905de829372539",
+   "arsiv": "beceriler/10-kisisel-organizasyon/timestamp-to-shift-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "084-07",
+  "ui_kind": "form"
+ }
+}

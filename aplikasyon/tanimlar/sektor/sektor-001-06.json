@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-001-06",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "001-06-hat-dengeleme",
+ "aciklama": "Üretim hattı dengeleme: montaj görevlerini (süre saniye, öncüller ';' ile) CSV'den okur, 60 s takt süresiyle en büyük aday kuralına (LCR) göre istasyonlara atar, istasyon yükü ve boşta süresini hesaplar ve tek sayfalık XLSX'e yazar.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-001-06",
+  "alan": "Genel imalat (üretim hattı)",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "001-06-hat-dengeleme",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/001-06-hat-dengeleme.plan.json",
+  "sha256": "f665bb4da815da7a44ea30971be55906a72c22f01add4bdc07e2682ec6b6d083"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "line-balancing",
+   "surum": "0.1.0",
+   "sha256": "01cb95bd7e28196bd02c5b2913b88d6d6257fbb1d8529b25a81c4f0ebfaa2ac5",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/line-balancing-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "001-06",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-015-03",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "015-03-kazan-verimi",
+ "aciklama": "Sektör 15, enerji: kazan baca gazı ölçümlerini (baca gazı sıcaklığı, yakma havası sıcaklığı, kuru baca gazında O2 %, diğer kayıplar %) CSV'den okur, Siegert tipi formülle baca gazı kaybını qA = (tA − tL)·(A1/(21 − O2) + B) ve dolaylı verimi η = 100 − qA − diğer kayıplar (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. A1 = 0.66 ve B = 0.009 yalnız hesap kuralını sınamak için seçilmiş ÖRNEK katsayılardır; belirli bir yakıtın doğrulanmış katsayısı değildir, gerçek kullanımda yakıta uygun katsayı verilmelidir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-015-03",
+  "alan": "Enerji yoğun sanayi (çimento, cam)",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "015-03-kazan-verimi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/015-03-kazan-verimi.plan.json",
+  "sha256": "663efc6a383db918a23e11e5333662c9d41a542272eb4a4d8e5e6a5877f8f83d"
+ },
+ "beceriler": [
+  {
+   "ad": "boiler-efficiency-indirect",
+   "surum": "0.1.0",
+   "sha256": "bf001bf155b8df2d750cd431fe8aa907531d15d0c9ee4b6cb440e82ff7624cdc",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/boiler-efficiency-indirect-0.1.0.zip"
+  },
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "015-03",
+  "ui_kind": "form"
+ }
+}

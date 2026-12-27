@@ -1,0 +1,84 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-14-6",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Sağlık ölçümlerini kaydetme",
+ "aciklama": "Ölçüm türü, değer, birim, tarih",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-14-6",
+  "alan": "Diğer → Veri / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-14-6",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-14-6.plan.json",
+  "sha256": "cb0ce2971b5030ab1dc9ea48b04ba91451497e39394f91a3477d153b68f9053c"
+ },
+ "beceriler": [
+  {
+   "ad": "measurement-record-validate",
+   "surum": "0.1.0",
+   "sha256": "0a528f4452aadd0e1e82d4c9d4473eb265b863cb020fada76c2d4ca16d33270c",
+   "arsiv": "beceriler/14-saglik-ve-erisilebilirlik/measurement-record-validate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "max",
+   "min",
+   "value"
+  ],
+  "properties": {
+   "max": {
+    "maximum": 1000000000,
+    "minimum": -1000000000,
+    "type": "number"
+   },
+   "min": {
+    "maximum": 1000000000,
+    "minimum": -1000000000,
+    "type": "number"
+   },
+   "value": {
+    "maximum": 1000000000,
+    "minimum": -1000000000,
+    "type": "number"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "within"
+  ],
+  "properties": {
+   "within": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "saglik_verisi"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "14.6",
+  "ui_kind": "form"
+ }
+}

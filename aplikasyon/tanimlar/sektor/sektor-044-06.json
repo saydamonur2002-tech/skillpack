@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-044-06",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "044-06-depo-iskonto",
+ "aciklama": "Sektör 44, eczane: depo fatura satırlarını (urun, depo, liste_fiyati, isk_depo, isk_kampanya, isk_vade) CSV'den okur, liste fiyatına üç depo iskontosunu sırayla (zincir iskonto: her oran bir öncekinden kalan fiyata) uygular; net_fiyat ve etkin_iskonto (toplam etkin iskonto yüzdesi) sütunlarını 2 basamak half_up ekler ve tek sayfalık XLSX'e yazar. Etkin iskonto, liste fiyatı üzerinden eczanenin depo alışındaki toplam iskonto payıdır (marj göstergesi). Veriler uydurma örnektir: ürün, reçete, hasta, eczane ve depo kodları, tarihler, adetler, fiyatlar ve iskontolar gerçek değer değildir; ilaç adı yazılmaz, ürünler kodla (ör. U-12), hastalar kısa kodla (ör. H-3) gösterilir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-044-06",
+  "alan": "Eczane",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "044-06-depo-iskonto",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/044-06-depo-iskonto.plan.json",
+  "sha256": "a8416ede9189e750823a7eb14224cc7452f2ce0b1892452371cc872aab71c65a"
+ },
+ "beceriler": [
+  {
+   "ad": "chain-discount",
+   "surum": "0.1.0",
+   "sha256": "6e9b384e04981071ce2c5f71c2898870fa81ea9060ddaa01e0075991f355d99a",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/chain-discount-0.1.0.zip"
+  },
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "044-06",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-symbolic-integrate",
+ "version": "0.1.0",
+ "description": "symbolic-integrate becerisini tek başına çalıştırır.",
+ "inputs": {
+  "coefficients": {
+   "schema": {
+    "items": {
+     "maximum": 100000,
+     "minimum": -100000,
+     "type": "integer"
+    },
+    "maxItems": 20,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   }
+  },
+  "constant": {
+   "schema": {
+    "maximum": 100000,
+    "minimum": -100000,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "symbolic-integrate",
+    "version": "0.1.0",
+    "archive_sha256": "5fdffb991d68be9884eed7b4717e8eda1afa0e4e91bd5166d5d25d058f8958ea"
+   },
+   "params": {},
+   "bind": {
+    "coefficients": "inputs.coefficients",
+    "constant": "inputs.constant"
+   }
+  }
+ ],
+ "outputs": {
+  "coefficients": {
+   "from": "steps.calistir.result.coefficients",
+   "encoding": "json"
+  }
+ }
+}

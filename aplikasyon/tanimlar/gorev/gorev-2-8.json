@@ -1,0 +1,127 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-2-8",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Yedekleme",
+ "aciklama": "Yedekleme görevi, son başarı/geri yükleme kartı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-2-8",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-2-8",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-2-8.plan.json",
+  "sha256": "516d223e0c40cd5bca3209964e76f8a943b0f11ccaf8e26bef2ec254457a4947"
+ },
+ "beceriler": [
+  {
+   "ad": "backup-manifest",
+   "surum": "0.1.0",
+   "sha256": "e566f7bb5c2750c597144559372bfc698eab08b45d201a4acbada053c071fbec",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/backup-manifest-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "files"
+  ],
+  "properties": {
+   "files": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "path": {
+       "maxLength": 128,
+       "minLength": 1,
+       "type": "string"
+      },
+      "sha256": {
+       "maxLength": 64,
+       "minLength": 64,
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "sha256"
+     ],
+     "type": "object"
+    },
+    "maxItems": 200,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "count",
+   "files"
+  ],
+  "properties": {
+   "count": {
+    "maximum": 200,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "files": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "path": {
+       "maxLength": 128,
+       "minLength": 1,
+       "type": "string"
+      },
+      "sha256": {
+       "maxLength": 64,
+       "minLength": 64,
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "sha256"
+     ],
+     "type": "object"
+    },
+    "maxItems": 200,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "cihaz",
+   "dosya_sistemi"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "filesystem-backup"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "2.8",
+  "ui_kind": "arka_plan"
+ }
+}

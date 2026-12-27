@@ -1,0 +1,45 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-matrix-transpose",
+ "version": "0.1.0",
+ "description": "matrix-transpose becerisini tek başına çalıştırır.",
+ "inputs": {
+  "matrix": {
+   "schema": {
+    "items": {
+     "items": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "integer"
+     },
+     "maxItems": 32,
+     "minItems": 1,
+     "type": "array"
+    },
+    "maxItems": 32,
+    "minItems": 1,
+    "type": "array"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "matrix-transpose",
+    "version": "0.1.0",
+    "archive_sha256": "969ba1c84a598712c10bd95671ae7933cbace7be3a2e03c71dfa63d3ba86bd7d"
+   },
+   "params": {},
+   "bind": {
+    "matrix": "inputs.matrix"
+   }
+  }
+ ],
+ "outputs": {
+  "matrix": {
+   "from": "steps.calistir.result.matrix",
+   "encoding": "json"
+  }
+ }
+}

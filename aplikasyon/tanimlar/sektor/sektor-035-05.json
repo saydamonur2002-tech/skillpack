@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-035-05",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "035-05-agac-boyu",
+ "aciklama": "Sektör 35, ormancılık: klinometre boy ölçümlerini (yatay mesafe m, tepe ve dip eğim açısı derece; göz hizasının altı eksi) CSV'den okur, her ağacın boyunu tanjant yöntemiyle H = D × (tan α_tepe − tan α_dip) (m, 2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: bölme ve örnek alan kodları, ağaç/tomruk numaraları, çaplar, boylar, açılar, mesafeler, katsayılar ve odun/kömür ağırlıkları gerçek değer değildir; hiçbir resmî tablodan değer alınmamıştır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-035-05",
+  "alan": "Ormancılık",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "035-05-agac-boyu",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/035-05-agac-boyu.plan.json",
+  "sha256": "322ff2a7f796d5fc9662659131d871b092e8faf54c88b419bd716fa415035d14"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  },
+  {
+   "ad": "tree-height-calc",
+   "surum": "0.1.0",
+   "sha256": "041691e17d4cf809b3fd46a52ecbda280199ef88746e52ec4477b3ced7480b1a",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/tree-height-calc-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "035-05",
+  "ui_kind": "form"
+ }
+}

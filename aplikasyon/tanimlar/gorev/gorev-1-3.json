@@ -1,0 +1,109 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-1-3",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Belge karşılaştırma",
+ "aciklama": "Yan yana fark görünümü ve değişiklik seçimi",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-1-3",
+  "alan": "Ofis",
+  "kuyruk": "ofis"
+ },
+ "plan": {
+  "ad": "sp03-1-3",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-1-3.plan.json",
+  "sha256": "b107fe97f0f07357e38465897f732710bdc1bb3d4a5fd4ed83bd23ab98ad091f"
+ },
+ "beceriler": [
+  {
+   "ad": "text-diff-lines",
+   "surum": "0.1.0",
+   "sha256": "5aadd3bb3060a87a2339a0f406ed3e9c94092a89a56a88776b0521697bd9cc26",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/text-diff-lines-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "new",
+   "old"
+  ],
+  "properties": {
+   "new": {
+    "type": "string"
+   },
+   "old": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "added",
+   "ops",
+   "removed",
+   "unchanged"
+  ],
+  "properties": {
+   "added": {
+    "minimum": 0,
+    "type": "integer"
+   },
+   "ops": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "line": {
+       "type": "string"
+      },
+      "op": {
+       "enum": [
+        "equal",
+        "delete",
+        "insert"
+       ]
+      }
+     },
+     "required": [
+      "op",
+      "line"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "removed": {
+    "minimum": 0,
+    "type": "integer"
+   },
+   "unchanged": {
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "1.3",
+  "ui_kind": "uygulama"
+ }
+}

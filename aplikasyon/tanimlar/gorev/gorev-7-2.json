@@ -1,0 +1,110 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-7-2",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Ses düzenleme",
+ "aciklama": "Dalga formu, kesme, parça düzeni",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-7-2",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-7-2",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-7-2.plan.json",
+  "sha256": "5ef759d2450c2992aaa79f0ebdede98ab9b34685f77f18f4d83378df5145c3aa"
+ },
+ "beceriler": [
+  {
+   "ad": "wav-gain",
+   "surum": "0.1.0",
+   "sha256": "76093c1f96e210d6bf970927d50ed748dbd3a39b0ac5199cab8d5e6d1d5aa2db",
+   "arsiv": "beceriler/07-ses-ve-video/wav-gain-0.1.0.zip"
+  },
+  {
+   "ad": "wav-trim",
+   "surum": "0.1.0",
+   "sha256": "5893f5c1a7984b8f91f6ee58ffecf33b15541c3c6f5abb28c4742c6c98eb86c4",
+   "arsiv": "beceriler/07-ses-ve-video/wav-trim-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "end",
+   "gain_percent",
+   "samples",
+   "start"
+  ],
+  "properties": {
+   "end": {
+    "maximum": 2000,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "gain_percent": {
+    "maximum": 400,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "samples": {
+    "items": {
+     "maximum": 32767,
+     "minimum": -32768,
+     "type": "integer"
+    },
+    "maxItems": 2000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "start": {
+    "maximum": 2000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "samples"
+  ],
+  "properties": {
+   "samples": {
+    "items": {
+     "maximum": 32767,
+     "minimum": -32768,
+     "type": "integer"
+    },
+    "maxItems": 2000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "medya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 71000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "7.2",
+  "ui_kind": "uygulama"
+ }
+}

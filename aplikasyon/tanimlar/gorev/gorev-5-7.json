@@ -1,0 +1,83 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-5-7",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Olasılık hesaplama",
+ "aciklama": "Olay/dağılım seçimi, olasılık",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-5-7",
+  "alan": "Matematik",
+  "kuyruk": "matematik"
+ },
+ "plan": {
+  "ad": "sp03-5-7",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-5-7.plan.json",
+  "sha256": "0da9ad053f7c4052d09f90b04df27645148a3b848dbdfcaa8874dcddb302f2da"
+ },
+ "beceriler": [
+  {
+   "ad": "probability-binomial",
+   "surum": "0.1.0",
+   "sha256": "69274235492afef10b6f843e29d2f1bffeecd421b36f63c1fef21945526bd20e",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/probability-binomial-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "k",
+   "n",
+   "p_basis_points"
+  ],
+  "properties": {
+   "k": {
+    "maximum": 100,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "n": {
+    "maximum": 100,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "p_basis_points": {
+    "maximum": 10000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "probability"
+  ],
+  "properties": {
+   "probability": {
+    "pattern": "^-?[0-9]+\\.[0-9]{8}$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "5.7",
+  "ui_kind": "widget"
+ }
+}

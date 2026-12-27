@@ -1,0 +1,142 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-10-1",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Takvim yönetimi",
+ "aciklama": "Gün/hafta takvimi, yaklaşan etkinlik",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-10-1",
+  "alan": "Diğer → Ofis / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-10-1",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-10-1.plan.json",
+  "sha256": "f8199f9efbc950ab869dea7d10f3fd44d6d489488bb56100c5d2f9f8c909fc91"
+ },
+ "beceriler": [
+  {
+   "ad": "schedule-conflict-check",
+   "surum": "0.1.0",
+   "sha256": "5869e9459a832426e2528d3770570ec0661c4b140f7ad339dadb406b56d942cc",
+   "arsiv": "beceriler/10-kisisel-organizasyon/schedule-conflict-check-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "end_column",
+   "job_column",
+   "resource_column",
+   "start_column",
+   "table"
+  ],
+  "properties": {
+   "end_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "job_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "resource_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "start_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kisisel_veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "10.1",
+  "ui_kind": "widget"
+ }
+}

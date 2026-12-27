@@ -1,0 +1,137 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-10-3",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Görev planlama",
+ "aciklama": "Görev listesi, öncelikler, plan",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-10-3",
+  "alan": "Diğer → Ofis / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-10-3",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-10-3.plan.json",
+  "sha256": "1a3c5f5d0a0f7cc597e167b809c257aa4c9429eb0c0f6cc55a3715e9ab441caf"
+ },
+ "beceriler": [
+  {
+   "ad": "critical-path-method",
+   "surum": "0.1.0",
+   "sha256": "13360f70b4a4755b76ddaf559ae23703868e9f3683d678fe70e589660596a4e1",
+   "arsiv": "beceriler/10-kisisel-organizasyon/critical-path-method-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "activity_column",
+   "duration_column",
+   "predecessors_column",
+   "table"
+  ],
+  "properties": {
+   "activity_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "duration_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "predecessors_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kisisel_veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "10.3",
+  "ui_kind": "uygulama"
+ }
+}

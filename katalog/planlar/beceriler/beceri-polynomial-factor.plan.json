@@ -1,0 +1,53 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-polynomial-factor",
+ "version": "0.1.0",
+ "description": "polynomial-factor becerisini tek başına çalıştırır.",
+ "inputs": {
+  "coefficients": {
+   "schema": {
+    "items": {
+     "maximum": 1000,
+     "minimum": -1000,
+     "type": "integer"
+    },
+    "maxItems": 20,
+    "minItems": 2,
+    "type": "array",
+    "uniqueItems": false
+   }
+  },
+  "root": {
+   "schema": {
+    "maximum": 100,
+    "minimum": -100,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "polynomial-factor",
+    "version": "0.1.0",
+    "archive_sha256": "e0cc78e1aad9381381282d34e4d5b66cc2ad402a7c2225dcb31cdcde554d70b6"
+   },
+   "params": {},
+   "bind": {
+    "coefficients": "inputs.coefficients",
+    "root": "inputs.root"
+   }
+  }
+ ],
+ "outputs": {
+  "quotient": {
+   "from": "steps.calistir.result.quotient",
+   "encoding": "json"
+  },
+  "remainder": {
+   "from": "steps.calistir.result.remainder",
+   "encoding": "json"
+  }
+ }
+}

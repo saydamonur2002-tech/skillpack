@@ -1,0 +1,43 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-seeded-sample",
+ "version": "0.1.0",
+ "description": "seeded-sample becerisini tek başına çalıştırır.",
+ "inputs": {
+  "count": {
+   "schema": {
+    "maximum": 1000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  },
+  "seed": {
+   "schema": {
+    "maximum": 4294967295,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "seeded-sample",
+    "version": "0.1.0",
+    "archive_sha256": "4051c7ff4b04ed5772c0bca4d67ad84652c136954cf1d94f3aee048e81df79cc"
+   },
+   "params": {},
+   "bind": {
+    "count": "inputs.count",
+    "seed": "inputs.seed"
+   }
+  }
+ ],
+ "outputs": {
+  "values": {
+   "from": "steps.calistir.result.values",
+   "encoding": "json"
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-text-extract-amounts",
+ "version": "0.1.0",
+ "description": "text-extract-amounts becerisini tek başına çalıştırır.",
+ "inputs": {
+  "text": {
+   "schema": {
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "text-extract-amounts",
+    "version": "0.1.0",
+    "archive_sha256": "155dbe50e87b0e2289495bb6975352ac5c4d7cd1593008c21cddb7cccd2446a3"
+   },
+   "params": {},
+   "bind": {
+    "text": "inputs.text"
+   }
+  }
+ ],
+ "outputs": {
+  "table": {
+   "from": "steps.calistir.result.table",
+   "encoding": "json"
+  }
+ }
+}

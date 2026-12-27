@@ -1,0 +1,86 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-csv-select-columns",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "csv-select-columns",
+ "aciklama": "Select named CSV columns in the requested order.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-csv-select-columns",
+  "alan": "Veri Yönetimi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-csv-select-columns",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-csv-select-columns.plan.json",
+  "sha256": "6378207d87d14a8164a933afdc809dfe764c3bfc15100c85c011bbc6e878f965"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-select-columns",
+   "surum": "0.1.1",
+   "sha256": "bedc5b29df876a6e28225ccd9702c6d59ec07a28dd0a5a7bf2d4825a1b53f925",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-select-columns-0.1.1.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "columns",
+   "csv_text",
+   "delimiter"
+  ],
+  "properties": {
+   "columns": {
+    "items": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": true
+   },
+   "csv_text": {
+    "type": "string"
+   },
+   "delimiter": {
+    "enum": [
+     ",",
+     ";",
+     "\t"
+    ]
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "result"
+  ],
+  "properties": {
+   "result": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "csv-select-columns",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-008-07",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "008-07-profil-kesim",
+ "aciklama": "Sektör 8, mobilya ve ahşap: profil kesim listesini (parca, boy_mm, adet) CSV'den okur, 6000 mm stok boyu ve 4 mm testere payıyla First-Fit Decreasing kuralına göre çubuklara yerleştirir (sonuç optimum olmak zorunda değildir), her çubuğun kesim sırasını ve firesini tek sayfalık XLSX'e yazar.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-008-07",
+  "alan": "Mobilya",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "008-07-profil-kesim",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/008-07-profil-kesim.plan.json",
+  "sha256": "f74f117fe8e1b63a147e1d96c5a04cbdcb694dcad6b6c7c94f68ca635e35f543"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "cutting-stock-1d",
+   "surum": "0.1.0",
+   "sha256": "4dae2737cf5989fd0aa89ac38be7ba3b817f78ab9191e2d4ecd1e597872b86c3",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/cutting-stock-1d-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "kesim_csv"
+  ],
+  "properties": {
+   "kesim_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "008-07",
+  "ui_kind": "form"
+ }
+}

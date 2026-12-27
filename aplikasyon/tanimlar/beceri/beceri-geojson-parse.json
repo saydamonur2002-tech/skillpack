@@ -1,0 +1,165 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-geojson-parse",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "geojson-parse",
+ "aciklama": "Geojson parse.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-geojson-parse",
+  "alan": "Coğrafya ve Ulaşım",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-geojson-parse",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-geojson-parse.plan.json",
+  "sha256": "84cd9fae71df157d4912ea55de990c910ce6ed75b7f5c19a7bbdd05303ed84d2"
+ },
+ "beceriler": [
+  {
+   "ad": "geojson-parse",
+   "surum": "0.1.0",
+   "sha256": "9d85e84258e4a50e0b639c16c9820b3de4e0b3577c6fb21306c6641562af8c3b",
+   "arsiv": "beceriler/16-cografya-ve-ulasim/geojson-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "geojson"
+  ],
+  "properties": {
+   "geojson": {
+    "oneOf": [
+     {
+      "additionalProperties": false,
+      "properties": {
+       "coordinates": {
+        "items": false,
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+         {
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+         },
+         {
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       "type": {
+        "const": "Point"
+       }
+      },
+      "required": [
+       "type",
+       "coordinates"
+      ],
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "coordinates": {
+        "items": {
+         "items": false,
+         "maxItems": 2,
+         "minItems": 2,
+         "prefixItems": [
+          {
+           "maximum": 180,
+           "minimum": -180,
+           "type": "number"
+          },
+          {
+           "maximum": 90,
+           "minimum": -90,
+           "type": "number"
+          }
+         ],
+         "type": "array"
+        },
+        "maxItems": 100,
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": false
+       },
+       "type": {
+        "const": "LineString"
+       }
+      },
+      "required": [
+       "type",
+       "coordinates"
+      ],
+      "type": "object"
+     }
+    ]
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "coordinates",
+   "geometry_type"
+  ],
+  "properties": {
+   "coordinates": {
+    "items": {
+     "items": false,
+     "maxItems": 2,
+     "minItems": 2,
+     "prefixItems": [
+      {
+       "maximum": 180,
+       "minimum": -180,
+       "type": "number"
+      },
+      {
+       "maximum": 90,
+       "minimum": -90,
+       "type": "number"
+      }
+     ],
+     "type": "array"
+    },
+    "maxItems": 100,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "geometry_type": {
+    "enum": [
+     "Point",
+     "LineString"
+    ]
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "geojson-parse",
+  "ui_kind": "form"
+ }
+}

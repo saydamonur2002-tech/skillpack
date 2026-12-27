@@ -1,0 +1,87 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-17-1",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Sensör verisi okuma",
+ "aciklama": "Sensör değerleri, birimler ve zaman",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-17-1",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-17-1",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-17-1.plan.json",
+  "sha256": "97fd5a46d1f22ad7fde0b205ad6c0494685d18fc48d028b1a61be52b85a76cf4"
+ },
+ "beceriler": [
+  {
+   "ad": "sensor-payload-parse",
+   "surum": "0.1.0",
+   "sha256": "e31a6c7d5584ad92c4b06ffb4d4f4e38c1ece323e75f52dfd18ad215d90cd848",
+   "arsiv": "beceriler/17-akilli-cihazlar/sensor-payload-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "maxLength": 2048,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "sensor_id",
+   "unit",
+   "value"
+  ],
+  "properties": {
+   "sensor_id": {
+    "maxLength": 64,
+    "minLength": 1,
+    "type": "string"
+   },
+   "unit": {
+    "maxLength": 16,
+    "minLength": 1,
+    "type": "string"
+   },
+   "value": {
+    "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "cihaz"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "sensor-read"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "17.1",
+  "ui_kind": "widget"
+ }
+}

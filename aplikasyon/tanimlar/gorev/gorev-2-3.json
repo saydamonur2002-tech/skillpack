@@ -1,0 +1,81 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-2-3",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Dosya sınıflandırma",
+ "aciklama": "Sınıflandırma kuralları, etkilenen dosyalar",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-2-3",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-2-3",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-2-3.plan.json",
+  "sha256": "0c28480d4433292f6fd947ba007aba0a495b2a1e5aafaa9ef7cfa1d756e644f0"
+ },
+ "beceriler": [
+  {
+   "ad": "file-type-detect",
+   "surum": "0.1.0",
+   "sha256": "b2a8d951af8b440f6404ca4025e535b2f863a93aac6e19d719dec22e12ede1c5",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/file-type-detect-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "header_hex"
+  ],
+  "properties": {
+   "header_hex": {
+    "maxLength": 128,
+    "pattern": "^(?:[0-9a-f]{2})*$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "type"
+  ],
+  "properties": {
+   "type": {
+    "enum": [
+     "png",
+     "jpeg",
+     "pdf",
+     "zip",
+     "gif",
+     "gzip",
+     "unknown"
+    ]
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "cihaz",
+   "dosya_sistemi"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "2.3",
+  "ui_kind": "form"
+ }
+}

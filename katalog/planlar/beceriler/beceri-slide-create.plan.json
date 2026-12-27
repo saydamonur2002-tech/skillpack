@@ -1,0 +1,35 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-slide-create",
+ "version": "0.1.0",
+ "description": "slide-create becerisini tek başına çalıştırır.",
+ "inputs": {
+  "name": {
+   "schema": {
+    "maxLength": 128,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "slide-create",
+    "version": "0.1.0",
+    "archive_sha256": "b2def8c78cc1d57a5b60cbe1dee8952b42647f332d97d4ffa552146aeffcb02b"
+   },
+   "params": {},
+   "bind": {
+    "name": "inputs.name"
+   }
+  }
+ ],
+ "outputs": {
+  "slide_xml": {
+   "from": "steps.calistir.result.slide_xml",
+   "encoding": "json"
+  }
+ }
+}

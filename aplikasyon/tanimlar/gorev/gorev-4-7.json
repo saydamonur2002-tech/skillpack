@@ -1,0 +1,113 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-4-7",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Eş anlamlı sözcük bulma",
+ "aciklama": "Eş anlam listesi ve bağlam",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-4-7",
+  "alan": "İletişim",
+  "kuyruk": "iletisim"
+ },
+ "plan": {
+  "ad": "sp03-4-7",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-4-7.plan.json",
+  "sha256": "a30e0d0c18c6e7f829de87b0d1315b2f0dabed6b526d53bfd27a2d9813fd9e0e"
+ },
+ "beceriler": [
+  {
+   "ad": "synonym-lookup",
+   "surum": "0.1.0",
+   "sha256": "0c76287583ac1a700076a0646c6e716ef603d78b5a99b685368a1783daff3879",
+   "arsiv": "beceriler/04-dil-ve-iletisim/synonym-lookup-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "entries",
+   "word"
+  ],
+  "properties": {
+   "entries": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "synonyms": {
+       "items": {
+        "maxLength": 128,
+        "minLength": 0,
+        "type": "string"
+       },
+       "maxItems": 20,
+       "minItems": 0,
+       "type": "array",
+       "uniqueItems": false
+      },
+      "word": {
+       "maxLength": 128,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "word",
+      "synonyms"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "word": {
+    "maxLength": 128,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "synonyms"
+  ],
+  "properties": {
+   "synonyms": {
+    "items": {
+     "maxLength": 128,
+     "minLength": 0,
+     "type": "string"
+    },
+    "maxItems": 20,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "iletisim"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "4.7",
+  "ui_kind": "widget"
+ }
+}

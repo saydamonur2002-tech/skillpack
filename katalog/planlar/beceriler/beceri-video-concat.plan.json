@@ -1,0 +1,82 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-video-concat",
+ "version": "0.1.0",
+ "description": "video-concat becerisini tek başına çalıştırır.",
+ "inputs": {
+  "clips": {
+   "schema": {
+    "items": {
+     "items": {
+      "pattern": "^(?:[0-9a-f]{6}){1,64}$",
+      "type": "string"
+     },
+     "maxItems": 20,
+     "minItems": 0,
+     "type": "array",
+     "uniqueItems": false
+    },
+    "maxItems": 4,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   }
+  },
+  "fps": {
+   "schema": {
+    "maximum": 60,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "height": {
+   "schema": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "width": {
+   "schema": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "video-concat",
+    "version": "0.1.0",
+    "archive_sha256": "35b52570b356660a102bb803efe9301de89494b4f49b7d914282242cc7a368ca"
+   },
+   "params": {},
+   "bind": {
+    "clips": "inputs.clips",
+    "fps": "inputs.fps",
+    "height": "inputs.height",
+    "width": "inputs.width"
+   }
+  }
+ ],
+ "outputs": {
+  "fps": {
+   "from": "steps.calistir.result.fps",
+   "encoding": "json"
+  },
+  "frames": {
+   "from": "steps.calistir.result.frames",
+   "encoding": "json"
+  },
+  "height": {
+   "from": "steps.calistir.result.height",
+   "encoding": "json"
+  },
+  "width": {
+   "from": "steps.calistir.result.width",
+   "encoding": "json"
+  }
+ }
+}

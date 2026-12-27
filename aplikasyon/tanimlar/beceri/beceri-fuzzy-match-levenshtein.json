@@ -1,0 +1,110 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-fuzzy-match-levenshtein",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "fuzzy-match-levenshtein",
+ "aciklama": "Find the candidates whose code-point Levenshtein distance to a query is at most a limit, with unit-cost insertion, deletion and substitution, no case folding or normalization, sorted by distance and then candidate position.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-fuzzy-match-levenshtein",
+  "alan": "Veri Yönetimi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-fuzzy-match-levenshtein",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-fuzzy-match-levenshtein.plan.json",
+  "sha256": "489e80789baf4de4518ae33ae4892123b4fa108f6d1f2c36f0ae1578bb1d5c1b"
+ },
+ "beceriler": [
+  {
+   "ad": "fuzzy-match-levenshtein",
+   "surum": "0.1.0",
+   "sha256": "00cc099b4b3e83f11c2ac0e52ef95de39650d07389d340ee8921ad50235cff54",
+   "arsiv": "beceriler/09-veri-yonetimi/fuzzy-match-levenshtein-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "candidates",
+   "max_distance",
+   "query"
+  ],
+  "properties": {
+   "candidates": {
+    "items": {
+     "maxLength": 200,
+     "type": "string"
+    },
+    "maxItems": 1000,
+    "type": "array"
+   },
+   "max_distance": {
+    "maximum": 100,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "query": {
+    "maxLength": 200,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "matches"
+  ],
+  "properties": {
+   "matches": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "candidate": {
+       "maxLength": 200,
+       "type": "string"
+      },
+      "distance": {
+       "maximum": 100,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "index": {
+       "maximum": 999,
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "candidate",
+      "distance",
+      "index"
+     ],
+     "type": "object"
+    },
+    "maxItems": 1000,
+    "type": "array"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "fuzzy-match-levenshtein",
+  "ui_kind": "form"
+ }
+}

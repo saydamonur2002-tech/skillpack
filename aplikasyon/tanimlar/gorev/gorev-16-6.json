@@ -1,0 +1,174 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-16-6",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Coğrafi veri işleme",
+ "aciklama": "GIS çalışma alanı, işlem parametreleri",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-16-6",
+  "alan": "Diğer → Veri / Matematik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-16-6",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-16-6.plan.json",
+  "sha256": "02efd30b02ff33cbdbe26e701888c0f59f931a559e2dc698eb72574bc6e29d3c"
+ },
+ "beceriler": [
+  {
+   "ad": "point-in-polygon",
+   "surum": "0.1.0",
+   "sha256": "ffde5b7c727001bfb77f94a827eebadd6fe58c4cdb1a48731755b70af34b38e8",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/point-in-polygon-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "outside_label",
+   "table",
+   "x_column",
+   "y_column",
+   "zone_column",
+   "zones"
+  ],
+  "properties": {
+   "outside_label": {
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "x_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "y_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "zone_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "zones": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "vertices": {
+       "items": {
+        "items": {
+         "pattern": "^-?[0-9]{1,32}(\\.[0-9]{1,8})?$",
+         "type": "string"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+       },
+       "maxItems": 50,
+       "minItems": 3,
+       "type": "array"
+      }
+     },
+     "required": [
+      "name",
+      "vertices"
+     ],
+     "type": "object"
+    },
+    "maxItems": 20,
+    "minItems": 1,
+    "type": "array"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "konum"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "16.6",
+  "ui_kind": "uygulama"
+ }
+}

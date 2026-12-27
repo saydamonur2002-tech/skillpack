@@ -1,0 +1,114 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-9-14",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Veri aktarımı",
+ "aciklama": "Transfer ilerlemesi ve bütünlük kontrolü",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-9-14",
+  "alan": "Veri",
+  "kuyruk": "veri"
+ },
+ "plan": {
+  "ad": "sp03-9-14",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-9-14.plan.json",
+  "sha256": "13dcfaaca50d05d18f77a44417b2fc1944a503d6a710e239fb397ad6182be2a3"
+ },
+ "beceriler": [
+  {
+   "ad": "table-csv-write",
+   "surum": "0.1.0",
+   "sha256": "04fa830dc82034bf151471823bfef5131154dcb67021f61435812502be932dc3",
+   "arsiv": "beceriler/09-veri-yonetimi/table-csv-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "delimiter",
+   "line_ending",
+   "table"
+  ],
+  "properties": {
+   "delimiter": {
+    "enum": [
+     ",",
+     ";",
+     "\t"
+    ]
+   },
+   "line_ending": {
+    "enum": [
+     "lf",
+     "crlf"
+    ]
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "description": "Başlık + satırlar; her satır seçilen satır sonuyla biter.",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "database-import"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "9.14",
+  "ui_kind": "arka_plan"
+ }
+}

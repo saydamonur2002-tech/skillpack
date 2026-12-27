@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-035-07",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "035-07-karbon-stoku",
+ "aciklama": "Sektör 35, ormancılık: bölme satırlarını (gövde hacmi m3, odun yoğunluğu t/m3, BEF, kök/gövde oranı R, karbon oranı CF) CSV'den okur, forest-carbon-stock ile C = V × D × BEF × (1 + R) × CF (t C, 2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; kodlar ve değerler gerçek ölçüm ya da resmî tablo değeri değildir. D, BEF, R ve CF IPCC tablolarından alınmamıştır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-035-07",
+  "alan": "Ormancılık",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "035-07-karbon-stoku",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/035-07-karbon-stoku.plan.json",
+  "sha256": "785c39ae03663ab50cc08a13c46f004b4c66fdb6c5c5e94c43a943004e2a1973"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "forest-carbon-stock",
+   "surum": "0.1.0",
+   "sha256": "32034a2b988eecde00af78a6582461d35490c3a3b6b694f0a3831fc1ffc2a607",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/forest-carbon-stock-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "035-07",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-polynomial-factor",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "polynomial-factor",
+ "aciklama": "Polynomial factor.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-polynomial-factor",
+  "alan": "Matematik ve Hesaplama",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-polynomial-factor",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-polynomial-factor.plan.json",
+  "sha256": "40a8a08d5ac67d3dbfb19b2de1b6ec962870aae41dd92a4c391b7442a785ba3c"
+ },
+ "beceriler": [
+  {
+   "ad": "polynomial-factor",
+   "surum": "0.1.0",
+   "sha256": "e0cc78e1aad9381381282d34e4d5b66cc2ad402a7c2225dcb31cdcde554d70b6",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/polynomial-factor-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "coefficients",
+   "root"
+  ],
+  "properties": {
+   "coefficients": {
+    "items": {
+     "maximum": 1000,
+     "minimum": -1000,
+     "type": "integer"
+    },
+    "maxItems": 20,
+    "minItems": 2,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "root": {
+    "maximum": 100,
+    "minimum": -100,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "quotient",
+   "remainder"
+  ],
+  "properties": {
+   "quotient": {
+    "items": {
+     "maximum": 9007199254740991,
+     "minimum": -9007199254740991,
+     "type": "integer"
+    },
+    "maxItems": 19,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "remainder": {
+    "maximum": 9007199254740991,
+    "minimum": -9007199254740991,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "polynomial-factor",
+  "ui_kind": "widget"
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-027-09",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "027-09-bolge-fiyat-endeksi",
+ "aciklama": "Sektör 27, emlak: konut satışlarını CSV'den okur, satış tarihini çeyrek dönemine (YYYY-Qn) çevirir, bölge ve döneme göre fiyat ve m² toplar, toplam fiyatı toplam m²'ye bölerek m² birim fiyatını (2 basamak half_up) hesaplar ve tek sayfalık XLSX'e yazar. Satış fiyatları, metrekareler, tarihler ve bölge adları uydurma örnektir; gerçek piyasa ya da resmi endeks değeri değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-027-09",
+  "alan": "Gayrimenkul satış",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "027-09-bolge-fiyat-endeksi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/027-09-bolge-fiyat-endeksi.plan.json",
+  "sha256": "6ad109aac476f0bf31e884c50fafe502f19d4a62a67db930e0d535d49fd27be1"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "date-to-period",
+   "surum": "0.1.0",
+   "sha256": "f90792b2e6ecbc693d73b4f2552d50ff03411e8a998ea640599857ad88a3b869",
+   "arsiv": "beceriler/10-kisisel-organizasyon/date-to-period-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-divide",
+   "surum": "0.1.0",
+   "sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-divide-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-sum",
+   "surum": "0.1.0",
+   "sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-sum-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "satis_csv"
+  ],
+  "properties": {
+   "satis_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 170000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "027-09",
+  "ui_kind": "form"
+ }
+}

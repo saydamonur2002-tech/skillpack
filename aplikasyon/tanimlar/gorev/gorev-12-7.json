@@ -1,0 +1,115 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-12-7",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Dil öğrenme",
+ "aciklama": "Ders, dinleme, alıştırma",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-12-7",
+  "alan": "Diğer → Ofis / Matematik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-12-7",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-12-7.plan.json",
+  "sha256": "6c49913fe186914d8cfe1e0c0ea7353dbab85f5dbb9d98020d50e05f70750504"
+ },
+ "beceriler": [
+  {
+   "ad": "dictionary-lookup",
+   "surum": "0.1.0",
+   "sha256": "ee5164bf0ecf3bca8e65c1e4d69c7cf8ab01da804d444feecad7f3d836dcadb1",
+   "arsiv": "beceriler/04-dil-ve-iletisim/dictionary-lookup-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "entries",
+   "word"
+  ],
+  "properties": {
+   "entries": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "definitions": {
+       "items": {
+        "maxLength": 512,
+        "minLength": 0,
+        "type": "string"
+       },
+       "maxItems": 20,
+       "minItems": 0,
+       "type": "array",
+       "uniqueItems": false
+      },
+      "word": {
+       "maxLength": 128,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "word",
+      "definitions"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "word": {
+    "maxLength": 128,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "definitions",
+   "found"
+  ],
+  "properties": {
+   "definitions": {
+    "items": {
+     "maxLength": 512,
+     "minLength": 0,
+     "type": "string"
+    },
+    "maxItems": 20,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "found": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "12.7",
+  "ui_kind": "uygulama"
+ }
+}

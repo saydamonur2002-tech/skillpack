@@ -1,0 +1,76 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-table-markdown-write",
+ "version": "0.1.0",
+ "description": "table-markdown-write becerisini tek başına çalıştırır.",
+ "inputs": {
+  "align": {
+   "schema": {
+    "additionalProperties": {
+     "enum": [
+      "left",
+      "center",
+      "right"
+     ]
+    },
+    "propertyNames": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "type": "object"
+   }
+  },
+  "table": {
+   "schema": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "table-markdown-write",
+    "version": "0.1.0",
+    "archive_sha256": "608e566483ceff65680241faedfeb5831c122e17758ec12473f1313e46ed0e4a"
+   },
+   "params": {},
+   "bind": {
+    "align": "inputs.align",
+    "table": "inputs.table"
+   }
+  }
+ ],
+ "outputs": {
+  "markdown_text": {
+   "from": "steps.calistir.result.markdown_text",
+   "encoding": "json"
+  }
+ }
+}

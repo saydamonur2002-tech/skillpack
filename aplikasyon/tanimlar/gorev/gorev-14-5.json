@@ -1,0 +1,80 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-14-5",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Fiziksel aktivite takibi",
+ "aciklama": "Aktivite süresi/adım özeti",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-14-5",
+  "alan": "Diğer → Veri / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-14-5",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-14-5.plan.json",
+  "sha256": "4d89b7ffd0a2aeca08fd9a3727145afa31330e26bc64a7f58e02d8ab06ff3d0b"
+ },
+ "beceriler": [
+  {
+   "ad": "activity-duration-sum",
+   "surum": "0.1.0",
+   "sha256": "a0233d7e603098c869ab2dd1ff54f092e89b44e5eaf7b75b3bf32ab56c32f029",
+   "arsiv": "beceriler/14-saglik-ve-erisilebilirlik/activity-duration-sum-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "durations"
+  ],
+  "properties": {
+   "durations": {
+    "items": {
+     "maximum": 86400,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "seconds"
+  ],
+  "properties": {
+   "seconds": {
+    "maximum": 86400000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "saglik_verisi"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "14.5",
+  "ui_kind": "widget"
+ }
+}

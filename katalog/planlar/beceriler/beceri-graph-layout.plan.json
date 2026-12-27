@@ -1,0 +1,57 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-graph-layout",
+ "version": "0.1.0",
+ "description": "graph-layout becerisini tek başına çalıştırır.",
+ "inputs": {
+  "columns": {
+   "schema": {
+    "maximum": 20,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "nodes": {
+   "schema": {
+    "items": {
+     "maxLength": 64,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": true
+   }
+  },
+  "spacing": {
+   "schema": {
+    "maximum": 1000,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "graph-layout",
+    "version": "0.1.0",
+    "archive_sha256": "d02f4f97601253d3de0c4f4813547985b28d2dc5b453e276a8bb67ea7a1c65f8"
+   },
+   "params": {},
+   "bind": {
+    "columns": "inputs.columns",
+    "nodes": "inputs.nodes",
+    "spacing": "inputs.spacing"
+   }
+  }
+ ],
+ "outputs": {
+  "positions": {
+   "from": "steps.calistir.result.positions",
+   "encoding": "json"
+  }
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-5-12",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Birim dönüştürme",
+ "aciklama": "Değer, birim çifti, sonuç",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-5-12",
+  "alan": "Matematik",
+  "kuyruk": "matematik"
+ },
+ "plan": {
+  "ad": "sp03-5-12",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-5-12.plan.json",
+  "sha256": "312d4f96f391a80a8e18839815c346b6ae36561ff9050d4405842623e16514a7"
+ },
+ "beceriler": [
+  {
+   "ad": "unit-convert",
+   "surum": "0.1.0",
+   "sha256": "59a0bbb595728477bfda4149d5cfe8babc87dc5351dbc7b840408423a414fb7b",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/unit-convert-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "decimals",
+   "output_column",
+   "table",
+   "target_unit",
+   "units",
+   "value_column"
+  ],
+  "properties": {
+   "decimals": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "output_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "target_unit": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "units": {
+    "additionalProperties": {
+     "pattern": "^-?[0-9]{1,32}(\\.[0-9]{1,8})?$",
+     "type": "string"
+    },
+    "minProperties": 1,
+    "propertyNames": {
+     "minLength": 1
+    },
+    "type": "object"
+   },
+   "value_column": {
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "5.12",
+  "ui_kind": "widget"
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-raster-crop",
+ "version": "0.1.0",
+ "description": "raster-crop becerisini tek başına çalıştırır.",
+ "inputs": {
+  "crop_height": {
+   "schema": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "crop_width": {
+   "schema": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "height": {
+   "schema": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "values": {
+   "schema": {
+    "items": {
+     "maximum": 10000,
+     "minimum": -10000,
+     "type": "integer"
+    },
+    "maxItems": 1024,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   }
+  },
+  "width": {
+   "schema": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "x": {
+   "schema": {
+    "maximum": 31,
+    "minimum": 0,
+    "type": "integer"
+   }
+  },
+  "y": {
+   "schema": {
+    "maximum": 31,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "raster-crop",
+    "version": "0.1.0",
+    "archive_sha256": "51b89cab916203c39e6a094813153fd8745b6c5eacbb150036d0b0514e570238"
+   },
+   "params": {},
+   "bind": {
+    "crop_height": "inputs.crop_height",
+    "crop_width": "inputs.crop_width",
+    "height": "inputs.height",
+    "values": "inputs.values",
+    "width": "inputs.width",
+    "x": "inputs.x",
+    "y": "inputs.y"
+   }
+  }
+ ],
+ "outputs": {
+  "height": {
+   "from": "steps.calistir.result.height",
+   "encoding": "json"
+  },
+  "values": {
+   "from": "steps.calistir.result.values",
+   "encoding": "json"
+  },
+  "width": {
+   "from": "steps.calistir.result.width",
+   "encoding": "json"
+  }
+ }
+}

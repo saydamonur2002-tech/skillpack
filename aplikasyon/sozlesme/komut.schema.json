@@ -1,0 +1,22 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "skillpack-komut/0.1",
+ "title": "Standart giriş ucu: merkeze gönderilen komut",
+ "type": "object",
+ "required": ["bicim", "komut"],
+ "properties": {
+  "bicim": { "const": "skillpack-komut/0.1" },
+  "komut": { "enum": ["baslat", "durdur", "devam", "iptal", "onayla", "reddet", "durum", "kapat"] },
+  "kosu_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+  "app_id": { "type": "string" },
+  "girdi": { "type": "object" },
+  "onaylayan": { "type": "string", "minLength": 1 },
+  "hemen": { "type": "boolean" }
+ },
+ "additionalProperties": false,
+ "allOf": [
+  { "if": { "properties": { "komut": { "const": "kapat" } } }, "else": { "required": ["kosu_id"] } },
+  { "if": { "properties": { "komut": { "const": "baslat" } } }, "then": { "required": ["app_id", "girdi"] } },
+  { "if": { "properties": { "komut": { "const": "onayla" } } }, "then": { "required": ["onaylayan"] } }
+ ]
+}

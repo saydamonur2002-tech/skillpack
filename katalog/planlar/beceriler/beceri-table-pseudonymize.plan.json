@@ -1,0 +1,49 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-table-pseudonymize",
+ "version": "0.1.0",
+ "description": "table-pseudonymize becerisini tek başına çalıştırır.",
+ "inputs": {
+  "salt": {
+   "schema": {
+    "maxLength": 64,
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "values": {
+   "schema": {
+    "items": {
+     "maxLength": 256,
+     "minLength": 0,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "table-pseudonymize",
+    "version": "0.1.0",
+    "archive_sha256": "b686bba45efb2483bd06168a84ec2b8d0073b9615c24bbd9c0d03730c6151efe"
+   },
+   "params": {},
+   "bind": {
+    "salt": "inputs.salt",
+    "values": "inputs.values"
+   }
+  }
+ ],
+ "outputs": {
+  "pseudonyms": {
+   "from": "steps.calistir.result.pseudonyms",
+   "encoding": "json"
+  }
+ }
+}

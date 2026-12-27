@@ -1,0 +1,132 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-raster-crop",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "raster-crop",
+ "aciklama": "Crop row-major integer raster cells.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-raster-crop",
+  "alan": "Coğrafya ve Ulaşım",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-raster-crop",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-raster-crop.plan.json",
+  "sha256": "52dbbc5e6289464b9374f59fea4b69d1e45a967bed5894d8ee4f380c6459f9fd"
+ },
+ "beceriler": [
+  {
+   "ad": "raster-crop",
+   "surum": "0.1.0",
+   "sha256": "51b89cab916203c39e6a094813153fd8745b6c5eacbb150036d0b0514e570238",
+   "arsiv": "beceriler/16-cografya-ve-ulasim/raster-crop-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "crop_height",
+   "crop_width",
+   "height",
+   "values",
+   "width",
+   "x",
+   "y"
+  ],
+  "properties": {
+   "crop_height": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "crop_width": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "height": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "values": {
+    "items": {
+     "maximum": 10000,
+     "minimum": -10000,
+     "type": "integer"
+    },
+    "maxItems": 1024,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "width": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "x": {
+    "maximum": 31,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "y": {
+    "maximum": 31,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "height",
+   "values",
+   "width"
+  ],
+  "properties": {
+   "height": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "values": {
+    "items": {
+     "maximum": 10000,
+     "minimum": -10000,
+     "type": "integer"
+    },
+    "maxItems": 1024,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "width": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "raster-crop",
+  "ui_kind": "form"
+ }
+}

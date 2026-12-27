@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-054-03",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "054-03-gtip-bicim",
+ "aciklama": "Sektör 54, gümrük: kalem listesini (kalem, gtip) CSV'den okur; her GTİP kodunun biçimini (rakam grupları, nokta ya da boşluk ayıraç), ayıraçsız hane uzunluğunu (6, 8, 10, 12) ve fasılını (ilk iki hane) istekte verilen bölüm-fasıl aralıklarına (Bölüm-1 01–24, Bölüm-2 25–40, Bölüm-3 41–83, Bölüm-4 84–92) ve kullanılmayan fasıla (77) göre denetler; hane, fasıl, bölüm, geçerlilik ve gerekçe sütunlarını ekleyip tek sayfalık XLSX'e yazar. Hane sütunu baştaki sıfırı korumak için metin hücresidir. Bölüm aralıkları ve kullanılmayan fasıl istekte verilen uydurma değerlerdir, Gümrük Tarife Cetveli'nden ya da mevzuattan alınmamıştır. Denetim yalnız biçim ve aralıktır; kodun tarifede bulunduğunu göstermez. Veriler uydurma örnektir; beyanname, kalem, firma, ürün, antrepo ve stok kodları, GTİP kodları, tutarlar, oranlar ve tarihler gerçek değer değildir. Hiçbir çıktı gümrük kıymeti tespiti, tarife sınıflandırma kararı ya da vergi görüşü değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-054-03",
+  "alan": "Gümrük müşavirliği",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "054-03-gtip-bicim",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/054-03-gtip-bicim.plan.json",
+  "sha256": "6a1a674d967cfb7b86f7bd7c7fc27e4e7a324c6c14344bba493d92b2b047f01c"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "hs-code-validate",
+   "surum": "0.1.0",
+   "sha256": "95df2c7851fab3c6e32d497bdaf14b0c18d366dd6825b23653ce3e9dcb5c38f6",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/hs-code-validate-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "054-03",
+  "ui_kind": "form"
+ }
+}

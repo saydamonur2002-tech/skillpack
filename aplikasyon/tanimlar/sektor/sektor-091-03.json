@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-091-03",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "091-03-faiz-hesaplayici",
+ "aciklama": "Hukuk bürosu: faiz kalemlerini (kalem, müvekkil kodu, anapara, gün) CSV'den okur, yıllık 0.30 oranla (uydurma örnek oran; resmî oran değildir), gün tabanı 360, 2 basamak half_up basit faizi ve toplamı hesaplayıp tek sayfalık XLSX'e yazar. Oran çağrı başına tek sabittir; farklı oranlar ayrı koşu ister. Resmî faiz hesabı ya da hukuki görüş değildir; sonucu yetkili kişi denetlemelidir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-091-03",
+  "alan": "Hukuk büroları",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "091-03-faiz-hesaplayici",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/091-03-faiz-hesaplayici.plan.json",
+  "sha256": "68d945d8cc0ed293e679f1ff8bc1761d98dc3295162a2f802b7053227c93165f"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "late-interest-simple",
+   "surum": "0.1.0",
+   "sha256": "071d2119e7540d3e5e199f402eedd51ecfc20062a966298c131374e010bc5763",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/late-interest-simple-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "faiz_csv"
+  ],
+  "properties": {
+   "faiz_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "091-03",
+  "ui_kind": "form"
+ }
+}

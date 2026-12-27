@@ -1,0 +1,113 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-8-6",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Statik kod analizi",
+ "aciklama": "Analiz işi, bulgu listesi",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-8-6",
+  "alan": "Yazılım",
+  "kuyruk": "yazilim"
+ },
+ "plan": {
+  "ad": "sp03-8-6",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-8-6.plan.json",
+  "sha256": "ee2b4c4d20a7d09abbd0030fd51ec21ba6e83986f16a9ef61235e0780163195a"
+ },
+ "beceriler": [
+  {
+   "ad": "python-ast-metrics",
+   "surum": "0.1.0",
+   "sha256": "910df2067e1a80866faf58ae7c58db7993e731ad47167efff015f9c0cf9bb605",
+   "arsiv": "beceriler/08-yazilim-gelistirme/python-ast-metrics-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "source"
+  ],
+  "properties": {
+   "source": {
+    "maxLength": 50000,
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "classes",
+   "code_lines",
+   "comment_lines",
+   "cyclomatic_complexity",
+   "decision_points",
+   "functions",
+   "imports",
+   "lines",
+   "max_depth"
+  ],
+  "properties": {
+   "classes": {
+    "minimum": 0,
+    "type": "integer"
+   },
+   "code_lines": {
+    "minimum": 0,
+    "type": "integer"
+   },
+   "comment_lines": {
+    "minimum": 0,
+    "type": "integer"
+   },
+   "cyclomatic_complexity": {
+    "minimum": 1,
+    "type": "integer"
+   },
+   "decision_points": {
+    "minimum": 0,
+    "type": "integer"
+   },
+   "functions": {
+    "minimum": 0,
+    "type": "integer"
+   },
+   "imports": {
+    "minimum": 0,
+    "type": "integer"
+   },
+   "lines": {
+    "minimum": 0,
+    "type": "integer"
+   },
+   "max_depth": {
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kod_calistirma"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "8.6",
+  "ui_kind": "arka_plan"
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-3-4",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Akademik araştırma",
+ "aciklama": "Makale arama, filtre, kaynakça bağlantıları",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-3-4",
+  "alan": "İnternet",
+  "kuyruk": "internet"
+ },
+ "plan": {
+  "ad": "sp03-3-4",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-3-4.plan.json",
+  "sha256": "8395a9ac8883b9dbdb385b496863dd79e0190d03d79f747de2151af1fb918181"
+ },
+ "beceriler": [
+  {
+   "ad": "citation-format",
+   "surum": "0.1.0",
+   "sha256": "246657464fa4aea62ed213a8464a30bccab7fe9bb98d2c496ade8190b1ba3a1d",
+   "arsiv": "beceriler/03-internet-ve-bilgi/citation-format-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "author",
+   "title",
+   "year"
+  ],
+  "properties": {
+   "author": {
+    "maxLength": 256,
+    "minLength": 1,
+    "type": "string"
+   },
+   "title": {
+    "maxLength": 512,
+    "minLength": 1,
+    "type": "string"
+   },
+   "year": {
+    "maximum": 9999,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "citation"
+  ],
+  "properties": {
+   "citation": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "academic-search"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "3.4",
+  "ui_kind": "tarayici"
+ }
+}

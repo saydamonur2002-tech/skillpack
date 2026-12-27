@@ -1,0 +1,121 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-074-07",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "074-07-onkosul-kontrol",
+ "aciklama": "Sektör 74, üniversite: ders kayıt isteklerini (ogrenci, ders, onkosul_puani: öğrencinin istenen dersin ön koşul dersindeki 100'lük puanı, alınmadıysa 0) ve ön koşul tablosunu (ders, onkosul) okur, ders sütunuyla iç birleşimle birleştirir, onkosul_puani < 60 (decimal) olan istekleri süzer ve ön koşulu sağlamayan istekleri tek sayfalık XLSX'e yazar. İç birleşim yüzünden ön koşulu olmayan derslerin istekleri tabloda görünmez. 60 geçme puanı uydurmadır, bir yönetmelikten alınmamıştır. Veriler uydurma örnektir (öğrenci, öğretim üyesi, ders, derslik kodları gerçek değildir). Çıktı resmî bir kayıt kararı, transkript ya da not belgesi değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-074-07",
+  "alan": "Üniversiteler",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "074-07-onkosul-kontrol",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/074-07-onkosul-kontrol.plan.json",
+  "sha256": "69e2c6b8d1d764815fcf4017fd5547566f4a90039299c07cf56d0d92ab361e17"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-filter-rows",
+   "surum": "0.1.0",
+   "sha256": "c2bf0174e5dffc1ae2b1b90ff4dd87f5a8f8132f7105cea79ee5ef700611783e",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-filter-rows-0.1.0.zip"
+  },
+  {
+   "ad": "table-join",
+   "surum": "0.1.0",
+   "sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-join-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "istek_csv",
+   "onkosul_csv"
+  ],
+  "properties": {
+   "istek_csv": {
+    "type": "string"
+   },
+   "onkosul_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 170000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "074-07",
+  "ui_kind": "form"
+ }
+}

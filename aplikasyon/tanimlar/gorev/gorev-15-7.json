@@ -1,0 +1,85 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-15-7",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Kimlik doğrulama",
+ "aciklama": "Kimlik doğrulama, ikinci faktör",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-15-7",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-15-7",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-15-7.plan.json",
+  "sha256": "ebbc533039a82978e04e7a8d538da467a6d69b9f838fb4405478b9b21ab9273f"
+ },
+ "beceriler": [
+  {
+   "ad": "totp-verify",
+   "surum": "0.1.0",
+   "sha256": "e9bf6b82fa56e81b0f82ca543d3a1761292b6464219477f176c5e0f07c78d2cd",
+   "arsiv": "beceriler/15-ag-ve-guvenlik/totp-verify-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "code",
+   "secret_base32",
+   "timestamp"
+  ],
+  "properties": {
+   "code": {
+    "pattern": "^[0-9]{6}$",
+    "type": "string"
+   },
+   "secret_base32": {
+    "maxLength": 103,
+    "minLength": 16,
+    "type": "string"
+   },
+   "timestamp": {
+    "maximum": 4102444800,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "valid"
+  ],
+  "properties": {
+   "valid": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag_yonetimi"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "identity-provider-auth"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "15.7",
+  "ui_kind": "form"
+ }
+}

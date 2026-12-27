@@ -1,0 +1,132 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-7-9",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Video kesme ve birleştirme",
+ "aciklama": "Klip zaman çizgisi ve kaynak önizleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-7-9",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-7-9",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-7-9.plan.json",
+  "sha256": "80a3960cb1d3199a478dd63b67658883dfc9b7758593f4284b879c8e64e8c86c"
+ },
+ "beceriler": [
+  {
+   "ad": "video-trim",
+   "surum": "0.1.0",
+   "sha256": "18e182a2230ec2a165aeaed57f2a2fd7b73c4484b96c14cccd65605b9e764aca",
+   "arsiv": "beceriler/07-ses-ve-video/video-trim-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "end",
+   "fps",
+   "frames",
+   "height",
+   "start",
+   "width"
+  ],
+  "properties": {
+   "end": {
+    "maximum": 20,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "fps": {
+    "maximum": 60,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "frames": {
+    "items": {
+     "pattern": "^(?:[0-9a-f]{6}){1,64}$",
+     "type": "string"
+    },
+    "maxItems": 20,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "height": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "start": {
+    "maximum": 20,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "width": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "fps",
+   "frames",
+   "height",
+   "width"
+  ],
+  "properties": {
+   "fps": {
+    "maximum": 60,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "frames": {
+    "items": {
+     "pattern": "^(?:[0-9a-f]{6}){1,64}$",
+     "type": "string"
+    },
+    "maxItems": 40,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "height": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "width": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "medya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "7.9",
+  "ui_kind": "uygulama"
+ }
+}

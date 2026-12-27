@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-086-02",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "086-02-isbn-kontrol",
+ "aciklama": "Sektör 86, yayıncılık: ISBN listesini CSV'den okur, her satırda ISBN-10 ya da ISBN-13 kontrol hanesini doğrular (isbn-check; yalnız tire ve boşluk atılır; 978/979 önek denetimi; tiresiz isbn13 ve isbn10 karşılıkları) ve tek sayfalık XLSX'e yazar. Bütün ISBN'ler uydurmadır, yalnız kontrol haneleri bilerek doğru ya da yanlış seçildi; kısa kodlar gerçek kitap ya da yayınevi değildir. Çıktı resmî ISBN tahsisi ya da kayıt belgesi değildir, numaranın bir yayına verildiğini göstermez.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-086-02",
+  "alan": "Yayıncılık ve medya",
+  "kuyruk": "ofis"
+ },
+ "plan": {
+  "ad": "086-02-isbn-kontrol",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/086-02-isbn-kontrol.plan.json",
+  "sha256": "c86088988ecdeb19ec6cc93244739cdf9c9578210049d9756b330e01e8a803bc"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "isbn-check",
+   "surum": "0.1.0",
+   "sha256": "4648a7b0d462e64d378a8805c1118632d97b23bdce108a7ad9de323c24005e67",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/isbn-check-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "086-02",
+  "ui_kind": "form"
+ }
+}

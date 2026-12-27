@@ -1,0 +1,85 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-email-syntax-check",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "email-syntax-check",
+ "aciklama": "Check the syntax of one e-mail address against a fixed ASCII dot-atom and domain label rule with RFC 5321 length limits, and return whether it is valid and the first rule that fails.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-email-syntax-check",
+  "alan": "Dil ve İletişim",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-email-syntax-check",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-email-syntax-check.plan.json",
+  "sha256": "22adea810fe7f0e88eba188c33641e7b7856b69c1d4f3d9bbf6d90bdcb3fbe51"
+ },
+ "beceriler": [
+  {
+   "ad": "email-syntax-check",
+   "surum": "0.1.0",
+   "sha256": "7aa0ed39a8058895f7a43bb94908b9b868d36d1299704628d6b68ccc4404cfe6",
+   "arsiv": "beceriler/04-dil-ve-iletisim/email-syntax-check-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "email"
+  ],
+  "properties": {
+   "email": {
+    "maxLength": 1000,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "reason",
+   "valid"
+  ],
+  "properties": {
+   "reason": {
+    "enum": [
+     "domain_empty",
+     "domain_invalid",
+     "empty",
+     "local_empty",
+     "local_invalid",
+     "local_too_long",
+     "multiple_at",
+     "no_at",
+     "ok",
+     "tld_invalid",
+     "too_long"
+    ]
+   },
+   "valid": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "email-syntax-check",
+  "ui_kind": "widget"
+ }
+}

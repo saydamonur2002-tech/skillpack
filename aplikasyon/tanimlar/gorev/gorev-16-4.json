@@ -1,0 +1,144 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-16-4",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Rota planlama",
+ "aciklama": "Başlangıç/hedef, rota, süre",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-16-4",
+  "alan": "Diğer → Veri / Matematik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-16-4",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-16-4.plan.json",
+  "sha256": "c8560b909ccaf8885eb48f29c57307ee1d2dc8700350e6ab09f4e7a17d6368e4"
+ },
+ "beceriler": [
+  {
+   "ad": "graph-shortest-path",
+   "surum": "0.1.0",
+   "sha256": "4df064ae3666cd5363a8d33ed5cd1d21fe689db2992a5c60a194b0c98573f087",
+   "arsiv": "beceriler/16-cografya-ve-ulasim/graph-shortest-path-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "edges",
+   "end",
+   "nodes",
+   "start"
+  ],
+  "properties": {
+   "edges": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "from": {
+       "maxLength": 32,
+       "minLength": 1,
+       "type": "string"
+      },
+      "to": {
+       "maxLength": 32,
+       "minLength": 1,
+       "type": "string"
+      },
+      "weight": {
+       "maximum": 10000,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "from",
+      "to",
+      "weight"
+     ],
+     "type": "object"
+    },
+    "maxItems": 200,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": true
+   },
+   "end": {
+    "maxLength": 32,
+    "minLength": 1,
+    "type": "string"
+   },
+   "nodes": {
+    "items": {
+     "maxLength": 32,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 50,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": true
+   },
+   "start": {
+    "maxLength": 32,
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "distance",
+   "path"
+  ],
+  "properties": {
+   "distance": {
+    "anyOf": [
+     {
+      "maximum": 490000,
+      "minimum": 0,
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "path": {
+    "items": {
+     "maxLength": 32,
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 50,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "konum"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "16.4",
+  "ui_kind": "widget"
+ }
+}

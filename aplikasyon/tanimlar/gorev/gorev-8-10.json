@@ -1,0 +1,148 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-8-10",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "API oluşturma",
+ "aciklama": "API tasarım editörü ve şema",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-8-10",
+  "alan": "Yazılım",
+  "kuyruk": "yazilim"
+ },
+ "plan": {
+  "ad": "sp03-8-10",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-8-10.plan.json",
+  "sha256": "3f1f1b37253c2b72bc8fe01d6d9ce5a2bcd65d63158dd9502e1a2cf90d3fbec7"
+ },
+ "beceriler": [
+  {
+   "ad": "openapi-schema-build",
+   "surum": "0.1.0",
+   "sha256": "89dcfd4df3f3ebf162a8f165ab02c9353fe1921199932983ca26078f23598c85",
+   "arsiv": "beceriler/08-yazilim-gelistirme/openapi-schema-build-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "routes",
+   "title",
+   "version"
+  ],
+  "properties": {
+   "routes": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "method": {
+       "enum": [
+        "get",
+        "post",
+        "put",
+        "patch",
+        "delete"
+       ]
+      },
+      "operation_id": {
+       "maxLength": 128,
+       "minLength": 1,
+       "type": "string"
+      },
+      "path": {
+       "pattern": "^/[^\\s]{0,127}$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "method",
+      "operation_id"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "title": {
+    "maxLength": 128,
+    "minLength": 1,
+    "type": "string"
+   },
+   "version": {
+    "maxLength": 128,
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "openapi"
+  ],
+  "properties": {
+   "openapi": {
+    "additionalProperties": false,
+    "properties": {
+     "info": {
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "maxLength": 128,
+        "minLength": 1,
+        "type": "string"
+       },
+       "version": {
+        "maxLength": 128,
+        "minLength": 1,
+        "type": "string"
+       }
+      },
+      "required": [
+       "title",
+       "version"
+      ],
+      "type": "object"
+     },
+     "openapi": {
+      "const": "3.1.0"
+     },
+     "paths": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "openapi",
+     "info",
+     "paths"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kod_calistirma"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "8.10",
+  "ui_kind": "uygulama"
+ }
+}

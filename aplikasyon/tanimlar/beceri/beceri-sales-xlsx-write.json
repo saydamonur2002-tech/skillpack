@@ -1,0 +1,92 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-sales-xlsx-write",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "sales-xlsx-write",
+ "aciklama": "Write monthly totals as a new XLSX workbook.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-sales-xlsx-write",
+  "alan": "Ofis ve Belge İşleri",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-sales-xlsx-write",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-sales-xlsx-write.plan.json",
+  "sha256": "b45f09bf816cc3b8a0784b03f07b85dad35036643681808b11a4268bc9e9d9c4"
+ },
+ "beceriler": [
+  {
+   "ad": "sales-xlsx-write",
+   "surum": "0.1.2",
+   "sha256": "5ca23cbbd6c6e0eb7bb710e24afeb7b040af54ebe894d472f5f423c5c6608d91",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/sales-xlsx-write-0.1.2.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "currency": {
+       "pattern": "^[A-Z]{3}$",
+       "type": "string"
+      },
+      "month": {
+       "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+       "type": "string"
+      },
+      "total": {
+       "pattern": "^-?[0-9]{1,32}(\\.[0-9]{1,8})?$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "month",
+      "total",
+      "currency"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "xlsx_base64"
+  ],
+  "properties": {
+   "xlsx_base64": {
+    "minLength": 4,
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "sales-xlsx-write",
+  "ui_kind": "form"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-010-09",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "010-09-seri-seyreltme",
+ "aciklama": "Sektör 10, ilaç/laboratuvar: seri seyreltme adımlarını (stok derişimi C1, hedef derişim C2, hedef son hacim V2) CSV'den okur, C1V1 = C2V2 ile her adımda alınacak stok hacmini ve eklenecek seyreltici hacmini hesaplar ve tek sayfalık XLSX'e yazar.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-010-09",
+  "alan": "İlaç üretimi",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "010-09-seri-seyreltme",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/010-09-seri-seyreltme.plan.json",
+  "sha256": "a195952abd674c866a6fcaea24fcd9aa0190cc59cefedc234b213c4fa1aabe64"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "dilution-calc",
+   "surum": "0.1.0",
+   "sha256": "ca09ce3973d397a980194fadb4f4d6cd5dcba34fe52d1ba1d2b5114d4a0f97b5",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/dilution-calc-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "010-09",
+  "ui_kind": "form"
+ }
+}

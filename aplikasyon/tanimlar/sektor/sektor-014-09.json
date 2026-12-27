@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-014-09",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "014-09-belirsizlik-butcesi",
+ "aciklama": "Sektör 14, kalite/metroloji: 200 g terazi kalibrasyonunun belirsizlik bileşenlerini (bilesen, a_mg, dagilim, k_i, c) CSV'den okur, JCGM 100 (GUM) yoluyla her bileşenin standart belirsizliğini ve varyans payı olarak katkı yüzdesini, bütçenin u_c ve U = k·u_c (k = 2) değerlerini bütçe tablosu (per_component) olarak hesaplar (4 basamak, mg) ve tek sayfalık XLSX'e yazar.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-014-09",
+  "alan": "Kalite kontrol (SPC)",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "014-09-belirsizlik-butcesi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/014-09-belirsizlik-butcesi.plan.json",
+  "sha256": "51b715a639b3354131b5a9d02c98abbd8616606692971608b588f20ba1df8637"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  },
+  {
+   "ad": "uncertainty-budget",
+   "surum": "0.1.0",
+   "sha256": "b7fad35b7ce25f01dcd0c1f9b72320116440cffd5d8731e4b45cc49095d0748e",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/uncertainty-budget-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "014-09",
+  "ui_kind": "form"
+ }
+}

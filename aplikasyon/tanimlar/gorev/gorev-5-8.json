@@ -1,0 +1,77 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-5-8",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Kombinasyon ve permütasyon",
+ "aciklama": "n/r girişi, kombinasyon/permütasyon",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-5-8",
+  "alan": "Matematik",
+  "kuyruk": "matematik"
+ },
+ "plan": {
+  "ad": "sp03-5-8",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-5-8.plan.json",
+  "sha256": "c24b1e37be5d74fd9285e46f6f3863fb3a924d1c7628f624ce3c848bf6d2bce2"
+ },
+ "beceriler": [
+  {
+   "ad": "combinations-count",
+   "surum": "0.1.0",
+   "sha256": "c7108f0cce8ffe265a8d2e6c789ab70178d92efdf494e7d572dfc664a458a21a",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/combinations-count-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "k",
+   "n"
+  ],
+  "properties": {
+   "k": {
+    "maximum": 100,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "n": {
+    "maximum": 100,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "count"
+  ],
+  "properties": {
+   "count": {
+    "pattern": "^(0|[1-9][0-9]*)$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "5.8",
+  "ui_kind": "widget"
+ }
+}

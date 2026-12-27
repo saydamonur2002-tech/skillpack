@@ -1,0 +1,123 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-030-06",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "030-06-uygunsuzluk-kapanis",
+ "aciklama": "Sektör 30, muayene ve denetim: uygunsuzluk kayıtlarını CSV'den okur, açılış ve kapanış tarihi arasındaki takvim günü farkını hesaplar, gün sayısını 30/60/90 sınırlarıyla aralıklara ayırır (alt sınır dahil), aralık başına uygunsuzluk sayar ve XLSX'e yazar. Veriler uydurma örnektir; tarihler, ekipman, denetçi ve müşteri kodları, katsayılar, sınır değerleri ve ücret kademeleri gerçek değer değildir, hiçbir standart ya da yönetmelik tablosundan alınmamıştır; kişi adı yerine kod kullanılır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-030-06",
+  "alan": "Asansör ve teknik denetim",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "030-06-uygunsuzluk-kapanis",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/030-06-uygunsuzluk-kapanis.plan.json",
+  "sha256": "4c175f95dbec927d5c4532748273bf08dc487fce83f5db4c59225dd309a50252"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "date-diff-days",
+   "surum": "0.1.0",
+   "sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2",
+   "arsiv": "beceriler/10-kisisel-organizasyon/date-diff-days-0.1.0.zip"
+  },
+  {
+   "ad": "table-bucketize",
+   "surum": "0.1.0",
+   "sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600",
+   "arsiv": "beceriler/09-veri-yonetimi/table-bucketize-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-count",
+   "surum": "0.1.0",
+   "sha256": "e607f34afed0ca78dfbd99f8c6d5e6a7be1a63beee6a17c1ce5909dcdf6110df",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-count-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 170000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "030-06",
+  "ui_kind": "form"
+ }
+}

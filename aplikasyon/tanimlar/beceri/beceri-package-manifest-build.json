@@ -1,0 +1,122 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-package-manifest-build",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "package-manifest-build",
+ "aciklama": "Package manifest build.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-package-manifest-build",
+  "alan": "Yazılım Geliştirme",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-package-manifest-build",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-package-manifest-build.plan.json",
+  "sha256": "449a935598372f6b28d2bd3c8bacb9acc5aa2cbb125c1b33809839a8993fc83e"
+ },
+ "beceriler": [
+  {
+   "ad": "package-manifest-build",
+   "surum": "0.1.0",
+   "sha256": "4a7bbcb57b96f1f7c181db5e47ac045a10816e169fc841c5cf4574aa43699025",
+   "arsiv": "beceriler/08-yazilim-gelistirme/package-manifest-build-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "dependencies",
+   "name",
+   "version"
+  ],
+  "properties": {
+   "dependencies": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "pattern": "^[a-z0-9-]{1,64}$",
+       "type": "string"
+      },
+      "version": {
+       "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "version"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "name": {
+    "pattern": "^[a-z0-9-]{1,64}$",
+    "type": "string"
+   },
+   "version": {
+    "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "manifest"
+  ],
+  "properties": {
+   "manifest": {
+    "additionalProperties": false,
+    "properties": {
+     "dependencies": {
+      "additionalProperties": {
+       "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$",
+       "type": "string"
+      },
+      "type": "object"
+     },
+     "name": {
+      "pattern": "^[a-z0-9-]{1,64}$",
+      "type": "string"
+     },
+     "version": {
+      "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "version",
+     "dependencies"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "package-manifest-build",
+  "ui_kind": "form"
+ }
+}

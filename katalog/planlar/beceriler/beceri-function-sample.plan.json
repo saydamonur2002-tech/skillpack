@@ -1,0 +1,67 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-function-sample",
+ "version": "0.1.0",
+ "description": "function-sample becerisini tek başına çalıştırır.",
+ "inputs": {
+  "count": {
+   "schema": {
+    "maximum": 1000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  },
+  "intercept": {
+   "schema": {
+    "maximum": 1000,
+    "minimum": -1000,
+    "type": "integer"
+   }
+  },
+  "slope": {
+   "schema": {
+    "maximum": 1000,
+    "minimum": -1000,
+    "type": "integer"
+   }
+  },
+  "start": {
+   "schema": {
+    "maximum": 1000,
+    "minimum": -1000,
+    "type": "integer"
+   }
+  },
+  "step": {
+   "schema": {
+    "maximum": 100,
+    "minimum": -100,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "function-sample",
+    "version": "0.1.0",
+    "archive_sha256": "b579639cef68b92058c631787f6a6f4d539c9ced23fa9a1a49302d3561425857"
+   },
+   "params": {},
+   "bind": {
+    "count": "inputs.count",
+    "intercept": "inputs.intercept",
+    "slope": "inputs.slope",
+    "start": "inputs.start",
+    "step": "inputs.step"
+   }
+  }
+ ],
+ "outputs": {
+  "points": {
+   "from": "steps.calistir.result.points",
+   "encoding": "json"
+  }
+ }
+}

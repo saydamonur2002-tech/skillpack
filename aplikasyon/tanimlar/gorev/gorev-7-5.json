@@ -1,0 +1,97 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-7-5",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Ses sentezleme",
+ "aciklama": "Sentez parametreleri, klavye, önizleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-7-5",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-7-5",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-7-5.plan.json",
+  "sha256": "70b9aecf4cf2371a9dd8cd207ec4248d4979d371f125771ae3316d70dfaec2ef"
+ },
+ "beceriler": [
+  {
+   "ad": "audio-oscillator",
+   "surum": "0.1.0",
+   "sha256": "4254cc655910a122662e35393fced8187ea11ecf278d08876cf5c65d09fcb704",
+   "arsiv": "beceriler/07-ses-ve-video/audio-oscillator-0.1.0.zip"
+  },
+  {
+   "ad": "wav-pcm-write",
+   "surum": "0.1.0",
+   "sha256": "99469692b822e491fbcc8aa2b2b91f9a6a44486cd85f1de698377ba9cae20ca4",
+   "arsiv": "beceriler/07-ses-ve-video/wav-pcm-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "amplitude",
+   "frequency_hz",
+   "sample_rate",
+   "samples"
+  ],
+  "properties": {
+   "amplitude": {
+    "maximum": 32767,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "frequency_hz": {
+    "maximum": 1000,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "sample_rate": {
+    "maximum": 48000,
+    "minimum": 8000,
+    "type": "integer"
+   },
+   "samples": {
+    "maximum": 512,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "wav_hex"
+  ],
+  "properties": {
+   "wav_hex": {
+    "pattern": "^[0-9a-f]+$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "medya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 71000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "7.5",
+  "ui_kind": "uygulama"
+ }
+}

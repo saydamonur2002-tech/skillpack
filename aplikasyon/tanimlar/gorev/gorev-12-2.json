@@ -1,0 +1,83 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-12-2",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Soru oluşturma",
+ "aciklama": "Konu, zorluk, soru tipi, önizleme",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-12-2",
+  "alan": "Diğer → Ofis / Matematik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-12-2",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-12-2.plan.json",
+  "sha256": "1384fc40b17652bdc4ec8ed1e943ba811f5ed95f830b45b13473d5b946fccd31"
+ },
+ "beceriler": [
+  {
+   "ad": "question-template-fill",
+   "surum": "0.1.0",
+   "sha256": "ed9fc7190f27986cf1cc133d7126716e5bcd6232382acce59a2859fd021c14ff",
+   "arsiv": "beceriler/12-egitim/question-template-fill-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "template",
+   "values"
+  ],
+  "properties": {
+   "template": {
+    "maxLength": 2048,
+    "minLength": 0,
+    "type": "string"
+   },
+   "values": {
+    "additionalProperties": false,
+    "maxProperties": 50,
+    "patternProperties": {
+     "^[A-Za-z_][A-Za-z0-9_]{0,31}$": {
+      "maxLength": 256,
+      "minLength": 0,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "question"
+  ],
+  "properties": {
+   "question": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "12.2",
+  "ui_kind": "form"
+ }
+}

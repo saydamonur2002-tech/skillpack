@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-048-10",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "048-10-arac-amortismani",
+ "aciklama": "Sektör 48, filo: araç maliyet, hurda değeri, ömür (yıl) ve yöntem (SL doğrusal, DB azalan bakiyeler) bilgilerini CSV'den okur, istek düzeyinde db_factor 2 (iki kat azalan bakiye) ile yıl yıl amortisman tablosunu 2 basamak half_up üretir (DB'de hurda sınırı, son yıl kalan fark) ve tek sayfalık XLSX'e yazar. Kıst amortisman ve VUK oranları uygulanmaz. Veriler uydurma örnektir; araç, lastik kodları, km, litre, gün, tutar, oran ve katsayılar gerçek değer değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-048-10",
+  "alan": "Filo yönetimi",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "048-10-arac-amortismani",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/048-10-arac-amortismani.plan.json",
+  "sha256": "e04fb5958102fbd4ec56cfff4ac1a5a4a21418a909425b957960ab3c4f536080"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "depreciation-schedule",
+   "surum": "0.1.0",
+   "sha256": "fd007cf5240104c00a6155a28db720618e52d2e02a4a9dc2c59fab433e35efe8",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/depreciation-schedule-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "arac_csv"
+  ],
+  "properties": {
+   "arac_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "048-10",
+  "ui_kind": "form"
+ }
+}

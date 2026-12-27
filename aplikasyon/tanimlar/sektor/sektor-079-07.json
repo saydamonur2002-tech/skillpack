@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-079-07",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "079-07-net-promoter-score",
+ "aciklama": "Sektör 79, anket: 0–10 tavsiye puanlarını (bir satır bir yanıt) CSV'den okur, şube başına yanıt sayısını, destekçi (9–10), pasif (7–8) ve kötüleyen (0–6) yüzdelerini ve NPS'yi kesin değerden 1 kesir basamağıyla (half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; sonuç bilimsel ya da resmî bir sonuç değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-079-07",
+  "alan": "Anket ve araştırma",
+  "kuyruk": "veri"
+ },
+ "plan": {
+  "ad": "079-07-net-promoter-score",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/079-07-net-promoter-score.plan.json",
+  "sha256": "867070c930addfd26896614c479823825bdcaaeeec663ee498830c27f2aa79bb"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "nps-calc",
+   "surum": "0.1.0",
+   "sha256": "c6f9dc09598392e1a550870c3e3f0fde758ee2bf35797d5dbea54c2427697cd3",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/nps-calc-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "079-07",
+  "ui_kind": "form"
+ }
+}

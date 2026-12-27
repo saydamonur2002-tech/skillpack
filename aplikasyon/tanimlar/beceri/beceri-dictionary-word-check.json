@@ -1,0 +1,82 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-dictionary-word-check",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "dictionary-word-check",
+ "aciklama": "Check exact dictionary membership.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-dictionary-word-check",
+  "alan": "Dil ve İletişim",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-dictionary-word-check",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-dictionary-word-check.plan.json",
+  "sha256": "82a2ae2a2e2040036c5b56194a8638cfb9b49f361485d0de7c18bc3f7293e8c0"
+ },
+ "beceriler": [
+  {
+   "ad": "dictionary-word-check",
+   "surum": "0.1.0",
+   "sha256": "1fcfffb5f0823d0bfb4bd7bc225105404b099879f25baa6e98414e36e4c29ee5",
+   "arsiv": "beceriler/04-dil-ve-iletisim/dictionary-word-check-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "query",
+   "words"
+  ],
+  "properties": {
+   "query": {
+    "maxLength": 128,
+    "minLength": 0,
+    "type": "string"
+   },
+   "words": {
+    "items": {
+     "maxLength": 128,
+     "minLength": 0,
+     "type": "string"
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "found"
+  ],
+  "properties": {
+   "found": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "dictionary-word-check",
+  "ui_kind": "widget"
+ }
+}

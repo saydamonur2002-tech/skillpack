@@ -1,0 +1,105 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-slide-image-insert",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "slide-image-insert",
+ "aciklama": "Slide image insert.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-slide-image-insert",
+  "alan": "Ofis ve Belge İşleri",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-slide-image-insert",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-slide-image-insert.plan.json",
+  "sha256": "77044143caed04570ab047f347ee0bcba80e15a2a1c3550cdf2d2fc2bac6cedc"
+ },
+ "beceriler": [
+  {
+   "ad": "slide-image-insert",
+   "surum": "0.1.0",
+   "sha256": "1090ead6115de5221fc6a2b29ca2cee7a1bad5645422060ce76e6bbc249c0546",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/slide-image-insert-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "height",
+   "relationship_id",
+   "shape_id",
+   "slide_xml",
+   "width",
+   "x",
+   "y"
+  ],
+  "properties": {
+   "height": {
+    "maximum": 10000000,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "relationship_id": {
+    "pattern": "^rId[1-9][0-9]{0,5}$",
+    "type": "string"
+   },
+   "shape_id": {
+    "maximum": 65535,
+    "minimum": 2,
+    "type": "integer"
+   },
+   "slide_xml": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   },
+   "width": {
+    "maximum": 10000000,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "x": {
+    "maximum": 10000000,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "y": {
+    "maximum": 10000000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "slide_xml"
+  ],
+  "properties": {
+   "slide_xml": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "slide-image-insert",
+  "ui_kind": "form"
+ }
+}

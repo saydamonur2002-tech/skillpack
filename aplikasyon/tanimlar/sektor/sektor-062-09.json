@@ -1,0 +1,129 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-062-09",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "062-09-nakit-akisi",
+ "aciklama": "Sektör 62, alacak ve tahsilat: faturaların beklenen tahsilat tarihlerini ve tutarlarını (eksi tutar mahsup ya da iade) CSV'den okur, date-to-period ile beklenen tarihi aya (YYYY-MM) çevirir, table-group-sum ile ay bazında toplar (diğer sütunlar düşer), table-sort-rows ile ayı artan sıralar (text; YYYY-MM metin sırası takvim sırasıdır), table-running-total ile kümülatif tahsilatı ekler ve tek sayfalık XLSX'e yazar. Verisi olmayan ay için satır üretilmez; kümülatif toplam o ayı atlar. Bütün veriler uydurma örnektir: müşteri ve fatura kodları, tutarlar, tarihler, vadeler ve eşikler gerçek değildir. Gecikme faizi hesaplanmaz; zincirde faiz oranı yoktur ve hiçbir değer mevzuattan (ör. 3095 sayılı Kanun, ticari gecikme faizi) alınmamıştır. Hiçbir çıktı hukuki, icra ya da muhasebe görüşü değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-062-09",
+  "alan": "Tahsilat",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "062-09-nakit-akisi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/062-09-nakit-akisi.plan.json",
+  "sha256": "831ddf8bcb5c54d179a1b48bd3670988a72db76d276179fab193f790073a2e8a"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "date-to-period",
+   "surum": "0.1.0",
+   "sha256": "f90792b2e6ecbc693d73b4f2552d50ff03411e8a998ea640599857ad88a3b869",
+   "arsiv": "beceriler/10-kisisel-organizasyon/date-to-period-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-sum",
+   "surum": "0.1.0",
+   "sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-sum-0.1.0.zip"
+  },
+  {
+   "ad": "table-running-total",
+   "surum": "0.1.0",
+   "sha256": "11fce33b721ace90fd84ac7be10556ed91b95ac8ee03715c5ac0783ce8911c53",
+   "arsiv": "beceriler/17-akilli-cihazlar/table-running-total-0.1.0.zip"
+  },
+  {
+   "ad": "table-sort-rows",
+   "surum": "0.1.0",
+   "sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-sort-rows-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "tahsilat_csv"
+  ],
+  "properties": {
+   "tahsilat_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 203000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "062-09",
+  "ui_kind": "form"
+ }
+}

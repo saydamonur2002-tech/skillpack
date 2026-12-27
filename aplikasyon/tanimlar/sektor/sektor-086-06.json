@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-086-06",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "086-06-abone-kohort",
+ "aciklama": "Sektör 86, yayıncılık ve medya: aboneliğin etkin olduğu ay kayıtlarını (abone, ay YYYY-MM, paket) CSV'den okur, cohort-retention ile her aboneyi ilk etkin olduğu aya (kohort) atar ve her kohort için verideki son aya kadar her ayda etkin kalan abone sayısını ve elde tutma oranını (2 basamak, half_up) üretir, tek sayfalık XLSX'e yazar. Beceri elde tutma oranı verir; kayıp (churn) oranı bu becerinin kapsamı dışındadır, kayıp oranı = 1 − retention olarak okunur ama zincirde ayrı sütun olarak hesaplanmaz. Ay etiketi CSV'de doğrudan YYYY-MM verilir (date-to-period adımı yoktur). Veriler uydurma örnektir: abone, paket, yazı, içerik ve kanal kodları, tarihler ve süreler gerçek değildir; gerçek bir dergi, yayınevi, platform, kişi ya da marka adı kullanılmamıştır. Çıktı resmî abonelik kaydı, fatura, sözleşme ya da ticari karar değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-086-06",
+  "alan": "Yayıncılık ve medya",
+  "kuyruk": "ofis"
+ },
+ "plan": {
+  "ad": "086-06-abone-kohort",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/086-06-abone-kohort.plan.json",
+  "sha256": "2d7fce01400e6d20f4ef5d5368b3630985d97436286fb00a99a58600d42fe060"
+ },
+ "beceriler": [
+  {
+   "ad": "cohort-retention",
+   "surum": "0.1.0",
+   "sha256": "30811c10592e976821d3ab3d09561c6a95ff622f84b549d6196e234dd55d9d39",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/cohort-retention-0.1.0.zip"
+  },
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "086-06",
+  "ui_kind": "form"
+ }
+}

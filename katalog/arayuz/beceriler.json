@@ -1,7 +1,7 @@
 {
  "sozlesme": "skillpack-arayuz/0.1",
- "beceri_sayisi": 586,
- "arsiv_sayisi": 593,
+ "beceri_sayisi": 592,
+ "arsiv_sayisi": 599,
  "beceriler": [
   {
    "ad": "citation-dedupe",
@@ -11511,6 +11511,133 @@
    "sektor_uygulamasi_sayisi": 0
   },
   {
+   "ad": "g711-encode",
+   "kategori": {
+    "no": 4,
+    "ad": "Dil ve İletişim"
+   },
+   "surumler": [
+    {
+     "surum": "0.1.0",
+     "arsiv": "beceriler/04-dil-ve-iletisim/g711-encode-0.1.0.zip",
+     "sha256": "278704dcd13c5fd33a8260131ee9cadf970e1af04942202d325ba741a9526f59",
+     "bayt": 178209
+    }
+   ],
+   "guncel_surum": "0.1.0",
+   "aciklama": "8 kHz, tek kanallı, 16 bit PCM ses örneklerini G.711 ile sıkıştırır ve 20 ms'lik çerçevelere böler. Sesli görüşmenin \"sesi pakete hazırla\" adımıdır; mikrofona ya da ağa erişmez.",
+   "aciklama_en": "Encode 8 kHz mono 16-bit PCM samples as G.711 PCMU or PCMA and split them into 20 ms frames ready for RTP, using the codec tables of the baresip library re.",
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "form",
+    "girdi": [
+     {
+      "alan": "law",
+      "zorunlu": true,
+      "tip": "string",
+      "kontrol": "secim",
+      "sinir": {
+       "enum": [
+        "pcmu",
+        "pcma"
+       ]
+      }
+     },
+     {
+      "alan": "samples",
+      "zorunlu": true,
+      "tip": "array",
+      "kontrol": "liste",
+      "sinir": {
+       "minItems": 160,
+       "maxItems": 8000
+      }
+     }
+    ],
+    "cikti": [
+     {
+      "alan": "law",
+      "tip": "string",
+      "gorunum": "sonuc_karti"
+     },
+     {
+      "alan": "marker",
+      "tip": "string",
+      "gorunum": "sonuc_karti"
+     },
+     {
+      "alan": "payload_type",
+      "tip": "integer",
+      "gorunum": "sonuc_karti"
+     },
+     {
+      "alan": "payloads_base64",
+      "tip": "array",
+      "gorunum": "liste"
+     },
+     {
+      "alan": "timestamp_step",
+      "tip": "integer",
+      "gorunum": "sonuc_karti"
+     }
+    ],
+    "hata_kodlari": [
+     "INPUT_TOO_LARGE",
+     "INVALID_JSON",
+     "INVALID_INPUT",
+     "TIMEOUT",
+     "RESOURCE_LIMIT",
+     "INTERNAL_ERROR"
+    ],
+    "durum_karti": [
+     "baslat",
+     "calisiyor",
+     "tamamlandi",
+     "basarisiz",
+     "iptal"
+    ]
+   },
+   "yurutme": {
+    "activity_type": "skillpack.run_skill",
+    "queue": "sistem",
+    "yonlendirme": [],
+    "timeout_ms": 10000,
+    "retry_policy": {
+     "maks_deneme": 3,
+     "geri_cekilme": "ustel",
+     "tekrarlanamaz_hatalar": [
+      "INVALID_JSON",
+      "INVALID_INPUT",
+      "INPUT_TOO_LARGE"
+     ]
+    },
+    "sinirlar": {
+     "cpu_ms": 3000,
+     "input_bytes": 65536,
+     "memory_bytes": 268435456,
+     "output_bytes": 524288,
+     "processes": 1,
+     "wall_ms": 10000
+    }
+   },
+   "input_schema": "schema/input.schema.json",
+   "output_schema": "schema/output.schema.json",
+   "kabul": {
+    "sp03_runner": true,
+    "usta_onayi": "pending",
+    "truth_level": "sozlesme",
+    "hakem": {
+     "karar": "PASS",
+     "vektor": 16,
+     "kayit": "chain/fabrika/kayit/g711-encode/hukum.json"
+    }
+   },
+   "gorevler": [
+    "4.13"
+   ],
+   "sektor_uygulamasi_sayisi": 0
+  },
+  {
    "ad": "glossary-replace",
    "kategori": {
     "no": 4,
@@ -12092,6 +12219,175 @@
    },
    "gorevler": [],
    "sektor_uygulamasi_sayisi": 1
+  },
+  {
+   "ad": "rtp-packetize",
+   "kategori": {
+    "no": 4,
+    "ad": "Dil ve İletişim"
+   },
+   "surumler": [
+    {
+     "surum": "0.1.0",
+     "arsiv": "beceriler/04-dil-ve-iletisim/rtp-packetize-0.1.0.zip",
+     "sha256": "c73b979a7c0b2693b1fb8c5e70ee38b3d91278da4a05b1deef9bd842c097cb5e",
+     "bayt": 133395
+    }
+   ],
+   "guncel_surum": "0.1.0",
+   "aciklama": "Kodlanmış ses ya da görüntü yüklerini ardışık RTP paketlerine sarar. Sesli ve görüntülü görüşmenin ortak \"paketle\" adımıdır; paketleri ağa göndermez.",
+   "aciklama_en": "Wrap encoded audio or video payloads in RTP packets (RFC 3550) with consecutive sequence numbers, timestamps and marker bit, using the packet layout of aiortc.",
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "form",
+    "girdi": [
+     {
+      "alan": "marker",
+      "zorunlu": true,
+      "tip": "string",
+      "kontrol": "secim",
+      "sinir": {
+       "enum": [
+        "first",
+        "last",
+        "none"
+       ]
+      }
+     },
+     {
+      "alan": "payload_type",
+      "zorunlu": true,
+      "tip": "integer",
+      "kontrol": "sayi",
+      "sinir": {
+       "minimum": 0,
+       "maximum": 127
+      }
+     },
+     {
+      "alan": "payloads_base64",
+      "zorunlu": true,
+      "tip": "array",
+      "kontrol": "liste",
+      "sinir": {
+       "minItems": 1,
+       "maxItems": 256
+      }
+     },
+     {
+      "alan": "sequence_number",
+      "zorunlu": true,
+      "tip": "integer",
+      "kontrol": "sayi",
+      "sinir": {
+       "minimum": 0,
+       "maximum": 65535
+      }
+     },
+     {
+      "alan": "ssrc",
+      "zorunlu": true,
+      "tip": "integer",
+      "kontrol": "sayi",
+      "sinir": {
+       "minimum": 0,
+       "maximum": 4294967295
+      }
+     },
+     {
+      "alan": "timestamp",
+      "zorunlu": true,
+      "tip": "integer",
+      "kontrol": "sayi",
+      "sinir": {
+       "minimum": 0,
+       "maximum": 4294967295
+      }
+     },
+     {
+      "alan": "timestamp_step",
+      "zorunlu": true,
+      "tip": "integer",
+      "kontrol": "sayi",
+      "sinir": {
+       "minimum": 0,
+       "maximum": 960000
+      }
+     }
+    ],
+    "cikti": [
+     {
+      "alan": "next_sequence_number",
+      "tip": "integer",
+      "gorunum": "sonuc_karti"
+     },
+     {
+      "alan": "packet_count",
+      "tip": "integer",
+      "gorunum": "sonuc_karti"
+     },
+     {
+      "alan": "packets_base64",
+      "tip": "array",
+      "gorunum": "liste"
+     }
+    ],
+    "hata_kodlari": [
+     "INPUT_TOO_LARGE",
+     "INVALID_JSON",
+     "INVALID_INPUT",
+     "TIMEOUT",
+     "RESOURCE_LIMIT",
+     "INTERNAL_ERROR"
+    ],
+    "durum_karti": [
+     "baslat",
+     "calisiyor",
+     "tamamlandi",
+     "basarisiz",
+     "iptal"
+    ]
+   },
+   "yurutme": {
+    "activity_type": "skillpack.run_skill",
+    "queue": "sistem",
+    "yonlendirme": [],
+    "timeout_ms": 10000,
+    "retry_policy": {
+     "maks_deneme": 3,
+     "geri_cekilme": "ustel",
+     "tekrarlanamaz_hatalar": [
+      "INVALID_JSON",
+      "INVALID_INPUT",
+      "INPUT_TOO_LARGE"
+     ]
+    },
+    "sinirlar": {
+     "cpu_ms": 3000,
+     "input_bytes": 65536,
+     "memory_bytes": 268435456,
+     "output_bytes": 524288,
+     "processes": 1,
+     "wall_ms": 10000
+    }
+   },
+   "input_schema": "schema/input.schema.json",
+   "output_schema": "schema/output.schema.json",
+   "kabul": {
+    "sp03_runner": true,
+    "usta_onayi": "pending",
+    "truth_level": "sozlesme",
+    "hakem": {
+     "karar": "PASS",
+     "vektor": 25,
+     "kayit": "chain/fabrika/kayit/rtp-packetize/hukum.json"
+    }
+   },
+   "gorevler": [
+    "4.13",
+    "4.14"
+   ],
+   "sektor_uygulamasi_sayisi": 0
   },
   {
    "ad": "sentence-dependency-parse",
@@ -13481,6 +13777,142 @@
    },
    "gorevler": [
     "4.1"
+   ],
+   "sektor_uygulamasi_sayisi": 0
+  },
+  {
+   "ad": "vp8-packetize",
+   "kategori": {
+    "no": 4,
+    "ad": "Dil ve İletişim"
+   },
+   "surumler": [
+    {
+     "surum": "0.1.0",
+     "arsiv": "beceriler/04-dil-ve-iletisim/vp8-packetize-0.1.0.zip",
+     "sha256": "12d4197a069a3fdd8f1c80b12a4432140afbd4457918c3a1a83e3add8f6973ee",
+     "bayt": 194704
+    }
+   ],
+   "guncel_surum": "0.1.0",
+   "aciklama": "Kodlanmış tek bir VP8 görüntü karesini RTP yüklerine böler ve her yükün başına VP8 tanımlayıcısını (RFC 7741) koyar. Görüntülü görüşmenin \"kareyi pakete sığdır\" adımıdır; kameraya ya da ağa erişmez.",
+   "aciklama_en": "Split one encoded VP8 video frame into RTP payloads with VP8 payload descriptors (RFC 7741) and report whether it is a key frame, following aiortc.",
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "form",
+    "girdi": [
+     {
+      "alan": "frame_base64",
+      "zorunlu": true,
+      "tip": "string",
+      "kontrol": "dosya_secici",
+      "sinir": {
+       "minLength": 4,
+       "maxLength": 40000,
+       "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"
+      }
+     },
+     {
+      "alan": "max_payload_size",
+      "zorunlu": true,
+      "tip": "integer",
+      "kontrol": "sayi",
+      "sinir": {
+       "minimum": 200,
+       "maximum": 1200
+      }
+     },
+     {
+      "alan": "picture_id",
+      "zorunlu": true,
+      "tip": "integer",
+      "kontrol": "sayi",
+      "sinir": {
+       "minimum": 0,
+       "maximum": 32767
+      }
+     }
+    ],
+    "cikti": [
+     {
+      "alan": "keyframe",
+      "tip": "boolean",
+      "gorunum": "sonuc_karti"
+     },
+     {
+      "alan": "marker",
+      "tip": "string",
+      "gorunum": "sonuc_karti"
+     },
+     {
+      "alan": "next_picture_id",
+      "tip": "integer",
+      "gorunum": "sonuc_karti"
+     },
+     {
+      "alan": "payloads_base64",
+      "tip": "array",
+      "gorunum": "liste"
+     },
+     {
+      "alan": "timestamp_step",
+      "tip": "integer",
+      "gorunum": "sonuc_karti"
+     }
+    ],
+    "hata_kodlari": [
+     "INPUT_TOO_LARGE",
+     "INVALID_JSON",
+     "INVALID_INPUT",
+     "TIMEOUT",
+     "RESOURCE_LIMIT",
+     "INTERNAL_ERROR"
+    ],
+    "durum_karti": [
+     "baslat",
+     "calisiyor",
+     "tamamlandi",
+     "basarisiz",
+     "iptal"
+    ]
+   },
+   "yurutme": {
+    "activity_type": "skillpack.run_skill",
+    "queue": "sistem",
+    "yonlendirme": [],
+    "timeout_ms": 10000,
+    "retry_policy": {
+     "maks_deneme": 3,
+     "geri_cekilme": "ustel",
+     "tekrarlanamaz_hatalar": [
+      "INVALID_JSON",
+      "INVALID_INPUT",
+      "INPUT_TOO_LARGE"
+     ]
+    },
+    "sinirlar": {
+     "cpu_ms": 3000,
+     "input_bytes": 65536,
+     "memory_bytes": 268435456,
+     "output_bytes": 524288,
+     "processes": 1,
+     "wall_ms": 10000
+    }
+   },
+   "input_schema": "schema/input.schema.json",
+   "output_schema": "schema/output.schema.json",
+   "kabul": {
+    "sp03_runner": true,
+    "usta_onayi": "pending",
+    "truth_level": "sozlesme",
+    "hakem": {
+     "karar": "PASS",
+     "vektor": 19,
+     "kayit": "chain/fabrika/kayit/vp8-packetize/hukum.json"
+    }
+   },
+   "gorevler": [
+    "4.14"
    ],
    "sektor_uygulamasi_sayisi": 0
   },
@@ -72107,6 +72539,317 @@
    "sektor_uygulamasi_sayisi": 0
   },
   {
+   "ad": "guacamole-handshake-build",
+   "kategori": {
+    "no": 15,
+    "ad": "Ağ ve Güvenlik"
+   },
+   "surumler": [
+    {
+     "surum": "0.1.0",
+     "arsiv": "beceriler/15-ag-ve-guvenlik/guacamole-handshake-build-0.1.0.zip",
+     "sha256": "5067fbd9b3ad4853ff98c622a705201505e18014bb450157de4330336e63d7ec",
+     "bayt": 140185
+    }
+   ],
+   "guncel_surum": "0.1.0",
+   "aciklama": "guacd üzerinden RDP, VNC ya da SSH uzak masaüstü oturumu açmak için gönderilecek Apache Guacamole el sıkışma iletilerini hazırlar. Sunucuya bağlanmaz, ileti göndermez.",
+   "aciklama_en": "Build the Apache Guacamole client handshake (select, size, audio, video, image, timezone, name, connect) that opens an RDP, VNC or SSH remote desktop session through guacd.",
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "form",
+    "girdi": [
+     {
+      "alan": "arg_names",
+      "zorunlu": true,
+      "tip": "array",
+      "kontrol": "liste",
+      "sinir": {
+       "maxItems": 127
+      }
+     },
+     {
+      "alan": "audio_mimetypes",
+      "zorunlu": true,
+      "tip": "array",
+      "kontrol": "liste",
+      "sinir": {
+       "maxItems": 16
+      }
+     },
+     {
+      "alan": "dpi",
+      "zorunlu": true,
+      "tip": "integer",
+      "kontrol": "sayi",
+      "sinir": {
+       "minimum": 1,
+       "maximum": 1000
+      }
+     },
+     {
+      "alan": "height",
+      "zorunlu": true,
+      "tip": "integer",
+      "kontrol": "sayi",
+      "sinir": {
+       "minimum": 1,
+       "maximum": 16384
+      }
+     },
+     {
+      "alan": "image_mimetypes",
+      "zorunlu": true,
+      "tip": "array",
+      "kontrol": "liste",
+      "sinir": {
+       "maxItems": 16
+      }
+     },
+     {
+      "alan": "name",
+      "zorunlu": false,
+      "tip": "string",
+      "kontrol": "metin",
+      "sinir": {
+       "minLength": 1,
+       "maxLength": 256
+      }
+     },
+     {
+      "alan": "parameters",
+      "zorunlu": true,
+      "tip": "object",
+      "kontrol": "grup"
+     },
+     {
+      "alan": "protocol",
+      "zorunlu": true,
+      "tip": "string",
+      "kontrol": "metin",
+      "sinir": {
+       "pattern": "^[a-z][a-z0-9-]{0,31}$"
+      }
+     },
+     {
+      "alan": "server_opcode",
+      "zorunlu": true,
+      "tip": "string",
+      "kontrol": "metin",
+      "sinir": {
+       "minLength": 0,
+       "maxLength": 8192
+      }
+     },
+     {
+      "alan": "timezone",
+      "zorunlu": false,
+      "tip": "string",
+      "kontrol": "metin",
+      "sinir": {
+       "minLength": 1,
+       "maxLength": 64
+      }
+     },
+     {
+      "alan": "video_mimetypes",
+      "zorunlu": true,
+      "tip": "array",
+      "kontrol": "liste",
+      "sinir": {
+       "maxItems": 16
+      }
+     },
+     {
+      "alan": "width",
+      "zorunlu": true,
+      "tip": "integer",
+      "kontrol": "sayi",
+      "sinir": {
+       "minimum": 1,
+       "maximum": 16384
+      }
+     }
+    ],
+    "cikti": [
+     {
+      "alan": "protocol_version",
+      "tip": "string",
+      "gorunum": "sonuc_karti"
+     },
+     {
+      "alan": "reply",
+      "tip": "string",
+      "gorunum": "metin_blogu"
+     },
+     {
+      "alan": "select",
+      "tip": "string",
+      "gorunum": "metin_blogu"
+     },
+     {
+      "alan": "unused_parameters",
+      "tip": "array",
+      "gorunum": "liste"
+     }
+    ],
+    "hata_kodlari": [
+     "INPUT_TOO_LARGE",
+     "INVALID_JSON",
+     "INVALID_INPUT",
+     "TIMEOUT",
+     "RESOURCE_LIMIT",
+     "INTERNAL_ERROR"
+    ],
+    "durum_karti": [
+     "baslat",
+     "calisiyor",
+     "tamamlandi",
+     "basarisiz",
+     "iptal"
+    ]
+   },
+   "yurutme": {
+    "activity_type": "skillpack.run_skill",
+    "queue": "sistem",
+    "yonlendirme": [],
+    "timeout_ms": 10000,
+    "retry_policy": {
+     "maks_deneme": 3,
+     "geri_cekilme": "ustel",
+     "tekrarlanamaz_hatalar": [
+      "INVALID_JSON",
+      "INVALID_INPUT",
+      "INPUT_TOO_LARGE"
+     ]
+    },
+    "sinirlar": {
+     "cpu_ms": 3000,
+     "input_bytes": 65536,
+     "memory_bytes": 268435456,
+     "output_bytes": 524288,
+     "processes": 1,
+     "wall_ms": 10000
+    }
+   },
+   "input_schema": "schema/input.schema.json",
+   "output_schema": "schema/output.schema.json",
+   "kabul": {
+    "sp03_runner": true,
+    "usta_onayi": "pending",
+    "truth_level": "sozlesme",
+    "hakem": {
+     "karar": "PASS",
+     "vektor": 25,
+     "kayit": "chain/fabrika/kayit/guacamole-handshake-build/hukum.json"
+    }
+   },
+   "gorevler": [
+    "15.4"
+   ],
+   "sektor_uygulamasi_sayisi": 0
+  },
+  {
+   "ad": "guacamole-instruction-parse",
+   "kategori": {
+    "no": 15,
+    "ad": "Ağ ve Güvenlik"
+   },
+   "surumler": [
+    {
+     "surum": "0.1.0",
+     "arsiv": "beceriler/15-ag-ve-guvenlik/guacamole-instruction-parse-0.1.0.zip",
+     "sha256": "b2499c20f401e2d01609bd18b06471461ed5f88b3faf1b0a9c1e7d37f88530e4",
+     "bayt": 142396
+    }
+   ],
+   "guncel_surum": "0.1.0",
+   "aciklama": "Apache Guacamole uzak masaüstü protokolünün tek bir komutunu ayrıştırır. guacd sunucusunun RDP, VNC ya da SSH bağlantısı için hangi parametreleri istediğini bildiren `args` yanıtı böyle okunur. Sunucuya bağlanmaz.",
+   "aciklama_en": "Parse one complete Apache Guacamole protocol instruction, such as the server's args reply for an RDP or VNC session, into its opcode and arguments.",
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "form",
+    "girdi": [
+     {
+      "alan": "message",
+      "zorunlu": true,
+      "tip": "string",
+      "kontrol": "metin_alani",
+      "sinir": {
+       "minLength": 1,
+       "maxLength": 8192
+      }
+     }
+    ],
+    "cikti": [
+     {
+      "alan": "args",
+      "tip": "array",
+      "gorunum": "liste"
+     },
+     {
+      "alan": "opcode",
+      "tip": "string",
+      "gorunum": "sonuc_karti"
+     }
+    ],
+    "hata_kodlari": [
+     "INPUT_TOO_LARGE",
+     "INVALID_JSON",
+     "INVALID_INPUT",
+     "TIMEOUT",
+     "RESOURCE_LIMIT",
+     "INTERNAL_ERROR"
+    ],
+    "durum_karti": [
+     "baslat",
+     "calisiyor",
+     "tamamlandi",
+     "basarisiz",
+     "iptal"
+    ]
+   },
+   "yurutme": {
+    "activity_type": "skillpack.run_skill",
+    "queue": "sistem",
+    "yonlendirme": [],
+    "timeout_ms": 10000,
+    "retry_policy": {
+     "maks_deneme": 3,
+     "geri_cekilme": "ustel",
+     "tekrarlanamaz_hatalar": [
+      "INVALID_JSON",
+      "INVALID_INPUT",
+      "INPUT_TOO_LARGE"
+     ]
+    },
+    "sinirlar": {
+     "cpu_ms": 3000,
+     "input_bytes": 65536,
+     "memory_bytes": 268435456,
+     "output_bytes": 524288,
+     "processes": 1,
+     "wall_ms": 10000
+    }
+   },
+   "input_schema": "schema/input.schema.json",
+   "output_schema": "schema/output.schema.json",
+   "kabul": {
+    "sp03_runner": true,
+    "usta_onayi": "pending",
+    "truth_level": "sozlesme",
+    "hakem": {
+     "karar": "PASS",
+     "vektor": 26,
+     "kayit": "chain/fabrika/kayit/guacamole-instruction-parse/hukum.json"
+    }
+   },
+   "gorevler": [
+    "15.4"
+   ],
+   "sektor_uygulamasi_sayisi": 0
+  },
+  {
    "ad": "imei-luhn-check",
    "kategori": {
     "no": 15,
@@ -76119,6 +76862,159 @@
    },
    "gorevler": [
     "16.1"
+   ],
+   "sektor_uygulamasi_sayisi": 0
+  },
+  {
+   "ad": "nmea-position-parse",
+   "kategori": {
+    "no": 16,
+    "ad": "Coğrafya ve Ulaşım"
+   },
+   "surumler": [
+    {
+     "surum": "0.1.0",
+     "arsiv": "beceriler/16-cografya-ve-ulasim/nmea-position-parse-0.1.0.zip",
+     "sha256": "526886347aa50369c76afd3b5f3539e6bd89bf7a56b36af311afd84d78dc6f89",
+     "bayt": 91232
+    }
+   ],
+   "guncel_surum": "0.1.0",
+   "aciklama": "GPS/GNSS alıcısının verdiği tek bir NMEA 0183 cümlesinden konumu okur. Ayrıştırma pynmea2 1.19.0 (MIT) ile yapılır. Alıcıya bağlanmaz; cümle girdi olarak verilir.",
+   "aciklama_en": "Read latitude, longitude, UTC time, altitude and fix validity from one checksummed NMEA 0183 GGA, GLL or RMC sentence of a GPS/GNSS receiver, using pynmea2 1.19.0.",
+   "arayuz": {
+    "ui_kind": "form",
+    "ui_template": "form",
+    "girdi": [
+     {
+      "alan": "sentence",
+      "zorunlu": true,
+      "tip": "string",
+      "kontrol": "metin_alani",
+      "sinir": {
+       "maxLength": 120,
+       "pattern": "^\\$[A-Z]{2}(?:GGA|GLL|RMC),[ -)+-~]*\\*[0-9A-Fa-f]{2}(?:\\r?\\n)?$"
+      }
+     }
+    ],
+    "cikti": [
+     {
+      "alan": "altitude_m",
+      "tip": [
+       "number",
+       "null"
+      ],
+      "gorunum": "sonuc_karti"
+     },
+     {
+      "alan": "fix_valid",
+      "tip": "boolean",
+      "gorunum": "sonuc_karti"
+     },
+     {
+      "alan": "latitude",
+      "tip": [
+       "number",
+       "null"
+      ],
+      "gorunum": "sonuc_karti"
+     },
+     {
+      "alan": "longitude",
+      "tip": [
+       "number",
+       "null"
+      ],
+      "gorunum": "sonuc_karti"
+     },
+     {
+      "alan": "satellites",
+      "tip": [
+       "integer",
+       "null"
+      ],
+      "gorunum": "sonuc_karti"
+     },
+     {
+      "alan": "sentence_type",
+      "tip": "string",
+      "gorunum": "sonuc_karti"
+     },
+     {
+      "alan": "talker",
+      "tip": "string",
+      "gorunum": "sonuc_karti"
+     },
+     {
+      "alan": "utc_date",
+      "tip": [
+       "string",
+       "null"
+      ],
+      "gorunum": "sonuc_karti"
+     },
+     {
+      "alan": "utc_time",
+      "tip": [
+       "string",
+       "null"
+      ],
+      "gorunum": "sonuc_karti"
+     }
+    ],
+    "hata_kodlari": [
+     "INPUT_TOO_LARGE",
+     "INVALID_JSON",
+     "INVALID_INPUT",
+     "TIMEOUT",
+     "RESOURCE_LIMIT",
+     "INTERNAL_ERROR"
+    ],
+    "durum_karti": [
+     "baslat",
+     "calisiyor",
+     "tamamlandi",
+     "basarisiz",
+     "iptal"
+    ]
+   },
+   "yurutme": {
+    "activity_type": "skillpack.run_skill",
+    "queue": "sistem",
+    "yonlendirme": [],
+    "timeout_ms": 10000,
+    "retry_policy": {
+     "maks_deneme": 3,
+     "geri_cekilme": "ustel",
+     "tekrarlanamaz_hatalar": [
+      "INVALID_JSON",
+      "INVALID_INPUT",
+      "INPUT_TOO_LARGE"
+     ]
+    },
+    "sinirlar": {
+     "cpu_ms": 3000,
+     "input_bytes": 65536,
+     "memory_bytes": 268435456,
+     "output_bytes": 524288,
+     "processes": 1,
+     "wall_ms": 10000
+    }
+   },
+   "input_schema": "schema/input.schema.json",
+   "output_schema": "schema/output.schema.json",
+   "kabul": {
+    "sp03_runner": true,
+    "usta_onayi": "pending",
+    "truth_level": "kismi",
+    "hakem": {
+     "karar": "PASS",
+     "vektor": 36,
+     "kayit": "chain/fabrika/kayit/nmea-position-parse/hukum.json"
+    }
+   },
+   "gorevler": [
+    "16.3"
    ],
    "sektor_uygulamasi_sayisi": 0
   },

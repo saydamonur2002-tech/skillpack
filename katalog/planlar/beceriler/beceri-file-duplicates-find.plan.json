@@ -1,0 +1,57 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-file-duplicates-find",
+ "version": "0.1.0",
+ "description": "file-duplicates-find becerisini tek başına çalıştırır.",
+ "inputs": {
+  "files": {
+   "schema": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "path": {
+       "maxLength": 128,
+       "minLength": 1,
+       "type": "string"
+      },
+      "sha256": {
+       "maxLength": 64,
+       "minLength": 64,
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "sha256"
+     ],
+     "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "file-duplicates-find",
+    "version": "0.1.0",
+    "archive_sha256": "712e02e52ffbbba5911ebd46d8554c07401491f34487fe700a414be76b0337b9"
+   },
+   "params": {},
+   "bind": {
+    "files": "inputs.files"
+   }
+  }
+ ],
+ "outputs": {
+  "groups": {
+   "from": "steps.calistir.result.groups",
+   "encoding": "json"
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-fuzzy-match-levenshtein",
+ "version": "0.1.0",
+ "description": "fuzzy-match-levenshtein becerisini tek başına çalıştırır.",
+ "inputs": {
+  "candidates": {
+   "schema": {
+    "items": {
+     "maxLength": 200,
+     "type": "string"
+    },
+    "maxItems": 1000,
+    "type": "array"
+   }
+  },
+  "max_distance": {
+   "schema": {
+    "maximum": 100,
+    "minimum": 0,
+    "type": "integer"
+   }
+  },
+  "query": {
+   "schema": {
+    "maxLength": 200,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "fuzzy-match-levenshtein",
+    "version": "0.1.0",
+    "archive_sha256": "00cc099b4b3e83f11c2ac0e52ef95de39650d07389d340ee8921ad50235cff54"
+   },
+   "params": {},
+   "bind": {
+    "candidates": "inputs.candidates",
+    "max_distance": "inputs.max_distance",
+    "query": "inputs.query"
+   }
+  }
+ ],
+ "outputs": {
+  "matches": {
+   "from": "steps.calistir.result.matches",
+   "encoding": "json"
+  }
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-4-10",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Altyazı oluşturma",
+ "aciklama": "Metin-zaman çizgisi, altyazı düzenleyici",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-4-10",
+  "alan": "İletişim",
+  "kuyruk": "iletisim"
+ },
+ "plan": {
+  "ad": "sp03-4-10",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-4-10.plan.json",
+  "sha256": "c2a3efa602d8e39e52723581829c66d3222a76e50e1ba2a1eb11ea3d1b90cdd5"
+ },
+ "beceriler": [
+  {
+   "ad": "srt-write",
+   "surum": "0.1.0",
+   "sha256": "a2ba9d8e88be092fafe7b6ebb6f5bd693f2e607766b76ba6a9834c71dd1d7191",
+   "arsiv": "beceriler/04-dil-ve-iletisim/srt-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "cues"
+  ],
+  "properties": {
+   "cues": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "end_ms": {
+       "maximum": 359999999,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "index": {
+       "maximum": 1000000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "start_ms": {
+       "maximum": 359999999,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "text": {
+       "maxLength": 2048,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "index",
+      "start_ms",
+      "end_ms",
+      "text"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "iletisim"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "4.10",
+  "ui_kind": "uygulama"
+ }
+}

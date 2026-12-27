@@ -1,0 +1,83 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-text-slugify",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "text-slugify",
+ "aciklama": "Turn a text into a URL slug: fixed transliteration table, Unicode NFKD, drop combining marks after ASCII letters, NFC, lowercase A-Z only, keep a-z, 0-9 and non-ASCII letters, marks and digits as they are, collapse every other run into one '-' or '_' separator, trim, optional code point length cut.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-text-slugify",
+  "alan": "Dil ve İletişim",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-text-slugify",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-text-slugify.plan.json",
+  "sha256": "9817ad99ee01432154add3d935c4636c813c56cb497a5efb363a36d03fcb967f"
+ },
+ "beceriler": [
+  {
+   "ad": "text-slugify",
+   "surum": "0.1.0",
+   "sha256": "c4f331fbb1fb3529ce3ca1afbc9967cd2cba2e132a82568c42219fc24f74ea00",
+   "arsiv": "beceriler/04-dil-ve-iletisim/text-slugify-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "max_length",
+   "separator",
+   "text"
+  ],
+  "properties": {
+   "max_length": {
+    "maximum": 256,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "separator": {
+    "enum": [
+     "-",
+     "_"
+    ]
+   },
+   "text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "slug"
+  ],
+  "properties": {
+   "slug": {
+    "description": "a–z, 0–9, U+007F üstü harf, işaret ve rakamlar ve tek tür ayırıcı; ASCII büyük harf ve ASCII noktalama yok; boş olabilir. Desen U+007F üstünde genel kategoriyi denetlemez.",
+    "pattern": "^([a-z0-9\\u{80}-\\u{10FFFF}]+(-[a-z0-9\\u{80}-\\u{10FFFF}]+)*|[a-z0-9\\u{80}-\\u{10FFFF}]+(_[a-z0-9\\u{80}-\\u{10FFFF}]+)*)?$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "text-slugify",
+  "ui_kind": "form"
+ }
+}

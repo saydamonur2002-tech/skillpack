@@ -1,0 +1,108 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-1-12",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Sunum hazırlama",
+ "aciklama": "Slayt gezgini, tuval, sunum modu",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-1-12",
+  "alan": "Ofis",
+  "kuyruk": "ofis"
+ },
+ "plan": {
+  "ad": "sp03-1-12",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-1-12.plan.json",
+  "sha256": "6edb96de1a0d382646fb685560e6290363802a44f71dbdfd0661e23bb306e8cd"
+ },
+ "beceriler": [
+  {
+   "ad": "slide-text-insert",
+   "surum": "0.1.0",
+   "sha256": "76c564953aba4a0302413df0ee8cc4e4dd348b7953e861c01555f38d880c29fb",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/slide-text-insert-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "height",
+   "shape_id",
+   "slide_xml",
+   "text",
+   "width",
+   "x",
+   "y"
+  ],
+  "properties": {
+   "height": {
+    "maximum": 10000000,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "shape_id": {
+    "maximum": 65535,
+    "minimum": 2,
+    "type": "integer"
+   },
+   "slide_xml": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   },
+   "text": {
+    "maxLength": 256,
+    "minLength": 0,
+    "type": "string"
+   },
+   "width": {
+    "maximum": 10000000,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "x": {
+    "maximum": 10000000,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "y": {
+    "maximum": 10000000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "slide_xml"
+  ],
+  "properties": {
+   "slide_xml": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "dosya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "1.12",
+  "ui_kind": "uygulama"
+ }
+}

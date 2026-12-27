@@ -1,0 +1,128 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-5-11",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Optimizasyon",
+ "aciklama": "Amaç, kısıt, çözüm ve duyarlılık",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-5-11",
+  "alan": "Matematik",
+  "kuyruk": "matematik"
+ },
+ "plan": {
+  "ad": "sp03-5-11",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-5-11.plan.json",
+  "sha256": "bf709ff82a8633edccb2d9c99b41245128273caee8ab489b58977087652cbf23"
+ },
+ "beceriler": [
+  {
+   "ad": "linear-program-solve",
+   "surum": "0.1.1",
+   "sha256": "a65e4d4d2cc5b09d71e2ab072483b152d9cfc435800c01f7f217665f29cba389",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/linear-program-solve-0.1.1.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "a_matrix",
+   "b",
+   "c"
+  ],
+  "properties": {
+   "a_matrix": {
+    "items": {
+     "items": {
+      "maximum": 100,
+      "minimum": -100,
+      "type": "integer"
+     },
+     "maxItems": 8,
+     "minItems": 1,
+     "type": "array"
+    },
+    "maxItems": 16,
+    "minItems": 1,
+    "type": "array"
+   },
+   "b": {
+    "items": {
+     "maximum": 100,
+     "minimum": -100,
+     "type": "integer"
+    },
+    "maxItems": 16,
+    "minItems": 1,
+    "type": "array"
+   },
+   "c": {
+    "items": {
+     "maximum": 100,
+     "minimum": -100,
+     "type": "integer"
+    },
+    "maxItems": 8,
+    "minItems": 1,
+    "type": "array"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "objective",
+   "solution",
+   "status"
+  ],
+  "properties": {
+   "objective": {
+    "anyOf": [
+     {
+      "pattern": "^-?[0-9]+(?:/[1-9][0-9]*)?$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "solution": {
+    "items": {
+     "pattern": "^-?[0-9]+(?:/[1-9][0-9]*)?$",
+     "type": "string"
+    },
+    "maxItems": 8,
+    "minItems": 0,
+    "type": "array"
+   },
+   "status": {
+    "enum": [
+     "optimal",
+     "infeasible",
+     "unbounded"
+    ]
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "5.11",
+  "ui_kind": "uygulama"
+ }
+}

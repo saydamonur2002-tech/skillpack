@@ -1,0 +1,35 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-url-normalize",
+ "version": "0.1.0",
+ "description": "url-normalize becerisini tek başına çalıştırır.",
+ "inputs": {
+  "url": {
+   "schema": {
+    "maxLength": 2048,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "url-normalize",
+    "version": "0.1.0",
+    "archive_sha256": "f9e6943da63528161299457ae46fd2ad41c2c7b77eca473a1a4eb977d950ea0e"
+   },
+   "params": {},
+   "bind": {
+    "url": "inputs.url"
+   }
+  }
+ ],
+ "outputs": {
+  "url": {
+   "from": "steps.calistir.result.url",
+   "encoding": "json"
+  }
+ }
+}

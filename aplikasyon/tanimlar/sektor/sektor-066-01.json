@@ -1,0 +1,127 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-066-01",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "066-01-referans-araligi",
+ "aciklama": "Laboratuvar: sonuç CSV'sini (numune, test, deger) uydurma referans tablosu CSV'siyle (test, alt, ust) test sütunu üzerinden iç birleşimle birleştirir (referansta eşi olmayan test düşer); satıra bağlı sınırlar için alt_fark = deger − alt ve ust_fark = deger − ust hesaplar, alt_fark'ı 0 alt eşikle (low/ok), ust_fark'ı 0 üst eşikle (high/ok) işaretler (eşik dahil, sınıra eşit değer ok) ve XLSX'e yazar. Laboratuvar verileri uydurma örnektir; test kodları, numuneler ve referans aralıkları (alt, üst) uydurma değerdir, kılavuzdan, kit prospektüsünden ya da mevzuattan alınmamıştır. Hiçbir çıktı tıbbi tanı, klinik karar, sonuç onayı, akreditasyon denetimi ya da tedavi önerisi değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-066-01",
+  "alan": "Tıbbi laboratuvar",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "066-01-referans-araligi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/066-01-referans-araligi.plan.json",
+  "sha256": "bbd05342ef265679c2acae54cd865c80ed44c3354b9180a4e0d7c37bbe3637da"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-subtract",
+   "surum": "0.1.0",
+   "sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-subtract-0.1.0.zip"
+  },
+  {
+   "ad": "table-join",
+   "surum": "0.1.0",
+   "sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-join-0.1.0.zip"
+  },
+  {
+   "ad": "table-threshold-flag",
+   "surum": "0.1.0",
+   "sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04",
+   "arsiv": "beceriler/09-veri-yonetimi/table-threshold-flag-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "referans_csv",
+   "sonuc_csv"
+  ],
+  "properties": {
+   "referans_csv": {
+    "type": "string"
+   },
+   "sonuc_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 269000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "066-01",
+  "ui_kind": "form"
+ }
+}

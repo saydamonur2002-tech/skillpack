@@ -1,0 +1,143 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-finite-csp-solve",
+ "version": "0.1.0",
+ "description": "finite-csp-solve becerisini tek başına çalıştırır.",
+ "inputs": {
+  "constraints": {
+   "schema": {
+    "items": {
+     "oneOf": [
+      {
+       "additionalProperties": false,
+       "properties": {
+        "a": {
+         "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+         "type": "string"
+        },
+        "b": {
+         "oneOf": [
+          {
+           "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+           "type": "string"
+          },
+          {
+           "type": "integer"
+          }
+         ]
+        },
+        "type": {
+         "enum": [
+          "eq",
+          "neq",
+          "lt",
+          "le"
+         ]
+        }
+       },
+       "required": [
+        "type",
+        "a",
+        "b"
+       ],
+       "type": "object"
+      },
+      {
+       "additionalProperties": false,
+       "properties": {
+        "type": {
+         "const": "all_different"
+        },
+        "vars": {
+         "items": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+         },
+         "minItems": 2,
+         "type": "array"
+        }
+       },
+       "required": [
+        "type",
+        "vars"
+       ],
+       "type": "object"
+      },
+      {
+       "additionalProperties": false,
+       "properties": {
+        "type": {
+         "const": "sum_eq"
+        },
+        "value": {
+         "maximum": 1000000000,
+         "minimum": -1000000000,
+         "type": "integer"
+        },
+        "vars": {
+         "items": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+         },
+         "minItems": 1,
+         "type": "array"
+        }
+       },
+       "required": [
+        "type",
+        "vars",
+        "value"
+       ],
+       "type": "object"
+      }
+     ]
+    },
+    "maxItems": 200,
+    "type": "array"
+   }
+  },
+  "variables": {
+   "schema": {
+    "additionalProperties": {
+     "items": {
+      "maximum": 1000000,
+      "minimum": -1000000,
+      "type": "integer"
+     },
+     "maxItems": 100,
+     "minItems": 1,
+     "type": "array",
+     "uniqueItems": true
+    },
+    "maxProperties": 30,
+    "minProperties": 1,
+    "propertyNames": {
+     "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+     "type": "string"
+    },
+    "type": "object"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "finite-csp-solve",
+    "version": "0.1.0",
+    "archive_sha256": "6a99c6be5887697f5865aee9e1a1cc3c4558a040959b7d1eeaf09b1bc39f4cf1"
+   },
+   "params": {},
+   "bind": {
+    "constraints": "inputs.constraints",
+    "variables": "inputs.variables"
+   }
+  }
+ ],
+ "outputs": {
+  "solution": {
+   "from": "steps.calistir.result.solution",
+   "encoding": "json"
+  }
+ }
+}

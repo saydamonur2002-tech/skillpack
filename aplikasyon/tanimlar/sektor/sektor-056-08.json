@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-056-08",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "056-08-faiz-tahakkuku",
+ "aciklama": "Sektör 56, bankacılık: tahakkuk satırlarını (tahakkuk, kredi, anapara, yillik_oran, baslangic, bitis, kural) CSV'den okur; her satırda kural sütunundaki gün sayım kuralıyla (ACT/360, ACT/365F, 30E/360) gün sayısını, yıl kesrini (10 kesir, half_up) ve basit faiz tahakkukunu (anapara × oran × gün / taban, 2 kesir, half_up) hesaplar (day-count-accrual); tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; başvuru, müşteri, kredi, hesap ve kart kodları, tutarlar, faiz ve komisyon oranları, gelirler, skor kartı puanları, tarihler ve IBAN'lar gerçek değer değildir. Anaparalar ve yıllık oranlar uydurmadır; BDDK/TCMB düzenlemelerinden alınmamıştır. Hangi gün sayım kuralının bir sözleşmeye uygulanacağına karar verilmez. Hiçbir çıktı kredi kararı, kredi notu, yatırım ya da hukuki görüş değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-056-08",
+  "alan": "Bankacılık (kredi)",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "056-08-faiz-tahakkuku",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/056-08-faiz-tahakkuku.plan.json",
+  "sha256": "5ba32ed8d8ae26f9fe2265655d5bc10ae28835c00d21cdb742fb6f33d20b4083"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "day-count-accrual",
+   "surum": "0.1.0",
+   "sha256": "0c297aa0a3a472bc6e92428741a81e967179141279a0074b20e3196681fe8ef6",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/day-count-accrual-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "tahakkuk_csv"
+  ],
+  "properties": {
+   "tahakkuk_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "056-08",
+  "ui_kind": "form"
+ }
+}

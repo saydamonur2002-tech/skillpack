@@ -1,0 +1,98 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-7-13",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Canlı yayın",
+ "aciklama": "Yayın önizleme, kaynaklar ve canlı durum",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-7-13",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-7-13",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-7-13.plan.json",
+  "sha256": "d4bd9f2a3c3cd5eb4144609a0f5f3799382a3eed7783974f04543fe114aa6382"
+ },
+ "beceriler": [
+  {
+   "ad": "video-encode",
+   "surum": "0.1.0",
+   "sha256": "f7ed86416f0dc7f5c365391ee900e09b3a1e38c5660fb850592f7bb5270073e3",
+   "arsiv": "beceriler/07-ses-ve-video/video-encode-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "fps",
+   "frames",
+   "height",
+   "width"
+  ],
+  "properties": {
+   "fps": {
+    "maximum": 60,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "frames": {
+    "items": {
+     "pattern": "^(?:[0-9a-f]{6}){1,64}$",
+     "type": "string"
+    },
+    "maxItems": 20,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "height": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "width": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "y4m_hex"
+  ],
+  "properties": {
+   "y4m_hex": {
+    "pattern": "^(?:[0-9a-f]{2})*$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "medya"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 15000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "stream-publish"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "7.13",
+  "ui_kind": "uygulama"
+ }
+}

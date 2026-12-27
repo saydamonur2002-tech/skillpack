@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-069-10",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "069-10-barthel",
+ "aciklama": "Sektör 69, yaşlı bakımı: hastaların Barthel indeksi (0–100 sürümü) on madde puanlarını CSV'den okur, toplam puanı ve sözleşmedeki sabit sınırlarla bağımlılık düzeyini ekler (barthel-index: 0–20 total, 21–60 severe, 61–90 moderate, 91–99 slight, 100 independent) ve tek sayfalık XLSX'e yazar. Madde puanları uydurma örnektir; puanı beceri belirlemez, yalnız toplar ve sınıflar. Veriler uydurma örnektir; hasta, personel ve ilaç kodları gerçek kişi, kurum ya da ürün değildir. Hiçbir çıktı tıbbi tanı, bakım planı, ilaç dozu önerisi ya da klinik karar değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-069-10",
+  "alan": "Yaşlı ve hasta bakımı",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "069-10-barthel",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/069-10-barthel.plan.json",
+  "sha256": "fa05f4c6422d09b14043a1ffdb93bdaabb35ecc0aee770f2970ba4a0b23b912b"
+ },
+ "beceriler": [
+  {
+   "ad": "barthel-index",
+   "surum": "0.1.0",
+   "sha256": "a99c2226ef6760c5830dd9c190237c5e23def69f6a19dece4d59dbc8f2e09e9f",
+   "arsiv": "beceriler/14-saglik-ve-erisilebilirlik/barthel-index-0.1.0.zip"
+  },
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "069-10",
+  "ui_kind": "form"
+ }
+}

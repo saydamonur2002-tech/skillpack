@@ -1,0 +1,43 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-spaced-review-next",
+ "version": "0.1.0",
+ "description": "spaced-review-next becerisini tek başına çalıştırır.",
+ "inputs": {
+  "grade": {
+   "schema": {
+    "maximum": 5,
+    "minimum": 0,
+    "type": "integer"
+   }
+  },
+  "interval_days": {
+   "schema": {
+    "maximum": 3650,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "spaced-review-next",
+    "version": "0.1.0",
+    "archive_sha256": "7a386ad3f0b1fd5ac20940b9e2ae979162d4b6e5cfa8e1615db83475a5c62b42"
+   },
+   "params": {},
+   "bind": {
+    "grade": "inputs.grade",
+    "interval_days": "inputs.interval_days"
+   }
+  }
+ ],
+ "outputs": {
+  "next_interval_days": {
+   "from": "steps.calistir.result.next_interval_days",
+   "encoding": "json"
+  }
+ }
+}

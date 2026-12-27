@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-034-02",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "034-02-kumulatif-olum",
+ "aciklama": "Sektör 34, kanatlı yetiştiriciliği: günlük ölüm kayıtlarını (tarih, kümes, yaş günü, konulan civciv, ölen) CSV'den okur, ölüm sayısını kümes başına satır sırasıyla kümülatif toplar, kümülatif ölümü aynı satırdaki konulan civciv sayısına bölerek kümülatif ölüm oranını (oran, 4 basamak half_up) yazar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; kümes ve parti kodları, civciv sayıları, canlı ağırlıklar, yem tüketimleri, ölüm sayıları, aşı adları ve tarihleri, katsayılar gerçek değer değildir ve hiçbir ırk performans kataloğundan, hedef eğriden ya da üretici kılavuzundan alınmamıştır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-034-02",
+  "alan": "Kanatlı yetiştiriciliği",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "034-02-kumulatif-olum",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/034-02-kumulatif-olum.plan.json",
+  "sha256": "3e8037f7aaec7d95f11b1497449ab147c3f7582a1afa92637713eac97d4f39e0"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-divide",
+   "surum": "0.1.0",
+   "sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-divide-0.1.0.zip"
+  },
+  {
+   "ad": "table-running-total",
+   "surum": "0.1.0",
+   "sha256": "11fce33b721ace90fd84ac7be10556ed91b95ac8ee03715c5ac0783ce8911c53",
+   "arsiv": "beceriler/17-akilli-cihazlar/table-running-total-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "olum_csv"
+  ],
+  "properties": {
+   "olum_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "034-02",
+  "ui_kind": "form"
+ }
+}

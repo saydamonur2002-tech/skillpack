@@ -1,0 +1,50 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-text-slugify",
+ "version": "0.1.0",
+ "description": "text-slugify becerisini tek başına çalıştırır.",
+ "inputs": {
+  "max_length": {
+   "schema": {
+    "maximum": 256,
+    "minimum": 0,
+    "type": "integer"
+   }
+  },
+  "separator": {
+   "schema": {
+    "enum": [
+     "-",
+     "_"
+    ]
+   }
+  },
+  "text": {
+   "schema": {
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "text-slugify",
+    "version": "0.1.0",
+    "archive_sha256": "c4f331fbb1fb3529ce3ca1afbc9967cd2cba2e132a82568c42219fc24f74ea00"
+   },
+   "params": {},
+   "bind": {
+    "max_length": "inputs.max_length",
+    "separator": "inputs.separator",
+    "text": "inputs.text"
+   }
+  }
+ ],
+ "outputs": {
+  "slug": {
+   "from": "steps.calistir.result.slug",
+   "encoding": "json"
+  }
+ }
+}

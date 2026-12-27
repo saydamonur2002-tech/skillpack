@@ -1,0 +1,96 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-8-13",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Uygulama dağıtımı",
+ "aciklama": "Hedef, ortam, dağıtım planı, onay",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-8-13",
+  "alan": "Yazılım",
+  "kuyruk": "yazilim"
+ },
+ "plan": {
+  "ad": "sp03-8-13",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-8-13.plan.json",
+  "sha256": "774f798453d27dfea71dc6d64d137231f533b8e8e774497a2c93cfe4b5988801"
+ },
+ "beceriler": [
+  {
+   "ad": "deployment-manifest-validate",
+   "surum": "0.1.0",
+   "sha256": "fc4ce17fdcb948a0996e6dc3656a53f7d87dbc46a54ae5cc636aed845e9bee81",
+   "arsiv": "beceriler/08-yazilim-gelistirme/deployment-manifest-validate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "image",
+   "name",
+   "replicas"
+  ],
+  "properties": {
+   "image": {
+    "pattern": "^[A-Za-z0-9][A-Za-z0-9._/:@-]{0,127}$",
+    "type": "string"
+   },
+   "name": {
+    "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+    "type": "string"
+   },
+   "replicas": {
+    "maximum": 1000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "image",
+   "name",
+   "replicas"
+  ],
+  "properties": {
+   "image": {
+    "pattern": "^[A-Za-z0-9][A-Za-z0-9._/:@-]{0,127}$",
+    "type": "string"
+   },
+   "name": {
+    "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+    "type": "string"
+   },
+   "replicas": {
+    "maximum": 1000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kod_calistirma"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 15000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "deploy-service"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "8.13",
+  "ui_kind": "form"
+ }
+}

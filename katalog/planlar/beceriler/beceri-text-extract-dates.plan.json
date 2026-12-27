@@ -1,0 +1,33 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-text-extract-dates",
+ "version": "0.1.0",
+ "description": "text-extract-dates becerisini tek başına çalıştırır.",
+ "inputs": {
+  "text": {
+   "schema": {
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "text-extract-dates",
+    "version": "0.1.0",
+    "archive_sha256": "09725b7ab19bfa196e99b819ff4017b653a8b9df609374f42915d66bcaf78467"
+   },
+   "params": {},
+   "bind": {
+    "text": "inputs.text"
+   }
+  }
+ ],
+ "outputs": {
+  "table": {
+   "from": "steps.calistir.result.table",
+   "encoding": "json"
+  }
+ }
+}

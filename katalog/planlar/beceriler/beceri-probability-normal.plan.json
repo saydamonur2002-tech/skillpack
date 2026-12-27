@@ -1,0 +1,51 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-probability-normal",
+ "version": "0.1.0",
+ "description": "probability-normal becerisini tek başına çalıştırır.",
+ "inputs": {
+  "mean": {
+   "schema": {
+    "maximum": 1000,
+    "minimum": -1000,
+    "type": "number"
+   }
+  },
+  "stddev": {
+   "schema": {
+    "maximum": 1000,
+    "minimum": 0.01,
+    "type": "number"
+   }
+  },
+  "x": {
+   "schema": {
+    "maximum": 1000,
+    "minimum": -1000,
+    "type": "number"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "probability-normal",
+    "version": "0.1.0",
+    "archive_sha256": "dc35ddf9851a28c4b013820e3533d4464b6211685a40fb2f399ee030efdb68a1"
+   },
+   "params": {},
+   "bind": {
+    "mean": "inputs.mean",
+    "stddev": "inputs.stddev",
+    "x": "inputs.x"
+   }
+  }
+ ],
+ "outputs": {
+  "cdf": {
+   "from": "steps.calistir.result.cdf",
+   "encoding": "json"
+  }
+ }
+}

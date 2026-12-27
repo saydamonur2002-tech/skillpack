@@ -1,0 +1,97 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-video-composite",
+ "version": "0.1.0",
+ "description": "video-composite becerisini tek başına çalıştırır.",
+ "inputs": {
+  "alpha": {
+   "schema": {
+    "maximum": 255,
+    "minimum": 0,
+    "type": "integer"
+   }
+  },
+  "base": {
+   "schema": {
+    "items": {
+     "pattern": "^(?:[0-9a-f]{6}){1,64}$",
+     "type": "string"
+    },
+    "maxItems": 20,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  },
+  "fps": {
+   "schema": {
+    "maximum": 60,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "height": {
+   "schema": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "overlay": {
+   "schema": {
+    "items": {
+     "pattern": "^(?:[0-9a-f]{6}){1,64}$",
+     "type": "string"
+    },
+    "maxItems": 20,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  },
+  "width": {
+   "schema": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "video-composite",
+    "version": "0.1.0",
+    "archive_sha256": "f4b1ce855e6ce329f85f1f62746f07a2801f9a364af5bade81aa84e06a868f35"
+   },
+   "params": {},
+   "bind": {
+    "alpha": "inputs.alpha",
+    "base": "inputs.base",
+    "fps": "inputs.fps",
+    "height": "inputs.height",
+    "overlay": "inputs.overlay",
+    "width": "inputs.width"
+   }
+  }
+ ],
+ "outputs": {
+  "fps": {
+   "from": "steps.calistir.result.fps",
+   "encoding": "json"
+  },
+  "frames": {
+   "from": "steps.calistir.result.frames",
+   "encoding": "json"
+  },
+  "height": {
+   "from": "steps.calistir.result.height",
+   "encoding": "json"
+  },
+  "width": {
+   "from": "steps.calistir.result.width",
+   "encoding": "json"
+  }
+ }
+}

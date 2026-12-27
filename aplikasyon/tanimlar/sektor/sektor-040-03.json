@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-040-03",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "040-03-emniyet-stoku",
+ "aciklama": "Sektör 40, stok yönetimi: ürün başına günlük talep standart sapması (σ), gün cinsinden tedarik süresi (L) ve servis düzeyi z değeri CSV'sini okur, emniyet stokunu SS = z·σ·√L ile (50 basamaklı karekök, kesin z·σ, yalnız son adımda half_up, 2 kesir basamağı) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: depo, ürün ve lot kodları, tarihler, miktarlar, maliyetler, talep ve z değerleri gerçek değer değildir; gerçek bir firmanın verisinden ya da resmî bir tablodan alınmamıştır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-040-03",
+  "alan": "Stok yönetimi",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "040-03-emniyet-stoku",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/040-03-emniyet-stoku.plan.json",
+  "sha256": "a946e8e4d70108191b5760012dac8f0197b100c0486e5dc5e2d4888667c90b47"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "safety-stock-service-level",
+   "surum": "0.1.0",
+   "sha256": "20057e511aa00d1570ba36671154afdeae6e4c332c34d3f09a4987d81ba7d33c",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/safety-stock-service-level-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "040-03",
+  "ui_kind": "form"
+ }
+}

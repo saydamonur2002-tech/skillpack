@@ -1,0 +1,94 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-stress-strain-calc",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "stress-strain-calc",
+ "aciklama": "Compute stress and strain using six-place half-even rounding.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-stress-strain-calc",
+  "alan": "Mühendislik ve Bilim",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-stress-strain-calc",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-stress-strain-calc.plan.json",
+  "sha256": "cb5e4eb64d47db707c20952ea295faba82c52be5cc42e17620a202544f00bd3f"
+ },
+ "beceriler": [
+  {
+   "ad": "stress-strain-calc",
+   "surum": "0.1.0",
+   "sha256": "e88e09a2473d7911f2a66c1a3b08ae5464178ceb3304ab60688197a956717137",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/stress-strain-calc-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "area_mm2",
+   "extension_mm",
+   "force_n",
+   "length_mm"
+  ],
+  "properties": {
+   "area_mm2": {
+    "maximum": 10000,
+    "minimum": 0.001,
+    "type": "number"
+   },
+   "extension_mm": {
+    "maximum": 10000,
+    "minimum": -10000,
+    "type": "number"
+   },
+   "force_n": {
+    "maximum": 10000,
+    "minimum": -10000,
+    "type": "number"
+   },
+   "length_mm": {
+    "maximum": 10000,
+    "minimum": 0.001,
+    "type": "number"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "strain",
+   "stress_mpa"
+  ],
+  "properties": {
+   "strain": {
+    "pattern": "^-?[0-9]+\\.[0-9]{6}$",
+    "type": "string"
+   },
+   "stress_mpa": {
+    "pattern": "^-?[0-9]+\\.[0-9]{6}$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "stress-strain-calc",
+  "ui_kind": "widget"
+ }
+}

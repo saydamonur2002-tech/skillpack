@@ -1,0 +1,123 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-2-1",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Dosya arama",
+ "aciklama": "Arama kutusu, eşleşme listesi",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-2-1",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-2-1",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-2-1.plan.json",
+  "sha256": "c7d95dbf2f2089750f4965aec1e63af17a7b2aa9bd5a16e0e5223553af16dd34"
+ },
+ "beceriler": [
+  {
+   "ad": "text-search-bm25",
+   "surum": "0.1.0",
+   "sha256": "6a42dc8dcfc9e1bfb7b56e3a4887cd822a7c56f3891acbc92b8a086bc309cf6a",
+   "arsiv": "beceriler/10-kisisel-organizasyon/text-search-bm25-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "documents",
+   "query",
+   "top"
+  ],
+  "properties": {
+   "documents": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "text"
+     ],
+     "type": "object"
+    },
+    "maxItems": 500,
+    "minItems": 1,
+    "type": "array"
+   },
+   "query": {
+    "type": "string"
+   },
+   "top": {
+    "maximum": 100,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "results"
+  ],
+  "properties": {
+   "results": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      },
+      "score": {
+       "pattern": "^[0-9]+\\.[0-9]{6}$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "score"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "type": "array"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "cihaz",
+   "dosya_sistemi"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "filesystem-search"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "2.1",
+  "ui_kind": "widget"
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-seeded-sample",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "seeded-sample",
+ "aciklama": "Emit deterministic unsigned 32-bit LCG states.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-seeded-sample",
+  "alan": "Matematik ve Hesaplama",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-seeded-sample",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-seeded-sample.plan.json",
+  "sha256": "4f1298b5776b6c476aea2b52bbd44e9334f734e3a477bff2bf770df929e50e78"
+ },
+ "beceriler": [
+  {
+   "ad": "seeded-sample",
+   "surum": "0.1.0",
+   "sha256": "4051c7ff4b04ed5772c0bca4d67ad84652c136954cf1d94f3aee048e81df79cc",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/seeded-sample-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "count",
+   "seed"
+  ],
+  "properties": {
+   "count": {
+    "maximum": 1000,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "seed": {
+    "maximum": 4294967295,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "values"
+  ],
+  "properties": {
+   "values": {
+    "items": {
+     "maximum": 4294967295,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "seeded-sample",
+  "ui_kind": "widget"
+ }
+}

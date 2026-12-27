@@ -1,0 +1,128 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-faq-match",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "faq-match",
+ "aciklama": "Match a question to the most similar entry of an FAQ list by Jaccard similarity of Unicode letter/number word sets (casefolded) and return its answer when the score reaches min_score; ties go to the first entry.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-faq-match",
+  "alan": "İnternet ve Bilgi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-faq-match",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-faq-match.plan.json",
+  "sha256": "4cefca369010f6a7cedaf15eadc0b61fce53cd46d1619beb17f2edae4d0102cb"
+ },
+ "beceriler": [
+  {
+   "ad": "faq-match",
+   "surum": "0.1.0",
+   "sha256": "9d7a85b9c489a7b173e67ae960932d3277a1b08b9075db570b34f6052231f135",
+   "arsiv": "beceriler/03-internet-ve-bilgi/faq-match-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "faq",
+   "min_score",
+   "question"
+  ],
+  "properties": {
+   "faq": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "answer": {
+       "maxLength": 5000,
+       "minLength": 1,
+       "type": "string"
+      },
+      "question": {
+       "maxLength": 1000,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "question",
+      "answer"
+     ],
+     "type": "object"
+    },
+    "maxItems": 500,
+    "minItems": 1,
+    "type": "array"
+   },
+   "min_score": {
+    "description": "`0`, `1` ya da `0.` ve 1–6 basamak; kesin ondalık olarak karşılaştırılır.",
+    "pattern": "^(0|1|0\\.[0-9]{1,6})$",
+    "type": "string"
+   },
+   "question": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "answer",
+   "index",
+   "matched",
+   "question",
+   "score"
+  ],
+  "properties": {
+   "answer": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "index": {
+    "maximum": 499,
+    "minimum": 0,
+    "type": [
+     "integer",
+     "null"
+    ]
+   },
+   "matched": {
+    "type": "boolean"
+   },
+   "question": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "score": {
+    "pattern": "^(0\\.[0-9]{6}|1\\.000000)$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "faq-match",
+  "ui_kind": "form"
+ }
+}

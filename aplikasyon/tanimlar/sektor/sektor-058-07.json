@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-058-07",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "058-07-fatura-olusturucu",
+ "aciklama": "Sektör 58, muhasebe: fatura kalem satırlarını (fatura, cari, kalem, miktar, birim_fiyat) CSV'den okur, her kalemde tutar = miktar × birim fiyat hesaplar ve 2 kesir basamağına half_up yuvarlar (table-column-multiply), fatura ve cari bazında yuvarlanmış kalem tutarlarını toplar (table-group-sum; fatura toplamı yuvarlanmış satırların toplamıdır, kesin çarpımların toplamı değildir) ve tek sayfalık XLSX'e yazar. Tutarlar KDV hariçtir; KDV ve iskonto bu zincirde hesaplanmaz. Veriler uydurma örnektir; şirket, hesap, fiş, fatura, cari ve kalem kodları, tutarlar, KDV oranları, tolerans eşikleri ve tarihler gerçek değer değildir; hesap kodları Tek Düzen Hesap Planı'ndan alınmamış kısa kodlardır; oranlar ve eşikler vergi ya da muhasebe mevzuatından alınmamıştır. Hiçbir çıktı denetim görüşü, hile tespiti, vergi ya da hukuki görüş değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-058-07",
+  "alan": "Muhasebe",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "058-07-fatura-olusturucu",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/058-07-fatura-olusturucu.plan.json",
+  "sha256": "81e5cf0c111f97696a4bd19ab66b692548a5ca0e2173f8c31b5c9d2dfc9d61de"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-multiply",
+   "surum": "0.1.0",
+   "sha256": "e38348e6254337fdecabb1479bc72676b89009672e006277684a608f42a36412",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-multiply-0.1.0.zip"
+  },
+  {
+   "ad": "table-group-sum",
+   "surum": "0.1.0",
+   "sha256": "66687fbcff3c276a439b7221fa852fdece4e6d47cf16ae3d683fccffc7687512",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-group-sum-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "kalem_csv"
+  ],
+  "properties": {
+   "kalem_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "058-07",
+  "ui_kind": "form"
+ }
+}

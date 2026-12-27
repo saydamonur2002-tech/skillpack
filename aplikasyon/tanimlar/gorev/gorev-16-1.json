@@ -1,0 +1,88 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-16-1",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Harita görüntüleme",
+ "aciklama": "Harita kartı, yakınlaştırma ve katman",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-16-1",
+  "alan": "Diğer → Veri / Matematik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-16-1",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-16-1.plan.json",
+  "sha256": "10d450ca3b09f151822b22e008dee86ebe1544441ff093b91e0976ebd1e04b89"
+ },
+ "beceriler": [
+  {
+   "ad": "map-tile-coordinate",
+   "surum": "0.1.0",
+   "sha256": "7aad2f67cd7aff69573ff2c5bc90e8ed0c023b6f985ad04ce046bd54d0b2ac0b",
+   "arsiv": "beceriler/16-cografya-ve-ulasim/map-tile-coordinate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "x",
+   "y",
+   "zoom"
+  ],
+  "properties": {
+   "x": {
+    "maximum": 4194303,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "y": {
+    "maximum": 4194303,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "zoom": {
+    "maximum": 22,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "quadkey"
+  ],
+  "properties": {
+   "quadkey": {
+    "maxLength": 22,
+    "pattern": "^[0-3]*$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "konum"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "map-render"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "16.1",
+  "ui_kind": "widget"
+ }
+}

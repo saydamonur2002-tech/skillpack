@@ -1,0 +1,124 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-16-3",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Konum belirleme",
+ "aciklama": "İzinli konum, koordinat ve doğruluk",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-16-3",
+  "alan": "Diğer → Veri / Matematik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-16-3",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-16-3.plan.json",
+  "sha256": "e6ff1e6c17dc5383bfd1f4b9398e5f9813acc3f4dee04ccc46e351046dbdbcd1"
+ },
+ "beceriler": [
+  {
+   "ad": "nmea-position-parse",
+   "surum": "0.1.0",
+   "sha256": "526886347aa50369c76afd3b5f3539e6bd89bf7a56b36af311afd84d78dc6f89",
+   "arsiv": "beceriler/16-cografya-ve-ulasim/nmea-position-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "sentence"
+  ],
+  "properties": {
+   "sentence": {
+    "maxLength": 120,
+    "pattern": "^\\$[A-Z]{2}(?:GGA|GLL|RMC),[ -)+-~]*\\*[0-9A-Fa-f]{2}(?:\\r?\\n)?$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "altitude_m",
+   "fix_valid",
+   "latitude",
+   "longitude",
+   "satellites",
+   "utc_date",
+   "utc_time"
+  ],
+  "properties": {
+   "altitude_m": {
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "fix_valid": {
+    "type": "boolean"
+   },
+   "latitude": {
+    "maximum": 90,
+    "minimum": -90,
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "longitude": {
+    "maximum": 180,
+    "minimum": -180,
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "satellites": {
+    "maximum": 99,
+    "minimum": 0,
+    "type": [
+     "integer",
+     "null"
+    ]
+   },
+   "utc_date": {
+    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "utc_time": {
+    "pattern": "^[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}$",
+    "type": [
+     "string",
+     "null"
+    ]
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "konum"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "location-read"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "16.3",
+  "ui_kind": "widget"
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-7-10",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Video montajlama",
+ "aciklama": "Çok kanallı kurgu, efekt ve geçişler",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-7-10",
+  "alan": "Tasarım",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "sp03-7-10",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-7-10.plan.json",
+  "sha256": "ac9fb666e88baa7a76dd603af157ff0efd76a2835ad3f8d0689e24e7e26f446a"
+ },
+ "beceriler": [
+  {
+   "ad": "video-transition",
+   "surum": "0.1.0",
+   "sha256": "5936ef90cf1e76d3a613b9fa1557cc479b9c4dbb6e0d935316a911e64ed6ad00",
+   "arsiv": "beceriler/07-ses-ve-video/video-transition-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "fps",
+   "height",
+   "left",
+   "right",
+   "steps",
+   "width"
+  ],
+  "properties": {
+   "fps": {
+    "maximum": 60,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "height": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "left": {
+    "pattern": "^(?:[0-9a-f]{6}){1,64}$",
+    "type": "string"
+   },
+   "right": {
+    "pattern": "^(?:[0-9a-f]{6}){1,64}$",
+    "type": "string"
+   },
+   "steps": {
+    "maximum": 20,
+    "minimum": 2,
+    "type": "integer"
+   },
+   "width": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "fps",
+   "frames",
+   "height",
+   "width"
+  ],
+  "properties": {
+   "fps": {
+    "maximum": 60,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "frames": {
+    "items": {
+     "pattern": "^(?:[0-9a-f]{6}){1,64}$",
+     "type": "string"
+    },
+    "maxItems": 40,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "height": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "width": {
+    "maximum": 8,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "medya"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "7.10",
+  "ui_kind": "uygulama"
+ }
+}

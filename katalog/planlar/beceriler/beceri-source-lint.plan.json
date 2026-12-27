@@ -1,0 +1,43 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-source-lint",
+ "version": "0.1.0",
+ "description": "source-lint becerisini tek başına çalıştırır.",
+ "inputs": {
+  "source": {
+   "schema": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "source-lint",
+    "version": "0.1.0",
+    "archive_sha256": "a252264281f195acafda3bd633a49411dfea8c4aa7bf490571c5faff68b39924"
+   },
+   "params": {},
+   "bind": {
+    "source": "inputs.source"
+   }
+  }
+ ],
+ "outputs": {
+  "line": {
+   "from": "steps.calistir.result.line",
+   "encoding": "json"
+  },
+  "message": {
+   "from": "steps.calistir.result.message",
+   "encoding": "json"
+  },
+  "valid": {
+   "from": "steps.calistir.result.valid",
+   "encoding": "json"
+  }
+ }
+}

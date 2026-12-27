@@ -1,0 +1,33 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-text-extract-emails",
+ "version": "0.1.0",
+ "description": "text-extract-emails becerisini tek başına çalıştırır.",
+ "inputs": {
+  "text": {
+   "schema": {
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "text-extract-emails",
+    "version": "0.1.0",
+    "archive_sha256": "dfeccabfc04a5eccf5a070a50eca3a3a9078f8e25bb22dc3c85e33585fa654ce"
+   },
+   "params": {},
+   "bind": {
+    "text": "inputs.text"
+   }
+  }
+ ],
+ "outputs": {
+  "table": {
+   "from": "steps.calistir.result.table",
+   "encoding": "json"
+  }
+ }
+}

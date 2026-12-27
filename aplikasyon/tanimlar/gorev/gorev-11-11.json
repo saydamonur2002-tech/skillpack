@@ -1,0 +1,178 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-11-11",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Müşteri yönetimi",
+ "aciklama": "Müşteri listesi, kayıt ve etkinlik",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-11-11",
+  "alan": "Diğer → Veri / Matematik / Ofis",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-11-11",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-11-11.plan.json",
+  "sha256": "89f246ea32fcd4f161ecc9a8edb568be6b142c4427085b7c43c83c5f1589942b"
+ },
+ "beceriler": [
+  {
+   "ad": "rfm-score",
+   "surum": "0.1.0",
+   "sha256": "0ee4f93b918786a6813ed46fe0bbb146d6eabc946707a0a949bd338ad2bb7b31",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/rfm-score-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "amount_column",
+   "as_of",
+   "customer_column",
+   "date_column",
+   "decimals",
+   "f_edges",
+   "m_edges",
+   "r_edges",
+   "table"
+  ],
+  "properties": {
+   "amount_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "as_of": {
+    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+    "type": "string"
+   },
+   "customer_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "date_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "decimals": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "f_edges": {
+    "items": {
+     "pattern": "^-?[0-9]{1,32}(\\.[0-9]{1,8})?$",
+     "type": "string"
+    },
+    "maxItems": 8,
+    "minItems": 1,
+    "type": "array"
+   },
+   "m_edges": {
+    "items": {
+     "pattern": "^-?[0-9]{1,32}(\\.[0-9]{1,8})?$",
+     "type": "string"
+    },
+    "maxItems": 8,
+    "minItems": 1,
+    "type": "array"
+   },
+   "r_edges": {
+    "items": {
+     "pattern": "^-?[0-9]{1,32}(\\.[0-9]{1,8})?$",
+     "type": "string"
+    },
+    "maxItems": 8,
+    "minItems": 1,
+    "type": "array"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "mali_kayit"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "11.11",
+  "ui_kind": "uygulama"
+ }
+}

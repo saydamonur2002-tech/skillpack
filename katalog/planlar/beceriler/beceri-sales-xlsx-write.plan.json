@@ -1,0 +1,56 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-sales-xlsx-write",
+ "version": "0.1.0",
+ "description": "sales-xlsx-write becerisini tek başına çalıştırır.",
+ "inputs": {
+  "rows": {
+   "schema": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "currency": {
+       "pattern": "^[A-Z]{3}$",
+       "type": "string"
+      },
+      "month": {
+       "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+       "type": "string"
+      },
+      "total": {
+       "pattern": "^-?[0-9]{1,32}(\\.[0-9]{1,8})?$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "month",
+      "total",
+      "currency"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "sales-xlsx-write",
+    "version": "0.1.2",
+    "archive_sha256": "5ca23cbbd6c6e0eb7bb710e24afeb7b040af54ebe894d472f5f423c5c6608d91"
+   },
+   "params": {},
+   "bind": {
+    "rows": "inputs.rows"
+   }
+  }
+ ],
+ "outputs": {
+  "xlsx_base64": {
+   "from": "steps.calistir.result.xlsx_base64",
+   "encoding": "json"
+  }
+ }
+}

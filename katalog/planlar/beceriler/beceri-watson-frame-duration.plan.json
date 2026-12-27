@@ -1,0 +1,43 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-watson-frame-duration",
+ "version": "0.1.0",
+ "description": "watson-frame-duration becerisini tek başına çalıştırır.",
+ "inputs": {
+  "start": {
+   "schema": {
+    "maximum": 4102444800,
+    "minimum": 1,
+    "type": "integer"
+   }
+  },
+  "stop": {
+   "schema": {
+    "maximum": 4102444800,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "watson-frame-duration",
+    "version": "0.1.0",
+    "archive_sha256": "c830990a93e3baece1c6ff37dcd9cc22ef5458f7f98649e3e12d85511dbb0cb1"
+   },
+   "params": {},
+   "bind": {
+    "start": "inputs.start",
+    "stop": "inputs.stop"
+   }
+  }
+ ],
+ "outputs": {
+  "seconds": {
+   "from": "steps.calistir.result.seconds",
+   "encoding": "json"
+  }
+ }
+}

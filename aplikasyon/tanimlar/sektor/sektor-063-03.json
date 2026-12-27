@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-063-03",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "063-03-oynaklik-sharpe",
+ "aciklama": "Sektör 63, portföy yönetimi: 12 aylık portföy getirisini (kesir) CSV'den okur; gözlem sayısı, aritmetik ortalama, örneklem standart sapması (n − 1), yıllık oynaklık = sd × √12 ve yıllık Sharpe oranı = (ortalama − aylık risksiz oran) × √12 / sd değerlerini 4 basamak half_up, karekökler kesin tamsayı yöntemiyle hesaplar ve tek satırlık özeti tek sayfalık XLSX'e yazar. Aylık risksiz oran 0.0031 uydurma bir değerdir. Bütün varlık, tutar, değer ve getiri değerleri uydurma örnektir; gerçek fon, hisse, tahvil ya da kurum verisi değildir. Çıktı yatırım tavsiyesi, alım-satım emri ya da lisanslı yatırım danışmanlığı değildir; yalnız verilen değerlerden aritmetik hesaptır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-063-03",
+  "alan": "Portföy yönetimi",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "063-03-oynaklik-sharpe",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/063-03-oynaklik-sharpe.plan.json",
+  "sha256": "b5a820b325f70db9c1f9f67e55a6a01037b93516d2c78bbaeae42c14d7733ae7"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "sharpe-ratio",
+   "surum": "0.1.0",
+   "sha256": "dfabfef5703d94534dc96bd75ec17ebc876b75992ba3900ec998da6f73cfa597",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/sharpe-ratio-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "getiri_csv"
+  ],
+  "properties": {
+   "getiri_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "063-03",
+  "ui_kind": "form"
+ }
+}

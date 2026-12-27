@@ -1,0 +1,35 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-source-claims-extract",
+ "version": "0.1.0",
+ "description": "source-claims-extract becerisini tek başına çalıştırır.",
+ "inputs": {
+  "text": {
+   "schema": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "source-claims-extract",
+    "version": "0.1.0",
+    "archive_sha256": "f1a29dbb8a731fe7fdc01e0cbeca2b8cbb0c2fef265c1030fc9ea1f76481b8de"
+   },
+   "params": {},
+   "bind": {
+    "text": "inputs.text"
+   }
+  }
+ ],
+ "outputs": {
+  "claims": {
+   "from": "steps.calistir.result.claims",
+   "encoding": "json"
+  }
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-016-05",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "016-05-gerilim-dusumu",
+ "aciklama": "Sektör 16, elektrik tesisatı: hat listesini (sistem 1ph/3ph, akım A, tek yön uzunluk m, kesit mm², iletkenlik κ m/(Ω·mm²), cosφ, nominal gerilim V) CSV'den okur, her hat için ΔU = k·I·L·cosφ/(κ·S) (k = 2 tek faz, √3 üç faz) basit formülüyle gerilim düşümünü volt ve nominal gerilime oranla yüzde olarak (2 basamak, half_up) hesaplar, yüzdeyi üst eşik 3 ile ok/high işaretler ve tek sayfalık XLSX'e yazar. Basitleştirme: hat reaktansı (X·sinφ terimi) ve şebeke (kaynak) empedansı yok sayılır, iletken sıcaklığı κ ile sabit alınır; sonuç reaktansın etkili olduğu büyük kesitlerde gerçek düşümden küçük çıkabilir. 3 sınırı örnek değerdir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-016-05",
+  "alan": "Elektrik dağıtımı",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "016-05-gerilim-dusumu",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/016-05-gerilim-dusumu.plan.json",
+  "sha256": "4cf22531f96222c8c1530a849d1342ae7123dfe8be894fd61ff8b8b6e2ce685d"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-threshold-flag",
+   "surum": "0.1.0",
+   "sha256": "cbd478ec0a5c63378ac76319e8e8a1db85afefe89c5e89a98fda4b5f133f8f04",
+   "arsiv": "beceriler/09-veri-yonetimi/table-threshold-flag-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  },
+  {
+   "ad": "voltage-drop-calc",
+   "surum": "0.1.0",
+   "sha256": "c0f3cf9bcc959a6efde118c1bb699c0ade66da73168a7c98c85fb6de8c5eccd5",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/voltage-drop-calc-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "016-05",
+  "ui_kind": "form"
+ }
+}

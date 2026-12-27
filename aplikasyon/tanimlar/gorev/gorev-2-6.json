@@ -1,0 +1,113 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-2-6",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Dosya şifreleme",
+ "aciklama": "Dosya, anahtar seçimi, güvenli onay",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-2-6",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-2-6",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-2-6.plan.json",
+  "sha256": "90bdd2af1f3b9f27ec91683a75aaac8e7c2ed5d9f4c35789970b92689830da6c"
+ },
+ "beceriler": [
+  {
+   "ad": "file-decrypt",
+   "surum": "0.1.0",
+   "sha256": "9fcd723161575eff3dd5ab9941fad48c1cbc4d9f6e9d91eafd7c863291559b3f",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/file-decrypt-0.1.0.zip"
+  },
+  {
+   "ad": "file-encrypt",
+   "surum": "0.1.0",
+   "sha256": "3034ff48640be5b8649197f9b33580e52e6303fa623be8610adba10d61749f0d",
+   "arsiv": "beceriler/02-dosya-ve-cihaz-yonetimi/file-encrypt-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "aad_base64",
+   "data_base64",
+   "key_base64",
+   "nonce_base64"
+  ],
+  "properties": {
+   "aad_base64": {
+    "maxLength": 1368,
+    "minLength": 0,
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "data_base64": {
+    "maxLength": 10924,
+    "minLength": 0,
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "key_base64": {
+    "maxLength": 44,
+    "minLength": 44,
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "nonce_base64": {
+    "maxLength": 32,
+    "minLength": 32,
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "ciphertext",
+   "verified_data_base64"
+  ],
+  "properties": {
+   "ciphertext": {
+    "maxLength": 10944,
+    "minLength": 24,
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "verified_data_base64": {
+    "maxLength": 10924,
+    "minLength": 0,
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "cihaz",
+   "dosya_sistemi"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 25000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "secret-key-provider"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "2.6",
+  "ui_kind": "form"
+ }
+}

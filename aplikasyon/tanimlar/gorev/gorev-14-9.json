@@ -1,0 +1,137 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-14-9",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Sesli cihaz kontrolü",
+ "aciklama": "Sesli komut, geri bildirim, onay",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-14-9",
+  "alan": "Diğer → Veri / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-14-9",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-14-9.plan.json",
+  "sha256": "3d8627b2e606b8e9436ef57e8afedd0884eae5c301d706b96879b78a7f40949a"
+ },
+ "beceriler": [
+  {
+   "ad": "keyword-route",
+   "surum": "0.1.0",
+   "sha256": "959d4f8690fddbf084bdc952eb06241318477f84e65865091e887f7e951b25f8",
+   "arsiv": "beceriler/03-internet-ve-bilgi/keyword-route-0.1.0.zip"
+  },
+  {
+   "ad": "speech-transcribe",
+   "surum": "0.1.1",
+   "sha256": "0161f5cf7cdd238e31bb09a5b9cf21e1bec12cc802835ff226fdf89b4fd92eef",
+   "arsiv": "beceriler/04-dil-ve-iletisim/speech-transcribe-0.1.1.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "default_route",
+   "pcm_base64",
+   "routes"
+  ],
+  "properties": {
+   "default_route": {
+    "maxLength": 100,
+    "minLength": 1,
+    "type": "string"
+   },
+   "pcm_base64": {
+    "maxLength": 64000,
+    "minLength": 4,
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "type": "string"
+   },
+   "routes": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "keywords": {
+       "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 200,
+       "minItems": 1,
+       "type": "array"
+      },
+      "route": {
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "route",
+      "keywords"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 1,
+    "type": "array"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "matched_keyword",
+   "route",
+   "text"
+  ],
+  "properties": {
+   "matched_keyword": {
+    "oneOf": [
+     {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "route": {
+    "maxLength": 100,
+    "minLength": 1,
+    "type": "string"
+   },
+   "text": {
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "saglik_verisi"
+  ],
+  "onay": "acik_onay"
+ },
+ "hata": {
+  "maks_deneme": 1,
+  "sure_siniri_ms": 25000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "device-command"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "14.9",
+  "ui_kind": "sohbet"
+ }
+}

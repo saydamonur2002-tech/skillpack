@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-009-01",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "009-01-bom-malzeme-ihtiyaci",
+ "aciklama": "Sektör 9, elektronik montaj: tek seviyeli ürün ağacı bağlarını (ust, alt, miktar) CSV'den okur, 25 adet LAMBA siparişini bütün alt seviyelere patlatarak her bileşen ve ara montajın toplam ihtiyacını ve alt seviye kodunu hesaplar ve tek sayfalık XLSX'e yazar. Farklı yollardan gelen ihtiyaçlar bom-explode içinde toplandığından ayrı gruplama adımı yoktur.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-009-01",
+  "alan": "Elektronik montaj",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "009-01-bom-malzeme-ihtiyaci",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/009-01-bom-malzeme-ihtiyaci.plan.json",
+  "sha256": "f49d0cc3e730815b9dd544c437cba96329822903f5a164f76cdff28b6f34138d"
+ },
+ "beceriler": [
+  {
+   "ad": "bom-explode",
+   "surum": "0.1.0",
+   "sha256": "fa2f3948cf85193caeba0d43d5a9ffdc463224285b97dcf875006d5cfb94550d",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/bom-explode-0.1.0.zip"
+  },
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "urun_agaci_csv"
+  ],
+  "properties": {
+   "urun_agaci_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "009-01",
+  "ui_kind": "form"
+ }
+}

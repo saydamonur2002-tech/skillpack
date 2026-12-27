@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-061-03",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "061-03-ifrs16-kira-yukumlulugu",
+ "aciklama": "Sektör 61, leasing/kiralama: IFRS 16 tarzı kira yükümlülüğü aritmetiği. Dönem dönem kira ödeme planını (donem 1'den 1'er artan, odeme, not) CSV'den okur, ifrs16-lease-liability ile uydurma dönemlik (üç aylık) 0.03 borçlanma oranı ve dönem sonu ödeme (timing end) varsayımıyla başlangıç yükümlülüğünü (L0, birinci satırın açılışı) ve açılış, faiz, kapanış, iskonto faktörü sütunlarını hesaplar (tutarlar 2, faktör 6 basamak half_up; her sütun kendi kesin değerinden yuvarlanır) ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: sözleşme, kiracı, ekipman, kira, oran, tarih ve vade değerleri gerçek değildir; kısa kodlar kullanılmıştır. Bütün oranlar uydurma değerdir; mevzuattan, IFRS 16/TFRS 16 metninden ya da BDDK verilerinden alınmamıştır. Çıktı muhasebe, denetim, vergi ya da hukuki görüş değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-061-03",
+  "alan": "Finansal kiralama (leasing)",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "061-03-ifrs16-kira-yukumlulugu",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/061-03-ifrs16-kira-yukumlulugu.plan.json",
+  "sha256": "cb75766243aef5a9e002a3c53ff8e19f77a7c0b254776458525f0a0099eba0c8"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "ifrs16-lease-liability",
+   "surum": "0.1.0",
+   "sha256": "b8b084a4322e8cd4bf8e61bf829f8d1d91bb94b68e7837f9e03f782fb7811755",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/ifrs16-lease-liability-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "odeme_plani_csv"
+  ],
+  "properties": {
+   "odeme_plani_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "061-03",
+  "ui_kind": "form"
+ }
+}

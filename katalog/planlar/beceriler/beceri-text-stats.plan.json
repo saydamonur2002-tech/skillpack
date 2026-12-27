@@ -1,0 +1,53 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-text-stats",
+ "version": "0.1.0",
+ "description": "text-stats becerisini tek başına çalıştırır.",
+ "inputs": {
+  "text": {
+   "schema": {
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "text-stats",
+    "version": "0.1.0",
+    "archive_sha256": "c3eb091aa1557908a5bd801b6f55c6d56d0fa74b1a5e1112a958a79cd60ce896"
+   },
+   "params": {},
+   "bind": {
+    "text": "inputs.text"
+   }
+  }
+ ],
+ "outputs": {
+  "blank_lines": {
+   "from": "steps.calistir.result.blank_lines",
+   "encoding": "json"
+  },
+  "bytes_utf8": {
+   "from": "steps.calistir.result.bytes_utf8",
+   "encoding": "json"
+  },
+  "characters": {
+   "from": "steps.calistir.result.characters",
+   "encoding": "json"
+  },
+  "lines": {
+   "from": "steps.calistir.result.lines",
+   "encoding": "json"
+  },
+  "longest_line": {
+   "from": "steps.calistir.result.longest_line",
+   "encoding": "json"
+  },
+  "words": {
+   "from": "steps.calistir.result.words",
+   "encoding": "json"
+  }
+ }
+}

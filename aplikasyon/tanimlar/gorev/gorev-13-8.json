@@ -1,0 +1,87 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-13-8",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Yapısal analiz",
+ "aciklama": "Yapı modeli, yükler, sonuç alanı",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-13-8",
+  "alan": "Diğer → Matematik / Tasarım / Veri",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-13-8",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-13-8.plan.json",
+  "sha256": "7730fa2d6662ef79645f7711cd594d2687f1fbe5a37cc03fe86fb1f11053032e"
+ },
+ "beceriler": [
+  {
+   "ad": "beam-load-solve",
+   "surum": "0.1.0",
+   "sha256": "b749d6df5cdad40d1eb34ba9fdc72e3405458945a5d120e3d29992731242c134",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/beam-load-solve-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "load_n",
+   "span_mm"
+  ],
+  "properties": {
+   "load_n": {
+    "maximum": 1000000,
+    "minimum": 0,
+    "type": "number"
+   },
+   "span_mm": {
+    "maximum": 1000000,
+    "minimum": 0.001,
+    "type": "number"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "moment_n_mm",
+   "reaction_left_n",
+   "reaction_right_n"
+  ],
+  "properties": {
+   "moment_n_mm": {
+    "pattern": "^-?[0-9]+\\.[0-9]{3}$",
+    "type": "string"
+   },
+   "reaction_left_n": {
+    "pattern": "^-?[0-9]+\\.[0-9]{3}$",
+    "type": "string"
+   },
+   "reaction_right_n": {
+    "pattern": "^-?[0-9]+\\.[0-9]{3}$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "13.8",
+  "ui_kind": "uygulama"
+ }
+}

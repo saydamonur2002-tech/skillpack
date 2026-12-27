@@ -1,0 +1,49 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-dictionary-word-check",
+ "version": "0.1.0",
+ "description": "dictionary-word-check becerisini tek başına çalıştırır.",
+ "inputs": {
+  "query": {
+   "schema": {
+    "maxLength": 128,
+    "minLength": 0,
+    "type": "string"
+   }
+  },
+  "words": {
+   "schema": {
+    "items": {
+     "maxLength": 128,
+     "minLength": 0,
+     "type": "string"
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "dictionary-word-check",
+    "version": "0.1.0",
+    "archive_sha256": "1fcfffb5f0823d0bfb4bd7bc225105404b099879f25baa6e98414e36e4c29ee5"
+   },
+   "params": {},
+   "bind": {
+    "query": "inputs.query",
+    "words": "inputs.words"
+   }
+  }
+ ],
+ "outputs": {
+  "found": {
+   "from": "steps.calistir.result.found",
+   "encoding": "json"
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-mesh-transform",
+ "version": "0.1.0",
+ "description": "mesh-transform becerisini tek başına çalıştırır.",
+ "inputs": {
+  "offset": {
+   "schema": {
+    "items": {
+     "maximum": 10000,
+     "minimum": -10000,
+     "type": "integer"
+    },
+    "maxItems": 3,
+    "minItems": 3,
+    "type": "array",
+    "uniqueItems": false
+   }
+  },
+  "vertices": {
+   "schema": {
+    "items": {
+     "items": {
+      "maximum": 10000,
+      "minimum": -10000,
+      "type": "integer"
+     },
+     "maxItems": 3,
+     "minItems": 3,
+     "type": "array",
+     "uniqueItems": false
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "mesh-transform",
+    "version": "0.1.0",
+    "archive_sha256": "94f482a8ccf6134e5781d22abfb853f95a987e192aba0a8441358182621da5f9"
+   },
+   "params": {},
+   "bind": {
+    "offset": "inputs.offset",
+    "vertices": "inputs.vertices"
+   }
+  }
+ ],
+ "outputs": {
+  "vertices": {
+   "from": "steps.calistir.result.vertices",
+   "encoding": "json"
+  }
+ }
+}

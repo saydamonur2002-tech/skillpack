@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-097-02",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "097-02-murekkep-tuketimi",
+ "aciklama": "Sektör 4, matbaa: iş ve renk satırlarını (her renk ayrı satır; is, renk, alan_m2 = bir tabakada o rengin basıldığı alan m², kaplama oran, tiraj) CSV'den okur, uydurma sarfiyat katsayısı 1.4 g/m² ve 0.03 fire oranıyla mürekkep tüketimini gram olarak (2 kesir, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Katsayı örnektir, gerçek bir mürekkep ya da kâğıt değeri değildir. Veriler uydurma örnektir; hiçbir çıktı resmî fiyat teklifi, renk yönetimi (ICC profili) sonucu, prova onayı, sipariş taahhüdü ya da tedarikçi belgesi değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-097-02",
+  "alan": "Matbaa ve baskı",
+  "kuyruk": "tasarim"
+ },
+ "plan": {
+  "ad": "097-02-murekkep-tuketimi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/097-02-murekkep-tuketimi.plan.json",
+  "sha256": "995f0cf9005f613057d7894f7273da4a5ebdac6c817efb85d5c6e9afa020760c"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "ink-consumption",
+   "surum": "0.1.0",
+   "sha256": "a35e3ab3573301548aa34187eca9548797626d923592d78497507c265aa958c5",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/ink-consumption-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "renk_csv"
+  ],
+  "properties": {
+   "renk_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "097-02",
+  "ui_kind": "form"
+ }
+}

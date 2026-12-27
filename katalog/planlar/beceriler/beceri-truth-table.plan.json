@@ -1,0 +1,39 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-truth-table",
+ "version": "0.1.0",
+ "description": "truth-table becerisini tek başına çalıştırır.",
+ "inputs": {
+  "expression": {
+   "schema": {
+    "maxLength": 1000,
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "truth-table",
+    "version": "0.1.0",
+    "archive_sha256": "dd9c4b74482df4c38ccbc48ff55ac51c67b47c41791993c984c563285870fbe7"
+   },
+   "params": {},
+   "bind": {
+    "expression": "inputs.expression"
+   }
+  }
+ ],
+ "outputs": {
+  "table": {
+   "from": "steps.calistir.result.table",
+   "encoding": "json"
+  },
+  "true_count": {
+   "from": "steps.calistir.result.true_count",
+   "encoding": "json"
+  }
+ }
+}

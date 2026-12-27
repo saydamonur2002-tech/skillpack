@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-055-08",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "055-08-rota-planlayici",
+ "aciklama": "Sektör 55, toplu taşıma: durakların düzlem (metre) koordinatlarını CSV'den okur, DEPO noktasından başlayıp en yakın komşu sezgiseliyle (Öklid uzaklığı, eşit uzaklıkta girdide önce gelen satır seçilir; optimal rota değildir, yol ağı uzaklığı değil düz çizgidir) ziyaret sırasına dizer, sonunda DEPO'ya dönüş bacağı ekler, bacak ve kümülatif uzaklığı 1 kesir basamağına half_up yazar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: hat, durak, araç, şoför, vardiya kodları, sayılar, saatler, tarihler ve koordinatlar gerçek değer değildir; gerçek işletme, durak ya da kişiyle ilgisi yoktur. Hiçbir çıktı işletme, iş hukuku ya da ücret görüşü değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-055-08",
+  "alan": "Toplu taşıma",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "055-08-rota-planlayici",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/055-08-rota-planlayici.plan.json",
+  "sha256": "2a9a1eb7dc2b2d3cf03dcfa1dad99ec3158f6bd448712f29ade792829e50c82b"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "route-nearest-neighbor",
+   "surum": "0.1.0",
+   "sha256": "7d79e84d723a7296aecea11dd4ed62fe38fcf05b7ccee3f9227a6dbd062c56b4",
+   "arsiv": "beceriler/16-cografya-ve-ulasim/route-nearest-neighbor-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "055-08",
+  "ui_kind": "form"
+ }
+}

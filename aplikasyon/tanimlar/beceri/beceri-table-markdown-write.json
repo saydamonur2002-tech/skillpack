@@ -1,0 +1,110 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-table-markdown-write",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "table-markdown-write",
+ "aciklama": "Write the shared table as a GitHub Flavored Markdown table with optional per-column alignment, escaping backslash and pipe and turning line breaks into <br>, without padding.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-table-markdown-write",
+  "alan": "Ofis ve Belge İşleri",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-table-markdown-write",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-table-markdown-write.plan.json",
+  "sha256": "77fce70f0339a6790e89d28b875a1a5935673af1b31f85e77a3648a5a4a8b5bd"
+ },
+ "beceriler": [
+  {
+   "ad": "table-markdown-write",
+   "surum": "0.1.0",
+   "sha256": "608e566483ceff65680241faedfeb5831c122e17758ec12473f1313e46ed0e4a",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-markdown-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "align",
+   "table"
+  ],
+  "properties": {
+   "align": {
+    "additionalProperties": {
+     "enum": [
+      "left",
+      "center",
+      "right"
+     ]
+    },
+    "propertyNames": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "type": "object"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "markdown_text"
+  ],
+  "properties": {
+   "markdown_text": {
+    "description": "GFM tablo; her satır LF ile biter.",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "table-markdown-write",
+  "ui_kind": "form"
+ }
+}

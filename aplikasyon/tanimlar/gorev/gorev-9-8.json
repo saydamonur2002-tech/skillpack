@@ -1,0 +1,100 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-9-8",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Veri tabanı sorgulama",
+ "aciklama": "SQL editörü, sonuç ızgarası",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-9-8",
+  "alan": "Veri",
+  "kuyruk": "veri"
+ },
+ "plan": {
+  "ad": "sp03-9-8",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-9-8.plan.json",
+  "sha256": "f3e9196e40e6f6c64a997e072f7e6c51268957ca0c6b3181375827a25257f789"
+ },
+ "beceriler": [
+  {
+   "ad": "sql-parameter-bind",
+   "surum": "0.1.0",
+   "sha256": "c2183f85eaabbe5e6545d99a018683c70287423ed1f974cdb1a26b4f7085b395",
+   "arsiv": "beceriler/09-veri-yonetimi/sql-parameter-bind-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "parameters",
+   "query"
+  ],
+  "properties": {
+   "parameters": {
+    "items": {
+     "maxLength": 256,
+     "minLength": 0,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "query": {
+    "maxLength": 2048,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "parameters",
+   "query"
+  ],
+  "properties": {
+   "parameters": {
+    "items": {
+     "maxLength": 256,
+     "minLength": 0,
+     "type": "string"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "query": {
+    "maxLength": 2048,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "database-query"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "9.8",
+  "ui_kind": "uygulama"
+ }
+}

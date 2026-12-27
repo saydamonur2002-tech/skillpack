@@ -1,0 +1,95 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-17-4",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Enerji tüketimi izleme",
+ "aciklama": "Anlık tüketim, günlük trend",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-17-4",
+  "alan": "Sistem",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "sp03-17-4",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-17-4.plan.json",
+  "sha256": "85cf5f664758fa0feae549daa36225f49c7e61830d056c8ce6571aba5a7c7987"
+ },
+ "beceriler": [
+  {
+   "ad": "energy-interval-sum",
+   "surum": "0.1.0",
+   "sha256": "c2abeb53cf3628bc74adfae852a0336bd638ea26a534e60b9a3ae14d1885e0ab",
+   "arsiv": "beceriler/17-akilli-cihazlar/energy-interval-sum-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "intervals"
+  ],
+  "properties": {
+   "intervals": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "seconds": {
+       "maximum": 86400,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "watts": {
+       "maximum": 1000000,
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "watts",
+      "seconds"
+     ],
+     "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "watt_seconds"
+  ],
+  "properties": {
+   "watt_seconds": {
+    "maximum": 86400000000000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "cihaz"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "17.4",
+  "ui_kind": "widget"
+ }
+}

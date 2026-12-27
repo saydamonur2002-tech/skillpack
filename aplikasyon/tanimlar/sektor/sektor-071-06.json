@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-071-06",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "071-06-bir-tekrar-maksimum",
+ "aciklama": "Spor salonu, tahmini bir tekrar maksimumu: üyelerin kaldırdığı ağırlık (kg) ve tekrar kayıtlarını CSV'den okur, one-rep-max ile her satıra Epley (r ≥ 2 için w × (30 + r) / 30) ve Brzycki (w × 36 / (37 − r)) tahminlerini 1 kesir basamağıyla (half_up) ekler; tekrar 1'de iki tahmin de ağırlığın kendisidir, tekrar 1–10 dışı girdi geçersizdir. Sonucu XLSX'e yazar. Üye kodları, ağırlıklar ve tekrarlar uydurmadır. Veriler uydurma örnektir; çıktı tıbbi değerlendirme, egzersiz reçetesi, antrenman programı, diyet ya da sağlık tavsiyesi değildir. Çalışma ağırlığı, yüzde tablosu ya da set/tekrar önerisi üretilmez.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-071-06",
+  "alan": "Spor salonu",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "071-06-bir-tekrar-maksimum",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/071-06-bir-tekrar-maksimum.plan.json",
+  "sha256": "7631f80a5136feaf66f05542a5c57ba71419e68def70cbe2f5455a1b5b7a9051"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "one-rep-max",
+   "surum": "0.1.0",
+   "sha256": "bf68173c0f7a73206a0a9970a1613ba8f93e825c736e7a5e9c279fbc52127a7a",
+   "arsiv": "beceriler/14-saglik-ve-erisilebilirlik/one-rep-max-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "071-06",
+  "ui_kind": "form"
+ }
+}

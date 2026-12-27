@@ -1,0 +1,127 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-041-06",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "041-06-urun-karliligi",
+ "aciklama": "Sektör 41, e-ticaret: satış satırları CSV'sini (siparis, urun, tutar, bedel, kargo) ürün CSV'siyle (urun, oran, maliyet) urun anahtarıyla iç birleşimle birleştirir (ürün tablosunda olmayan satış düşer), marketplace-fee-net ile komisyon = tutar × oran / 100 (2 basamak, half_up) ve net = tutar − komisyon − bedel hesaplar, table-column-subtract ile önce kargoyu (kargo_sonrasi = net − kargo), sonra ürün maliyetini (kar = kargo_sonrasi − maliyet) düşer ve satır başına kârı tek sayfalık XLSX'e yazar. Veriler uydurma örnektir: sipariş, müşteri, ürün ve kargo kodları, tarihler, tutarlar, oranlar ve desiler gerçek değer değildir; gerçek bir pazar yerinin komisyon tablosundan ya da bir firmanın verisinden alınmamıştır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-041-06",
+  "alan": "E-ticaret",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "041-06-urun-karliligi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/041-06-urun-karliligi.plan.json",
+  "sha256": "a40f3f17f77db9dea13f4309c0e78fea632f5c6ea73adfbc735d525ac090dcd3"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "marketplace-fee-net",
+   "surum": "0.1.0",
+   "sha256": "dc587fac770feb580db0bbe186b17baa979aba3aa702e9e8679d02c3ee35dffc",
+   "arsiv": "beceriler/11-ekonomi-ve-isletme/marketplace-fee-net-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-subtract",
+   "surum": "0.1.0",
+   "sha256": "01beb8c840c3af8f227ba4ad7005a64641f4d19b4b59436f3a317725652a5a66",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-subtract-0.1.0.zip"
+  },
+  {
+   "ad": "table-join",
+   "surum": "0.1.0",
+   "sha256": "151976678603ec1c14d8d30ceab2c146d2b83bbee41dee610960ee880f51aeaf",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-join-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "satis_csv",
+   "urun_csv"
+  ],
+  "properties": {
+   "satis_csv": {
+    "type": "string"
+   },
+   "urun_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 236000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "041-06",
+  "ui_kind": "form"
+ }
+}

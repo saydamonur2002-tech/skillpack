@@ -1,0 +1,98 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-animation-keyframe-interpolate",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "animation-keyframe-interpolate",
+ "aciklama": "Linearly interpolate or clamp integer keyframe values.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-animation-keyframe-interpolate",
+  "alan": "Görsel Tasarım",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-animation-keyframe-interpolate",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-animation-keyframe-interpolate.plan.json",
+  "sha256": "58c7b3a02e1f3235135e5655ae1003ff1baa9b52f1f297356fe9eae744c660e3"
+ },
+ "beceriler": [
+  {
+   "ad": "animation-keyframe-interpolate",
+   "surum": "0.1.0",
+   "sha256": "85be2119ce69430e5e61a7b1a68a1d5b127804db4abd331f68ad68aed39075ed",
+   "arsiv": "beceriler/06-gorsel-tasarim/animation-keyframe-interpolate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "keyframes",
+   "time_ms"
+  ],
+  "properties": {
+   "keyframes": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "time_ms": {
+       "maximum": 1000000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "value": {
+       "maximum": 1000000,
+       "minimum": -1000000,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "time_ms",
+      "value"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   },
+   "time_ms": {
+    "maximum": 1000000,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "value"
+  ],
+  "properties": {
+   "value": {
+    "pattern": "^-?[0-9]+\\.[0-9]{3}$",
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "animation-keyframe-interpolate",
+  "ui_kind": "form"
+ }
+}

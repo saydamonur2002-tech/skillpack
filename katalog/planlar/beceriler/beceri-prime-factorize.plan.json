@@ -1,0 +1,73 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-prime-factorize",
+ "version": "0.1.0",
+ "description": "prime-factorize becerisini tek başına çalıştırır.",
+ "inputs": {
+  "number_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "result_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "table": {
+   "schema": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "prime-factorize",
+    "version": "0.1.0",
+    "archive_sha256": "53f9364b32c72aec0826cd361a166c17c148298c4b691bed3b5147e1cc59bb9e"
+   },
+   "params": {},
+   "bind": {
+    "number_column": "inputs.number_column",
+    "result_column": "inputs.result_column",
+    "table": "inputs.table"
+   }
+  }
+ ],
+ "outputs": {
+  "table": {
+   "from": "steps.calistir.result.table",
+   "encoding": "json"
+  }
+ }
+}

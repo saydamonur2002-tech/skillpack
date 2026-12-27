@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-012-07",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "012-07-dovme-kalibi",
+ "aciklama": "Dövme kalıbı hesabı: kalıp/parça listesini (parca, aciklama, çapak dahil izdüşüm alanı mm², akış gerilmesi MPa, şekil faktörü k) CSV'den okur, her satır için dövme kuvvetini F = k·σf·A ile N ve kN olarak (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-012-07",
+  "alan": "Döküm ve dövme",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "012-07-dovme-kalibi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/012-07-dovme-kalibi.plan.json",
+  "sha256": "63d78f02fecd25a813dcb6773c9bec4fb401ee0963805d9d2e28234d3f84c43e"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "forging-force-estimate",
+   "surum": "0.1.0",
+   "sha256": "6d68975bb19133f4cdde0f6d814f00fa662dba2624d3cac8a8b915e8b55f4cdc",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/forging-force-estimate-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "012-07",
+  "ui_kind": "form"
+ }
+}

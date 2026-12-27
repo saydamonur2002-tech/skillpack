@@ -1,0 +1,87 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-gcd-lcm",
+ "version": "0.1.0",
+ "description": "gcd-lcm becerisini tek başına çalıştırır.",
+ "inputs": {
+  "a_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "b_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "gcd_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "lcm_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "table": {
+   "schema": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "gcd-lcm",
+    "version": "0.1.0",
+    "archive_sha256": "c8375b8e3d5c7eece6ba6e76461b7d6f93d21b005e3f03659070d9d8ba07fc74"
+   },
+   "params": {},
+   "bind": {
+    "a_column": "inputs.a_column",
+    "b_column": "inputs.b_column",
+    "gcd_column": "inputs.gcd_column",
+    "lcm_column": "inputs.lcm_column",
+    "table": "inputs.table"
+   }
+  }
+ ],
+ "outputs": {
+  "table": {
+   "from": "steps.calistir.result.table",
+   "encoding": "json"
+  }
+ }
+}

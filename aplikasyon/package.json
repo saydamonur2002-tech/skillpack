@@ -1,0 +1,15 @@
+{
+  "name": "skillpack-aplikasyon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Skillpack becerilerini merkezi XState mekanizmasına bağlı, koordinatörlü aplikasyonlar olarak yürütür.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "skillpack-app": "bin/skillpack-app.mjs" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dogrula": "node test/dogrula.mjs"
+  },
+  "dependencies": { "ajv": "8.17.1", "xstate": "5.33.5" }
+}

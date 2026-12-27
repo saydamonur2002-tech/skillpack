@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-080-05",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "080-05-oda-atama-cakismasi",
+ "aciklama": "Sektör 80, otelcilik: oda atama CSV'sini (atama, oda, baslangic, bitis; YYYY-MM-DD HH:MM) okur, aynı odaya [başlangıç, bitiş) aralıkları kesişen atama çiftlerini kesişim başlangıcı, sonu ve dakikasıyla bulur ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; çıktı resmî fatura, vergi beyanı ya da ticari karar değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-080-05",
+  "alan": "Otelcilik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "080-05-oda-atama-cakismasi",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/080-05-oda-atama-cakismasi.plan.json",
+  "sha256": "48f920fc0b7af61df59213efecf465b59af06f59e2774611343a712100a850d9"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "schedule-conflict-check",
+   "surum": "0.1.0",
+   "sha256": "5869e9459a832426e2528d3770570ec0661c4b140f7ad339dadb406b56d942cc",
+   "arsiv": "beceriler/10-kisisel-organizasyon/schedule-conflict-check-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "atama_csv"
+  ],
+  "properties": {
+   "atama_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "080-05",
+  "ui_kind": "form"
+ }
+}

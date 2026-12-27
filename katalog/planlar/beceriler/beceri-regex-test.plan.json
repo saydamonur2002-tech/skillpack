@@ -1,0 +1,68 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-regex-test",
+ "version": "0.1.0",
+ "description": "regex-test becerisini tek başına çalıştırır.",
+ "inputs": {
+  "flags": {
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "dotall": {
+      "type": "boolean"
+     },
+     "ignorecase": {
+      "type": "boolean"
+     },
+     "multiline": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "ignorecase",
+     "multiline",
+     "dotall"
+    ],
+    "type": "object"
+   }
+  },
+  "pattern": {
+   "schema": {
+    "maxLength": 1000,
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "text": {
+   "schema": {
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "regex-test",
+    "version": "0.1.0",
+    "archive_sha256": "628468581c13405e564768a0cd471966db1a53273afad9e65a9486cfedd8ec40"
+   },
+   "params": {},
+   "bind": {
+    "flags": "inputs.flags",
+    "pattern": "inputs.pattern",
+    "text": "inputs.text"
+   }
+  }
+ ],
+ "outputs": {
+  "matches": {
+   "from": "steps.calistir.result.matches",
+   "encoding": "json"
+  },
+  "truncated": {
+   "from": "steps.calistir.result.truncated",
+   "encoding": "json"
+  }
+ }
+}

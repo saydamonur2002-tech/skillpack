@@ -1,0 +1,129 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-049-05",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "049-05-hiz-slotlama",
+ "aciklama": "Sektör 49, depo: ürünlerin yıllık toplama adedini CSV'den okur, adede göre azalan sayısal sıralar (eşitlerde girdi sırası korunur), kümülatif adedi alır, her satırdaki toplam_adet sütununa bölerek kümülatif payı 4 basamak half_up hesaplar, payı 0.80 ve 0.95 sınırlarıyla A/B/C hız sınıfına ayırır (alt sınır dahil: pay < 0.80 → A, 0.80 ≤ pay < 0.95 → B, pay ≥ 0.95 → C) ve tek sayfalık XLSX'e yazar. Toplam adet plana sabit yazılmaz; veride toplam_adet sütunu olarak verilir, böylece plan her veri setinde değişmeden kullanılır. Veriler uydurma örnektir; ürün (SKU), lokasyon, raf, toplayıcı, sipariş, dalga, palet, irsaliye ve tedarikçi kodları, adetler, hacimler, süreler, saatler ve tarihler gerçek değer değildir; gerçek bir deponun verisi değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-049-05",
+  "alan": "Depo",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "049-05-hiz-slotlama",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/049-05-hiz-slotlama.plan.json",
+  "sha256": "931260e3810cb02840e84d93c5b040fc7d44dd2d5711cf856d779b6b2ad1a8b6"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-bucketize",
+   "surum": "0.1.0",
+   "sha256": "7f857a3b57d74f548b78019d0456a568e21f01bf5cfa3e3c0c8cf19f1cb9a600",
+   "arsiv": "beceriler/09-veri-yonetimi/table-bucketize-0.1.0.zip"
+  },
+  {
+   "ad": "table-column-divide",
+   "surum": "0.1.0",
+   "sha256": "1375ffaf760d493317a158fa49e8dcf2302d1c4c6752741b2e4b1e717a349b5e",
+   "arsiv": "beceriler/09-veri-yonetimi/table-column-divide-0.1.0.zip"
+  },
+  {
+   "ad": "table-running-total",
+   "surum": "0.1.0",
+   "sha256": "11fce33b721ace90fd84ac7be10556ed91b95ac8ee03715c5ac0783ce8911c53",
+   "arsiv": "beceriler/17-akilli-cihazlar/table-running-total-0.1.0.zip"
+  },
+  {
+   "ad": "table-sort-rows",
+   "surum": "0.1.0",
+   "sha256": "ae8379f2229d418bed35bbcbb9511ba820675aa1e14030e1289cbea069f2cdb8",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-sort-rows-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "urun_csv"
+  ],
+  "properties": {
+   "urun_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 203000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "049-05",
+  "ui_kind": "form"
+ }
+}

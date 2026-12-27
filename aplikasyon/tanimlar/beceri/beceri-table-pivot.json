@@ -1,0 +1,145 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-table-pivot",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "table-pivot",
+ "aciklama": "Pivot a long shared table into wide form without aggregation: index columns form the rows, the values of one column become new column names in first-seen order, one value column fills the cells, and a fill text stands in for missing pairs.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-table-pivot",
+  "alan": "Ofis ve Belge İşleri",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-table-pivot",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-table-pivot.plan.json",
+  "sha256": "f0a8b287fce8b28186bd8f9a76876fd4260c1e8f627f4e3666ac85c3a790c6b4"
+ },
+ "beceriler": [
+  {
+   "ad": "table-pivot",
+   "surum": "0.1.0",
+   "sha256": "b941a7721d619d613497988a02779e05e27db48b808c8ad9a4bf41a3c38c4a1f",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-pivot-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "fill",
+   "index_columns",
+   "pivot_column",
+   "table",
+   "value_column"
+  ],
+  "properties": {
+   "fill": {
+    "type": "string"
+   },
+   "index_columns": {
+    "items": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "maxItems": 16,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": true
+   },
+   "pivot_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "value_column": {
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "table-pivot",
+  "ui_kind": "form"
+ }
+}

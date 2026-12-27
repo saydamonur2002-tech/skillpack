@@ -1,0 +1,43 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-numerical-root",
+ "version": "0.1.0",
+ "description": "numerical-root becerisini tek başına çalıştırır.",
+ "inputs": {
+  "a": {
+   "schema": {
+    "maximum": 100000,
+    "minimum": -100000,
+    "type": "integer"
+   }
+  },
+  "b": {
+   "schema": {
+    "maximum": 100000,
+    "minimum": -100000,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "numerical-root",
+    "version": "0.1.0",
+    "archive_sha256": "e254f4921c076c105b651e254d5e12c4fe1e049a73e7b659257b1d21631c2f63"
+   },
+   "params": {},
+   "bind": {
+    "a": "inputs.a",
+    "b": "inputs.b"
+   }
+  }
+ ],
+ "outputs": {
+  "root": {
+   "from": "steps.calistir.result.root",
+   "encoding": "json"
+  }
+ }
+}

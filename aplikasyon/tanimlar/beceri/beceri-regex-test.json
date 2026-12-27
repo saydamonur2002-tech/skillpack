@@ -1,0 +1,132 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-regex-test",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "regex-test",
+ "aciklama": "Apply a Python 3.12 regular expression with optional ignorecase, multiline and dotall flags to a text and list every finditer match with code point offsets and numbered groups, null for groups that did not take part, up to 1000 matches.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-regex-test",
+  "alan": "Veri Yönetimi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-regex-test",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-regex-test.plan.json",
+  "sha256": "bcae5307eb48afa5828d4fa523d7bcf049da28c8fde8b8943bae74bb308d6ec2"
+ },
+ "beceriler": [
+  {
+   "ad": "regex-test",
+   "surum": "0.1.0",
+   "sha256": "628468581c13405e564768a0cd471966db1a53273afad9e65a9486cfedd8ec40",
+   "arsiv": "beceriler/09-veri-yonetimi/regex-test-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "flags",
+   "pattern",
+   "text"
+  ],
+  "properties": {
+   "flags": {
+    "additionalProperties": false,
+    "properties": {
+     "dotall": {
+      "type": "boolean"
+     },
+     "ignorecase": {
+      "type": "boolean"
+     },
+     "multiline": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "ignorecase",
+     "multiline",
+     "dotall"
+    ],
+    "type": "object"
+   },
+   "pattern": {
+    "maxLength": 1000,
+    "minLength": 1,
+    "type": "string"
+   },
+   "text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "matches",
+   "truncated"
+  ],
+  "properties": {
+   "matches": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "end": {
+       "minimum": 0,
+       "type": "integer"
+      },
+      "groups": {
+       "items": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "type": "array"
+      },
+      "match": {
+       "type": "string"
+      },
+      "start": {
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "match",
+      "start",
+      "end",
+      "groups"
+     ],
+     "type": "object"
+    },
+    "maxItems": 1000,
+    "type": "array"
+   },
+   "truncated": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "regex-test",
+  "ui_kind": "form"
+ }
+}

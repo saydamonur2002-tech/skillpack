@@ -1,0 +1,43 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-permutations-count",
+ "version": "0.1.0",
+ "description": "permutations-count becerisini tek başına çalıştırır.",
+ "inputs": {
+  "k": {
+   "schema": {
+    "maximum": 100,
+    "minimum": 0,
+    "type": "integer"
+   }
+  },
+  "n": {
+   "schema": {
+    "maximum": 100,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "permutations-count",
+    "version": "0.1.0",
+    "archive_sha256": "e9b9a4e8a5d2630dd4538a9fbb28aa90463b0e5f526291d38c01a60708e5d995"
+   },
+   "params": {},
+   "bind": {
+    "k": "inputs.k",
+    "n": "inputs.n"
+   }
+  }
+ ],
+ "outputs": {
+  "count": {
+   "from": "steps.calistir.result.count",
+   "encoding": "json"
+  }
+ }
+}

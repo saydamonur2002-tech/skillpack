@@ -1,0 +1,46 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-measurement-unit-normalize",
+ "version": "0.1.0",
+ "description": "measurement-unit-normalize becerisini tek başına çalıştırır.",
+ "inputs": {
+  "unit": {
+   "schema": {
+    "enum": [
+     "mm",
+     "cm",
+     "m",
+     "km"
+    ]
+   }
+  },
+  "value": {
+   "schema": {
+    "maximum": 1000000,
+    "minimum": -1000000,
+    "type": "number"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "measurement-unit-normalize",
+    "version": "0.1.0",
+    "archive_sha256": "b764cedd9f6f95eb16a8c2dd6c376e0820ea950ed90b9f1c0970571b213c3725"
+   },
+   "params": {},
+   "bind": {
+    "unit": "inputs.unit",
+    "value": "inputs.value"
+   }
+  }
+ ],
+ "outputs": {
+  "meters": {
+   "from": "steps.calistir.result.meters",
+   "encoding": "json"
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-text-extract-amounts",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "text-extract-amounts",
+ "aciklama": "Find money amounts (a number next to ₺, TL, TRY, $, USD, €, EUR, £ or GBP) in a text, read thousands and decimal separators by fixed rules and return each amount as plain decimal text with its ISO 4217 code and code point position in the shared table, without currency conversion.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-text-extract-amounts",
+  "alan": "Veri Yönetimi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-text-extract-amounts",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-text-extract-amounts.plan.json",
+  "sha256": "8492fe0959503703c107156570923a0f9e2e5c5fd0f101544b5e5cfe5f018665"
+ },
+ "beceriler": [
+  {
+   "ad": "text-extract-amounts",
+   "surum": "0.1.0",
+   "sha256": "155dbe50e87b0e2289495bb6975352ac5c4d7cd1593008c21cddb7cccd2446a3",
+   "arsiv": "beceriler/09-veri-yonetimi/text-extract-amounts-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "text-extract-amounts",
+  "ui_kind": "form"
+ }
+}

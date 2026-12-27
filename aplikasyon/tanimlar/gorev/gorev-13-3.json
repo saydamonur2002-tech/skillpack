@@ -1,0 +1,130 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-13-3",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Kimyasal modelleme",
+ "aciklama": "Kimyasal yapı editörü ve özellikler",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-13-3",
+  "alan": "Diğer → Matematik / Tasarım / Veri",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-13-3",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-13-3.plan.json",
+  "sha256": "8c0f58509cb3c37dc4db63c5f38ccd9316d800ece53f6b6d8d188fe7686e39aa"
+ },
+ "beceriler": [
+  {
+   "ad": "chemical-equation-balance",
+   "surum": "0.1.0",
+   "sha256": "6c170b73a77ded416e522ffefb3cb0aabdf74c2fb3163a79fcf1b0725254c9af",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/chemical-equation-balance-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "equation_column",
+   "output_column",
+   "table"
+  ],
+  "properties": {
+   "equation_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "output_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "13.3",
+  "ui_kind": "uygulama"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-http-response-format",
+ "version": "0.1.0",
+ "description": "http-response-format becerisini tek başına çalıştırır.",
+ "inputs": {
+  "body": {
+   "schema": {
+    "maxLength": 4096,
+    "minLength": 0,
+    "type": "string"
+   }
+  },
+  "headers": {
+   "schema": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9-]+$",
+       "type": "string"
+      },
+      "value": {
+       "maxLength": 512,
+       "pattern": "^[ -~]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "value"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 0,
+    "type": "array",
+    "uniqueItems": false
+   }
+  },
+  "status": {
+   "schema": {
+    "maximum": 599,
+    "minimum": 100,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "http-response-format",
+    "version": "0.1.0",
+    "archive_sha256": "788518227ade1dd229a4ed7b81967eea0d70124dacb473189666a9c482aabcfc"
+   },
+   "params": {},
+   "bind": {
+    "body": "inputs.body",
+    "headers": "inputs.headers",
+    "status": "inputs.status"
+   }
+  }
+ ],
+ "outputs": {
+  "response": {
+   "from": "steps.calistir.result.response",
+   "encoding": "json"
+  }
+ }
+}

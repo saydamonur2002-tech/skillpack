@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-022-10",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "022-10-yakit-birim",
+ "aciklama": "Sektör 22, enerji/karbon: yakıt tüketim kalemlerini (kalem, miktar, birim) CSV'den okur; her satırın birimini birim sütunundan alıp ortak taban MJ çarpanlarıyla GJ'ye orantılı çevirir (enerji_gj, 3 basamak half_up; negatif düzeltme kayıtları korunur) ve tek sayfalık XLSX'e yazar. Birim çarpanları bu örnek için seçilmiştir (taban MJ: MJ 1, GJ 1000, kWh 3.6, therm 105) ve resmi tablolardan kopyalanmamıştır; therm çarpanı 105 uydurma yuvarlak değerdir, gerçek değer değildir. Miktarlar uydurma örnektir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-022-10",
+  "alan": "Karbon ve emisyon muhasebesi",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "022-10-yakit-birim",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/022-10-yakit-birim.plan.json",
+  "sha256": "f84a6355a5e79ea11caa83e1fd9a6eb74b3f4e9467c413ce7fdfb9260a4deae0"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  },
+  {
+   "ad": "unit-convert",
+   "surum": "0.1.0",
+   "sha256": "59a0bbb595728477bfda4149d5cfe8babc87dc5351dbc7b840408423a414fb7b",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/unit-convert-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "yakit_csv"
+  ],
+  "properties": {
+   "yakit_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "022-10",
+  "ui_kind": "form"
+ }
+}

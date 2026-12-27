@@ -1,0 +1,89 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-10-5",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Günlük tutma",
+ "aciklama": "Günlük editörü ve tarih listesi",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-10-5",
+  "alan": "Diğer → Ofis / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-10-5",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-10-5.plan.json",
+  "sha256": "656256f16cc0ed437f0ba98fd65752c66c37ef76e59f7fae6595c7a85f8523d2"
+ },
+ "beceriler": [
+  {
+   "ad": "date-format-localize",
+   "surum": "0.1.0",
+   "sha256": "f11e59c2d23f16f6e9d84626e6f9c12e34b27a62f7e0ef99423471d1f90355e6",
+   "arsiv": "beceriler/10-kisisel-organizasyon/date-format-localize-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "date",
+   "language",
+   "style"
+  ],
+  "properties": {
+   "date": {
+    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+    "type": "string"
+   },
+   "language": {
+    "enum": [
+     "tr",
+     "en",
+     "de",
+     "fr"
+    ]
+   },
+   "style": {
+    "enum": [
+     "long",
+     "medium",
+     "short"
+    ]
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "kisisel_veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "10.5",
+  "ui_kind": "uygulama"
+ }
+}

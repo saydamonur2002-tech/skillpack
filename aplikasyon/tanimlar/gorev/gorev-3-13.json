@@ -1,0 +1,123 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-3-13",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Bilgi sınıflandırma",
+ "aciklama": "Sınıflar, kural ve örnek sonuç",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-3-13",
+  "alan": "İnternet",
+  "kuyruk": "internet"
+ },
+ "plan": {
+  "ad": "sp03-3-13",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-3-13.plan.json",
+  "sha256": "802de4dd512a77d1330cfd19a3b101317535aa6ecdac55b38f42ed7315d5f12e"
+ },
+ "beceriler": [
+  {
+   "ad": "lexicon-label",
+   "surum": "0.1.0",
+   "sha256": "67cd907708c2404221783a5d3a84a416d43506eb2cce6c572f9e3cab0a514098",
+   "arsiv": "beceriler/03-internet-ve-bilgi/lexicon-label-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "default",
+   "lexicon",
+   "text"
+  ],
+  "properties": {
+   "default": {
+    "maxLength": 100,
+    "minLength": 1,
+    "type": "string"
+   },
+   "lexicon": {
+    "additionalProperties": {
+     "items": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+     },
+     "maxItems": 200,
+     "minItems": 1,
+     "type": "array"
+    },
+    "maxProperties": 50,
+    "minProperties": 1,
+    "propertyNames": {
+     "maxLength": 100,
+     "minLength": 1,
+     "type": "string"
+    },
+    "type": "object"
+   },
+   "text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "label",
+   "scores"
+  ],
+  "properties": {
+   "label": {
+    "maxLength": 100,
+    "minLength": 1,
+    "type": "string"
+   },
+   "scores": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "label": {
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      },
+      "score": {
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "label",
+      "score"
+     ],
+     "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "ag"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "3.13",
+  "ui_kind": "form"
+ }
+}

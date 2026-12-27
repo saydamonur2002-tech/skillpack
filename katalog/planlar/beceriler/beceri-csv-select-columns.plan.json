@@ -1,0 +1,55 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-csv-select-columns",
+ "version": "0.1.0",
+ "description": "csv-select-columns becerisini tek başına çalıştırır.",
+ "inputs": {
+  "columns": {
+   "schema": {
+    "items": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": true
+   }
+  },
+  "csv_text": {
+   "schema": {
+    "type": "string"
+   }
+  },
+  "delimiter": {
+   "schema": {
+    "enum": [
+     ",",
+     ";",
+     "\t"
+    ]
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "csv-select-columns",
+    "version": "0.1.1",
+    "archive_sha256": "bedc5b29df876a6e28225ccd9702c6d59ec07a28dd0a5a7bf2d4825a1b53f925"
+   },
+   "params": {},
+   "bind": {
+    "columns": "inputs.columns",
+    "csv_text": "inputs.csv_text",
+    "delimiter": "inputs.delimiter"
+   }
+  }
+ ],
+ "outputs": {
+  "result": {
+   "from": "steps.calistir.result",
+   "encoding": "json"
+  }
+ }
+}

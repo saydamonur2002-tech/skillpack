@@ -1,0 +1,72 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-url-normalize",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "url-normalize",
+ "aciklama": "Normalize an absolute ASCII HTTP or HTTPS URL.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-url-normalize",
+  "alan": "İnternet ve Bilgi",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-url-normalize",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-url-normalize.plan.json",
+  "sha256": "3b16a855bd260f5b7c9d86aec42bd2b2b1466f086447f60c48dfdbfd68e13146"
+ },
+ "beceriler": [
+  {
+   "ad": "url-normalize",
+   "surum": "0.1.0",
+   "sha256": "f9e6943da63528161299457ae46fd2ad41c2c7b77eca473a1a4eb977d950ea0e",
+   "arsiv": "beceriler/03-internet-ve-bilgi/url-normalize-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "url"
+  ],
+  "properties": {
+   "url": {
+    "maxLength": 2048,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "url"
+  ],
+  "properties": {
+   "url": {
+    "maxLength": 2049,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "url-normalize",
+  "ui_kind": "widget"
+ }
+}

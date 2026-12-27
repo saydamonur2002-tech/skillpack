@@ -1,0 +1,117 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-050-01",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "050-01-demuraj-ucreti",
+ "aciklama": "Sektör 50, denizcilik: liman çağrısı CSV'sini (gemi, rihtim, gelis, kalkis; tarihler YYYY-MM-DD) okur, her çağrıda kullanılan günü takvim günü farkı olarak (kalkış − geliş; geliş günü ile kalkış günü birlikte sayılmaz, aynı gün 0) bulur, istekte sabit verilen 5 serbest günü düşer ve ücretli günlere üç kademeli blok demuraj tarifesini uygular (kümülatif ücretli gün 0–3 günlük 250, 3–7 günlük 400, 7 üstü günlük 600; sınırda üst kademe uygulanmaz), bedeli 2 basamağa half_up yuvarlar ve tek sayfalık XLSX'e yazar. Serbest gün, kademe sınırları ve günlük ücretler istekte verilen uydurma değerlerdir, gerçek bir tarife değildir; para birimi belirtilmez. Tatil hariç tutma, detention ve vergi kapsam dışıdır. Veriler uydurma örnektir; gemi kodları, tarihler, saatler, tonajlar, hızlar, tüketimler, mesafeler, koordinatlar, ücretler, katsayılar ve sınırlar gerçek değer değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-050-01",
+  "alan": "Denizcilik ve liman",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "050-01-demuraj-ucreti",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/050-01-demuraj-ucreti.plan.json",
+  "sha256": "1669798fe164937f1ece441606cdc2f7b2bc0cd4ea83b4a6d9d81870cdceba4d"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "date-diff-days",
+   "surum": "0.1.0",
+   "sha256": "37bf527739bb0617c5ea958cc091837f1b42139b4218d9b145cbeb56dc3a60f2",
+   "arsiv": "beceriler/10-kisisel-organizasyon/date-diff-days-0.1.0.zip"
+  },
+  {
+   "ad": "demurrage-charge",
+   "surum": "0.1.0",
+   "sha256": "1ced930e3d63a22d3bb311ba0a8c793e708d470765bbc782efb071609bec3dba",
+   "arsiv": "beceriler/16-cografya-ve-ulasim/demurrage-charge-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "cagri_csv"
+  ],
+  "properties": {
+   "cagri_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 137000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "050-01",
+  "ui_kind": "form"
+ }
+}

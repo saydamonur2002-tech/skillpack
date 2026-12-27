@@ -1,0 +1,98 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-molecular-coordinate-parse",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "molecular-coordinate-parse",
+ "aciklama": "Parse ordered lexical coordinates from synthetic XYZ.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-molecular-coordinate-parse",
+  "alan": "Mühendislik ve Bilim",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-molecular-coordinate-parse",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-molecular-coordinate-parse.plan.json",
+  "sha256": "2fc318083564ef9513f67d3be6231a7d87debf925f3afb254ff4b964828ec401"
+ },
+ "beceriler": [
+  {
+   "ad": "molecular-coordinate-parse",
+   "surum": "0.1.0",
+   "sha256": "544c1fea1d19c61699016527111558edd4fa5ad5126afc6e4e15d82716f3d7ef",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/molecular-coordinate-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "xyz"
+  ],
+  "properties": {
+   "xyz": {
+    "maxLength": 4096,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "atoms"
+  ],
+  "properties": {
+   "atoms": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "element": {
+       "pattern": "^[A-Z][a-z]?$",
+       "type": "string"
+      },
+      "x": {
+       "type": "string"
+      },
+      "y": {
+       "type": "string"
+      },
+      "z": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "element",
+      "x",
+      "y",
+      "z"
+     ],
+     "type": "object"
+    },
+    "maxItems": 50,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "molecular-coordinate-parse",
+  "ui_kind": "form"
+ }
+}

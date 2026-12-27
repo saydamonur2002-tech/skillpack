@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-026-06",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "026-06-isi-yalitim",
+ "aciklama": "Sektör 26, mimarlık: dış duvar katmanlarını (eleman, katman, kalınlık d m, ısıl iletkenlik λ W/(m·K)) CSV'den okur, yapı elemanı başına R_toplam = Rsi + Σ d/λ + Rse ve U = 1/R_toplam (kesin R'den) hesaplar, ikisini 3 basamağa half_up yuvarlar ve tek sayfalık XLSX'e yazar. Bütün elemanlar aynı yüzey dirençleriyle tek çağrıda hesaplanır (hepsi dış duvardır). Veriler uydurma örnektir; katman kalınlıkları, ısıl iletkenlikler ve yüzey dirençleri (Rsi 0.12, Rse 0.05) gerçek değer değildir ve imar yönetmeliği, yangın yönetmeliği, IBC/NFPA ya da resmi ücret tablosundan alınmamıştır.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-026-06",
+  "alan": "Mimarlık",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "026-06-isi-yalitim",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/026-06-isi-yalitim.plan.json",
+  "sha256": "2cc1d35ef1e6ca7b549551be9c8e7bc7ad19dee2e8b27e037e81495d00610810"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  },
+  {
+   "ad": "u-value-calc",
+   "surum": "0.1.0",
+   "sha256": "5aea61b42b92b51842dce3cbbd5878e653313d80659d560281a03d1141183aaa",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/u-value-calc-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "csv_text"
+  ],
+  "properties": {
+   "csv_text": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "026-06",
+  "ui_kind": "form"
+ }
+}

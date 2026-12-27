@@ -1,0 +1,113 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-13-4",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Moleküler modelleme",
+ "aciklama": "3B molekül görünümü, bağ ve seçim",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-13-4",
+  "alan": "Diğer → Matematik / Tasarım / Veri",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-13-4",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-13-4.plan.json",
+  "sha256": "3727034745e1a737e655ccb1dd580ff2746c662b9b8596333f70f267242b318e"
+ },
+ "beceriler": [
+  {
+   "ad": "molecule-descriptor",
+   "surum": "0.1.0",
+   "sha256": "fcb15ea1d89a6b91d9ed2ef7c34e4f798e440077f77653527f159727c6fb1d7b",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/molecule-descriptor-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "atoms"
+  ],
+  "properties": {
+   "atoms": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "element": {
+       "pattern": "^[A-Z][a-z]?$",
+       "type": "string"
+      },
+      "x": {
+       "maximum": 10000,
+       "minimum": -10000,
+       "type": "number"
+      },
+      "y": {
+       "maximum": 10000,
+       "minimum": -10000,
+       "type": "number"
+      },
+      "z": {
+       "maximum": 10000,
+       "minimum": -10000,
+       "type": "number"
+      }
+     },
+     "required": [
+      "element",
+      "x",
+      "y",
+      "z"
+     ],
+     "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 1,
+    "type": "array",
+    "uniqueItems": false
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "atom_count",
+   "element_counts"
+  ],
+  "properties": {
+   "atom_count": {
+    "maximum": 100,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "element_counts": {
+    "additionalProperties": {
+     "maximum": 100,
+     "minimum": 1,
+     "type": "integer"
+    },
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "13.4",
+  "ui_kind": "uygulama"
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-9-12",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Veri madenciliği",
+ "aciklama": "Analiz çalışma alanı, örüntü ve sonuçlar",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-9-12",
+  "alan": "Veri",
+  "kuyruk": "veri"
+ },
+ "plan": {
+  "ad": "sp03-9-12",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-9-12.plan.json",
+  "sha256": "a4d60869723839d90a1a7f8d4412ecc664944cc61e77a4ce342e22a8f3516cfa"
+ },
+ "beceriler": [
+  {
+   "ad": "market-basket-pairs",
+   "surum": "0.1.0",
+   "sha256": "15edc1392823dd4cf796ab31344e042e129c5e89b9344372ef5c384409a424f1",
+   "arsiv": "beceriler/09-veri-yonetimi/market-basket-pairs-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "decimals",
+   "item_column",
+   "min_count",
+   "table",
+   "transaction_column"
+  ],
+  "properties": {
+   "decimals": {
+    "maximum": 8,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "item_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "min_count": {
+    "minimum": 1,
+    "type": "integer"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   },
+   "transaction_column": {
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "veri"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "9.12",
+  "ui_kind": "uygulama"
+ }
+}

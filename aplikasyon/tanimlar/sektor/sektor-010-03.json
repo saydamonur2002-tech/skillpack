@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-010-03",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "010-03-yari-omur",
+ "aciklama": "İlaç, farmakokinetik: ilaç, başlangıç miktarı (mg), eliminasyon yarı ömrü ve geçen süreyi (ikisi de saat) CSV'den okur, birinci derece kinetikle kalan miktarı N = N0·(1/2)^(t/T½) ve kalan yüzdeyi (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-010-03",
+  "alan": "İlaç üretimi",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "010-03-yari-omur",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/010-03-yari-omur.plan.json",
+  "sha256": "f414914201cfd292bc3d1a7b4f0b5a4615cdefaee946e4d49932f989432fee3b"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "half-life",
+   "surum": "0.1.0",
+   "sha256": "2d8366834ddf9a59b0b6b7e6c52572f9af7a98dc031cc08b560164e92cbcfef3",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/half-life-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "ilac_csv"
+  ],
+  "properties": {
+   "ilac_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "010-03",
+  "ui_kind": "form"
+ }
+}

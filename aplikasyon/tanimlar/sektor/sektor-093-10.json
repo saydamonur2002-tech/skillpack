@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-093-10",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "093-10-benford-ilk-hane",
+ "aciklama": "Sektör 93, mali müşavirlik: masraf tutarlarını (fis, tutar) CSV'den okur, sıfır dışı tutarların ilk anlamlı hane (1–9) dağılımını logaritmik ilk hane beklentisi log10(1 + 1/d) ile yan yana 9 satırlık tabloda verir (benford-first-digit; 1 kesir basamağı, half_up; sıfır tutarlar sayılmaz, ayrıca sayılır) ve tek sayfalık XLSX'e yazar. Uygunluk testi, eşik ya da karar yoktur; tablo mali müşavir raporu, denetim görüşü ya da hile tespiti değildir. Veriler uydurma örnektir; mükellef, kayıt, firma, fatura, hesap ve banka hareketi kodları, tutarlar, gün sayıları, oranlar, dilimler ve tarihler gerçek değer değildir ve gerçek bir kişiye, şirkete ya da bankaya ait değildir. Hiçbir çıktı vergi danışmanlığı, beyanname, resmî defter kaydı, e-fatura denetimi, bordro, mali müşavir raporu ya da vergi idaresine bildirim değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-093-10",
+  "alan": "Mali müşavirlik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "093-10-benford-ilk-hane",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/093-10-benford-ilk-hane.plan.json",
+  "sha256": "1eea6df3ceadc701b56aff0840acb347b8cbb4a768af0cf9d143ef2709e978cc"
+ },
+ "beceriler": [
+  {
+   "ad": "benford-first-digit",
+   "surum": "0.1.0",
+   "sha256": "9c013355ea4995709ffa33c85d7b42f23d7855683d16604b42d560c93953f9c9",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/benford-first-digit-0.1.0.zip"
+  },
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "tutar_csv"
+  ],
+  "properties": {
+   "tutar_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "093-10",
+  "ui_kind": "form"
+ }
+}

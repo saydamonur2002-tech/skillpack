@@ -1,0 +1,153 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-14-8",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Ekran büyütme",
+ "aciklama": "Büyütme seviyesi, geçiş kısayolu",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-14-8",
+  "alan": "Diğer → Veri / Sistem",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-14-8",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-14-8.plan.json",
+  "sha256": "218e82cf2ff5d62ef8f3d0f20246cd49e3f0a2ca580def8514be81d28915c58a"
+ },
+ "beceriler": [
+  {
+   "ad": "image-crop",
+   "surum": "0.1.0",
+   "sha256": "8d1ccf5481424f8a79341f6248001463db74a2a6244147a63b14edddcf6ea542",
+   "arsiv": "beceriler/06-gorsel-tasarim/image-crop-0.1.0.zip"
+  },
+  {
+   "ad": "image-resize",
+   "surum": "0.1.0",
+   "sha256": "9a5d46460a3bcb7aa15283986410f8aad7412cc628eaadccaf567fc61ee4ad97",
+   "arsiv": "beceriler/06-gorsel-tasarim/image-resize-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "crop_height",
+   "crop_width",
+   "height",
+   "new_height",
+   "new_width",
+   "rgb_hex",
+   "width",
+   "x",
+   "y"
+  ],
+  "properties": {
+   "crop_height": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "crop_width": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "height": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "new_height": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "new_width": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "rgb_hex": {
+    "maxLength": 24576,
+    "minLength": 6,
+    "pattern": "^(?:[0-9a-f]{6})+$",
+    "type": "string"
+   },
+   "width": {
+    "maximum": 32,
+    "minimum": 1,
+    "type": "integer"
+   },
+   "x": {
+    "maximum": 31,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "y": {
+    "maximum": 31,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "image"
+  ],
+  "properties": {
+   "image": {
+    "additionalProperties": false,
+    "properties": {
+     "height": {
+      "maximum": 32,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "rgb_hex": {
+      "maxLength": 24576,
+      "minLength": 6,
+      "pattern": "^(?:[0-9a-f]{6})+$",
+      "type": "string"
+     },
+     "width": {
+      "maximum": 32,
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "required": [
+     "width",
+     "height",
+     "rgb_hex"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [
+   "saglik_verisi"
+  ],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 71000
+ },
+ "sinirlar": {
+  "ortam_islemleri": [
+   "screen-magnify"
+  ]
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "14.8",
+  "ui_kind": "widget"
+ }
+}

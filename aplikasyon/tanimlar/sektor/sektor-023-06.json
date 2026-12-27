@@ -1,0 +1,111 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "sektor-023-06",
+ "surum": "0.1.0",
+ "tur": "sektor",
+ "ad": "023-06-metalurjik-kazanim",
+ "aciklama": "Sektör 23, madencilik: flotasyon tesisinin vardiya başına besleme, konsantre ve artık bakır tenörlerini (%) CSV'den okur, iki ürün formülüyle konsantre kütle verimini ve metalurjik kazanımı yüzde olarak (2 basamak, half_up) hesaplar ve tek sayfalık XLSX'e yazar. Veriler uydurma örnektir; gerçek değer değildir. Tenör değerleri gerçek tesis verisi değildir.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:sektor-023-06",
+  "alan": "Madencilik",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "023-06-metalurjik-kazanim",
+  "surum": "0.1.0",
+  "dosya": "planlar/100-sektor/023-06-metalurjik-kazanim.plan.json",
+  "sha256": "e22f48eb0d9e4604dcea505820b1b735cb621eafa17841d89a4fb2db6f708bce"
+ },
+ "beceriler": [
+  {
+   "ad": "csv-table-read",
+   "surum": "0.1.0",
+   "sha256": "8f88a9d994577fd9b8f5924e5bd9e4346d5989a1c3b279e09dc6876eef062696",
+   "arsiv": "beceriler/09-veri-yonetimi/csv-table-read-0.1.0.zip"
+  },
+  {
+   "ad": "metallurgical-recovery",
+   "surum": "0.1.0",
+   "sha256": "595a78e7c43224049096031650137f0a58c4c3d31dd77bd2696a1eb741904325",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/metallurgical-recovery-0.1.0.zip"
+  },
+  {
+   "ad": "table-xlsx-write",
+   "surum": "0.1.0",
+   "sha256": "da3956bca6e6ae45efdc500bd891139fd61437f98aa7c73569635d62d3580d5b",
+   "arsiv": "beceriler/01-ofis-ve-belge-isleri/table-xlsx-write-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "vardiya_csv"
+  ],
+  "properties": {
+   "vardiya_csv": {
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "calisma_kitabi",
+   "tablo"
+  ],
+  "properties": {
+   "calisma_kitabi": {
+    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+    "type": "string"
+   },
+   "tablo": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 104000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/uygulamalar-100-sektor.json",
+  "kayit": "023-06",
+  "ui_kind": "form"
+ }
+}

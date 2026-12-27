@@ -1,0 +1,58 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-cnf-sat-check",
+ "version": "0.1.0",
+ "description": "cnf-sat-check becerisini tek başına çalıştırır.",
+ "inputs": {
+  "clauses": {
+   "schema": {
+    "items": {
+     "items": {
+      "maximum": 64,
+      "minimum": -64,
+      "not": {
+       "const": 0
+      },
+      "type": "integer"
+     },
+     "maxItems": 64,
+     "type": "array"
+    },
+    "maxItems": 2000,
+    "type": "array"
+   }
+  },
+  "variables": {
+   "schema": {
+    "maximum": 64,
+    "minimum": 1,
+    "type": "integer"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "cnf-sat-check",
+    "version": "0.1.0",
+    "archive_sha256": "d302ec3b4e3d56132aa94c1e19c1d3aadc88e88c16c833f17a70ce681b71af3d"
+   },
+   "params": {},
+   "bind": {
+    "clauses": "inputs.clauses",
+    "variables": "inputs.variables"
+   }
+  }
+ ],
+ "outputs": {
+  "model": {
+   "from": "steps.calistir.result.model",
+   "encoding": "json"
+  },
+  "satisfiable": {
+   "from": "steps.calistir.result.satisfiable",
+   "encoding": "json"
+  }
+ }
+}

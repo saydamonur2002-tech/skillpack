@@ -1,0 +1,130 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-fraction-reduce",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "fraction-reduce",
+ "aciklama": "Reduce the p/q fraction in a named column of the shared table to lowest terms, with a positive denominator and the sign on the numerator, and append it as a new column.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-fraction-reduce",
+  "alan": "Matematik ve Hesaplama",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-fraction-reduce",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-fraction-reduce.plan.json",
+  "sha256": "701a6937c2ffefe478d8c3e6e6832cad76cc405d68f932d496df962b4f820037"
+ },
+ "beceriler": [
+  {
+   "ad": "fraction-reduce",
+   "surum": "0.1.0",
+   "sha256": "c7e2ff75f7444050f00cd86404fe5993a7bba097ad8342164f539c97a7ec409b",
+   "arsiv": "beceriler/05-matematik-ve-hesaplama/fraction-reduce-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "fraction_column",
+   "result_column",
+   "table"
+  ],
+  "properties": {
+   "fraction_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "result_column": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "table"
+  ],
+  "properties": {
+   "table": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "fraction-reduce",
+  "ui_kind": "form"
+ }
+}

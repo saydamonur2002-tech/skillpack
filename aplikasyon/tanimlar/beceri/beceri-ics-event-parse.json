@@ -1,0 +1,88 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-ics-event-parse",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "ics-event-parse",
+ "aciklama": "Extract fixed-order single UTC event fields.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-ics-event-parse",
+  "alan": "Kişisel Organizasyon",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-ics-event-parse",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-ics-event-parse.plan.json",
+  "sha256": "d17a5dcadcf44ff2c1ba09c13d613932ff59797eb6ea11f2e52e4839f1da7074"
+ },
+ "beceriler": [
+  {
+   "ad": "ics-event-parse",
+   "surum": "0.1.0",
+   "sha256": "59d1275dbfd99c6013521afe6eca18a79238cc36b730b2fb6ddac006d55da8a5",
+   "arsiv": "beceriler/10-kisisel-organizasyon/ics-event-parse-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "text": {
+    "maxLength": 4096,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "end",
+   "start",
+   "summary",
+   "uid"
+  ],
+  "properties": {
+   "end": {
+    "pattern": "^[0-9]{8}T[0-9]{6}Z$",
+    "type": "string"
+   },
+   "start": {
+    "pattern": "^[0-9]{8}T[0-9]{6}Z$",
+    "type": "string"
+   },
+   "summary": {
+    "maxLength": 256,
+    "minLength": 1,
+    "type": "string"
+   },
+   "uid": {
+    "maxLength": 128,
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "ics-event-parse",
+  "ui_kind": "form"
+ }
+}

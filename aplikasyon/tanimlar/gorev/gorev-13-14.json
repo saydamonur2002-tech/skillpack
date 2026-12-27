@@ -1,0 +1,70 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "gorev-13-14",
+ "surum": "0.1.0",
+ "tur": "gorev",
+ "ad": "Laboratuvar verisi yönetimi",
+ "aciklama": "Numune/deney kayıt tablosu",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:gorev-13-14",
+  "alan": "Diğer → Matematik / Tasarım / Veri",
+  "kuyruk": "diger"
+ },
+ "plan": {
+  "ad": "sp03-13-14",
+  "surum": "0.1.0",
+  "dosya": "planlar/gorevler/sp03-13-14.plan.json",
+  "sha256": "bf930a917049a711e6c062cec1dbde018215604a84af4b9114d66f55c1d831ee"
+ },
+ "beceriler": [
+  {
+   "ad": "sample-id-validate",
+   "surum": "0.1.0",
+   "sha256": "98fb394d01cb93d2d0ec17734064ca9f03e2a8ded62005da9ef42db253c4bf5f",
+   "arsiv": "beceriler/13-muhendislik-ve-bilim/sample-id-validate-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "id"
+  ],
+  "properties": {
+   "id": {
+    "maxLength": 128,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "valid"
+  ],
+  "properties": {
+   "valid": {
+    "type": "boolean"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/gorevler.json",
+  "kayit": "13.14",
+  "ui_kind": "uygulama"
+ }
+}

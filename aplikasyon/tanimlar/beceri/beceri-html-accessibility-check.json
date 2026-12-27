@@ -1,0 +1,78 @@
+{
+ "bicim": "skillpack-app/0.1",
+ "app_id": "beceri-html-accessibility-check",
+ "surum": "0.1.0",
+ "tur": "beceri",
+ "ad": "html-accessibility-check",
+ "aciklama": "Count image tags and missing alt values.",
+ "makine": "zincir-app/0.1",
+ "koordinator": {
+  "kimlik": "koordinator:beceri-html-accessibility-check",
+  "alan": "Sağlık ve Erişilebilirlik",
+  "kuyruk": "sistem"
+ },
+ "plan": {
+  "ad": "beceri-html-accessibility-check",
+  "surum": "0.1.0",
+  "dosya": "planlar/beceriler/beceri-html-accessibility-check.plan.json",
+  "sha256": "f6f723c588501b0990a3359b87ed8af52ebc85e653ac7def289adb470d0a1fbf"
+ },
+ "beceriler": [
+  {
+   "ad": "html-accessibility-check",
+   "surum": "0.1.0",
+   "sha256": "e12e44a595f6919709acb4613b6ce498c78880524834653b88d8b1c0b4796528",
+   "arsiv": "beceriler/14-saglik-ve-erisilebilirlik/html-accessibility-check-0.1.0.zip"
+  }
+ ],
+ "girdi_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "html"
+  ],
+  "properties": {
+   "html": {
+    "maxLength": 8192,
+    "minLength": 0,
+    "type": "string"
+   }
+  }
+ },
+ "cikti_semasi": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "images",
+   "missing_alt"
+  ],
+  "properties": {
+   "images": {
+    "maximum": 2048,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "missing_alt": {
+    "maximum": 2048,
+    "minimum": 0,
+    "type": "integer"
+   }
+  }
+ },
+ "yetki": {
+  "gerekli": [],
+  "onay": "yok"
+ },
+ "hata": {
+  "maks_deneme": 3,
+  "sure_siniri_ms": 38000
+ },
+ "sinirlar": {
+  "ortam_islemleri": []
+ },
+ "arayuz": {
+  "kaynak": "arayuz/beceriler.json",
+  "kayit": "html-accessibility-check",
+  "ui_kind": "form"
+ }
+}

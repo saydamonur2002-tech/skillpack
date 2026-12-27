@@ -1,0 +1,89 @@
+{
+ "plan_format": "skillchain-plan/0.1",
+ "name": "beceri-number-base-convert",
+ "version": "0.1.0",
+ "description": "number-base-convert becerisini tek başına çalıştırır.",
+ "inputs": {
+  "from_base": {
+   "schema": {
+    "maximum": 36,
+    "minimum": 2,
+    "type": "integer"
+   }
+  },
+  "result_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  },
+  "table": {
+   "schema": {
+    "additionalProperties": false,
+    "description": "Ortak tablo: columns başlık adları (boş değil, benzersiz), rows her biri başlık genişliğinde metin satırları.",
+    "properties": {
+     "columns": {
+      "items": {
+       "minLength": 1,
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "type": "object"
+   }
+  },
+  "to_base": {
+   "schema": {
+    "maximum": 36,
+    "minimum": 2,
+    "type": "integer"
+   }
+  },
+  "value_column": {
+   "schema": {
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "steps": [
+  {
+   "id": "calistir",
+   "skill": {
+    "name": "number-base-convert",
+    "version": "0.1.0",
+    "archive_sha256": "73ba912db3eebb913b320d9cdb1d944e4366e1b4d3f8aee40eb96d95e66d1e53"
+   },
+   "params": {},
+   "bind": {
+    "from_base": "inputs.from_base",
+    "result_column": "inputs.result_column",
+    "table": "inputs.table",
+    "to_base": "inputs.to_base",
+    "value_column": "inputs.value_column"
+   }
+  }
+ ],
+ "outputs": {
+  "table": {
+   "from": "steps.calistir.result.table",
+   "encoding": "json"
+  }
+ }
+}

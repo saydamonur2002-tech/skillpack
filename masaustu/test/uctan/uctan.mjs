@@ -23,7 +23,7 @@ const [, , ...istenen] = process.argv;
 if (istenen[0] !== '--tek') {
   if (!RUNNER) { console.error('SKILLPACK_RUNNER gerekli'); process.exit(2); }
   const calistir = (ad, i) => new Promise((coz) => {
-    const p = spawn('xvfb-run', ['-a', '-s', '-screen 0 1600x1000x24', 'dbus-run-session', process.execPath, fileURLToPath(import.meta.url), '--tek', ad, String(4600 + i)], { stdio: ['ignore', 'pipe', 'pipe'] });
+    const p = spawn('xvfb-run', ['-a', '-s', '-screen 0 1600x1000x24', 'dbus-run-session', process.execPath, fileURLToPath(import.meta.url), '--tek', ad, String(Number(process.env.PORT ?? 4600) + i)], { stdio: ['ignore', 'pipe', 'pipe'] });
     let c = ''; let h = '';
     p.stdout.on('data', (x) => { c += x; }); p.stderr.on('data', (x) => { h += x; });
     p.on('close', (kod) => { const l = c.split('\n').filter((s) => /^(OK|HATA|BİLGİ)/.test(s)); console.log(`\n== ${ad} (${kod === 0 ? 'geçti' : 'KALDI'})\n${l.join('\n')}`); if (kod && !l.some((s) => s.startsWith('HATA'))) console.log(h.slice(-1500)); coz(kod === 0 ? 0 : 1); });
@@ -133,8 +133,13 @@ const SENARYO = {
     // Sektör aplikasyonu: kullanıcı CSV yapıştırır.
     await appAc('sektor-001-03');
     const csv = readFileSync(join(RUNNER, 'fixture/001-03-durus.csv'), 'utf8');
-    await d.yaz('.app[data-app=sektor-001-03] textarea', csv);
-    dogru('hızlı yazımda karakter kaybolmuyor', (await d.js('return document.querySelector(".app[data-app=sektor-001-03] textarea").value')) === csv);
+    const alan = '.app[data-app=sektor-001-03] textarea';
+    const satir = csv.split('\n').slice(0, 6).join(' ');
+    await d.yaz(alan, satir);
+    dogru('hızlı yazımda karakter kaybolmuyor', await d.kadar('yazım', async () => (await d.js('return document.querySelector(arguments[0]).value', alan)) === satir, 6000).catch(() => false));
+    // WebKitWebDriver çok satırlı metinde Enter'ı düşürür; çok satır, yapıştırmayla aynı düzenleme komutuyla girilir.
+    await d.js('const t=document.querySelector(arguments[0]);t.focus();t.select();document.execCommand("insertText",false,arguments[1])', alan, csv);
+    dogru('yapıştırılan CSV aynen duruyor', await d.kadar('yapıştırma', async () => (await d.js('return document.querySelector(arguments[0]).value', alan)) === csv, 6000).catch(() => false));
     await calistir('sektor-001-03');
     dogru('sektör aplikasyonu yapıştırılan CSV ile çalıştı', (await bitsin('sektor-001-03')) === 'tamamlandi', await d.js(`${APP}return A('sektor-001-03').innerText.slice(0,600)`));
     await resim('sektor');
@@ -145,8 +150,8 @@ const SENARYO = {
     await resim('gorevler');
 
     // Yeniden açılış: yerleşim gelir, girdi diske yazılmamış olur.
-    await d.kapat(); await d.bekle(1200);
-    dogru('aplikasyon kapanınca merkez süreci kalmıyor', !spawnSync('pgrep', ['-f', `skillpack-app.mjs.*${ev}`]).stdout.toString().trim());
+    await d.kapat();
+    dogru('aplikasyon kapanınca merkez süreci kalmıyor', await d.kadar('merkez çıkışı', () => !spawnSync('pgrep', ['-f', `skillpack-app.mjs.*${ev}`]).stdout.toString().trim(), 10000).catch(() => false));
     await ac();
     await d.kadar('sekmeler', () => d.js('return document.querySelectorAll(".flexlayout__tab_button").length>=4'));
     dogru('yerleşim yeniden açılışta korunuyor', true);
@@ -294,8 +299,10 @@ const SENARYO = {
     // Pencere ve panel davranışı.
     await d.tikla('[aria-label="Widget ekle"]'); await d.js('[...document.querySelectorAll(".pencere button")].find(b=>b.textContent==="Takvim").click()');
     dogru('widget ekleniyor', await d.kadar('takvim', () => d.js('return !!document.querySelector(".widget-alani .ant-picker-calendar")')));
+    await d.tikla('[data-yuva="3"]'); await d.bekle(500);
     await d.js('[...document.querySelectorAll(".flexlayout__tab_toolbar_button")].find(b=>/-float/.test(b.className))?.click()');
-    dogru('sekme yüzen pencereye ayrılıyor', await d.kadar('yüzen pencere', () => d.js('return [...document.querySelectorAll("[class*=float]")].some(e=>e.offsetWidth>100)'), 4000).catch(() => false)); await resim('yuzen');
+    dogru('sekme yüzen pencereye ayrılıyor', await d.kadar('yüzen pencere', () => d.js('const f=document.querySelector(".flexlayout__float_window");return !!f&&f.offsetWidth>200&&f.offsetWidth<document.querySelector(".calisma").offsetWidth*.8&&f.innerText.length>5'), 4000).catch(() => false)); await d.bekle(600);
+    dogru('yüzen pencerenin içeriği sağlam', !(await d.js('return /gösterilemedi/.test(document.body.innerText)'))); await resim('yuzen');
   },
 };
 for (let i = 0; i < PARCA; i += 1) SENARYO[`toplu-${i}`] = async () => {
@@ -322,5 +329,6 @@ for (let i = 0; i < PARCA; i += 1) SENARYO[`toplu-${i}`] = async () => {
 
 try { await ac(); await SENARYO[senaryo](); } catch (e) { kaldi += 1; console.log(`HATA ${senaryo}: ${String(e.message).split('\n')[0]}`); await resim(`hata-${senaryo}`)?.catch(() => {}); }
 await d?.kapat().catch(() => {});
-rmSync(ev, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+// Kapanan WebKit süreci önbelleğini yazmayı bitirene kadar dizin dolabilir.
+for (let i = 0; i < 20; i += 1) { try { rmSync(ev, { recursive: true, force: true }); break; } catch { await new Promise((c) => setTimeout(c, 250)); } }
 process.exit(kaldi ? 1 : 0);

@@ -1,8 +1,8 @@
 import { getCurrentWindow } from '@tauri-apps/api/window';
-import { Actions, type ITabRenderValues, Layout, type TabNode } from 'flexlayout-react';
+import { Actions, type ITabRenderValues, Layout, Rect, type TabNode } from 'flexlayout-react';
 import { Bot, Copy, Gauge, Globe, House, LayoutGrid, ListTodo, Maximize2, Mic, Minus, PanelRight, PictureInPicture2, Plug, Plus, Search, Square, X } from 'lucide-react';
 import { ContextMenu, Menubar, Tooltip } from 'radix-ui';
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import GridLayout, { useContainerWidth } from 'react-grid-layout';
 import { type Dizin, dizinYukle } from '../baglanti/katalog';
 import { suruyorMu } from '../baglanti/kosular';
@@ -130,11 +130,18 @@ function CalismaAlani({ ekran }: { ekran: string }) {
     const P = PANEL[tur] as React.ComponentType<{ sekme: string }> | undefined;
     return P ? <HataSiniri><Suspense fallback={null}><P sekme={id} /></Suspense></HataSiniri> : null;
   }, []);
+  const kutu = useRef<HTMLDivElement>(null);
+  /** Kitaplık yüzen pencereyi sekmenin tam üstüne aynı boyda açar; taşınabildiği görülsün diye küçültülüp ortaya alınır. */
+  const yuzdur = (sekme: string) => queueMicrotask(() => {
+    const yer = (model.getNodeById(sekme) as TabNode | undefined)?.getLayoutId();
+    const { clientWidth: w, clientHeight: h } = kutu.current!;
+    if (yer) model.doAction(Actions.moveFloat(yer, new Rect(Math.round(w * 0.18), Math.round(h * 0.12), Math.max(320, Math.round(w * 0.64)), Math.max(260, Math.round(h * 0.72)))));
+  });
   let bos = true;
   model.visitNodes((n) => { if (n.getType() === 'tab') bos = false; });
   return (
     <main className="calisma izgara-zemin">
-      <div style={{ position: 'absolute', inset: 6 }}>
+      <div ref={kutu} style={{ position: 'absolute', inset: 6 }}>
         <Layout model={model} factory={fabrika} icons={SIMGELER} supportsPopout={false} realtimeResize i18nTranslator={(k) => CEVIRI[k as keyof typeof CEVIRI] ?? k}
           onRenderTab={(n: TabNode, r: ITabRenderValues) => { r.content = <span title={n.getName()}>{n.getName()}</span>; }}
           onAction={(a) => {
@@ -143,7 +150,7 @@ function CalismaAlani({ ekran }: { ekran: string }) {
             kapanan.forEach((id) => { tarayiciKapat(id); sekmeSilindi(id); });
             return a;
           }}
-          onModelChange={() => { modelDegisti(ekran); yenile((x) => x + 1); }}
+          onModelChange={(_, a) => { if (a.type === Actions.POPOUT_TAB) yuzdur(String((a.data as any).node)); modelDegisti(ekran); yenile((x) => x + 1); }}
           onTabSetPlaceHolder={() => <span />} />
       </div>
       {bos && <div className="karsilama izgara-zemin"><h1>Ne yapmak istiyorsunuz?</h1><p>Soldaki yuvalardan bir aplikasyon açın veya bütün listede arayın.</p><div className="sira"><button type="button" className="dugme" data-secili="true" onClick={() => pencere.koy({ tur: 'katalog' })}><Search />Aplikasyon ara <kbd>Ctrl+K</kbd></button><button type="button" className="dugme" onClick={ac('tarayici', 'Tarayıcı')}><Globe />Tarayıcı aç</button></div></div>}

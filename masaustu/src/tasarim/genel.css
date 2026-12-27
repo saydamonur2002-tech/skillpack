@@ -50,7 +50,7 @@ svg.lucide { width: var(--simge); height: var(--simge); stroke-width: 1.75; flex
 .karsilama .sira { display: flex; gap: var(--bosluk-2); }
 
 /* ---- FlexLayout: kendi teması yerine ortak belirteçler ---- */
-.flexlayout__layout {
+:root {
   --flexlayout-color-text: var(--metin); --flexlayout-color-background: transparent; --flexlayout-color-base: var(--zemin);
   --flexlayout-color-1: var(--zemin-derin); --flexlayout-color-2: var(--yuzey); --flexlayout-color-3: var(--yuzey-2); --flexlayout-color-4: var(--cizgi); --flexlayout-color-5: var(--yuzey-3); --flexlayout-color-6: var(--cizgi);
   --flexlayout-color-tabset-background: var(--yuzey); --flexlayout-color-tabset-divider-line: var(--cizgi); --flexlayout-color-tab-content: var(--yuzey);
@@ -60,6 +60,8 @@ svg.lucide { width: var(--simge); height: var(--simge); stroke-width: 1.75; flex
   --flexlayout-color-popup-unselected-background: var(--yuzey-2); --flexlayout-color-popup-selected-background: var(--yuzey-3);
   --flexlayout-font-size: var(--yazi-normal); --flexlayout-font-family: var(--yazi); --flexlayout-splitter-size: 6px;
 }
+.flexlayout__float_window { z-index: 20 !important; border: 1px solid var(--kontrol-cizgi); border-radius: var(--kose); box-shadow: 0 12px 36px rgb(0 0 0 / .5); }
+.flexlayout__float_window_header { background: var(--yuzey-2); }
 .flexlayout__tabset { border: 1px solid var(--cizgi); border-radius: var(--kose); overflow: hidden; }
 .flexlayout__tab { overflow: hidden; }
 .bos-sekme { position: absolute; inset: 0; }
